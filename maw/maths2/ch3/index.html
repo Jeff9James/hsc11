@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAW course</title><style>:root{--bg:#fbfaf7;--fg:#1c1c1e;--mut:#6b6b70;--card:#fff;--line:#e3e1db;--acc:#2f5bea;--ok:#1f8a4c;--bad:#c23b3b;--warn:#c98a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--mut:#9a9aa3;--card:#1c1c20;--line:#2e2e35;--acc:#7b9bff;--ok:#4cc27e;--bad:#ff7b7b;--warn:#f0b73a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,Segoe UI,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:26px;margin:.4em 0 .1em}h2{font-size:21px;margin:.6em 0 .3em}.sub{color:var(--mut);font-size:15px;margin:.2em 0 .8em}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.top a{color:var(--acc);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.card.g{border-color:var(--ok)}.card.b{border-color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;width:100%;margin-top:8px}
+@media(prefers-color-scheme:dark){.btn{color:#101018}}
+.task{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-size:16px;position:relative}
+.task span{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:700;margin-right:6px}.task em{float:right;font-style:normal;color:var(--mut);font-size:13px}
+.tag{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.ex{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.q{font-size:20px;margin:12px 0;padding:8px 0}.opts{display:grid;gap:8px}
+.opt{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:18px;text-align:left}
+.opt.dk{color:var(--mut);font-size:15px}.opt.right{border-color:var(--ok);background:rgba(31,138,76,.12)}.opt.wrong{border-color:var(--bad);background:rgba(194,59,59,.12)}
+.why{margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.why.g{border-color:var(--ok)}.why.b{border-color:var(--bad)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog div{height:100%;background:var(--ok)}
+.graph{width:100%;height:auto;margin:10px 0}.edge{stroke:var(--line);stroke-width:2}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:2}.node text{font-size:10.5px;fill:var(--fg);font-weight:600}
+.node.locked{opacity:.45}.node.ready rect{stroke:var(--acc);stroke-width:3}.node.ready{cursor:pointer}
+.node.ok1 rect,.node.ok2 rect,.node.ok3 rect{fill:rgba(31,138,76,.25);stroke:var(--ok)}.node.ok2 rect{fill:rgba(31,138,76,.4)}.node.ok3 rect{fill:rgba(31,138,76,.6)}.node.due rect{fill:rgba(201,138,0,.28);stroke:var(--warn)}
+.legend{font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;border:2px solid var(--line);vertical-align:-1px}
+.legend .ok2{background:rgba(31,138,76,.4);border-color:var(--ok)}.legend .due{background:rgba(201,138,0,.3);border-color:var(--warn)}.legend .ready{border-color:var(--acc)}.legend .locked{opacity:.45}
+sup{font-size:.7em}
+</style></head><body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a><div id="app"></div><script>(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const F=n=>n<2?1:n*F(n-1),nPr=(n,r)=>r<0||r>n?0:F(n)/F(n-r),nCr=(n,r)=>r<0||r>n?0:F(n)/(F(r)*F(n-r));
+const S=n=>String(n);
+function mk(ans,wr,fill){const o=[ans];wr.forEach(w=>{if(!o.includes(w))o.push(w)});let k=1;while(o.length<4){const w=fill(k++);if(!o.includes(w))o.push(w)}return o.slice(0,4)}
+const box=t=>`<div class="ex">${t}</div>`;
+window.COURSE={id:'ch3-pc',title:'Permutations and Combinations',sub:'Maths II, Std XI, Chapter 3. Math Academy Way build: small topics, worked examples, mastery, spaced review.',
+goal:20,xpLesson:10,xpReview:6,xpQuiz:12,quizN:8,
+kps:[
+{id:'addp',short:'Addition principle',name:'Addition principle (OR)',pre:[],
+ explain:`<p>If a task can be done in <b>one way OR another way</b>, and the two groups of ways do not overlap, <b>add</b> the counts.</p>${box(`Task A in m ways OR Task B in n ways (not both): m + n ways`)}<p>Signal word: <b>or</b>, <b>either</b>. You pick <b>one</b> thing.</p>`,
+ example:`<p><b>A shop has 5 red pens and 7 blue pens. You buy one pen. How many choices?</b></p>${box(`<b>Goal:</b> decide the principle. One pen, red OR blue: add.<br><b>Goal:</b> add.<br>5 + 7 = <b>12</b>`)}`,
+ gen(){const a=R(3,9),b=R(3,9),c=R(2,8);const ctx=pick([['red shirts','blue shirts','green shirts','shirt'],['fruit juices','milk shakes','soft drinks','drink'],['bus routes','train routes','flight routes','route']]);
+  const t=Math.random()<.5;const ans=t?a+b+c:a+b;
+  return{q:`There are ${a} ${ctx[0]}, ${b} ${ctx[1]}${t?` and ${c} ${ctx[2]}`:''}. You choose <b>one ${ctx[3]}</b>. How many choices?`,o:mk(S(ans),[S(t?a*b*c:a*b),S(ans+1),S(ans-1)],k=>S(ans+k+1)),a:S(ans),w:`You pick one, so the groups are alternatives. Add: ${t?`${a} + ${b} + ${c}`:`${a} + ${b}`} = ${ans}. Do not multiply: multiplying is for doing one thing AND another.`}}},
+{id:'mulp',short:'Multiplication principle',name:'Multiplication principle (AND)',pre:[],
+ explain:`<p>If a task has <b>stages</b>, you do one stage <b>AND</b> the next, then <b>multiply</b> the number of ways at each stage.</p>${box(`Stage 1 in m ways AND stage 2 in n ways: m &times; n ways`)}<p>Signal words: <b>and</b>, <b>then</b>, <b>each</b>, <b>one of each</b>. You make several choices in a row.</p>`,
+ example:`<p><b>A meal needs 1 of 3 starters, 1 of 4 mains and 1 of 2 desserts. How many meals?</b></p>${box(`<b>Goal:</b> decide the principle. Starter AND main AND dessert: multiply.<br><b>Goal:</b> multiply.<br>3 &times; 4 &times; 2 = <b>24</b>`)}`,
+ gen(){const a=R(2,7),b=R(2,7),c=R(2,5);const t=Math.random()<.5;const ans=t?a*b*c:a*b;
+  const ctx=pick([['shirts','trousers','pairs of shoes'],['starters','mains','desserts'],['roads from A to B','roads from B to C','roads from C to D']]);
+  return{q:`${t?`You choose one of ${a} ${ctx[0]}, one of ${b} ${ctx[1]} and one of ${c} ${ctx[2]}`:`You choose one of ${a} ${ctx[0]} and one of ${b} ${ctx[1]}`}. How many combinations?`,o:mk(S(ans),[S(t?a+b+c:a+b),S(t?a*b+c:a*b+1),S(ans*2)],k=>S(ans+k)),a:S(ans),w:`Each choice happens together with the next, so multiply: ${t?`${a} &times; ${b} &times; ${c}`:`${a} &times; ${b}`} = ${ans}. Adding would give ${t?a+b+c:a+b}: wrong.`}}},
+{id:'fact',short:'Factorial',name:'Factorial notation',pre:['mulp'],
+ explain:`<p>n! (n factorial) is the product of all whole numbers from n down to 1:</p>${box(`n! = n &times; (n&minus;1) &times; ... &times; 2 &times; 1`)}<p>Special value: <b>0! = 1</b>. Useful rule: n! = n &times; (n&minus;1)!</p><p>To simplify a fraction like 9!/7!, <b>cancel the shared part</b>: 9! = 9 &times; 8 &times; 7!, so 9!/7! = 9 &times; 8 = 72. Never compute the huge numbers.</p>`,
+ example:`<p><b>Evaluate 10!/8!.</b></p>${box(`<b>Goal:</b> expand the top until it contains 8!.<br>10! = 10 &times; 9 &times; 8!<br><b>Goal:</b> cancel 8!.<br>10!/8! = 10 &times; 9 = <b>90</b>`)}`,
+ gen(){const n=R(6,12),k=R(2,3);const ans=nPr(n,k);const t=Array.from({length:k},(_,i)=>n-i).join(' &times; ');
+  if(Math.random()<.3){const m=R(4,7);return{q:`Evaluate ${m}!.`,o:mk(S(F(m)),[S(F(m-1)),S(F(m)/2),S(m*m)],j=>S(F(m)+j*m)),a:S(F(m)),w:`${m}! = ${Array.from({length:m},(_,i)=>m-i).join(' &times; ')} = ${F(m)}.`}}
+  return{q:`Evaluate ${n}!/${n-k}!.`,o:mk(S(ans),[S(ans/F(k)),S(n*k),S(F(k))],j=>S(ans+j)),a:S(ans),w:`${n}! = ${t} &times; ${n-k}!. Cancel ${n-k}!. What remains is ${t} = ${ans}.`}}},
+{id:'perm',short:'nPr',name:'Permutations of distinct objects (nPr)',pre:['fact'],
+ explain:`<p>A <b>permutation</b> is an arrangement where <b>order matters</b>. The number of ways to arrange r objects chosen from n distinct objects:</p>${box(`<sup>n</sup>P<sub>r</sub> = n!/(n &minus; r)! = n(n&minus;1)(n&minus;2)... (r factors)`)}<p>Idea: r slots. First slot n choices, second slot n&minus;1, and so on. Multiply. Arranging all n: <sup>n</sup>P<sub>n</sub> = n!.</p>`,
+ example:`<p><b>In how many ways can 3 of 8 different books be arranged on a shelf?</b></p>${box(`<b>Goal:</b> name n and r.<br>n = 8, r = 3. Order matters (shelf positions).<br><b>Goal:</b> multiply 3 factors, starting at 8.<br><sup>8</sup>P<sub>3</sub> = 8 &times; 7 &times; 6 = <b>336</b>`)}`,
+ gen(){const n=R(5,10),r=R(2,4);const ans=nPr(n,r);const t=Array.from({length:r},(_,i)=>n-i).join(' &times; ');
+  return{q:`In how many ways can ${r} of ${n} different books be arranged on a shelf?`,o:mk(S(ans),[S(nCr(n,r)),S(Math.pow(n,r)),S(n*r)],j=>S(ans+j*r)),a:S(ans),w:`Order matters. <sup>${n}</sup>P<sub>${r}</sub> = ${t} = ${ans}. The number ${nCr(n,r)} is <sup>${n}</sup>C<sub>${r}</sub>: that ignores order.`}}},
+{id:'prep',short:'With repetition',name:'Arrangements with repetition allowed',pre:['mulp'],
+ explain:`<p>If each of r places can be filled with <b>any</b> of n choices (repeats allowed), the choices <b>do not shrink</b>:</p>${box(`n &times; n &times; ... &times; n (r times) = n<sup>r</sup>`)}<p>Compare: no repeats gives n(n&minus;1)(n&minus;2)...: the choices shrink. Check the question for "repetition allowed" or "can be used again".</p>`,
+ example:`<p><b>How many 3-digit codes can be made from digits 1 to 5 if digits may repeat?</b></p>${box(`<b>Goal:</b> count choices per place.<br>Each of 3 places: 5 choices (repeats allowed).<br><b>Goal:</b> multiply.<br>5 &times; 5 &times; 5 = 5<sup>3</sup> = <b>125</b>`)}`,
+ gen(){const d=R(3,7),k=R(2,4);const ans=Math.pow(d,k);
+  return{q:`How many ${k}-digit codes can be made from the digits 1 to ${d} if digits <b>may repeat</b>?`,o:mk(S(ans),[S(nPr(d,k)),S(Math.pow(k,d)),S(d*k)],j=>S(ans+j)),a:S(ans),w:`Each of the ${k} places has ${d} choices. ${d}<sup>${k}</sup> = ${ans}. Without repeats it would be ${nPr(d,k)}.`}}},
+{id:'alike',short:'Repeated letters',name:'Arrangements when some objects are alike',pre:['fact'],
+ explain:`<p>If among n objects there are p alike of one kind, q alike of another kind, and so on:</p>${box(`Arrangements = n! / (p! &times; q! &times; ...)`)}<p>Why divide? Swapping alike objects does not make a new arrangement. Each real arrangement was counted p! &times; q! times.</p><p>Count letters first. List each repeated letter and its count.</p>`,
+ example:`<p><b>How many arrangements of the letters of BANANA?</b></p>${box(`<b>Goal:</b> count.<br>6 letters. A appears 3 times. N appears 2 times. B once.<br><b>Goal:</b> divide.<br>6!/(3! &times; 2!) = 720/12 = <b>60</b>`)}`,
+ gen(){const W=pick([['BANANA',[3,2]],['APPLE',[2]],['LEVEL',[2,2]],['SUCCESS',[3,2]],['BALLOON',[2,2]],['GOOGLE',[2,2]],['TOOTH',[2,2]],['MISSISSIPPI',[4,4,2]],['COMMITTEE',[2,2,2]]]);
+  const w=W[0],n=w.length;const den=W[1].reduce((a,b)=>a*F(b),1);const ans=F(n)/den;
+  return{q:`How many different arrangements are there of the letters of <b>${w}</b>?`,o:mk(S(ans),[S(F(n)),S(F(n)/F(Math.max(...W[1]))),S(F(n)/(W[1].reduce((a,b)=>a+F(b),0)))],j=>S(ans+j)),a:S(ans),w:`${n} letters. Repeats: ${W[1].join(', ')}. ${n}!/(${W[1].map(x=>x+'!').join(' &times; ')}) = ${F(n)}/${den} = ${ans}.`}}},
+{id:'circ',short:'Circular',name:'Circular arrangements',pre:['fact'],
+ explain:`<p>Around a circle, rotating everyone gives the <b>same</b> arrangement. So fix one person's seat as a reference. Then arrange the other n &minus; 1 people.</p>${box(`n distinct objects in a circle: (n &minus; 1)!`)}<p>Compare a row: n! ways. A circle has fewer: rotations are not counted as new.</p>`,
+ example:`<p><b>In how many ways can 6 people sit around a round table?</b></p>${box(`<b>Goal:</b> fix one person.<br>The other 5 can be arranged freely.<br><b>Goal:</b> compute.<br>(6 &minus; 1)! = 5! = <b>120</b>`)}`,
+ gen(){const n=R(4,9),ans=F(n-1);
+  return{q:`In how many ways can ${n} people sit around a round table?`,o:mk(S(ans),[S(F(n)),S(F(n-2)),S(F(n)/2)],j=>S(ans+j*n)),a:S(ans),w:`Fix one person to remove rotations. Arrange the other ${n-1}: ${n-1}! = ${ans}. In a row it would be ${n}! = ${F(n)}.`}}},
+{id:'comb',short:'nCr',name:'Combinations (nCr)',pre:['perm'],
+ explain:`<p>A <b>combination</b> is a selection where <b>order does not matter</b> (a committee, a hand of cards).</p>${box(`<sup>n</sup>C<sub>r</sub> = n!/[r!(n &minus; r)!] = <sup>n</sup>P<sub>r</sub> / r!`)}<p>Key facts: <sup>n</sup>C<sub>r</sub> = <sup>n</sup>C<sub>n&minus;r</sub>. So for large r, use the smaller one: <sup>10</sup>C<sub>8</sub> = <sup>10</sup>C<sub>2</sub>.</p><p>Test: "Does swapping two chosen items give a different outcome?" If no, it is a combination.</p>`,
+ example:`<p><b>Find <sup>9</sup>C<sub>7</sub>.</b></p>${box(`<b>Goal:</b> use the symmetry to shrink r.<br><sup>9</sup>C<sub>7</sub> = <sup>9</sup>C<sub>2</sub><br><b>Goal:</b> compute.<br>= (9 &times; 8)/(2 &times; 1) = 72/2 = <b>36</b>`)}`,
+ gen(){const n=R(6,12),r=R(2,n-2);const ans=nCr(n,r);
+  if(Math.random()<.3){const m=R(2,3);return{q:`In how many ways can a committee of ${m} be chosen from ${n} people?`,o:mk(S(nCr(n,m)),[S(nPr(n,m)),S(n*m),S(nCr(n,m)*m)],j=>S(nCr(n,m)+j)),a:S(nCr(n,m)),w:`A committee has no order. <sup>${n}</sup>C<sub>${m}</sub> = ${nPr(n,m)}/${F(m)} = ${nCr(n,m)}.`}}
+  return{q:`Find <sup>${n}</sup>C<sub>${r}</sub>.`,o:mk(S(ans),[S(nPr(n,r)),S(nCr(n,r-1)),S(nCr(n,r+1))],j=>S(ans+j)),a:S(ans),w:`<sup>${n}</sup>C<sub>${r}</sub> = <sup>${n}</sup>C<sub>${Math.min(r,n-r)}</sub> = ${nPr(n,Math.min(r,n-r))}/${F(Math.min(r,n-r))} = ${ans}.`}}},
+{id:'tog',short:'Always together',name:'Arrangements with people always together',pre:['perm'],
+ explain:`<p>To keep k particular objects <b>together</b>: tie them into <b>one block</b>.</p>${box(`1. Arrange the block as one object among the others: (n &minus; k + 1)! ways.<br>2. Arrange the k objects inside the block: k! ways.<br>3. Multiply: (n &minus; k + 1)! &times; k!`)}<p>Two goals, one multiplication. Do not forget the inside arrangement.</p>`,
+ example:`<p><b>6 people stand in a row. Two particular people must stand together. How many ways?</b></p>${box(`<b>Goal:</b> block the pair.<br>Block + 4 others = 5 objects: 5! = 120<br><b>Goal:</b> arrange inside the block.<br>2! = 2<br><b>Goal:</b> multiply.<br>120 &times; 2 = <b>240</b>`)}`,
+ gen(){const n=R(5,9),k=R(2,3);const ans=F(n-k+1)*F(k);
+  return{q:`${n} people stand in a row. ${k} particular people must stand <b>together</b>. In how many ways?`,o:mk(S(ans),[S(F(n-k+1)),S(F(n)),S(F(n-k)*F(k))],j=>S(ans+j*k)),a:S(ans),w:`Block the ${k}: ${n-k+1} objects in a row, ${n-k+1}! = ${F(n-k+1)}. The block can be arranged inside in ${k}! = ${F(k)} ways. Total ${ans}.`}}},
+{id:'sel',short:'Selection with rule',name:'Selections with a condition',pre:['comb'],
+ explain:`<p>When a condition forces some people <b>in</b> or <b>out</b>, take them out of the pool first.</p>${box(`Must include a people: choose the remaining (r &minus; a) from (n &minus; a).<br>Must exclude b people: choose r from (n &minus; b).`)}<p>Example: committee of r from n, with 2 particular people always in: <sup>n&minus;2</sup>C<sub>r&minus;2</sub>.</p>`,
+ example:`<p><b>A committee of 4 is chosen from 9 people. Two particular people must be on it. How many committees?</b></p>${box(`<b>Goal:</b> remove the forced people.<br>2 are fixed. Choose the other 2 from the remaining 7.<br><b>Goal:</b> compute.<br><sup>7</sup>C<sub>2</sub> = 21`)}<p>Answer: <b>21</b>.</p>`,
+ gen(){const n=R(7,12),r=R(4,6),inc=Math.random()<.6;
+  if(inc){const a=R(1,2);const ans=nCr(n-a,r-a);return{q:`A committee of ${r} is chosen from ${n} people. ${a===1?'One particular person':'Two particular people'} must be on it. How many committees?`,o:mk(S(ans),[S(nCr(n,r)),S(nCr(n-a,r)),S(nCr(n-a,r-a-1))],j=>S(ans+j)),a:S(ans),w:`Fix the ${a} person${a>1?'s':''} in. Choose the other ${r-a} from the remaining ${n-a}: <sup>${n-a}</sup>C<sub>${r-a}</sub> = ${ans}.`}}
+  const ans=nCr(n-1,r);return{q:`A committee of ${r} is chosen from ${n} people. One particular person <b>cannot</b> be on it. How many committees?`,o:mk(S(ans),[S(nCr(n,r)),S(nCr(n-1,r-1)),S(nCr(n-2,r))],j=>S(ans+j)),a:S(ans),w:`Remove that person. Choose ${r} from the remaining ${n-1}: <sup>${n-1}</sup>C<sub>${r}</sub> = ${ans}.`}}}
+]};
+})();
+</script><script>(function(){
+const C=window.COURSE, KEY='maw-'+C.id;
+const $=s=>document.querySelector(s), app=$('#app');
+const DAY=864e5, GAP=[1,3,7,16,35];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{kp:{},xp:{},diag:false,q:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>new Date().toISOString().slice(0,10);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const kp=id=>C.kps.find(k=>k.id===id);
+const st=id=>S.kp[id]||(S.kp[id]={s:'new',lvl:0,due:0,fails:0,lock:''});
+const learned=id=>st(id).s==='learned';
+const ready=id=>st(id).s==='new'&&kp(id).pre.every(learned)&&st(id).lock!==today();
+const addXp=n=>{S.xp[today()]=(S.xp[today()]||0)+n;save()};
+const xpToday=()=>S.xp[today()]||0;
+const dueList=()=>C.kps.filter(k=>learned(k.id)&&st(k.id).due<=Date.now()).map(k=>k.id);
+function esc(s){return String(s)}
+function head(t){return `<div class="top"><a href="#" id="home">&larr; Map</a><span class="xp">XP today: ${xpToday()} / ${C.goal}</span></div>${t?`<h2>${t}</h2>`:''}`}
+function wire(){const h=$('#home');if(h)h.onclick=e=>{e.preventDefault();home()}}
+/* ---------- map ---------- */
+function layers(){const L={};C.kps.forEach(k=>{L[k.id]=k.pre.length?1+Math.max(...k.pre.map(p=>L[p])):0});return L}
+function graphSVG(){
+ const L=layers(),cols={};C.kps.forEach(k=>{(cols[L[k.id]]=cols[L[k.id]]||[]).push(k.id)});
+ const W=340,rowH=78,pos={};let svg='',vr=0;
+ Object.keys(cols).sort((a,b)=>a-b).forEach(l=>{const a=cols[l];for(let i=0;i<a.length;i+=3){const ch=a.slice(i,i+3);ch.forEach((id,j)=>{pos[id]=[W*(j+.5)/ch.length,40+vr*rowH];cols[id]=ch.length});vr++}});
+ const nL=vr;
+ C.kps.forEach(k=>k.pre.forEach(p=>{svg+=`<line x1="${pos[p][0]}" y1="${pos[p][1]+16}" x2="${pos[k.id][0]}" y2="${pos[k.id][1]-16}" class="edge"/>`}));
+ C.kps.forEach(k=>{const s=st(k.id),[x,y]=pos[k.id];
+  const cls=learned(k.id)?(s.due<=Date.now()?'due':'ok'+Math.min(s.lvl,3)):ready(k.id)?'ready':'locked';
+  const nw=Math.min(108,Math.floor(W/cols[k.id])-6);svg+=`<g class="node ${cls}" data-id="${k.id}"><rect x="${x-nw/2}" y="${y-16}" width="${nw}" height="32" rx="10"/><text x="${x}" y="${y+4}" text-anchor="middle">${k.short}</text></g>`});
+ return `<svg viewBox="0 0 ${W} ${40+nL*rowH-20}" class="graph">${svg}</svg>
+ <div class="legend"><i class="ok2"></i>learned <i class="due"></i>review due <i class="ready"></i>ready (on your frontier) <i class="locked"></i>locked</div>`}
+function home(){
+ const d=dueList(),rdy=C.kps.filter(k=>ready(k.id)),nl=C.kps.filter(k=>learned(k.id)).length;
+ let h=head('')+`<h1>${C.title}</h1><p class="sub">${C.sub}</p>`;
+ if(!S.diag){h+=`<div class="card"><b>Start here: diagnostic (about 3 minutes)</b><p>${C.kps.length} short questions. It finds what you already know, so you skip it. It also finds the first gap. Do not guess: say "I don't know" if you do not know.</p><button class="btn" id="dg">Start diagnostic</button></div>`}
+ else{
+  h+=`<div class="prog"><div style="width:${100*nl/C.kps.length}%"></div></div><p class="sub">${nl} of ${C.kps.length} topics learned.</p>`;
+  h+=graphSVG();
+  h+=`<div class="card"><b>Your tasks</b>`;
+  if(rdy.length)rdy.forEach(k=>h+=`<button class="task" data-l="${k.id}"><span>Lesson</span> ${k.name}<em>+${C.xpLesson} XP</em></button>`);
+  else if(nl<C.kps.length)h+=`<p>Locked lessons open after you pass the lesson before them. A failed lesson reopens tomorrow. Do a review now to move on.</p>`;
+  if(d.length)h+=`<button class="task" id="rv"><span>Review</span> ${Math.min(d.length,6)} question${d.length>1?'s':''} on ${d.length} due topic${d.length>1?'s':''}<em>+${C.xpReview} XP</em></button>`;
+  if(nl>=2)h+=`<button class="task" id="qz"><span>Quiz</span> ${C.quizN} mixed questions, timed, no help<em>+${C.xpQuiz} XP</em></button>`;
+  if(nl===C.kps.length&&!d.length)h+=`<p><b>All topics learned.</b> Reviews return on a spaced schedule. Come back tomorrow.</p>`;
+  h+=`</div><p class="sub"><a href="#" id="rs">Reset all progress</a></p>`}
+ app.innerHTML=h;wire();
+ const g=$('#dg');if(g)g.onclick=diag;
+ document.querySelectorAll('.task[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+ document.querySelectorAll('.node.ready').forEach(n=>n.onclick=()=>lesson(n.dataset.id));
+ const r=$('#rv');if(r)r.onclick=review;const q=$('#qz');if(q)q.onclick=quiz;
+ const rs=$('#rs');if(rs)rs.onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){S={kp:{},xp:{},diag:false,q:[]};save();home()}};
+}
+/* ---------- question runner ---------- */
+function ask(box,q,opts,done){ // opts.dk = show don't-know
+ window.__q=q;const o=shuf(q.o);
+ box.innerHTML=`<div class="q">${q.q}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}${opts.dk?`<button class="opt dk" data-i="-1">I don't know</button>`:''}</div><div class="fb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i>=0&&o[i]===q.a;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const j=+x.dataset.i;if(j>=0&&o[j]===q.a)x.classList.add('right')});
+  if(i>=0&&!ok)b.classList.add('wrong');
+  const fb=box.querySelector('.fb');
+  if(opts.hide){done(ok,i<0);return}
+  fb.innerHTML=`<div class="why ${ok?'g':'b'}"><b>${ok?'Correct.':(i<0?'No problem. Here is the answer.':'Not quite.')}</b> ${q.w}</div><button class="btn" id="nx">Next</button>`;
+  box.querySelector('#nx').onclick=()=>done(ok,i<0);
+ });
+}
+/* ---------- diagnostic ---------- */
+function diag(){
+ const order=C.kps.slice(),unknown=new Set(),known=new Set();let idx=0;
+ const step=()=>{
+  while(idx<order.length&&(unknown.has(order[idx].id)||known.has(order[idx].id)))idx++;
+  if(idx>=order.length)return finish();
+  const k=order[idx];const qn=idx+1;
+  app.innerHTML=head('Diagnostic')+`<p class="sub">Topic: ${k.name}</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{dk:true,hide:true},(ok,dk)=>{
+   if(ok)known.add(k.id);else{unknown.add(k.id);C.kps.forEach(x=>{if(desc(x.id,k.id))unknown.add(x.id)})}
+   idx++;step()});
+ };
+ const desc=(x,anc)=>{const a=kp(x);return a.pre.some(p=>p===anc||desc(p,anc))};
+ const finish=()=>{
+  known.forEach(id=>{const s=st(id);s.s='learned';s.lvl=1;s.due=Date.now()+DAY});
+  S.diag=true;save();
+  app.innerHTML=head('Diagnostic result')+`<div class="card"><p>You already know <b>${known.size}</b> of ${C.kps.length} topics: ${[...known].map(i=>kp(i).short).join(', ')||'none yet'}.</p><p>These start with a review tomorrow. Your frontier is the next lesson.</p><button class="btn" id="go">Go to my map</button></div>`;wire();$('#go').onclick=home};
+ app.innerHTML=head('Diagnostic')+`<div class="card"><p>One question per topic. No hints. A wrong answer skips topics that depend on it.</p><button class="btn" id="go">Begin</button></div>`;wire();$('#go').onclick=step;
+}
+/* ---------- lesson ---------- */
+function lesson(id){
+ const k=kp(id),s=st(id);
+ let h=head(k.name)+`<div class="tag">Step 1 of 3: Learn</div>`+k.explain+`<div class="tag">Step 2 of 3: Worked example</div>`+k.example+`<div class="tag">Step 3 of 3: Practice</div><div class="card"><p>Get <b>2 correct in a row</b>. You get up to <b>5</b> questions.</p><button class="btn" id="go">Start practice</button></div>`;
+ app.innerHTML=h;wire();
+ $('#go').onclick=()=>{
+  let n=0,streak=0,right=0;
+  const next=()=>{
+   if(streak>=2)return pass();if(n>=5)return fail();
+   n++;app.innerHTML=head(k.name)+`<div class="tag">Practice ${n} of 5 &middot; streak ${streak}/2</div><div id="qb"></div>`;wire();
+   ask($('#qb'),k.gen(),{},ok=>{if(ok){streak++;right++}else streak=0;next()})};
+  const pass=()=>{s.s='learned';s.lvl=1;s.due=Date.now()+GAP[0]*DAY;s.fails=0;const x=C.xpLesson+(n===2?3:0);addXp(x);save();
+   app.innerHTML=head('')+`<div class="card g"><h2>Lesson passed</h2><p>${k.name}: learned in ${n} questions. +${x} XP${n===2?' (bonus: perfect)':''}.</p><p>First review is due tomorrow. Spaced review is how this stays in memory.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const fail=()=>{s.fails++;s.lock=today();save();
+   let m=`<p>Rest, then try again tomorrow. Meanwhile, learn or review something else.</p>`;
+   if(s.fails>=2&&k.pre.length)m=`<p>You got stuck twice. The fix is not more of this lesson. First, strengthen the topic before it: <b>${kp(k.pre[k.pre.length-1]).name}</b>. A remedial review is queued.</p>`,k.pre.forEach(p=>{st(p).due=0});
+   app.innerHTML=head('')+`<div class="card b"><h2>Not passed yet</h2>${m}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  next()};
+}
+/* ---------- review (interleaved, spaced) ---------- */
+function review(){
+ const d=shuf(dueList()).slice(0,6);let i=0,right=0;
+ const nxt=()=>{
+  if(i>=d.length){const x=C.xpReview;addXp(x);
+   app.innerHTML=head('')+`<div class="card g"><h2>Review done</h2><p>${right} of ${d.length} correct. +${x} XP.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home;return}
+  const k=kp(d[i]);app.innerHTML=head('Review '+(i+1)+' of '+d.length)+`<p class="sub">Mixed topics. Try without looking at the lesson.</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{},ok=>{const s=st(k.id);
+   if(ok){right++;s.lvl=Math.min(s.lvl+1,GAP.length);s.due=Date.now()+GAP[Math.min(s.lvl-1,GAP.length-1)]*DAY}
+   else{s.lvl=Math.max(1,s.lvl-1);s.due=Date.now()+DAY}
+   save();i++;nxt()})};
+ nxt();
+}
+/* ---------- quiz ---------- */
+function quiz(){
+ const pool=C.kps.filter(k=>learned(k.id)),qs=[];
+ for(let i=0;i<C.quizN;i++)qs.push(pool[i%pool.length]);
+ shuf(qs);let i=0,t=C.quizN*40,miss=[],tm;
+ app.innerHTML=head('Timed quiz')+`<div class="card"><p>${C.quizN} questions, ${Math.round(t/60*10)/10} minutes total. No explanations until the end. A miss queues a remedial review on that topic.</p><button class="btn" id="go">Start</button></div>`;wire();
+ $('#go').onclick=()=>{
+  const end=()=>{clearInterval(tm);const sc=C.quizN-miss.length;const x=Math.round(C.xpQuiz*sc/C.quizN);addXp(x);
+   miss.forEach(id=>{const s=st(id);s.due=0;s.lvl=Math.max(1,s.lvl-1)});save();
+   app.innerHTML=head('')+`<div class="card ${miss.length?'':'g'}"><h2>Quiz: ${sc} / ${C.quizN}</h2><p>+${x} XP.</p>${miss.length?`<p>Remedial review queued on: ${[...new Set(miss)].map(id=>kp(id).name).join('; ')}.</p>`:'<p>Clean sheet.</p>'}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const nxt=()=>{if(i>=qs.length)return end();
+   app.innerHTML=head('')+`<div class="tag">Question ${i+1} of ${qs.length} &middot; <span id="tm"></span></div><div id="qb"></div>`;wire();
+   const tick=()=>{const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};tick();
+   ask($('#qb'),qs[i].gen(),{hide:true},ok=>{if(!ok)miss.push(qs[i].id);i++;nxt()})};
+  tm=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){while(i<qs.length){miss.push(qs[i].id);i++}end()}},1000);
+  nxt()};
+}
+home();
+})();
+</script></body></html>

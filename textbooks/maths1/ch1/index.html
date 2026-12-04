@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 1: Complex Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the number system grows one more step. The equation x² + 1 = 0 has no real answer, so we invent one. We call it i, with i² = −1. A complex number is a + ib, and it obeys clean algebra: add, subtract, multiply, divide, take square roots, and solve every quadratic. Then the picture: a complex number is a point in the plane, with a modulus and an argument, written in polar and exponential form. De Moivre's theorem turns powers into multiplication of angles. Finally the cube roots of unity, the numbers 1, w and w² that recur through algebra.</p>
+<p class="progress">Chapter 1 of 9 · Complex Numbers</p>
+<h1>Chapter 1 · Complex Numbers</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A complex number is a + ib, where a and b are real and i² = −1. The real part is a, the imaginary part is b. Two complex numbers are equal only when both parts match. Add and subtract part by part. Multiply like binomials and put i² = −1. Divide by multiplying top and bottom by the conjugate a − ib. Powers of i repeat in a cycle of four: i, −1, −i, 1. Every quadratic now has roots, because a negative discriminant just gives complex answers, and complex roots of a real quadratic come in conjugate pairs. On the Argand diagram, z = a + ib is the point (a, b). Its modulus r = √(a² + b²) is its distance from the origin, and its argument θ = tan⁻¹(b/a), fixed by quadrant. The polar form z = r(cosθ + i sinθ) = r·e<sup>iθ</sup> makes powers easy: De Moivre gives [r(cosθ + i sinθ)]<sup>n</sup> = r<sup>n</sup>(cos nθ + i sin nθ). The three cube roots of 1 are 1, w = (−1 + i√3)/2 and w², with 1 + w + w² = 0 and w³ = 1.</p>
+<p><b>Five facts carry the chapter.</b> (1) i² = −1, and powers of i cycle: i, −1, −i, 1. (2) a + ib = c + id only when a = c and b = d, so one complex equation is two real equations. (3) z·z̄ = |z|² = a² + b², which is how division works. (4) Complex roots of a real quadratic arrive in conjugate pairs. (5) Multiplying complex numbers multiplies moduli and adds arguments, and that is De Moivre's theorem in one line.</p>
+</div>
+<p><b>Time:</b> about 180 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then meet i.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">1 Complex Numbers</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Read i and name the parts of a complex number</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Add, subtract, multiply and divide complex numbers</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Reduce any power of i by the cycle of four</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Find the square root of a complex number</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Solve quadratics with complex coefficients and roots</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Plot z, read modulus and argument, write polar form</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Apply De Moivre's theorem to powers</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Use 1 + w + w² = 0 and w³ = 1</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-m1"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 310" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="86" y1="50" x2="159" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="50" x2="284" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="76" x2="310" y2="124" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="284" y1="150" x2="211" y2="150" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="159" y1="150" x2="86" y2="150" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="176" x2="60" y2="224" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="250" x2="159" y2="250" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">i unit</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">algebra</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">powers i</text></g><g class="kg-node" data-skill="D" transform="translate(310,150)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">sqrt z</text></g><g class="kg-node" data-skill="E" transform="translate(185,150)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">quadratics</text></g><g class="kg-node" data-skill="F" transform="translate(60,150)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">polar</text></g><g class="kg-node" data-skill="G" transform="translate(60,250)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">De Moivre</text></g><g class="kg-node" data-skill="H" transform="translate(185,250)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">omega</text></g></svg><div class="kg-status" id="kg-m1-status">Next: A - i unit</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. Solve x² + 1 = 0 in the real numbers.</b><br>
+Answer: you cannot. No real number squares to −1. That gap is exactly why we define i with i² = −1.</p>
+<p><b>2. Is 7 + √3 a complex number?</b><br>
+Answer: yes. Every real number a is a + 0i, so the reals sit inside the complex numbers. Here the imaginary part is 0.</p>
+<p><b>3. Add (2 + 3i) + (4 − i).</b><br>
+Answer: 6 + 2i. Add real parts and imaginary parts separately.</p>
+<p><b>4. What is i⁵⁰?</b><br>
+Answer: 50 = 4 × 12 + 2, so i⁵⁰ = i² = −1. Only the remainder on division by 4 matters.</p>
+<p><b>5. A quadratic with real coefficients has one root 2 + 3i. What is the other root?</b><br>
+Answer: 2 − 3i. With real coefficients, complex roots always come in conjugate pairs.</p>
+</div>
+<h2>1.1 A complex number</h2>
+<div class="unit"><span class="utag">Why we need a new number</span>
+<p>Take the equation x² + 1 = 0. It has no solution in the real numbers, because no real number has square −1.</p>
+<p>So we extend the real numbers to a larger set. We introduce the symbol i, the Greek letter iota, with i = √−1 and i² = −1. We call i the imaginary unit.</p>
+<p>The Swiss mathematician Leonard Euler (1707-1783) was the first to use the symbol i for √−1.</p>
+</div>
+<div class="unit"><span class="utag">Imaginary number</span>
+<p>A number of the form bi, with b real and b ≠ 0, is an imaginary number.</p>
+<p>Ex. √−25 = 5i, 2i, (2/7)i, −11i.</p>
+<p>Three properties of i. i) i × 0 = 0. ii) If a ∈ R then √−a² = √i²a² = ±ia. iii) If a, b ∈ R and ai = bi, then a = b.</p>
+</div>
+<div class="unit"><span class="utag">Complex number, defined</span>
+<p>A number of the form a + ib, with a, b real and i = √−1 (i² = −1), is a complex number. We usually denote it by z.</p>
+<p>So z = a + ib. The part a is the real part of z, written Re(z). The part b is the imaginary part, written Im(z).</p>
+<p>The set of complex numbers is C. ∴ C = {a + ib | a, b ∈ R and i = √−1}.</p>
+</div>
+<div class="unit"><span class="utag">Parts of a complex number (lookup)</span>
+<table class="ref">
+<tr><th>z</th><th>as a + ib</th><th>Re(z)</th><th>Im(z)</th></tr>
+<tr><td>2 + 4i</td><td>2 + 4i</td><td>2</td><td>4</td></tr>
+<tr><td>5i</td><td>0 + 5i</td><td>0</td><td>5</td></tr>
+<tr><td>3 − 4i</td><td>3 − 4i</td><td>3</td><td>−4</td></tr>
+<tr><td>5 + √−16</td><td>5 + 4i</td><td>5</td><td>4</td></tr>
+<tr><td>2 + √5 i</td><td>2 + √5 i</td><td>2</td><td>√5</td></tr>
+<tr><td>7 + √3</td><td>(7 + √3) + 0i</td><td>7 + √3</td><td>0</td></tr>
+</table>
+</div>
+<div class="unit"><span class="utag">Five consequences of the definition</span>
+<p>1. Real part zero gives a purely imaginary number, z = 0 + ib = ib.</p>
+<p>2. Imaginary part zero gives a real number, z = a + 0i = a.</p>
+<p>3. Both parts zero give the zero complex number, 0 = 0 + 0i.</p>
+<p>4. Every real number is a complex number, so R ⊂ C.</p>
+<p>5. The two parts never merge into one term. e.g. 2 + 3i ≠ 5i.</p>
+</div>
+<div class="unit"><span class="utag">Conjugate of a complex number</span>
+<p>The conjugate of z = a + ib is a − ib, written z̄.</p>
+<p>Ex. z = 3 + 4i gives z̄ = 3 − 4i. z = (7i − 2)/3 gives z̄ = (−7i − 2)/3. z = 5i gives z̄ = −5i. z = 2 + √3 gives z̄ = 2 + √3. z = 7 + √5 i gives z̄ = 7 − √5 i.</p>
+<p>Three properties. 1) (z̄)̄ = z. 2) If z = z̄, then z is purely real. 3) If z = −z̄, then z is purely imaginary.</p>
+</div>
+<h2>1.2 Algebra of complex numbers</h2>
+<div class="unit"><span class="utag">Equality: one complex equation is two real ones</span>
+<p>z₁ = a + ib and z₂ = c + id are equal if and only if their corresponding parts are equal. That is a + ib = c + id ⇔ a = c and b = d.</p>
+<p>Ex. i) If x + iy = 4 + 3i, then x = 4 and y = 3.</p>
+<p>Ex. ii) If 7a + i(3a − b) = 21 − 3i, find a and b.</p>
+<p>7a = 21, ∴ a = 3. And 3a − b = −3, ∴ 9 + 3 = b, ∴ b = 12.</p>
+<p>Note: inequality has no meaning for complex numbers. We cannot say i &lt; 4. There is no smaller or greater complex number.</p>
+</div>
+<div class="unit"><span class="utag">Addition and scalar multiplication</span>
+<p>z₁ + z₂ = (a + ib) + (c + id) = (a + c) + (b + d)i. Add part by part.</p>
+<p>Ex. 1) (2 + 3i) + (4 + 3i) = 6 + 6i.</p>
+<p>Ex. 2) (−2 + 5i) + (7 + 3i) + (6 − 4i) = [(−2) + 7 + 6] + [5 + 3 − 4]i = 11 + 4i.</p>
+<p>Addition is commutative and associative. z + 0 = z is the identity. Also z + z̄ = 2Re(z), and the conjugate of a sum is the sum of conjugates.</p>
+<p>Scalar multiplication: for real k, kz = ka + ikb. Ex. 5(7 + 3i) = 35 + 15i.</p>
+<p>Ex. 2z₁ + 5z₂ with z₁ = 3 − 4i, z₂ = 10 − 9i: = (6 − 8i) + (50 − 45i) = 56 − 53i.</p>
+<p>Note: 0·z = 0.</p>
+</div>
+<div class="unit"><span class="utag">Subtraction</span>
+<p>z₁ − z₂ = z₁ + (−1)z₂ = (a − c) + i(b − d). Subtract part by part.</p>
+<p>Ex. 1) (4 + 3i) − (2 + i) = 2 + 2i.</p>
+<p>Ex. 2) 2z₁ − (5z₂ + 2z₃) with z₁ = 7 + i, z₂ = 4i, z₃ = −3 + 2i:</p>
+<p>= (14 + 2i) − [20i − 6 + 4i] = 14 + 2i + 6 − 24i = 20 − 22i.</p>
+<p>Properties: z − z̄ = 2i Im(z), and the conjugate of a difference is the difference of conjugates.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p3 prints the subtraction property as z − z̄ = 2 Im(z). Should have been 2i Im(z) BUT it is not, because z − z̄ = (a + ib) − (a − ib) = 2ib, and 2ib = 2i Im(z), not 2 Im(z). The book drops the i. Checked on the page image, pdf p13. These notes use 2i Im(z).</p>
+</div>
+
+<div class="unit"><span class="utag">Multiplication</span>
+<p>z₁·z₂ = (a + ib)(c + id) = ac + adi + bci + i²bd = (ac − bd) + (ad + bc)i, because i² = −1.</p>
+<p>Ex. 1) (2 + 3i)(3 − 2i) = 6 − 4i + 9i − 6i² = 6 − 4i + 9i + 6 = 12 + 5i.</p>
+<p>Ex. 2) 2z₁·z₂·z₃ with z₁ = 2 − 7i, z₂ = 4 − 3i, z₃ = 1 + i:</p>
+<p>= (4 − 14i)(4 − 3i)(1 + i) = (4 − 14i)(4 + 4i − 3i − 3i²) = (4 − 14i)(7 + i)</p>
+<p>= 28 + 4i − 98i − 14i² = 28 + 14 + 4i − 98i = 42 − 94i.</p>
+<p>Properties: multiplication is commutative and associative, z·1 = z is the identity, the conjugate of a product is the product of conjugates, and z·z̄ = a² + b² for z = a + ib.</p>
+</div>
+<div class="unit"><span class="utag">Powers of i: a cycle of four</span>
+<p>Start from i² = −1. Then i³ = i × i² = −i, and i⁴ = (i²)² = 1.</p>
+<p>For any positive integer n &gt; 4, divide n by 4. Write n = 4m + r with 0 ≤ r &lt; 4. Then iⁿ = i⁴ᵐ⁺ʳ = (i⁴)ᵐ·iʳ = 1·iʳ = iʳ. Only the remainder matters.</p>
+<p>Also i⁻¹ = 1/i = i/i² = i/(−1) = −i. And i⁴ᵐ = 1 for any integer m, so i⁻⁴ᵐ = 1 too. Together these give iᵏ for any integer k.</p>
+<p>In general: i⁴ⁿ = 1, i⁴ⁿ⁺¹ = i, i⁴ⁿ⁺² = −1, i⁴ⁿ⁺³ = −i, where n ∈ Z.</p>
+<p>Ex. i) i⁵⁰ = (i⁴)¹²·i² = i² = −1. ii) i³¹⁸ = (i⁴)⁷⁹·i² = −1. iii) i⁹⁹⁹ = (i⁴)²⁴⁹·i³ = −i.</p>
+</div>
+<div class="unit"><span class="utag">Division: multiply by the conjugate</span>
+<p>For z₁ = a + ib and z₂ = c + id ≠ 0, multiply top and bottom by c − id, the conjugate of the denominator.</p>
+<p>z₁/z₂ = (a + ib)(c − id) / (c + id)(c − id) = [(ac + bd) + (bc − ad)i] / (c² + d²).</p>
+<p>Both parts of the answer are real numbers over c² + d², so the answer is again in a + ib form.</p>
+<p>Illustration: (3 + 2i)/(1 + i) = (3 + 2i)(1 − i) / (1 + i)(1 − i) = (3 − 3i + 2i − 2i²)/(1 + 1) = (5 − i)/2 = 5/2 − (1/2)i.</p>
+<p>Properties: 1/i = −i, and 1/(a + ib) = (a − ib)/(a² + b²).</p>
+</div>
+<h2>Solved examples on the algebra</h2>
+<div class="unit"><span class="utag">Ex. 1: a product with a division</span>
+<p>Write (1 + 2i)(1 + 3i)(2 + i)⁻¹ in the form a + ib.</p>
+<p>= (1 + 2i)(1 + 3i)/(2 + i) = (1 + 3i + 2i + 6i²)/(2 + i) = (−5 + 5i)/(2 + i).</p>
+<p>Multiply by (2 − i)/(2 − i): = (−10 + 5i + 10i − 5i²)/(4 − i²) = (−5 + 15i)/5 = −1 + 3i.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2: powers of i with coefficients</span>
+<p>Express 1/i + 2/i² + 3/i³ + 5/i⁴ in the form a + ib.</p>
+<p>1/i = −i, 1/i² = −1, 1/i³ = i, 1/i⁴ = 1.</p>
+<p>∴ = 1(−i) + 2(−1) + 3(i) + 5(1) = −i − 2 + 3i + 5 = 3 + 2i. So a = 3, b = 2.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3: finding real unknowns</span>
+<p>If a and b are real and (i⁴ + 3i)a + (i − 1)b + 5i³ = 0, find a and b.</p>
+<p>i⁴ = 1 and i³ = −i, so (1 + 3i)a + (i − 1)b − 5i = 0 + 0i.</p>
+<p>∴ (a − b) + (3a + b − 5)i = 0 + 0i. Equate parts: a − b = 0 and 3a + b = 5.</p>
+<p>∴ 4a = 5, ∴ a = 5/4, and a = b = 5/4.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4: two unknowns again</span>
+<p>If x + 2i + 15i⁶y = 7x + i³(y + 4), find x + y, given x, y ∈ R.</p>
+<p>i⁶ = −1 and i³ = −i, so x + 2i − 15y = 7x − (y + 4)i.</p>
+<p>Equate parts: x − 15y = 7x gives −6x − 15y = 0. And 2 = −(y + 4) gives y = −6.</p>
+<p>Then −6x + 90 = 0, ∴ x = 15. ∴ x + y = 15 − 6 = 9.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5: a cube by hand</span>
+<p>Show that (√3/2 + i/2)³ = i.</p>
+<p>L.H.S. = [(√3 + i)/2]³ = [(√3)³ + 3(√3)²i + 3√3 i² + i³]/8</p>
+<p>= [3√3 + 9i − 3√3 − i]/8 = 8i/8 = i = R.H.S.</p>
+</div>
+
+<h2>Exercise 1.1, solved</h2>
+<div class="unit"><span class="utag">1. Simplify the roots of negatives</span>
+<p>i) √−16 + 3√−25 + √−36 − √−625 = 4i + 3(5i) + 6i − 25i = 4i + 15i + 6i − 25i = <b>0</b>.</p>
+<p>ii) 4√−4 + 5√−9 − 3√−16 = 4(2i) + 5(3i) − 3(4i) = 8i + 15i − 12i = <b>11i</b>.</p>
+</div>
+<div class="unit"><span class="utag">2. Conjugates</span>
+<p>i) 3 + i → <b>3 − i</b>. ii) 3 − i → <b>3 + i</b>. iii) −√5 − √7 i → <b>−√5 + √7 i</b>. iv) −√−5 = −√5 i → <b>√5 i</b>.</p>
+<p>v) 5i → <b>−5i</b>. vi) √5 − i → <b>√5 + i</b>. vii) √2 + √3 i → <b>√2 − √3 i</b>. viii) cosθ + i sinθ → <b>cosθ − i sinθ</b>.</p>
+</div>
+<div class="unit"><span class="utag">3. Find a and b</span>
+<p>i) a + 2b + 2ai = 4 + 6i. Equate parts: 2a = 6 ∴ a = 3, and a + 2b = 4 ∴ 2b = 1 ∴ <b>a = 3, b = 1/2</b>.</p>
+<p>ii) (a − b) + (a + b)i = a + 5i. Real parts: a − b = a ∴ b = 0. Imaginary: a + b = 5 ∴ <b>a = 5, b = 0</b>.</p>
+<p>iii) (a + b)(2 + i) = b + 1 + (10 + 2a)i. Left = (2a + 2b) + (a + b)i. So 2a + 2b = b + 1 and a + b = 10 + 2a. That is 2a + b = 1 and b − a = 10. Subtract: 3a = −9 ∴ <b>a = −3, b = 7</b>.</p>
+<p>iv) abi = 3a − b + 12i. Real parts: 0 = 3a − b ∴ b = 3a. Imaginary: ab = 12 ∴ 3a² = 12 ∴ a = ±2. <b>a = 2, b = 6 or a = −2, b = −6</b>.</p>
+<p>v) 1/(a + ib) = 3 − 2i. Invert: a + ib = 1/(3 − 2i) = (3 + 2i)/(9 + 4) = (3 + 2i)/13. <b>a = 3/13, b = 2/13</b>.</p>
+<p>vi) (a + ib)(1 + i) = 2 + i. So a + ib = (2 + i)/(1 + i) = (2 + i)(1 − i)/2 = (3 − i)/2. <b>a = 3/2, b = −1/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">4. Express in a + ib form, state a and b</span>
+<p>i) (1 + 2i)(−2 + i) = −2 + i − 4i + 2i² = <b>−4 − 3i</b>. a = −4, b = −3.</p>
+<p>ii) (1 + i)(1 − i)⁻¹ = (1 + i)/(1 − i) = (1 + i)²/2 = 2i/2 = <b>i</b>. a = 0, b = 1.</p>
+<p>iii) i(4 + 3i)/(1 − i) = (−3 + 4i)/(1 − i) = (−3 + 4i)(1 + i)/2 = (−7 + i)/2. <b>−7/2 + (1/2)i</b>. a = −7/2, b = 1/2.</p>
+<p>iv) (2 + i)/[(3 − i)(1 + 2i)] = (2 + i)/(5 + 5i) = (2 + i)(5 − 5i)/50 = (15 − 5i)/50. <b>3/10 − (1/10)i</b>. a = 3/10, b = −1/10.</p>
+<p>v) [(1 + i)/(1 − i)]² = i² = <b>−1</b>, using part ii. a = −1, b = 0.</p>
+<p>vi) (3 + 2i)/(2 − 5i) + (3 − 2i)/(2 + 5i) = [(6 + 19i − 10) + (6 − 19i − 10)]/29 = <b>−8/29</b>. a = −8/29, b = 0.</p>
+<p>vii) (1 + i)⁻³. (1 + i)³ = 1 + 3i − 3 − i = −2 + 2i. So = 1/(−2 + 2i) = (−2 − 2i)/8 = <b>−1/4 − (1/4)i</b>. a = b = −1/4.</p>
+<p>viii) (2 + √−3)/(4 + √−3) = (2 + i√3)(4 − i√3)/(16 + 3) = (8 + 3 + 2i√3)/19. <b>11/19 + (2√3/19)i</b>. a = 11/19, b = 2√3/19.</p>
+<p>ix) (−√5 + 2√−4) + (1 − √−9) + (2 + 3i)(2 − 3i) = (−√5 + 4i) + (1 − 3i) + 13 = <b>(14 − √5) + i</b>. a = 14 − √5, b = 1.</p>
+<p>x) (2 + 3i)(2 − 3i) = 4 + 9 = <b>13</b>. a = 13, b = 0.</p>
+<p>xi) (4i⁸ − 3i⁹ + 3)/(3i¹¹ − 4i¹⁰ − 2) = (4 − 3i + 3)/(−3i + 4 − 2) = (7 − 3i)/(2 − 3i) = (7 − 3i)(2 + 3i)/13 = (14 + 9 + 15i)/13. <b>23/13 + (15/13)i</b>. a = 23/13, b = 15/13.</p>
+</div>
+<div class="unit"><span class="utag">5. (−1 + √3 i)³ is real</span>
+<p>Expand: = −1 + 3(1)(√3 i) + 3(−1)(√3 i)² + (√3 i)³ = −1 + 3√3 i + 9 − 3√3 i = <b>8</b>. Purely real. ∎</p>
+</div>
+<div class="unit"><span class="utag">6. A product with powers of i</span>
+<p>(3 + 2/i)(i⁶ − i⁷)(1 + i¹¹). Now 2/i = −2i, i⁶ − i⁷ = −1 + i, 1 + i¹¹ = 1 − i.</p>
+<p>(−1 + i)(1 − i) = −1 + i + i − i² = 2i. Then (3 − 2i)(2i) = 6i − 4i² = <b>4 + 6i</b>.</p>
+</div>
+<div class="unit"><span class="utag">7. Evaluate powers of i</span>
+<p>i) i³⁵ = i³ = <b>−i</b>. ii) i⁸⁸⁸ = (i⁴)²²² = <b>1</b>. iii) i⁹³ = i¹ = <b>i</b>. iv) i¹¹⁶ = (i⁴)²⁹ = <b>1</b>. v) i⁴⁰³ = i³ = <b>−i</b>. vi) 1/i⁵⁸ = 1/i² = <b>−1</b>. vii) i⁻⁸⁸⁸ = 1/i⁸⁸⁸ = <b>1</b>.</p>
+<p>viii) i³⁰ + i⁴⁰ + i⁵⁰ + i⁶⁰ = i² + 1 + i² + 1 = −1 + 1 − 1 + 1 = <b>0</b>.</p>
+</div>
+<div class="unit"><span class="utag">8. A real sum</span>
+<p>1 + i¹⁰ + i²⁰ + i³⁰ = 1 + (−1) + 1 + (−1) = <b>0</b>, which is real. ∎</p>
+</div>
+<div class="unit"><span class="utag">9. Sums of powers</span>
+<p>i) i⁴⁹ + i⁶⁸ + i⁸⁹ + i¹¹⁰ = i + 1 + i + (−1) = <b>2i</b>.</p>
+<p>ii) i + i² + i³ + i⁴ = i − 1 − i + 1 = <b>0</b>. Four consecutive powers always cancel.</p>
+</div>
+<div class="unit"><span class="utag">10. A quotient of power sums</span>
+<p>(i⁵⁹² + i⁵⁹⁰ + i⁵⁸⁸ + i⁵⁸⁶ + i⁵⁸⁴)/(i⁵⁸² + i⁵⁸⁰ + i⁵⁷⁸ + i⁵⁷⁶ + i⁵⁷⁴).</p>
+<p>Top = i⁵⁸⁴(i⁸ + i⁶ + i⁴ + i² + 1) = i⁵⁸⁴(1 − 1 + 1 − 1 + 1) = i⁵⁸⁴ = (i⁴)¹⁴⁶ = 1.</p>
+<p>Bottom = i⁵⁷⁴(i⁸ + i⁶ + i⁴ + i² + 1) = i⁵⁷⁴ = i² = −1. Value = 1/(−1) = <b>−1</b>.</p>
+</div>
+<div class="unit"><span class="utag">11. A longer alternating sum</span>
+<p>1 + i² + i⁴ + ... + i²⁰ has 11 terms, alternating 1, −1, 1, −1, ... and ending at i²⁰ = 1.</p>
+<p>Sum = 6 ones − 5 ones = <b>1</b>.</p>
+</div>
+<div class="unit"><span class="utag">12. Zero sum</span>
+<p>1 + i¹⁰ + i¹⁰⁰ − i¹⁰⁰⁰ = 1 + (−1) + 1 − 1 = <b>0</b>. ∎</p>
+</div>
+
+<div class="unit"><span class="utag">13. Is 1 + i¹⁴ + i¹⁸ + i²² real?</span>
+<p>i¹⁴ = i¹⁸ = i²² = i² = −1. Sum = 1 − 1 − 1 − 1 = −2. <b>Yes, real</b>, because every power reduces to a real number and the imaginary parts vanish.</p>
+</div>
+<div class="unit"><span class="utag">14. Evaluate i³⁷ + 1/i⁶⁷</span>
+<p>i³⁷ = i, and 1/i⁶⁷ = 1/i³ = 1/(−i) = i. Sum = i + i = <b>2i</b>.</p>
+</div>
+<div class="unit"><span class="utag">15. Prove (1 + i)⁴ × (1 + 1/i)⁴ = 16</span>
+<p>(1 + i)² = 2i, so (1 + i)⁴ = (2i)² = −4. And 1 + 1/i = 1 − i, so (1 − i)⁴ = (−2i)² = −4. Product = (−4)(−4) = <b>16</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">16. (i⁶ + i⁷ + i⁸ + i⁹)/(i² + i³)</span>
+<p>Numerator = −1 − i + 1 + i = 0. Value = <b>0</b>.</p>
+</div>
+<div class="unit"><span class="utag">17. a² = b and b² = a for the two roots</span>
+<p>a = (−1 + √3 i)/2 and b = (−1 − √3 i)/2. Compute a² = (1 − 2√3 i − 3)/4 = (−2 − 2√3 i)/4 = (−1 − √3 i)/2 = b. Same working gives b² = a. ∎</p>
+<p>Note: a and b are exactly w and w² of section 1.7, and a² = b, b² = a restates w·w = w² and (w²)² = w.</p>
+</div>
+<div class="unit"><span class="utag">18. Prove x/a + y/b = 4(a² − b²)</span>
+<p>x + iy = (a + ib)³ = (a³ − 3ab²) + i(3a²b − b³).</p>
+<p>∴ x = a(a² − 3b²) and y = b(3a² − b²). Divide each by its factor: x/a = a² − 3b² and y/b = 3a² − b². Add: x/a + y/b = 4a² − 4b² = <b>4(a² − b²)</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">19. Prove 5a − 7b = 0</span>
+<p>(a + 3i)/(2 + ib) = 1 − i, so a + 3i = (1 − i)(2 + ib) = (2 + b) + (b − 2)i.</p>
+<p>Equate parts: a = 2 + b and 3 = b − 2 ∴ b = 5, a = 7. Then 5a − 7b = 35 − 35 = <b>0</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">20. Prove (x² + y²)² = (a² + b²)/(c² + d²)</span>
+<p>x + iy = √[(a + ib)/(c + id)], so (x + iy)² = (a + ib)/(c + id).</p>
+<p>Take moduli: |x + iy|² = |a + ib|/|c + id|, because the modulus of a quotient is the quotient of moduli.</p>
+<p>∴ x² + y² = √(a² + b²)/√(c² + d²). Square again: (x² + y²)² = <b>(a² + b²)/(c² + d²)</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">21. Prove a² + b² = 1</span>
+<p>a + ib = (1 + i)/(1 − i) = i, by Exercise 1.1 part 4(ii). ∴ a = 0, b = 1, and a² + b² = <b>1</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">22. A real sum of quotients</span>
+<p>Show (√7 + i√3)/(√7 − i√3) + (√7 − i√3)/(√7 + i√3) is real.</p>
+<p>Write u = √7 + i√3, v = √7 − i√3. The sum is u/v + v/u = (u² + v²)/(uv).</p>
+<p>u² + v² = (7 + 2i√21 − 3) + (7 − 2i√21 − 3) = 8, and uv = 7 + 3 = 10. Sum = 8/10 = <b>4/5</b>, real. ∎</p>
+</div>
+<div class="unit"><span class="utag">23. Prove y/x + v/y = 4(x² − y²)</span>
+<p>(x + iy)³ = (x³ − 3xy²) + i(3x²y − y³) = y + vi.</p>
+<p>Equate parts: y = x³ − 3xy² and v = 3x²y − y³. Divide: y/x = x² − 3y² and v/y = 3x² − y².</p>
+<p>Add: y/x + v/y = 4x² − 4y² = <b>4(x² − y²)</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">24. Solve for x and y</span>
+<p>i) (x + 2y) + (2x − 3y)i + 4i = 5. Parts: x + 2y = 5 and 2x − 3y = −4. Double the first: 2x + 4y = 10. Subtract: 7y = 14 ∴ y = 2, x = 1. <b>x = 1, y = 2</b>.</p>
+<p>ii) (x + 1)/(1 + i) + (y − 1)/(1 − i) = i. Multiply out with conjugates: (x + 1)(1 − i)/2 + (y − 1)(1 + i)/2 = i. So (x + 1)(1 − i) + (y − 1)(1 + i) = 2i. Real: (x + 1) + (y − 1) = 0 ∴ x + y = 0. Imaginary: −(x + 1) + (y − 1) = 2 ∴ −x + y = 4. Add: 2y = 4 ∴ y = 2, x = −2. <b>x = −2, y = 2</b>.</p>
+<p>iii) (x + iy)/(2 + 3i) + (2 + i)/(2 − 3i) = (9/13)(1 + i). Now (2 + i)/(2 − 3i) = (2 + i)(2 + 3i)/13 = (1 + 8i)/13.</p>
+<p>∴ (x + iy)/(2 + 3i) = (9 + 9i − 1 − 8i)/13 = (8 + i)/13. Then x + iy = (8 + i)(2 + 3i)/13 = (13 + 26i)/13 = 1 + 2i. <b>x = 1, y = 2</b>.</p>
+<p>iv) x(1 + 3i) + y(2 − i) − 5 + i³ = 0. i³ = −i, so (x + 2y − 5) + (3x − y − 1)i = 0. Parts: x + 2y = 5 and 3x − y = 1. From the second, y = 3x − 1. Substitute: x + 6x − 2 = 5 ∴ 7x = 7 ∴ x = 1, y = 2. <b>x + y = 3</b>.</p>
+<p>v) x + 2i + 15i⁶y = 7x + i³(y + 4). This is solved Ex. 4 again: x = 15, y = −6. <b>x + y = 9</b>.</p>
+</div>
+
+<h2>1.3 Square root of a complex number</h2>
+<div class="unit"><span class="utag">The method</span>
+<p>To find √(x + iy), set √(x + iy) = a + ib with a, b ∈ R and square both sides.</p>
+<p>x + iy = (a² − b²) + (2ab)i. Equate parts: x = a² − b² and y = 2ab.</p>
+<p>Solve the pair together. The identity (a² + b²)² = (a² − b²)² + (2ab)² gives a² + b² = √(x² + y²), and then a² and b² fall out.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1: √(6 + 8i)</span>
+<p>Let √(6 + 8i) = a + ib. Then a² − b² = 6 and 2ab = 8, so a = 4/b.</p>
+<p>Substitute: 16/b² − b² = 6, ∴ b⁴ + 6b² − 16 = 0. Put b² = m: m² + 6m − 16 = 0, ∴ (m + 8)(m − 2) = 0.</p>
+<p>m = −8 or m = 2. But b is real, so b² ≠ −8. Hence b² = 2, b = ±√2, and a = 4/b = ±2√2 with the same sign as b.</p>
+<p>∴ √(6 + 8i) = <b>±√2(2 + i)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2: √(3 − 4i)</span>
+<p>Let √(3 − 4i) = a + ib. Then a² − b² = 3 and 2ab = −4.</p>
+<p>(a² + b²)² = 3² + (−4)² = 25, ∴ a² + b² = 5. With a² − b² = 3: 2a² = 8, a² = 4, a = ±2.</p>
+<p>For a = 2: b = −4/2a = −1. For a = −2: b = 1.</p>
+<p>∴ √(3 − 4i) = <b>2 − i or −2 + i</b>.</p>
+</div>
+<h2>1.4 Fundamental theorem of algebra</h2>
+<div class="unit"><span class="utag">The theorem</span>
+<p>A polynomial equation with real coefficients has at least one root in C.</p>
+<p>Equivalently, a polynomial equation with complex coefficients and degree n has n complex roots.</p>
+</div>
+<div class="unit"><span class="utag">Quadratics now always solve</span>
+<p>ax² + bx + c = 0 with a, b, c ∈ R and a ≠ 0 has roots x = [−b ± √(b² − 4ac)]/2a.</p>
+<p>D = b² − 4ac is the discriminant. If D &lt; 0 the roots are complex, and the same formula still works with √D = i√|D|.</p>
+<p>Note: if p + iq is a root of a real-coefficient quadratic, then p − iq is also a root. Complex roots occur in conjugate pairs.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1: x² + x + 1 = 0</span>
+<p>a = 1, b = 1, c = 1. x = [−1 ± √(1 − 4)]/2 = (−1 ± √−3)/2 = <b>(−1 ± √3 i)/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2: x² − (2√3 + 3i)x + 6√3 i = 0</span>
+<p>The quadratic formula works even when a, b, c are complex. Here a = 1, b = −(2√3 + 3i), c = 6√3 i.</p>
+<p>b² − 4ac = (2√3 + 3i)² − 24√3 i = 12 + 12√3 i − 9 − 24√3 i = 3 − 12√3 i = 3(1 − 4√3 i).</p>
+<p>Find √(1 − 4√3 i): set it to a + ib. a² − b² = 1, ab = −2√3. (a² + b²)² = 1 + 48 = 49 ∴ a² + b² = 7. So a² = 4, b² = 3. The condition ab = −2√3 picks a = 2, b = −√3 or a = −2, b = √3.</p>
+<p>∴ √(1 − 4√3 i) = ±(2 − √3 i), and √[3(1 − 4√3 i)] = ±√3(2 − √3 i).</p>
+<p>x = [(2√3 + 3i) ± √3(2 − √3 i)]/2. Plus sign: (2√3 + 3i + 2√3 − 3i)/2 = 2√3. Minus sign: (2√3 + 3i − 2√3 + 3i)/2 = 3i.</p>
+<p>∴ the roots are <b>2√3 and 3i</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3: evaluate x³ − x² + 2x + 10 at x = 1 + √3 i</span>
+<p>x − 1 = √3 i, so (x − 1)² = 3i² = −3, ∴ x² − 2x = −4. ... (I)</p>
+<p>x³ − x² + 2x + 10 = x³ − (x² − 2x) + 10 = x³ + 14, by (I).</p>
+<p>= (1 + √3 i)³ + 14 = 1 + 3√3 i − 9 − 3√3 i + 14 = <b>6</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4: evaluate x⁴ + 9x³ + 35x² − x + 64 at x = −5 + 2√−4</span>
+<p>x = −5 + 2√−4 = −5 + 4i. Form the real quadratic with roots α = −5 + 4i and ᾱ = −5 − 4i.</p>
+<p>αᾱ = 25 + 16 = 41, α + ᾱ = −10. So q(x) = x² + 10x + 41, and q(α) = 0. ... (I)</p>
+<p>Divide p(x) = x⁴ + 9x³ + 35x² − x + 64 by q(x): the quotient is x² − x + 4 and the remainder is −100.</p>
+<p>∴ p(α) = q(α)(α² − α + 4) − 100 = 0 − 100 = <b>−100</b>, by (I).</p>
+</div>
+
+<h2>Exercise 1.2, solved</h2>
+<div class="unit"><span class="utag">1. Square roots</span>
+<p>i) √(−8 − 6i): a² − b² = −8, ab = −3, a² + b² = √(64 + 36) = 10. ∴ a² = 1, b² = 9, and ab &lt; 0 forces opposite signs. <b>±(1 − 3i)</b>.</p>
+<p>ii) √(7 + 24i): a² − b² = 7, ab = 12, a² + b² = √(49 + 576) = 25. ∴ a² = 16, b² = 9, same signs. <b>±(4 + 3i)</b>.</p>
+<p>iii) √(1 + 4√3 i): a² − b² = 1, ab = 2√3, a² + b² = √(1 + 48) = 7. ∴ a² = 4, b² = 3, same signs. <b>±(2 + √3 i)</b>.</p>
+<p>iv) √(3 + 2√10 i): a² − b² = 3, ab = √10, a² + b² = √(9 + 40) = 7. ∴ a² = 5, b² = 2, same signs. <b>±(√5 + √2 i)</b>.</p>
+<p>v) √[2(1 − √3 i)] = √(2 − 2√3 i): a² − b² = 2, ab = −√3, a² + b² = √(4 + 12) = 4. ∴ a² = 3, b² = 1, opposite signs. <b>±(√3 − i)</b>.</p>
+</div>
+<div class="unit"><span class="utag">2. Quadratics with real coefficients</span>
+<p>i) 8x² + 2x + 1 = 0: D = 4 − 32 = −28. x = (−2 ± 2√7 i)/16 = <b>(−1 ± √7 i)/8</b>.</p>
+<p>ii) 2x² − √3 x + 1 = 0: D = 3 − 8 = −5. x = <b>(√3 ± √5 i)/4</b>.</p>
+<p>iii) 3x² − 7x + 5 = 0: D = 49 − 60 = −11. x = <b>(7 ± √11 i)/6</b>.</p>
+<p>iv) x² − 4x + 13 = 0: D = 16 − 52 = −36. x = (4 ± 6i)/2 = <b>2 ± 3i</b>.</p>
+</div>
+<div class="unit"><span class="utag">3. Quadratics with an i in the coefficients</span>
+<p>i) x² + 3ix + 10 = 0: D = 9i² − 40 = −49, √D = 7i. x = (−3i ± 7i)/2 = <b>2i or −5i</b>.</p>
+<p>ii) 2x² + 3ix + 2 = 0: D = 9i² − 16 = −25, √D = 5i. x = (−3i ± 5i)/4 = <b>i/2 or −2i</b>.</p>
+<p>iii) x² + 4ix − 4 = 0: D = 16i² + 16 = 0. Repeated root x = −4i/2 = <b>−2i</b>.</p>
+<p>iv) ix² − 4x − 4i = 0: D = 16 + 16i² = 0. Repeated root x = 4/2i = <b>−2i</b>.</p>
+</div>
+<div class="unit"><span class="utag">4. Quadratics with complex coefficients</span>
+<p>i) x² − (2 + i)x − (1 − 7i) = 0: D = (2 + i)² + 4(1 − 7i) = 3 + 4i + 4 − 28i = 7 − 24i. √D = ±(4 − 3i), since a² − b² = 7, ab = −12, a² + b² = 25. x = [(2 + i) ± (4 − 3i)]/2 = <b>3 − i or −1 + 2i</b>.</p>
+<p>ii) x² − (3√2 + 2i)x + 6√2 i = 0: D = (3√2 + 2i)² − 24√2 i = 18 + 12√2 i − 4 − 24√2 i = 14 − 12√2 i. √D = ±(3√2 − 2i), since a² − b² = 14, ab = −6√2, a² + b² = 22. x = [(3√2 + 2i) ± (3√2 − 2i)]/2 = <b>3√2 or 2i</b>.</p>
+<p>iii) x² − (5 − i)x + (18 + i) = 0: D = (5 − i)² − 4(18 + i) = 24 − 10i − 72 − 4i = −48 − 14i. √D = ±(1 − 7i), since a² − b² = −48, ab = −7, a² + b² = 50. x = [(5 − i) ± (1 − 7i)]/2 = <b>3 − 4i or 2 + 3i</b>.</p>
+<p>iv) (2 + i)x² − (5 − i)x + 2(1 − i) = 0: D = (5 − i)² − 8(2 + i)(1 − i) = 24 − 10i − 8(3 − i) = −2i. √D = ±(1 − i), since a² − b² = 0, ab = −1, a² + b² = 2. x = [(5 − i) ± (1 − i)]/(4 + 2i). Plus: (6 − 2i)/(4 + 2i) = (6 − 2i)(4 − 2i)/20 = (20 − 20i)/20 = 1 − i. Minus: 4/(4 + 2i) = (16 − 8i)/20 = (4 − 2i)/5. Roots <b>1 − i and (4 − 2i)/5</b>.</p>
+</div>
+<div class="unit"><span class="utag">5. Polynomial values at complex x</span>
+<p>i) x³ − x² + x + 46 at x = 2 + 3i. x − 2 = 3i ∴ x² = 4x − 13, and x³ = 4x² − 13x = 3x − 52. Value = (3x − 52) − (4x − 13) + x + 46 = <b>7</b>.</p>
+<p>ii) 2x³ − 11x² + 44x + 27 at x = 25/(3 − 4i). Note x = 25(3 + 4i)/25 = 3 + 4i. x − 3 = 4i ∴ x² = 6x − 25, and 2x³ = 12x² − 50x = 22x − 300. Value = (22x − 300) − 11(6x − 25) + 44x + 27 = <b>2</b>.</p>
+<p>iii) x³ + x² − x + 22 at x = 5/(1 − 2i). Note x = 5(1 + 2i)/5 = 1 + 2i. x − 1 = 2i ∴ x² = 2x − 5, and x³ = 2x² − 5x = −x − 10. Value = (−x − 10) + (2x − 5) − x + 22 = <b>7</b>.</p>
+<p>iv) x⁴ + 9x³ + 35x² − x + 4 at x = −5 + √−4 = −5 + 2i. The quadratic on the roots is x² + 10x + 41 = 0, and division gives p(x) = (x² + 10x + 41)(x² − x + 4) − 160. Value = 0 − 160 = <b>−160</b>.</p>
+<p>v) 2x⁴ + 5x³ + 7x² − x + 41 at x = −2 − √3 i. x + 2 = −√3 i ∴ x² + 4x + 7 = 0. Division gives p(x) = (x² + 4x + 7)(2x² − 3x + 5) + 6. Value = <b>6</b>.</p>
+</div>
+
+<h2>1.5 Argand diagram or complex plane</h2>
+<div class="unit"><span class="utag">A complex number is a point</span>
+<p>z = x + iy maps to the point P(x, y) in the plane, one to one. Jean Robert Argand built the picture on this correspondence.</p>
+<p>x = Re(z) sits on the X-axis, so the X-axis is the real axis.</p><p>y = Im(z) sits on the Y-axis, so the Y-axis is the imaginary axis.</p>
+<p>A diagram that shows complex numbers as points against these axes is an Argand diagram, or the complex plane.</p>
+<p>e.g. (1, 2) ≡ 1 + 2i, −4 + 3i ≡ (−4, 3), (0, 0) ≡ 0, 5 ≡ (5, 0), (0, −1) ≡ −i, −2 − 2i ≡ (−2, −2).</p>
+<svg viewBox="0 0 370 240" style="display:block;margin:0.6em auto;max-width:340px" role="img" aria-label="Argand diagram showing z = 4 + 3i as point P with modulus 5 and argument theta">
+<line x1="30" y1="200" x2="350" y2="200" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="230" x2="60" y2="15" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="350,200 342,196 342,204" fill="currentColor"/><polygon points="60,15 56,23 64,23" fill="currentColor"/>
+<text x="366" y="218" fill="currentColor" font-size="13" text-anchor="end">X real</text><text x="68" y="26" fill="currentColor" font-size="13">Y imaginary</text>
+<line x1="60" y1="200" x2="240" y2="70" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="240" y1="200" x2="240" y2="70" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="240" cy="70" r="4" fill="currentColor"/>
+<text x="246" y="64" fill="currentColor" font-size="13">P(4, 3) ≡ z = 4 + 3i</text>
+<text x="36" y="204" fill="currentColor" font-size="13">O</text>
+<text x="236" y="216" fill="currentColor" font-size="13">M (4, 0)</text>
+<text x="130" y="120" fill="currentColor" font-size="13">|z| = r = 5</text>
+<text x="86" y="196" fill="currentColor" font-size="13">θ</text>
+<path d="M 84 200 A 24 24 0 0 0 82 188" fill="none" stroke="currentColor" stroke-width="1"/>
+</svg>
+</div>
+<div class="unit"><span class="utag">Modulus</span>
+<p>The modulus of z = a + ib is |z| = r = √(a² + b²), the distance of P(a, b) from the origin.</p>
+<p>e.g. z = 4 + 3i: |z| = √(16 + 9) = √25 = 5.</p>
+</div>
+<div class="unit"><span class="utag">Argument</span>
+<p>OP makes an angle θ with the positive X-axis. θ is the argument or amplitude of z, written arg(z).</p>
+<p>sinθ = b/r, cosθ = a/r (r ≠ 0), so b = r sinθ and a = r cosθ, and tanθ = b/a if a ≠ 0.</p>
+<p>e.g. z = 2 + 2i: arg(z) = tan⁻¹(2/2) = tan⁻¹(1) = π/4.</p>
+<p>Recall: tan x = y means x = tan⁻¹ y = arc tan y. e.g. tan(π/6) = 1/√3 gives tan⁻¹(1/√3) = π/6, and tan(−π/4) = −1 gives tan⁻¹(−1) = −π/4.</p>
+</div>
+<div class="unit"><span class="utag">Argument by quadrant and axis (lookup, 0 ≤ θ &lt; 2π)</span>
+<table class="ref">
+<tr><th>Position of z = a + ib</th><th>Example</th><th>θ = arg z</th></tr>
+<tr><td>a &gt; 0, b = 0, positive X-axis</td><td>z = 3</td><td>θ = 0</td></tr>
+<tr><td>a &gt; 0, b &gt; 0, quadrant I</td><td>z = 1 + i</td><td>θ = tan⁻¹(b/a) = π/4</td></tr>
+<tr><td>a = 0, b &gt; 0, positive Y-axis</td><td>z = 5i</td><td>θ = π/2</td></tr>
+<tr><td>a &lt; 0, b &gt; 0, quadrant II</td><td>z = −√3 + i</td><td>θ = tan⁻¹(b/a) + π = −π/6 + π = 5π/6</td></tr>
+<tr><td>a &lt; 0, b = 0, negative X-axis</td><td>z = −6</td><td>θ = π</td></tr>
+<tr><td>a &lt; 0, b &lt; 0, quadrant III</td><td>z = −1 − √3 i</td><td>θ = tan⁻¹(b/a) + π = π/3 + π = 4π/3</td></tr>
+<tr><td>a = 0, b &lt; 0, negative Y-axis</td><td>z = −2i</td><td>θ = 3π/2</td></tr>
+<tr><td>a &gt; 0, b &lt; 0, quadrant IV</td><td>z = 1 − i</td><td>θ = tan⁻¹(b/a) + 2π = −π/4 + 2π = 7π/4</td></tr>
+</table>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p11, the quadrant table's third row prints the condition "a = 0, b &lt; 0" but gives the example z = 5i on the positive imaginary axis with θ = π/2. Should have been b &gt; 0 BUT it is not, because z = 5i has b = 5 &gt; 0 and sits on the positive Y-axis. The b &lt; 0 case belongs to the negative Y-axis row with z = −2i, which the table also prints. Checked on the page image, pdf p21. These notes use a = 0, b &gt; 0.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1 and 2: modulus and argument</span>
+<p>Ex. 1) z = 1 + 3i: |z| = √(1 + 9) = <b>√10</b>. amp z = tan⁻¹(3/1) = <b>tan⁻¹(3)</b>, quadrant I.</p>
+<p>Ex. 2) z = −7 + 24i: |z| = √(49 + 576) = √625 = <b>25</b>. arg z = tan⁻¹(24/−7), and a &lt; 0, b &gt; 0 puts θ in quadrant II: θ = <b>π − tan⁻¹(24/7)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Eleven properties of modulus</span>
+<p>i) |z| = 0 ⇔ z = 0. ii) |z| = |−z| = |z̄| = |−z̄|. iii) −|z| ≤ Re(z) ≤ |z| and −|z| ≤ Im(z) ≤ |z|. iv) z·z̄ = |z|².</p>
+<p>v) |z₁z₂| = |z₁||z₂|. vi) |z₁/z₂| = |z₁|/|z₂|, z₂ ≠ 0. vii) |z₁ + z₂| ≤ |z₁| + |z₂|, the triangle inequality.</p>
+<p>viii) |z₁ + z₂|² = |z₁|² + |z₂|² + 2Re(z₁z̄₂). ix) |z₁ − z₂|² = |z₁|² + |z₂|² − 2Re(z₁z̄₂). x) |z₁ + z₂|² + |z₁ − z₂|² = 2(|z₁|² + |z₂|²).</p>
+<p>xi) |az₁ − bz₂|² + |bz₁ + az₂|² = (a² + b²)(|z₁|² + |z₂|²) for real a, b.</p>
+</div>
+<div class="unit"><span class="utag">Five properties of argument</span>
+<p>1) arg(z₁·z₂) = arg z₁ + arg z₂. 2) arg(z₁/z₂) = arg z₁ − arg z₂.</p>
+<p>3) arg z + arg z̄ = 0, so arg(z·z̄) = 0. 4) arg z = −arg z̄ = arg(1/z̄). 5) If arg z = 0 then z is real.</p>
+</div>
+<div class="unit"><span class="utag">Polar form and exponential form</span>
+<p>With m∠XOP = θ and l(OP) = r = √(a² + b²) &gt; 0, the pair P(r, θ) gives the polar coordinates of P. The origin is the pole.</p>
+<p>z = a + ib becomes z = r cosθ + ir sinθ = <b>r(cosθ + i sinθ)</b>. This is the polar form.</p>
+<p>A series result gives e<sup>iθ</sup> = cosθ + i sinθ. ∴ z = r(cosθ + i sinθ) = <b>r·e<sup>iθ</sup></b>, the exponential form, with r = |z| and θ = arg z.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1: four related numbers</span>
+<p>z = 1 + i, z̄ = 1 − i, −z̄ = −1 + i, −z = −1 − i. Each has r = √2, and the arguments come from the quadrants.</p>
+<p>arg z = 45° = π/4. arg(−z̄) = 135° = 3π/4. arg(−z) = 225° = 5π/4. arg z̄ = 315° = 7π/4.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2: polar and exponential forms</span>
+<p>i) z = 4 + 4√3 i: r = √(16 + 48) = 8, quadrant I, θ = tan⁻¹(√3) = π/3. ∴ z = 8(cos π/3 + i sin π/3) = <b>8e<sup>iπ/3</sup></b>.</p>
+<p>ii) z = −2: r = 2, negative real axis, θ = π. ∴ z = 2(cos π + i sin π) = <b>2e<sup>iπ</sup></b>.</p>
+<p>iii) z = 3i: r = 3, positive imaginary axis, θ = π/2. ∴ z = 3(cos π/2 + i sin π/2) = <b>3e<sup>iπ/2</sup></b>.</p>
+<p>iv) z = −√3 + i: r = √(3 + 1) = 2, quadrant II, θ = tan⁻¹(−1/√3) + π = −π/6 + π = 5π/6. ∴ z = 2(cos 5π/6 + i sin 5π/6) = <b>2e<sup>i5π/6</sup></b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3: exponential to a + ib</span>
+<p>z = √2 · e<sup>i3π/4</sup>. cos(3π/4) = −cos(π/4) = −1/√2 and sin(3π/4) = sin(π/4) = 1/√2, by allied angles.</p>
+<p>∴ z = √2(−1/√2 + i/√2) = <b>−1 + i</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4: products and quotients in exponential form</span>
+<p>i) 3e<sup>i5π/12</sup> × 4e<sup>iπ/12</sup> = 12e<sup>i(5π/12 + π/12)</sup> = 12e<sup>iπ/2</sup> = 12(cos π/2 + i sin π/2) = <b>12i</b>. Moduli multiply, arguments add.</p>
+<p>ii) [√2(cos π/12 + i sin π/12)] / [2(cos 5π/6 + i sin 5π/6)] = (√2/2)e<sup>i(π/12 − 5π/6)</sup> = (√2/2)e<sup>−i3π/4</sup> = (√2/2)[−1/√2 − (1/√2)i] = <b>−1/2 − (1/2)i</b>. Moduli divide, arguments subtract.</p>
+</div>
+
+<h2>Exercise 1.3, solved</h2>
+<div class="unit"><span class="utag">1. Modulus and amplitude</span>
+<p>i) 7 − 5i: |z| = √(49 + 25) = <b>√74</b>. Quadrant IV: θ = <b>2π − tan⁻¹(5/7)</b>.</p>
+<p>ii) √3 + √2 i: |z| = √(3 + 2) = <b>√5</b>. Quadrant I: θ = <b>tan⁻¹(√2/√3)</b>.</p>
+<p>iii) −8 + 15i: |z| = √(64 + 225) = √289 = <b>17</b>. Quadrant II: θ = <b>π − tan⁻¹(15/8)</b>.</p>
+<p>iv) −3(1 − i) = −3 + 3i: |z| = <b>3√2</b>. Quadrant II: θ = π − π/4 = <b>3π/4</b>.</p>
+<p>v) −4 − 4i: |z| = <b>4√2</b>. Quadrant III: θ = π + π/4 = <b>5π/4</b>.</p>
+<p>vi) √3 − i: |z| = √(3 + 1) = <b>2</b>. Quadrant IV: θ = 2π − π/6 = <b>11π/6</b>.</p>
+<p>vii) 3: |z| = <b>3</b>, positive real axis, θ = <b>0</b>.</p>
+<p>viii) 1 + i: |z| = <b>√2</b>, θ = <b>π/4</b>.</p>
+<p>ix) 1 + i√3: |z| = <b>2</b>, θ = <b>π/3</b>.</p>
+<p>x) (1 + 2i)²(1 − i) = (−3 + 4i)(1 − i) = 1 + 7i: |z| = √(1 + 49) = <b>5√2</b>. Quadrant I: θ = <b>tan⁻¹(7)</b>.</p>
+</div>
+<div class="unit"><span class="utag">2. When is (4 + 3i sinθ)/(1 − 2i sinθ) purely real?</span>
+<p>Multiply top and bottom by 1 + 2i sinθ: numerator = (4 + 3i sinθ)(1 + 2i sinθ) = (4 − 6 sin²θ) + i(8 sinθ + 3 sinθ).</p>
+<p>The denominator 1 + 4 sin²θ is real. So the quotient is real only when the imaginary part 11 sinθ = 0, i.e. sinθ = 0.</p>
+<p>∴ <b>θ = nπ, n ∈ Z</b>.</p>
+</div>
+<div class="unit"><span class="utag">3. The four partners of z = 3 + 5i</span>
+<p>z = 3 + 5i → (3, 5). z̄ = 3 − 5i → (3, −5). −z̄ = −3 + 5i → (−3, 5). −z = −3 − 5i → (−3, −5).</p>
+<p>One point per quadrant, mirrored across the axes. Conjugation flips across the real axis, negation flips through the origin.</p>
+</div>
+<div class="unit"><span class="utag">4. Polar and exponential forms</span>
+<p>i) −1 + √3 i: r = 2, quadrant II, θ = 2π/3. <b>2(cos 2π/3 + i sin 2π/3) = 2e<sup>i2π/3</sup></b>.</p>
+<p>ii) −i: r = 1, negative imaginary axis, θ = 3π/2. <b>cos(3π/2) + i sin(3π/2) = e<sup>i3π/2</sup></b>.</p>
+<p>iii) −1: r = 1, θ = π. <b>cos π + i sin π = e<sup>iπ</sup></b>.</p>
+<p>iv) 1/(1 + i) = (1 − i)/2: r = 1/√2, quadrant IV, θ = 7π/4. <b>(1/√2)(cos 7π/4 + i sin 7π/4) = (1/√2)e<sup>i7π/4</sup></b>.</p>
+<p>v) (1 + 2i)/(1 − 3i) = (1 + 2i)(1 + 3i)/10 = (−5 + 5i)/10 = (−1 + i)/2: r = 1/√2, quadrant II, θ = 3π/4. <b>(1/√2)(cos 3π/4 + i sin 3π/4) = (1/√2)e<sup>i3π/4</sup></b>.</p>
+<p>vi) (1 + 7i)/(2 − i)² = (1 + 7i)/(3 − 4i) = (1 + 7i)(3 + 4i)/25 = (−25 + 25i)/25 = −1 + i: r = √2, quadrant II, θ = 3π/4. <b>√2(cos 3π/4 + i sin 3π/4) = √2 e<sup>i3π/4</sup></b>.</p>
+</div>
+<div class="unit"><span class="utag">5. Convert to x + iy</span>
+<p>i) √3(cos π/6 + i sin π/6) = √3(√3/2 + i/2) = <b>3/2 + (√3/2)i</b>.</p>
+<p>ii) 2(cos 7π/4 + i sin 7π/4) = 2(1/√2 − i/√2) = <b>√2 − √2 i</b>.</p>
+<p>iii) 7(cos(−5π/6) + i sin(−5π/6)) = 7(−√3/2 − i/2) = <b>−7√3/2 − (7/2)i</b>.</p>
+<p>iv) e<sup>iπ/3</sup> = <b>1/2 + (√3/2)i</b>.</p>
+<p>v) e<sup>−i4π/3</sup> = cos(4π/3) − i sin(4π/3) = −1/2 + (√3/2)i = <b>−1/2 + (√3/2)i</b>.</p>
+<p>vi) e<sup>i5π/6</sup> = <b>−√3/2 + (1/2)i</b>.</p>
+</div>
+<div class="unit"><span class="utag">6. Modulus and argument of (1 + 2i)/(1 − 3i)</span>
+<p>From 4(v), the number is (−1 + i)/2. Modulus = <b>1/√2</b>, argument = <b>3π/4</b>.</p>
+</div>
+<div class="unit"><span class="utag">7. Convert (i − 1)/(cos π/3 + i sin π/3) to polar form</span>
+<p>Top: i − 1 = √2(cos 3π/4 + i sin 3π/4). Bottom: cos π/3 + i sin π/3.</p>
+<p>Divide moduli, subtract arguments: z = √2[cos(3π/4 − π/3) + i sin(3π/4 − π/3)] = <b>√2(cos 5π/12 + i sin 5π/12)</b>.</p>
+</div>
+<div class="unit"><span class="utag">8. Verifications for z = 2 + 3i</span>
+<p>i) z̄ = 2 − 3i, so (z̄)̄ = 2 + 3i = z. ∎ ii) z·z̄ = 4 + 9 = 13 = |z|². ∎</p>
+<p>iii) z + z̄ = 4, real. ∎ iv) z − z̄ = 6i. ∎ (This is 2i Im(z) with Im(z) = 3.)</p>
+</div>
+<div class="unit"><span class="utag">9. Verifications for z₁ = 1 + i, z₂ = 2 − 3i</span>
+<p>i) z₁ + z₂ = 3 − 2i, conjugate 3 + 2i. z̄₁ + z̄₂ = (1 − i) + (2 + 3i) = 3 + 2i. Equal. ∎</p>
+<p>ii) z₁ − z₂ = −1 + 4i, conjugate −1 − 4i. z̄₁ − z̄₂ = −1 − 4i. Equal. ∎</p>
+<p>iii) z₁·z₂ = 5 − i, conjugate 5 + i. z̄₁·z̄₂ = (1 − i)(2 + 3i) = 5 + i. Equal. ∎</p>
+<p>iv) z₁/z₂ = (1 + i)(2 + 3i)/13 = (−1 + 5i)/13, conjugate (−1 − 5i)/13. z̄₁/z̄₂ = (1 − i)(2 − 3i)/13 = (−1 − 5i)/13. Equal. ∎</p>
+</div>
+
+<h2>1.6 De Moivre's theorem</h2>
+<div class="unit"><span class="utag">Multiplication and division in polar form</span>
+<p>If z₁ = r₁e<sup>iθ₁</sup> and z₂ = r₂e<sup>iθ₂</sup>, then z₁·z₂ = r₁r₂e<sup>i(θ₁+θ₂)</sup>.</p>
+<p>When two complex numbers multiply, their moduli multiply and their arguments add.</p>
+<p>z₁/z₂ = (r₁/r₂)e<sup>i(θ₁−θ₂)</sup>. On division the moduli divide and the arguments subtract.</p>
+</div>
+<div class="unit"><span class="utag">The theorem</span>
+<p>In 1730, De Moivre proposed the theorem for powers of z = r(cosθ + i sinθ):</p>
+<p><b>[r(cosθ + i sinθ)]<sup>n</sup> = r<sup>n</sup>(cos nθ + i sin nθ)</b>, for any n ∈ Z.</p>
+<p>The proof comes by the Method of Induction (Chapter 4).</p>
+<p>e.g. i) (cosθ + i sinθ)⁵ = cos 5θ + i sin 5θ. ii) (cosθ + i sinθ)⁻¹ = cos(−θ) + i sin(−θ). iii) (cosθ + i sinθ)<sup>2/3</sup> = cos(2θ/3) + i sin(2θ/3).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p16 has three typos in this section. The intro prints "De Moivre propsoed" for "proposed". Two lines above it prints "arguments get substracted" for "subtracted". And Solved Ex. 1 reads "Use De Moivres Theorom" for "Theorem". All three checked on the page image, pdf p26.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1: simplify by De Moivre</span>
+<p>i) (cos π/3 + i sin π/3)⁸ = cos(8π/3) + i sin(8π/3) = cos(2π/3) + i sin(2π/3), because 8π/3 − 2π = 2π/3.</p>
+<p>= cos(π − π/3) + i sin(π − π/3) = −cos π/3 + i sin π/3 = <b>−1/2 + (√3/2)i</b>.</p>
+<p>ii) (cos π/10 − i sin π/10)¹⁵ = cos(15π/10) − i sin(15π/10) = cos(3π/2) − i sin(3π/2)</p>
+<p>= cos(π + π/2) − i sin(π + π/2) = −cos π/2 + i sin π/2 = −0 + i(1) = <b>i</b>.</p>
+<p>iii) (cos 5θ + i sin 5θ)²/(cos 4θ − i sin 4θ)³ = (cos 10θ + i sin 10θ)/(cos 12θ − i sin 12θ)</p>
+<p>= (cos 10θ + i sin 10θ)/(cos(−12θ) + i sin(−12θ)) = cos(10θ + 12θ) + i sin(10θ + 12θ) = <b>cos 22θ + i sin 22θ</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2: (1 + i)⁴ in a + ib form</span>
+<p>z = 1 + i, so r = √(1 + 1) = √2 and θ = tan⁻¹(1) = π/4.</p>
+<p>∴ z⁴ = (√2)⁴[cos(4 × π/4) + i sin(4 × π/4)] = 4[cos π + i sin π] = 4(−1 + 0i) = <b>−4</b>.</p>
+<p>Check by binomial: (1 + i)² = 2i, so (1 + i)⁴ = (2i)² = −4. Same answer.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p17 solves this same example and gets −√2. The working there keeps the modulus at √2 for all four powers: it writes (1 + i)⁴ = √2[cos π + i sin π] = −√2. Should have been (√2)⁴ = 4 BUT it is not, because De Moivre raises the modulus to the power too: [r(cosθ + i sinθ)]ⁿ = rⁿ(cos nθ + i sin nθ). The correct value is −4, confirmed by (1 + i)⁴ = (2i)² = −4. Checked on the page image, pdf p27.</p>
+</div>
+
+<h2>1.7 Cube roots of unity</h2>
+<div class="unit"><span class="utag">Solving x³ = 1</span>
+<p>Unity means the number 1. Let x be a cube root of unity: x³ = 1, so x³ − 1 = 0, so (x − 1)(x² + x + 1) = 0.</p>
+<p>x = 1, or x = [−1 ± √(1 − 4)]/2 = (−1 ± √3 i)/2.</p>
+<p>∴ the cube roots of unity are <b>1, (−1 + i√3)/2, (−1 − i√3)/2</b>. One is real. The other two are complex conjugates.</p>
+<p>Set w = (−1 + i√3)/2. Then ((−1 + i√3)/2)² = (1 − 2i√3 − 3)/4 = (−1 − i√3)/2, which is the other root. So the roots are <b>1, w, w²</b>.</p>
+<p>Also note 1 = e<sup>2πi</sup>, w = e<sup>2πi/3</sup>, w² = e<sup>4πi/3</sup>.</p>
+</div>
+<div class="unit"><span class="utag">Eight properties of w (lookup)</span>
+<p>i) w³ = 1, since w is a cube root of 1.</p>
+<p>ii) w³ − 1 = 0 gives (w − 1)(w² + w + 1) = 0, and w ≠ 1, so <b>w² + w + 1 = 0</b>. This is the workhorse identity.</p>
+<p>iii) w² = 1/w and 1/w² = w.</p>
+<p>iv) w³ⁿ = 1. v) w³ⁿ⁺¹ = w, e.g. w⁴ = w³·w = w. vi) w³ⁿ⁺² = w², e.g. w⁵ = w²·w³ = w².</p>
+<p>vii) w̄ = w². viii) w̄² = w.</p>
+</div>
+<h2>1.8 Sets of points in the complex plane</h2>
+<div class="unit"><span class="utag">Three loci to know</span>
+<p>Let z = x + iy be a variable point P and z₁ = x₁ + iy₁ a fixed point A.</p>
+<p>1. |z − z₁| is the length AP, the distance between the two points.</p>
+<p>2. |z − z₁| = a is the circle with centre A(x₁, y₁) and radius a.</p>
+<p>3. |z − z₁| = |z − z₂| is the perpendicular bisector of the segment joining A(z₁) and B(z₂).</p>
+</div>
+<div class="unit"><span class="utag">Illustrations</span>
+<p>i) |z − z₁| with z₁ = 2 + 3i: |(x − 2) + i(y − 3)| = √[(x − 2)² + (y − 3)²], the distance from (x, y) to (2, 3).</p>
+<p>ii) |z − z₁| = 5 with z₁ = −1 + i: (x + 1)² + (y − 1)² = 25, the circle with centre (−1, 1) and radius 5.</p>
+<p>iii) |z − z₁| = |z − z₂| with z₁ = 2 + 3i, z₂ = −1 + i: (x − 2)² + (y − 3)² = (x + 1)² + (y − 1)².</p>
+<p>Expand: −4x + 4 − 6y + 9 = 2x + 1 − 2y + 1, so −6x − 4y + 11 = 0, i.e. <b>6x + 4y − 11 = 0</b>, the perpendicular bisector of (2, 3) and (−1, 1).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p18, in this same illustration, the line after the expansion prints "−6x + 4y + 11 = 0". Should have been −6x − 4y + 11 = 0 BUT it is not, because −6y + 2y = −4y from its own expansion one line up. The final form 6x + 4y − 11 = 0 printed next is correct, so the slip is only the intermediate sign. Checked on the page image, pdf p28.</p>
+</div>
+<h2>Solved examples on w</h2>
+<div class="unit"><span class="utag">Ex. 1: three quick proofs</span>
+<p>Given w³ = 1 and w² + w + 1 = 0, so w² + 1 = −w and w + 1 = −w².</p>
+<p>i) 1/w + 1/w² = w² + w = <b>−1</b>, because 1/w = w² and 1/w² = w. ∎</p>
+<p>ii) (1 + w²)³ = (−w)³ = −w³ = <b>−1</b>. ∎</p>
+<p>iii) (1 − w + w²)³ = (−w − w)³ = (−2w)³ = −8w³ = <b>−8</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2: two more</span>
+<p>i) (1 − w + w²)⁵ + (1 + w − w²)⁵ = (−2w)⁵ + (−2w²)⁵ = −32w⁵ − 32w¹⁰</p>
+<p>= −32w²·w³ − 32w·w⁹ = −32(w² + w) = −32(−1) = <b>32</b>. ∎</p>
+<p>ii) (1 − w)(1 − w²)(1 − w⁴)(1 − w⁵) = (1 − w)(1 − w²)(1 − w)(1 − w²), since w⁴ = w and w⁵ = w²</p>
+<p>= [(1 − w)(1 − w²)]² = (1 − w − w² + w³)² = (1 − (w + w²) + 1)² = (1 + 1 + 1)² = <b>9</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3: x = a + b, y = aw + bw², z = aw² + bw</span>
+<p>i) x + y + z = a(1 + w + w²) + b(1 + w + w²) = a·0 + b·0 = <b>0</b>. ∎</p>
+<p>ii) x³ = a³ + 3a²b + 3ab² + b³. y³ = a³w³ + 3a²bw⁴ + 3ab²w⁵ + b³w⁶. z³ = a³w⁶ + 3a²bw⁵ + 3ab²w⁴ + b³w³.</p>
+<p>Add and use w³ = w⁶ = 1 with 1 + w + w² = 0: x³ + y³ + z³ = a³(1 + w³ + w⁶) + 3a²b(1 + w + w²) + 3ab²(1 + w² + w) + b³(1 + w⁶ + w³)</p>
+<p>= 3a³ + 0 + 0 + 3b³ = <b>3(a³ + b³)</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4: 1 + wⁿ + w²ⁿ</span>
+<p>If n is a multiple of 3, n = 3k: 1 + w³ᵏ + w⁶ᵏ = 1 + 1 + 1 = <b>3</b>.</p>
+<p>If n = 3k + r with r = 1 or 2: 1 + wʳ + w²ʳ. For r = 1 this is 0 directly. For r = 2: 1 + w² + w⁴ = 1 + w² + w = 0. So the sum is <b>0</b> when n is not a multiple of 3. ∎</p>
+</div>
+
+<h2>Exercise 1.4, solved</h2>
+<div class="unit"><span class="utag">1. Powers of w</span>
+<p>i) w¹⁸ = (w³)⁶ = <b>1</b>. ii) w²¹ = (w³)⁷ = <b>1</b>. iii) w⁻³⁰ = 1/w³⁰ = <b>1</b>. iv) w⁻¹⁰⁵ = <b>1</b>. Every exponent here is a multiple of 3.</p>
+</div>
+<div class="unit"><span class="utag">2. Show that</span>
+<p>i) (2 − w)(2 − w²) = 4 − 2(w + w²) + w³ = 4 + 2 + 1 = <b>7</b>. ∎</p>
+<p>ii) (1 + w − w²)⁶: since 1 + w = −w², this is (−2w²)⁶ = 64w¹² = <b>64</b>. ∎</p>
+<p>iii) (1 + w)³ − (1 + w²)³ = (−w²)³ − (−w)³ = −w⁶ + w³ = −1 + 1 = <b>0</b>. ∎</p>
+<p>iv) (2 + w + w²)³ − (1 − 3w + w²)³: first bracket = 1, second = (1 + w + w²) − 4w = −4w. So 1³ − (−4w)³ = 1 + 64w³ = <b>65</b>. ∎</p>
+<p>v) (3 + 3w + 5w²)⁶ − (2 + 6w + 2w²)³: first bracket = 3(1 + w + w²) + 2w² = 2w², second = 2(1 + w + w²) + 4w = 4w. So (2w²)⁶ − (4w)³ = 64w¹² − 64w³ = 64 − 64 = <b>0</b>. ∎</p>
+<p>vi) (a + bw + cw²)/(c + aw + bw²) = w². Multiply the denominator by w²: cw² + aw³ + bw⁴ = cw² + a + bw = the numerator. ∎</p>
+<p>vii) (a + b) + (aw + bw²) + (aw² + bw) = a(1 + w + w²) + b(1 + w + w²) = <b>0</b>. ∎</p>
+<p>viii) (a − b)(a − bw)(a − bw²) = (a − b)(a² − ab(w + w²) + b²w³) = (a − b)(a² + ab + b²) = <b>a³ − b³</b>. ∎</p>
+<p>ix) (a + b)² + (aw + bw²)² + (aw² + bw)² = a² + 2ab + b² + a²w² + 2ab + b²w + a²w + 2ab + b²w²</p>
+<p>= a²(1 + w² + w) + b²(1 + w + w²) + 6ab = 0 + 0 + <b>6ab</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">3. Find the value</span>
+<p>i) w + 1/w = w + w² = <b>−1</b>.</p>
+<p>ii) w² + w³ + w⁴ = w² + 1 + w = <b>0</b>.</p>
+<p>iii) (1 + w²)³ = (−w)³ = <b>−1</b>.</p>
+<p>iv) (1 − w − w²)³ + (1 − w + w²)³ = (1 − (w + w²))³ + (−2w)³ = (1 + 1)³ − 8w³ = 8 − 8 = <b>0</b>.</p>
+<p>v) (1 + w)(1 + w²)(1 + w⁴)(1 + w⁸) = (1 + w)(1 + w²)(1 + w)(1 + w²) = [(−w²)(−w)]² = (w³)² = <b>1</b>.</p>
+</div>
+<div class="unit"><span class="utag">4. α and β, the complex cube roots</span>
+<p>Take α = w and β = w².</p>
+<p>(a) α² + β² + αβ = w² + w⁴ + w³ = w² + w + 1 = <b>0</b>. ∎</p>
+<p>(b) α⁴ + β⁴ + α⁻¹β⁻¹ = w⁴ + w⁸ + w⁻³ = w + w² + 1 = <b>0</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">5. xyz = a³ + b³</span>
+<p>x = a + b, y = αa + βb, z = aβ + bα with α = w, β = w².</p>
+<p>yz = (aw + bw²)(aw² + bw) = a²w³ + abw² + abw⁴ + b²w³ = a² + ab(w² + w) + b² = a² − ab + b².</p>
+<p>xyz = (a + b)(a² − ab + b²) = <b>a³ + b³</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">6. Loci in cartesian coordinates</span>
+<p>i) |z| = 10 → <b>x² + y² = 100</b>.</p>
+<p>ii) |z − 3| = 2 → <b>(x − 3)² + y² = 4</b>.</p>
+<p>iii) |z − 5 + 6i| = 5 → |z − (5 − 6i)| = 5 → <b>(x − 5)² + (y + 6)² = 25</b>.</p>
+<p>iv) |z + 8| = |z − 4| → (x + 8)² = (x − 4)² → 16x + 64 = −8x + 16 → 24x = −48 → <b>x = −2</b>.</p>
+<p>v) |z − 2 − 2i| = |z + 2 + 2i| → (x − 2)² + (y − 2)² = (x + 2)² + (y + 2)² → −4x − 4y = 4x + 4y → <b>x + y = 0</b>.</p>
+<p>vi) |z + 3i|/|z − 6i| = 1 → x² + (y + 3)² = x² + (y − 6)² → 6y + 9 = −12y + 36 → 18y = 27 → <b>y = 3/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">7. De Moivre simplifications</span>
+<p>i) (cos 2θ + i sin 2θ)⁷/(cos 4θ + i sin 4θ)³ = (cos 14θ + i sin 14θ)/(cos 12θ + i sin 12θ) = <b>cos 2θ + i sin 2θ</b>.</p>
+<p>ii) (cos 5θ + i sin 5θ)/(cos 3θ − i sin 3θ)² = (cos 5θ + i sin 5θ)/(cos 6θ − i sin 6θ) = <b>cos 11θ + i sin 11θ</b>.</p>
+<p>iii) (cos 7π/13 + i sin 7π/13)⁴/(cos 4π/13 − i sin 4π/13)⁶ = (cos 28π/13 + i sin 28π/13)/(cos 24π/13 − i sin 24π/13)</p>
+<p>= cos(52π/13) + i sin(52π/13) = cos 4π + i sin 4π = <b>1</b>.</p>
+</div>
+<div class="unit"><span class="utag">8. Powers in a + ib form by De Moivre</span>
+<p>i) (1 − i)⁵: r = √2, θ = −π/4. = (√2)⁵[cos(−5π/4) + i sin(−5π/4)] = 4√2(−1/√2 + i/√2) = <b>−4 + 4i</b>.</p>
+<p>ii) (1 + i)⁶: r = √2, θ = π/4. = (√2)⁶[cos(6π/4) + i sin(6π/4)] = 8(0 − i) = <b>−8i</b>.</p>
+<p>iii) (1 − √3 i)⁴: r = 2, θ = −π/3. = 2⁴[cos(−4π/3) + i sin(−4π/3)] = 16(−1/2 + (√3/2)i) = <b>−8 + 8√3 i</b>.</p>
+<p>iv) (−2√3 − 2i)⁵: r = 4, quadrant III, θ = 7π/6. = 4⁵[cos(35π/6) + i sin(35π/6)]. Reduce: 35π/6 − 4π = 11π/6. = 1024(√3/2 − (1/2)i) = <b>512√3 − 512i</b>.</p>
+</div>
+
+<h2>Let's Remember, then Miscellaneous Exercise I</h2>
+<div class="unit"><span class="utag">The chapter in eight lines</span>
+<p>z = a + ib with a, b real and i = √−1.</p>
+<p>z₁ + z₂ adds parts. z₁ − z₂ subtracts parts. z₁z₂ = (ac − bd) + (ad + bc)i.</p>
+<p>1/z = a/(a² + b²) − b/(a² + b²) i.</p>
+<p>Powers cycle: i⁴ᵏ = 1, i⁴ᵏ⁺¹ = i, i⁴ᵏ⁺² = −1, i⁴ᵏ⁺³ = −i.</p>
+<p>Conjugate: z̄ = a − ib.</p>
+<p>Polar: z = r(cos θ + i sin θ) = r e<sup>iθ</sup>, r = √(x² + y²), tan θ = y/x.</p>
+<p>Cube roots of unity: 1 + w + w² = 0 and w³ = 1.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p21, Let's Remember box: the box calls w a complex "cute" root of unity. Should have been "cube" BUT it is not, because the chapter is about cube roots of unity, w&sup3; = 1. Confirmed on the page image, pdf p31.</p>
+</div>
+<h3>Miscellaneous Exercise I, solved (pick the right option)</h3>
+<div class="unit"><span class="utag">1. 1 + i²ⁿ + i⁴ⁿ + i⁶ⁿ, n odd</span>
+<p>i²ⁿ = (−1)ⁿ = −1 because n is odd. i⁴ⁿ = 1. i⁶ⁿ = (i²ⁿ)³ = −1.</p>
+<p>Sum = 1 − 1 + 1 − 1 = <b>0. Answer B.</b></p>
+</div>
+<div class="unit"><span class="utag">2. (i⁵⁹² + i⁵⁹⁰ + i⁵⁸⁸ + i⁵⁸⁶ + i⁵⁸⁴)/(i⁵⁸² + i⁵⁸⁰ + i⁵⁷⁸ + i⁵⁷⁶ + i⁵⁷⁴)</span>
+<p>Top exponents mod 4 give 1, −1, 1, −1, 1. The top sums to 1.</p>
+<p>Bottom exponents mod 4 give −1, 1, −1, 1, −1. The bottom sums to −1.</p>
+<p>Ratio = 1/(−1) = <b>−1. Answer D.</b></p>
+</div>
+<div class="unit"><span class="utag">3. √−3 · √−6</span>
+<p>√−3 = i√3 and √−6 = i√6. Product = i²√18 = <b>−3√2. Answer A.</b></p>
+<p>Never merge the roots first. √−3 · √−6 ≠ √(−3)(−6) = √18, because the rule √(ab) = √a√b needs positive numbers.</p>
+</div>
+<div class="unit"><span class="utag">4. w⁹⁹ + w¹⁰⁰ + w¹⁰¹</span>
+<p>Factor out w⁹⁹: w⁹⁹(1 + w + w²) = w⁹⁹ · 0 = <b>0. Answer C.</b></p>
+</div>
+<div class="unit"><span class="utag">5. z/z̄ + z̄/z with z = r(cos θ + i sin θ)</span>
+<p>z/z̄ = e<sup>2iθ</sup> and z̄/z = e<sup>−2iθ</sup>.</p>
+<p>Sum = e<sup>2iθ</sup> + e<sup>−2iθ</sup> = <b>2 cos 2θ. Answer B.</b></p>
+</div>
+<div class="unit"><span class="utag">6. (1 + w)⁷ = A + Bw</span>
+<p>1 + w = −w², so (1 + w)⁷ = (−w²)⁷ = −w¹⁴ = −w².</p>
+<p>−w² = 1 + w because 1 + w + w² = 0. So A = 1 and B = 1. <b>Answer B.</b></p>
+</div>
+<div class="unit"><span class="utag">7. Modulus and argument of (1 + i√3)⁸</span>
+<p>1 + i√3 has r = 2 and θ = π/3. The 8th power has r⁸ = <b>256</b> and raw angle 8π/3.</p>
+<p>Raw De Moivre gives 8π/3, which is option B. But the book defines the argument with 0 ≤ θ &lt; 2π, and 8π/3 − 2π = 2π/3. <b>Answer C</b> under that convention.</p>
+</div>
+<div class="unit"><span class="utag">8. arg(z̄) when arg(z) = θ</span>
+<p>The conjugate flips the sign of the angle. arg(z̄) = <b>−θ. Answer A.</b></p>
+</div>
+<div class="unit"><span class="utag">9. −1 + √3 i = r e<sup>iθ</sup></span>
+<p>The point sits in quadrant II with tan α = √3, so α = π/3 and θ = π − π/3 = <b>2π/3. Answer D.</b></p>
+</div>
+<div class="unit"><span class="utag">10. |z − zi| = 1</span>
+<p>z − zi = z(1 − i), so |z|·|1 − i| = |z|√2 = 1. Then |z| = 1/√2.</p>
+<p>A fixed modulus is a circle around the origin. <b>Answer C.</b></p>
+</div>
+
+<h2>Miscellaneous Exercise II, solved</h2>
+<div class="unit"><span class="utag">1. Simplify to a + ib</span>
+<p>i) 3 + √−64 = <b>3 + 8i</b>.</p>
+<p>ii) (2i³)² = (−2i)² = 4i² = <b>−4</b>.</p>
+<p>iii) (2 + 3i)(1 − 4i) = 2 − 8i + 3i + 12 = <b>14 − 5i</b>.</p>
+<p>iv) (5/2)i(−4 − 3i) = (5/2)(3 − 4i) = <b>15/2 − 10i</b>, because i(−4 − 3i) = −4i + 3.</p>
+<p>v) (1 + 3i)²(3 + i) = (−8 + 6i)(3 + i) = −24 − 8i + 18i − 6 = <b>−30 + 10i</b>.</p>
+<p>vi) (4 + 3i)/(1 − i) = (4 + 3i)(1 + i)/2 = (1 + 7i)/2 = <b>1/2 + (7/2)i</b>.</p>
+<p>vii) (1 + 2/i)(3 + 4/i)(5 + i)⁻¹ = (1 − 2i)(3 − 4i)/(5 + i) = (−5 − 10i)/(5 + i).</p>
+<p>Multiply by (5 − i)/(5 − i): (−25 + 5i − 50i − 10)/26 = <b>−35/26 − (45/26)i</b>.</p>
+<p>viii) (√5 + √3 i)/(√5 − √3 i) = (√5 + √3 i)²/8 = (2 + 2√15 i)/8 = <b>1/4 + (√15/4)i</b>.</p>
+<p>ix) (3i⁵ + 2i⁷ + i⁹)/(i⁶ + 2i⁸ + 3i¹⁸) = (3i − 2i + i)/(−1 + 2 − 3) = 2i/(−2) = <b>−i</b>.</p>
+<p>x) (5 + 7i)/(4 + 3i) + (5 + 7i)/(4 − 3i) = (5 + 7i)[(4 − 3i) + (4 + 3i)]/25 = 8(5 + 7i)/25 = <b>8/5 + (56/25)i</b>.</p>
+</div>
+<div class="unit"><span class="utag">2. Solve for real x and y</span>
+<p>i) (4 − 5i)x + (2 + 3i)y = 10 − 7i. Real: 4x + 2y = 10. Imaginary: −5x + 3y = −7.</p>
+<p>Double the second and add 5 times the first halved: solve to get <b>x = 2, y = 1</b>. Check: 8 − 10i + 2 + 3i = 10 − 7i. ∎</p>
+<p>ii) (x + iy)/(2 + 3i) = 7 − i, so x + iy = (7 − i)(2 + 3i) = 14 + 21i − 2i + 3 = 17 + 19i. <b>x = 17, y = 19</b>.</p>
+<p>iii) (x + iy)(5 + 6i) = 2 + 3i, so x + iy = (2 + 3i)(5 − 6i)/61 = (28 + 3i)/61. <b>x = 28/61, y = 3/61</b>.</p>
+<p>iv) 2x + i⁹y(2 + i) = xi⁷ + 10i¹⁶. Use i⁹ = i, i⁷ = −i, i¹⁶ = 1: 2x + iy(2 + i) = 10 − xi, so 2x − y + 2iy = 10 − xi.</p>
+<p>Real: 2x − y = 10. Imaginary: 2y = −x. Substitute: −4y − y = 10, so y = −2. <b>x = 4, y = −2</b>.</p>
+</div>
+<div class="unit"><span class="utag">3. Evaluate</span>
+<p>i) (1 − i + i²)⁻¹⁵ = (−i)⁻¹⁵. Now (−i)¹⁵ = (−1)¹⁵i¹⁵ = −i³ = i, so the inverse is 1/i = <b>−i</b>.</p>
+<p>ii) i¹³¹ + i⁴⁹ = i³ + i = −i + i = <b>0</b>.</p>
+</div>
+<div class="unit"><span class="utag">4. Polynomial values</span>
+<p>i) x³ + 2x² − 3x + 21 at x = 1 + 2i. x² = −3 + 4i and x³ = (1 + 2i)(−3 + 4i) = −11 − 2i.</p>
+<p>Sum = (−11 − 2i) + 2(−3 + 4i) − 3(1 + 2i) + 21 = −11 − 6 − 3 + 21 + (−2 + 8 − 6)i = <b>1</b>.</p>
+<p>ii) x⁴ + 9x³ + 35x² − x + 164 at x = −5 + 4i. Here x² + 10x + 41 = 0, and division gives p(x) = (x² + 10x + 41)(x² − x + 4) exactly. So p(−5 + 4i) = <b>0</b>.</p>
+</div>
+<div class="unit"><span class="utag">5. Square roots</span>
+<p>Use a² − b² = Re, a² + b² = |z|, 2ab = Im, and pick signs from the sign of Im.</p>
+<p>i) −16 + 30i: a² = 9, b² = 25, ab &gt; 0. <b>±(3 + 5i)</b>.</p>
+<p>ii) 15 − 8i: a² = 16, b² = 1, ab &lt; 0. <b>±(4 − i)</b>.</p>
+<p>iii) 2 + 2√3 i: a² = 3, b² = 1, ab &gt; 0. <b>±(√3 + i)</b>.</p>
+<p>iv) 18i: a² = b² = 9, ab &gt; 0. <b>±(3 + 3i)</b>.</p>
+<p>v) 3 − 4i: <b>±(2 − i)</b>, from solved Ex 2.</p>
+<p>vi) 6 + 8i: <b>±√2(2 + i)</b>, from solved Ex 1.</p>
+</div>
+<div class="unit"><span class="utag">6. Modulus, amplitude, polar form</span>
+<p>i) 8 + 15i: r = 17, θ = tan⁻¹(15/8). <b>17[cos(tan⁻¹(15/8)) + i sin(tan⁻¹(15/8))]</b>.</p>
+<p>ii) 6 − i: r = √37, quadrant IV, θ = 2π − tan⁻¹(1/6). <b>√37[cos(2π − tan⁻¹(1/6)) + i sin(2π − tan⁻¹(1/6))]</b>.</p>
+<p>iii) (1 + √3 i)/2: r = 1, θ = π/3. <b>cos(π/3) + i sin(π/3)</b>.</p>
+<p>iv) (−1 − i)/√2: r = 1, quadrant III, θ = π + π/4 = 5π/4. <b>cos(5π/4) + i sin(5π/4)</b>.</p>
+<p>v) 2i: r = 2, θ = π/2. <b>2[cos(π/2) + i sin(π/2)]</b>.</p>
+<p>vi) −3i: r = 3, θ = 3π/2. <b>3[cos(3π/2) + i sin(3π/2)]</b>.</p>
+<p>vii) 1/√2 + (1/√2)i: r = 1, θ = π/4. <b>cos(π/4) + i sin(π/4)</b>.</p>
+</div>
+<div class="unit"><span class="utag">7. Points on the Argand plane</span>
+<p>1 + 2i → (1, 2), quadrant I. 2 − i → (2, −1), quadrant IV. −3 − 2i → (−3, −2), quadrant III. −2 + 3i → (−2, 3), quadrant II. Plot each point on the Argand diagram from section 1.5.</p>
+</div>
+<div class="unit"><span class="utag">8. z = 5/[(1 − i)(2 − i)(3 − i)] is purely imaginary</span>
+<p>(1 − i)(2 − i) = 1 − 3i. Then (1 − 3i)(3 − i) = 3 − i − 9i − 3 = −10i.</p>
+<p>So z = 5/(−10i) = −1/(2i) = i/2. Real part 0, so z is purely imaginary. ∎</p>
+</div>
+<div class="unit"><span class="utag">9. Find real x, y</span>
+<p>x/(1 + 2i) + y/(3 + 2i) = (5 + 6i)/(−1 + 8i).</p>
+<p>Right side: (5 + 6i)(−1 − 8i)/65 = (43 − 46i)/65.</p>
+<p>Left side over 65: 13x(1 − 2i) + 5y(3 − 2i) = (13x + 15y) − (26x + 10y)i.</p>
+<p>So 13x + 15y = 43 and 13x + 5y = −23. Subtract: 10y = 66, y = 33/5. Then 13x = −23 − 33 = −56. <b>x = −56/13, y = 33/5</b>.</p>
+</div>
+<div class="unit"><span class="utag">10. (1/√2 + i/√2)¹⁰ + (1/√2 − i/√2)¹⁰ = 0</span>
+<p>Each bracket has r = 1 and θ = ±π/4. Tenth powers: angle ±10π/4 = ±5π/2.</p>
+<p>Sum = 2 cos(5π/2) = 2 cos(π/2) = <b>0</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">11. [(1 + i)/√2]⁸ + [(1 − i)/√2]⁸ = 2</span>
+<p>Each bracket is e<sup>±iπ/4</sup>. Eighth powers: e<sup>±2πi</sup> = 1. Sum = 1 + 1 = <b>2</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">12. Polar and exponential form</span>
+<p>i) z = (2 + 6√3 i)/(5 + √3 i) = (2 + 6√3 i)(5 − √3 i)/28 = (28 + 28√3 i)/28 = 1 + √3 i.</p>
+<p>r = 2, θ = π/3. <b>z = 2[cos(π/3) + i sin(π/3)] = 2e<sup>iπ/3</sup></b>.</p>
+<p>ii) z = −6 + √2 i: r = √38, quadrant II, θ = π − tan⁻¹(√2/6).</p>
+<p><b>z = √38[cos(π − tan⁻¹(√2/6)) + i sin(π − tan⁻¹(√2/6))] = √38 e<sup>i(π − tan⁻¹(√2/6))</sup></b>.</p>
+<p>iii) z = −3/2 + (3√3/2)i: r = √(9/4 + 27/4) = 3, quadrant II, θ = π − π/3 = 2π/3.</p>
+<p><b>z = 3[cos(2π/3) + i sin(2π/3)] = 3e<sup>i2π/3</sup></b>.</p>
+</div>
+<div class="unit"><span class="utag">13. x + iy = √(a + ib)/√(a − ib) gives x² + y² = 1</span>
+<p>x² + y² = |x + iy|² = |√(a + ib)|²/|√(a − ib)|² = |a + ib|/|a − ib|.</p>
+<p>A number and its conjugate have the same modulus, so the ratio is <b>1</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">14. z = [(−1 + √−3)/2]³ is rational</span>
+<p>(−1 + i√3)/2 = w, and w³ = 1. So z = <b>1</b>, a rational number. ∎</p>
+</div>
+<div class="unit"><span class="utag">15. (1 − 2i)/(3 − 4i) + (1 + 2i)/(3 + 4i) is real</span>
+<p>The second term is the conjugate of the first, so the sum is twice the real part.</p>
+<p>First term: (1 − 2i)(3 + 4i)/25 = (11 − 2i)/25. Sum = 2 × 11/25 = <b>22/25</b>, real. ∎</p>
+</div>
+<div class="unit"><span class="utag">16. Simplify</span>
+<p>i) (i²⁹ + i³⁹ + i⁴⁹)/(i³⁰ + i⁴⁰ + i⁵⁰) = (i − i + i)/(−1 + 1 − 1) = i/(−1) = <b>−i</b>.</p>
+<p>ii) (i⁶⁵ + 1/i¹⁴⁵)³ = (i + 1/i)³ = (i − i)³ = <b>0</b>.</p>
+<p>iii) Top: i²³⁸ + i²³⁶ + i²³⁴ + i²³² + i²³⁰ = −1 + 1 − 1 + 1 − 1 = −1. Bottom: i²²⁸ + i²²⁶ + i²²⁴ + i²²² + i²²⁰ = 1 − 1 + 1 − 1 + 1 = 1. Ratio = <b>−1</b>.</p>
+</div>
+<div class="unit"><span class="utag">17. Simplify [1/(1 − 2i) + 3/(1 + i)] × (3 + 4i)/(2 − 4i)</span>
+<p>Bracket: (1 + 2i)/5 + 3(1 − i)/2 = [2(1 + 2i) + 15(1 − i)]/10 = (17 − 11i)/10.</p>
+<p>Second factor: (3 + 4i)(2 + 4i)/20 = (−10 + 20i)/20 = (−1 + 2i)/2.</p>
+<p>Product: (17 − 11i)(−1 + 2i)/20 = (−17 + 34i + 11i + 22)/20 = (5 + 45i)/20 = <b>(1 + 9i)/4</b>.</p>
+</div>
+<div class="unit"><span class="utag">18. (1 − α)(1 − β)(1 − α²)(1 − β²) = 9</span>
+<p>Take α = w, β = w². The product is [(1 − w)(1 − w²)]².</p>
+<p>(1 − w)(1 − w²) = 1 − (w + w²) + w³ = 1 + 1 + 1 = 3. So the square is <b>9</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">19. (1 − w + w²)⁶ + (1 + w − w²)⁶ = 128</span>
+<p>1 + w² = −w, so 1 − w + w² = −2w. Also 1 + w = −w², so 1 + w − w² = −2w².</p>
+<p>Sum = (−2w)⁶ + (−2w²)⁶ = 64w⁶ + 64w¹² = 64 + 64 = <b>128</b>. ∎</p>
+</div>
+<div class="unit"><span class="utag">20. [(−1 + i√3)/2]¹⁸ + [(−1 − i√3)/2]¹⁸</span>
+<p>The brackets are w and w². Sum = w¹⁸ + w³⁶ = (w³)⁶ + (w³)¹² = <b>2</b>.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>Define i, a complex number, its real part and its imaginary part. When are two complex numbers equal?</li>
+<li>Compute (2 + 3i)(1 − 4i) and (4 + 3i)/(1 − i) from memory.</li>
+<li>Reduce i⁵³ and i⁻²¹ using the cycle of four.</li>
+<li>Find √(15 − 8i), with the sign rule for a and b.</li>
+<li>State the fundamental theorem of algebra. How many roots does a real quadratic with D &lt; 0 have, and how are they related?</li>
+<li>Plot z = −1 + √3 i. Give its modulus, argument, polar form and exponential form.</li>
+<li>State De Moivre's theorem. Use it to find (1 + i)¹⁰.</li>
+<li>Write the two facts about w, the complex cube root of unity. Evaluate w¹⁸ + (1 + w)⁶.</li>
+<li>Describe the loci |z − 2| = 5 and |z − 2| = |z + 2| without computing.</li>
+</ol>
+<div class="soln">
+<p>1. i = √−1 with i² = −1. A complex number is a + ib with a, b real. a = Re(z), b = Im(z). Equality needs both parts equal.</p>
+<p>2. 14 − 5i and (1 + 7i)/2. Both worked in Miscellaneous Exercise II, Q1 iii and vi.</p>
+<p>3. 53 = 4×13 + 1, so i⁵³ = i. −21 = 4×(−6) + 3, so i⁻²¹ = i³ = −i.</p>
+<p>4. ±(4 − i). a² = 16, b² = 1, and ab &lt; 0 forces opposite signs.</p>
+<p>5. Every polynomial of degree n ≥ 1 has at least one complex root. Two, and they are conjugates of each other.</p>
+<p>6. Point (−1, √3), quadrant II. r = 2, θ = 2π/3. z = 2[cos(2π/3) + i sin(2π/3)] = 2e<sup>i2π/3</sup>.</p>
+<p>7. [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ). (1 + i)¹⁰ = (√2)¹⁰[cos(10π/4) + i sin(10π/4)] = 32[cos(π/2) + i sin(π/2)] = 32i.</p>
+<p>8. 1 + w + w² = 0 and w³ = 1. w¹⁸ = 1 and (1 + w)⁶ = (−w²)⁶ = w¹² = 1, so the sum is 2.</p>
+<p>9. A circle with centre (2, 0) and radius 5. The perpendicular bisector of the join of (2, 0) and (−2, 0), which is the Y-axis.</p>
+</div>
+<p>Done. You can now run complex algebra end to end. That covers arithmetic, powers of i, square roots, quadratics with any coefficients, the Argand plane, polar form, De Moivre, and the cube roots of unity.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the cycle of powers of i, the square-root steps, De Moivre's statement and both w facts from memory.</li>
+<li><b>In 3 days (15 min):</b> rework solved Ex 1.2 and Ex 1.3 (square roots, polar forms) without looking. Recompute (1 + i)⁴ the right way, with (√2)⁴ = 4.</li>
+<li><b>In a week (15 min):</b> redo Miscellaneous Exercise II Q1, Q5 and Q16. Explain to a friend why the conjugate turns division into real arithmetic.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m1');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch1';
+  var NODES = {'A': 'i + complex number parts', 'B': 'algebra of z + conjugate', 'C': 'powers of i mod 4', 'D': 'square root of z', 'E': 'quadratics with complex roots', 'F': 'Argand + modulus + argument + polar', 'G': 'De Moivre theorem', 'H': 'cube roots of unity'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G'], ['G', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m1-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m1-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

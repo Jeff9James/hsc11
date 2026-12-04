@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 10: Electrostatics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> what electric charge is and how it moves between bodies. The three properties of charge: additive, quantized, conserved. Coulomb's law, in vacuum and in a medium, as a scalar and as a vector. The superposition principle. The electric field, and the practical E = V/d. Lines of force. Electric flux and Gauss' law. The electric dipole: its torque and its field. And continuous charge distributions: line, surface and volume densities.</p>
+<p class="progress">Chapter 10 of 14 · Electrostatics</p>
+<h1>Chapter 10 · Electrostatics</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Electrostatics is the study of charges at rest, the forces between them, and the electric fields they produce. Charge comes in two kinds only, positive and negative. Like charges repel, unlike attract. Rubbing two dissimilar insulators moves electrons from one to the other. Charging by induction needs no contact at all. Charge obeys three rules. It adds like mass, but with signs. It is quantized: q = ±ne, with e = 1.6×10⁻¹⁹ C. And it is conserved: the total charge of an isolated system never changes. Between two point charges, Coulomb's law gives F = Kq₁q₂/r², with K = 1/4πε₀ = 9×10⁹ Nm²C⁻² in vacuum and ε₀ = 8.85×10⁻¹² C²N⁻¹m⁻². A material medium weakens the force by its relative permittivity: F_med = F_vac/ε_r. One coulomb is the charge that feels 9×10⁹ N at 1 m from an equal charge in vacuum. That is huge, so real problems use µC, nC, pC. Many charges at once: the resultant force on any one charge is the vector sum of the separate forces. A charge also fills the space around it with an electric field, E = F/q, and for a point charge E = (1/4πε₀)Q/r². Between parallel plates, E = V/d. Lines of force picture the field: they start on positive charge, end on negative, never cross, and pack closer where the field is stronger. Electric flux counts the field through a surface: dφ = E·dS, unit Vm. Gauss' law ties flux to enclosed charge: ∮E·dS = Q/ε₀, for any closed surface. A dipole is +q and -q a distance 2l apart, with moment p = q(2l) from minus to plus. In a uniform field it feels a torque τ = pE sin θ, maximum at 90°, zero at 0°. Its field falls as 1/r³: axial E_a = (1/4πε₀)2p/r³ along p, equatorial E_eq = (1/4πε₀)p/r³ against p. Measure charge spread over a line, area or volume with λ = q/l, σ = q/A, ρ = q/V.</p>
+<p><b>Five facts carry the chapter.</b> (1) Only two kinds of charge exist. Like repels like, unlike attracts. (2) q = ±ne. Charge moves only in whole electrons, so every charge is a multiple of 1.6×10⁻¹⁹ C. (3) F = 9×10⁹ q₁q₂/r² in vacuum, and a medium divides it by ε_r. (4) The field is force per unit charge, E = F/q, and between plates simply E = V/d. (5) Gauss' law: the flux out of any closed surface is Q/ε₀. Shape and size do not matter, only the enclosed charge.</p>
+</div>
+<p><b>Time:</b> about 210 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with charge itself.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">10 Electrostatics</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Move charge: friction, contact, induction</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Use the three properties of charge</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Run Coulomb's law, vacuum + medium</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Add forces as vectors (superposition)</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Use E = F/q and E = V/d</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Read and draw lines of force</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Apply Gauss' law Φ = Q/ε₀</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Handle dipoles and charge densities</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p10"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="124" x2="284" y2="58" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="207" y2="118" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="76" x2="310" y2="106" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="82" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="214" x2="159" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="146" x2="207" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="158" x2="310" y2="188" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">charging</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">properties</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">Coulomb</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">superposition</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">E field</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">field lines</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">Gauss</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">dipole</text></g></svg><div class="kg-status" id="kg-p10-status">Next: A - charging</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. You pull off a sweater on a dry winter day and hear crackling. What are you hearing?</b><br>
+Answer: tiny sparks. Friction between your body and the sweater transfers electrons, so the two carry opposite charges. Small discharges across the gaps make the crackling sound.</p>
+<p><b>2. A charged balloon sticks to a wall without any glue. Why?</b><br>
+Answer: the balloon's charge pushes the wall's surface charges apart. Opposite charge gathers on the near side of the wall, so the attraction wins over the repulsion from the far side. This is induction.</p>
+<p><b>3. Can you give a body a charge of 2.4×10⁻¹⁹ C?</b><br>
+Answer: no. Charge moves only as whole electrons, q = ±ne with e = 1.6×10⁻¹⁹ C. 2.4×10⁻¹⁹ is not a whole multiple of e, so no process can produce it.</p>
+<p><b>4. Two charges sit twice as far apart as before. What happens to the force between them?</b><br>
+Answer: it drops to a quarter. Coulomb's law is an inverse square law, F ∝ 1/r². Double r and F divides by 4.</p>
+<p><b>5. Why does a petrol tanker drag a chain on the road?</b><br>
+Answer: the chain keeps the tanker earthed. Friction can charge the moving tanker, and a spark near fuel vapour is dangerous. The chain leaks the charge safely into the ground.</p>
+</div>
+<h2>10.1-10.2 Charge, and how bodies pick it up</h2>
+<div class="unit"><span class="utag">What electrostatics covers</span>
+<p>Electrostatics deals with static electric charges, the forces between them, and their effects: electric fields and electric potentials. Moving charges give current electricity, the subject of the next chapter.</p>
+<p>Charges are everywhere, but they show only in special cases. A sweater crackles and clings on a dry day. Lightning flashes when huge charges built up on clouds by friction flow off.</p>
+</div>
+<div class="unit"><span class="utag">Where charge lives</span>
+<p>Matter is atoms. Atoms are protons, neutrons and electrons. The proton carries positive charge, the electron negative, the neutron none. The nucleus holds the protons and neutrons, so it is positive. Electrons around it balance it exactly. Most matter is therefore electrically neutral.</p>
+<p>Opposite charges were already known to the Greeks in 600 BC. They found equal and opposite charges on amber and fur rubbed together.</p>
+</div>
+<div class="unit"><span class="utag">Charging by friction and contact</span>
+<p>Rub two dissimilar substances, fur and amber, or a comb and dry hair. Electrons transfer from one to the other. The receiver turns negative, the giver positive, by equal amounts. Charge moving from body to body this way is charging by conduction.</p>
+<p>Charge also separates by other routes: chemical reactions in cells, convection in clouds, diffusion in living cells.</p>
+</div>
+<div class="unit"><span class="utag">Charging by induction: no touch needed</span>
+<p>Bring an uncharged conductor near a charged body, without contact. The near side develops the opposite charge, the far side the same kind. This is induction.</p>
+<p>Why it works: electrons in a conductor are free to move. A positive rod pulls them closer. A negative rod pushes them away. Charges pile up at the ends near to and away from the charged body. No charge crosses the gap. Remove the rod and the conductor is neutral again.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p188: "near and away from the <b>changed</b> body". Should be "charged". Checked on the page image, pdf p198.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 250" role="img" aria-label="Charging by induction in four stages. A: positive rod near an insulated conductor, near side negative far side positive. B: conductor earthed, electrons arrive from ground. C: earth removed, negative charge stays. D: rod removed, negative charge spreads over the conductor.">
+<defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="8" y="30" width="16" height="60" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="16" y="50" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="16" y="66" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="16" y="82" font-size="10" fill="currentColor" text-anchor="middle">+</text>
+<ellipse cx="70" cy="60" rx="34" ry="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="48" y="64" font-size="10" fill="currentColor">- -</text><text x="82" y="64" font-size="10" fill="currentColor">+ +</text>
+<line x1="70" y1="80" x2="70" y2="96" stroke="currentColor" stroke-width="1.5"/><line x1="60" y1="96" x2="80" y2="96" stroke="currentColor" stroke-width="1.5"/>
+<text x="52" y="112" font-size="10" fill="currentColor">a: separated</text>
+<rect x="158" y="30" width="16" height="60" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="166" y="50" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="166" y="66" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="166" y="82" font-size="10" fill="currentColor" text-anchor="middle">+</text>
+<ellipse cx="220" cy="60" rx="34" ry="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="198" y="64" font-size="10" fill="currentColor">- -</text>
+<line x1="220" y1="80" x2="220" y2="100" stroke="currentColor" stroke-width="1.5" marker-end="url(#a10)"/>
+<line x1="210" y1="102" x2="230" y2="102" stroke="currentColor" stroke-width="1.5"/><line x1="214" y1="107" x2="226" y2="107" stroke="currentColor" stroke-width="1.5"/><line x1="218" y1="112" x2="222" y2="112" stroke="currentColor" stroke-width="1.5"/>
+<text x="196" y="126" font-size="10" fill="currentColor">b: earthed</text>
+<rect x="270" y="30" width="16" height="60" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="278" y="50" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="278" y="66" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="278" y="82" font-size="10" fill="currentColor" text-anchor="middle">+</text>
+<ellipse cx="332" cy="60" rx="34" ry="20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="312" y="64" font-size="10" fill="currentColor">- -</text>
+<text x="286" y="126" font-size="10" fill="currentColor">c: earth off</text>
+<ellipse cx="120" cy="190" rx="40" ry="22" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="100" y="186" font-size="10" fill="currentColor">-</text><text x="128" y="182" font-size="10" fill="currentColor">-</text><text x="112" y="200" font-size="10" fill="currentColor">-</text><text x="140" y="196" font-size="10" fill="currentColor">-</text><text x="94" y="200" font-size="10" fill="currentColor">-</text>
+<text x="70" y="230" font-size="10" fill="currentColor">d: rod removed, charge spreads</text>
+</svg><p class="cap">Charging a conductor by induction (book Fig 10.1, redrawn). The rod never touches the conductor. The conductor ends up with the opposite charge.</p></div>
+<div class="unit"><span class="utag">Only two kinds of charge</span>
+<p>Every observation points the same way. There are exactly two types of charge in nature: positive and negative. And induction moves no charge across the gap, so the conductor is free of charge again once the rod leaves.</p>
+</div>
+<div class="unit"><span class="utag">Can you tell (book's box, answered)</span>
+<p><b>Why is a petrol or diesel tanker grounded while emptying into a tank?</b> Flowing fuel can build static charge by friction. Grounding drains it, so no spark can jump to the vapour.</p>
+<p><b>Why does a thick chain hang from a moving tanker?</b> The chain stays in contact with the road and leaks charge into the ground as the tanker runs.</p>
+</div>
+<div class="unit"><span class="utag">Gold leaf electroscope (book's box)</span>
+<p>A classic charge detector. A metal disc sits on top of a narrow metal rod, and a thin gold leaf hangs at the rod's lower end. This whole assembly is insulated from the case. A glass front blocks air draughts but lets you watch the leaf.</p>
+<p>Put charge on the disc and it spreads down to the plate and the leaf. The leaf carries the same kind of charge as the plate, so it swings away: like charges repel. More charge, wider swing.</p>
+<p>Touch the disc and the leaf falls back: you earthed the electroscope. An earth terminal keeps stray charge off the case.</p>
+<p>Two ways to charge it:</p>
+<p><b>(a) By contact.</b> Touch the disc with a charged rod. Charge flows over, and the leaf takes the same sign as the rod. Not a very effective method.</p>
+<p><b>(b) By induction.</b> Hold a charged rod near the disc, earth the electroscope, then remove the rod. The leaf keeps the opposite charge.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p189, electroscope box: "detecting <b>presences</b> of electric charge" (presence). "is <b>insulted</b> from the body" (insulated). "brought in <b>contract</b> with the disc" (contact). "This method <b>give</b> the gold leaf" (gives). All four checked on the page image, pdf p199.</p>
+</div>
+
+<h2>10.3 The three properties of charge</h2>
+<div class="unit"><span class="utag">(1) Charge is additive</span>
+<p>Add charge like mass, but keep the signs. The total charge on an object is the algebraic sum of the charges on its parts. Two bodies with equal and opposite charges together carry zero net charge, just like the atom with its positive nucleus and negative electrons.</p>
+<p>Two ways charge differs from mass:</p>
+<p><b>1)</b> Masses of the parts are always positive. Charges on the parts can be positive or negative.</p>
+<p><b>2)</b> Total mass is always positive. Total charge can be positive, zero or negative.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p190: "charges distributed on different parts of the <b>abject</b>". Should be "object". Checked on the page image, pdf p200.</p>
+</div>
+<div class="unit"><span class="utag">(2) Charge is quantized</span>
+<p>Millikan's oil drop experiment fixed the smallest charge: e = 1.6×10⁻¹⁹ C, the elementary charge. C is the coulomb, the SI unit of charge, defined in 10.4.3.</p>
+<p>Every charged object is built from protons and electrons, so its charge must be a whole multiple of ±e:</p>
+<p class="f">q = ±ne — n a whole number</p>
+<p>Charging moves whole electrons only, so a body's charge can grow or shrink in steps of e. That is quantization.</p>
+<p>You do not notice the steps in daily life because e is tiny. Rub a glass rod with silk and about a µC appears:</p>
+<p class="f">n = q/e = 10⁻⁶ C / (1.6×10⁻¹⁹ C) = 6.25×10¹² elementary charges</p>
+<p>The number is so large that the charge looks continuous.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p190: "<b>Milikan's</b> oil drop experiment" (Millikan's) and "unit of charge is <b>defind</b> in article 10.4.3" (defined). Checked on the page image, pdf p200.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.1 · Charge inside 1 g of water</span>
+<p>How much positive and negative charge sits in 1 g of water? How many electrons? Molecular mass of water = 18.0 g.</p>
+<p class="f">molecules in 18 g = 6.02×10²³ → in 1 g: 6.02×10²³/18</p>
+<p class="f">electrons per H₂O = 2 (from H₂) + 8 (from O) = 10</p>
+<p class="f">electrons in 1 g = (6.02×10²³/18) × 10 = 3.34×10²³</p>
+<p class="f">positive charge = 3.34×10²³ × 1.6×10⁻¹⁹ C = <b>5.35×10⁴ C</b> ✓</p>
+<p>An equal negative charge balances it, so the water stays neutral.</p>
+<p>5.35×10⁴ C ≈ 53,500 C in a single gram. Matter holds enormous charge, perfectly cancelled.</p>
+</div>
+<div class="unit"><span class="utag">Do you know (book's box): quarks</span>
+<p>Protons and neutrons are themselves built from quarks, which carry fractional charge: -e/3 or +2e/3. A proton or a neutron is a combination of three quarks.</p>
+<p>Quantization survives: only the step size shrinks from e to e/3. Quarks are always bound, never free.</p>
+<p>Modern instruments such as the single electron transistor are sensitive enough to see single-electron steps directly.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p190, quarks box: "very sensitive <b>divides</b> such as single electron transistor". Should be "devices". Checked on the page image, pdf p200.</p>
+</div>
+<div class="unit"><span class="utag">(3) Charge is conserved</span>
+<p>Rub glass with silk. The glass turns positive, the silk negative, by exactly equal amounts. Together they still carry zero net charge.</p>
+<p>General rule: in any physical process, charge can move from one part of a system to another, but the total stays constant. For an isolated system, charge can neither be created nor destroyed. The total charge of an isolated system is always conserved.</p>
+</div>
+<div class="unit"><span class="utag">Forces between charges</span>
+<p>Charged objects near each other, not touching, feel a force. It can attract or repel:</p>
+<p class="f">like charges repel · unlike charges attract</p>
+<p>This force is exactly what drives induction in 10.2: the charged body pulls or pushes the conductor's free electrons.</p>
+</div>
+
+<h2>10.4 Coulomb's law</h2>
+<div class="unit"><span class="utag">The setup</span>
+<p>Coulomb (1736-1806) made the first quantitative study of the force between charges. He used point charges at rest: charges whose size is negligible next to their separation. His law is the fundamental law of charges at rest.</p>
+</div>
+<div class="unit"><span class="utag">10.4.1 Scalar form</span>
+<p><b>Statement:</b> the attractive or repulsive force between two point charges at rest grows with the product of the charges. It falls with the square of their separation. It acts along the joining line.</p>
+<p class="f">F ∝ q₁q₂/r² → F = K q₁q₂/r² — Eq (10.1)</p>
+<p>K depends on the units of F, q and r, and on the medium around the charges. Unlike charges attract, like charges repel.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 120" role="img" aria-label="Coulomb's law. Two positive point charges q1 and q2 a distance r apart, each pushing the other away along the joining line.">
+<defs><marker id="c10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="90" cy="60" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="90" y="64" font-size="11" fill="currentColor" text-anchor="middle">+</text><text x="90" y="88" font-size="11" fill="currentColor" text-anchor="middle">q₁</text>
+<circle cx="280" cy="60" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="280" y="64" font-size="11" fill="currentColor" text-anchor="middle">+</text><text x="280" y="88" font-size="11" fill="currentColor" text-anchor="middle">q₂</text>
+<line x1="102" y1="60" x2="60" y2="60" stroke="currentColor" stroke-width="1.5" marker-end="url(#c10)"/><text x="58" y="45" font-size="11" fill="currentColor" text-anchor="middle">F₂₁</text>
+<line x1="268" y1="60" x2="310" y2="60" stroke="currentColor" stroke-width="1.5" marker-end="url(#c10)"/><text x="312" y="45" font-size="11" fill="currentColor" text-anchor="middle">F₁₂</text>
+<line x1="104" y1="104" x2="266" y2="104" stroke="currentColor" stroke-width="1"/><text x="185" y="100" font-size="11" fill="currentColor" text-anchor="middle">r</text>
+</svg><p class="cap">Like charges repel, along the joining line (book Fig 10.3, redrawn). F₁₂ acts on q₁, F₂₁ acts on q₂.</p></div>
+<div class="unit"><span class="utag">10.4.2 A medium weakens the force: ε_r</span>
+<p>Coulomb's law first assumes the charges sit stationary in vacuum. In a material medium such as water, mica or paraffined paper, the medium changes the force:</p>
+<p class="f">F_med = (1/4πε) q₁q₂/r² — Eq (10.2), ε = absolute permittivity of the medium</p>
+<p class="f">F_vac = (1/4πε₀) q₁q₂/r² — Eq (10.3)</p>
+<p class="f">divide: F_vac/F_med = ε/ε₀ = ε_r (or K) — Eq (10.4)</p>
+<p class="f">F_med = (1/4πε₀ε_r) q₁q₂/r² — Eq (10.5)</p>
+<p>Three ways to read ε_r, the relative permittivity or dielectric constant:</p>
+<p><b>i)</b> ε_r = ε/ε₀: the medium's permittivity in units of vacuum's.</p>
+<p><b>ii)</b> ε_r = F_vac/F_med: how many times the medium cuts the force.</p>
+<p><b>iii)</b> ε_r is dimensionless, and is also called specific inductive capacity.</p>
+<p>Water has ε_r = 80, so F_water = F_vac/80. A material medium reduces the force between charges by the factor ε_r. Eq (10.5) assumes the medium is homogeneous, isotropic and infinitely large.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p191: "charges are held <b>stationery</b> in vacuum" (stationary) and "mica or <b>parafined</b> paper" (paraffined). Checked on the page image, pdf p201.</p>
+</div>
+<div class="unit"><span class="utag">10.4.3 The coulomb defined from the law</span>
+<p class="f">F = (1/4πε₀) q₁q₂/r² = 9×10⁹ × q₁q₂/r² — ε₀ = 8.85×10⁻¹² C²N⁻¹m⁻²</p>
+<p>Set q₁ = q₂ = 1 C and r = 1 m: F = 9×10⁹ N. That fixes the SI unit:</p>
+<p class="f">1 coulomb: the charge that, 1 m from an equal charge in vacuum, feels 9×10⁹ N</p>
+<p>9×10⁹ N is enormously large and not realisable in practice. So electrostatics works in subunits: micro-coulomb (10⁻⁶ C, µC), nano-coulomb (10⁻⁹ C, nC), pico-coulomb (10⁻¹² C, pC).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p192: "This force is a tremendously large force <b>realisable</b> in practical situations". The "not" is missing. The very next sentence says smaller units are necessary, so the book means the force is NOT realisable. Checked on the page image, pdf p202.</p>
+</div>
+<div class="unit"><span class="utag">Do you know (book's box): how big is 9×10⁹ N?</span>
+<p>Two charges of 1 C each, 1 m apart, push with 9×10⁹ N, about the weight of 10 million metric tonnes. A truck-load is about 10 tonnes, so this is a million truck-loads. That is why a whole coulomb never shows up on a lab bench.</p>
+<p>Modern instruments can measure currents in atto-amperes (10⁻¹⁸ A), which resolves the flow of single electrons.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p193: "current in <b>otto-amperes</b>". Should be "atto-amperes". Checked on the page image, pdf p203.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.2 · Electrons in one coulomb</span>
+<p>Charge on an electron is 1.6×10⁻¹⁹ C. How many electrons make one coulomb?</p>
+<p class="f">n = 1 C / (1.6×10⁻¹⁹ C) = 0.625×10¹⁹ = <b>6.25×10¹⁸ electrons</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">10.4.4 Vector form</span>
+<p>q₁ and q₂ sit at A and B, separated by r₂₁. The force on q₂ by q₁:</p>
+<p class="f">F₂₁ = (1/4πε₀)(q₁q₂/r²₂₁) r̂₂₁ — Eq (10.6), r̂₂₁ along AB, away from B</p>
+<p class="f">F₁₂ = (1/4πε₀)(q₁q₂/r²₁₂) r̂₁₂ — Eq (10.7), r̂₁₂ along BA, away from A</p>
+<p>The unit vectors oppose each other: r̂₁₂ = -r̂₂₁. So F₂₁ = -F₁₂: equal magnitude, opposite direction, an action-reaction pair. Both act along the joining line, so the electrostatic force is a central force.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.3 · Proton vs proton: electric against gravitational</span>
+<p>Two protons 10⁻¹⁵ m apart. G = 6.674×10⁻¹¹ m³kg⁻¹s⁻², proton mass = 1.67×10⁻²⁷ kg.</p>
+<p class="f">F_e = 9×10⁹ × (1.6×10⁻¹⁹)²/(10⁻¹⁵)² = 2.3×10² N ✓</p>
+<p class="f">F_g = 6.674×10⁻¹¹ × (1.67×10⁻²⁷)²/(10⁻¹⁵)² = 1.86×10⁻³⁴ N ✓</p>
+<p class="f">F_e/F_g = 2.30×10²/1.86×10⁻³⁴ = <b>1.23×10³⁶</b> ✓</p>
+<p>The electrostatic force is about 36 orders of magnitude stronger than gravity.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p193, Ex 10.3: the ratio line prints "F_e/F_g = 2.30×10<b>⁻²</b> N / 1.86×10⁻³⁴ N = 1.23×10³⁶". The numerator's exponent is wrong: F_e is 2.30×10² N (positive two), which the printed final ratio itself confirms. Checked on the page image (200 dpi), pdf p203.</p>
+</div>
+<div class="unit"><span class="utag">Gravity vs electrostatics (book's comparison)</span>
+<p><b>Same:</b> both inverse square laws, F ∝ 1/r². Both central forces, along the joining line.</p>
+<p><b>Different:</b> gravity only attracts. The electrostatic force attracts or repels, depending on the charges. And gravity is about 36 orders of magnitude weaker.</p>
+</div>
+
+<h2>10.5 Principle of superposition</h2>
+<div class="unit"><span class="utag">The rule</span>
+<p>When many charges interact, the resultant force on any one charge is the vector sum of the forces the others exert on it.</p>
+<p>Work pairwise. Take q₁ among charges q₂, q₃, q₄, …. Compute F₁₂ from Coulomb's law as if q₂ were alone, then F₁₃, F₁₄ the same way. The presence of the other charges changes nothing.</p>
+<p class="f">F₁ = F₁₂ + F₁₃ + F₁₄ + … = (1/4πε₀)[(q₁q₂/r²₁₂)r̂₁₂ + (q₁q₃/r²₁₃)r̂₁₃ + …]</p>
+<p class="f">F_test = F₁ + F₂ + … + F_N = Σ (1/4πε₀)(q₀q_n/r²₀ₙ) r̂₀ₙ — Eqs (10.9), (10.10)</p>
+<p>r̂₀ₙ points from the nth charge to the test charge q₀, and r₀ₙ is their separation.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.4 · Force on a corner charge</span>
+<p>2 µC at A, 3 µC at B, 4 µC at C. AB = 4.0 cm, BC = 3.0 cm, right angle at B. Find the force on A due to B and C.</p>
+<p class="f">AC = √(4² + 3²) = 5.0 cm</p>
+<p class="f">F_AB = 9×10⁹ × 2×10⁻⁶ × 3×10⁻⁶/(4×10⁻²)² = 9×10⁹×6×10⁻¹²/(16×10⁻⁴) = 33.7 N, along BA</p>
+<p class="f">F_AC = 9×10⁹ × 2×10⁻⁶ × 4×10⁻⁶/(5×10⁻²)² = 9×10⁹×8×10⁻¹²/(25×10⁻⁴) = 28.8 N, along CA</p>
+<p class="f">F = √(F_AB² + F_AC² + 2F_AB·F_AC cos θ) = <b>59.3 N</b> ✓</p>
+<p class="f">tan α → α = 16.93° ≈ 16.9° north of west ✓</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 200" role="img" aria-label="Ex 10.4. Right triangle with A at left, B at right angle 4 cm away, C 3 cm below B. Forces on A: 33.7 N from B pointing left, 28.8 N from C pointing up-left.">
+<defs><marker id="d10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="80" cy="70" r="4" fill="currentColor"/><text x="80" y="94" font-size="11" fill="currentColor" text-anchor="middle">A 2µC</text>
+<circle cx="240" cy="70" r="4" fill="currentColor"/><text x="250" y="66" font-size="11" fill="currentColor">B 3µC</text>
+<circle cx="240" cy="170" r="4" fill="currentColor"/><text x="250" y="174" font-size="11" fill="currentColor">C 4µC</text>
+<line x1="84" y1="70" x2="236" y2="70" stroke="currentColor" stroke-width="1"/><text x="160" y="64" font-size="10" fill="currentColor" text-anchor="middle">4 cm</text>
+<line x1="240" y1="74" x2="240" y2="166" stroke="currentColor" stroke-width="1"/><text x="244" y="124" font-size="10" fill="currentColor">3 cm</text>
+<line x1="84" y1="74" x2="236" y2="168" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><text x="150" y="140" font-size="10" fill="currentColor" text-anchor="middle">5 cm</text>
+<line x1="76" y1="70" x2="30" y2="70" stroke="currentColor" stroke-width="1.5" marker-end="url(#d10)"/><text x="52" y="60" font-size="10" fill="currentColor" text-anchor="middle">F_AB</text>
+<line x1="78" y1="66" x2="44" y2="30" stroke="currentColor" stroke-width="1.5" marker-end="url(#d10)"/><text x="40" y="24" font-size="10" fill="currentColor" text-anchor="middle">F_AC</text>
+<text x="300" y="120" font-size="10" fill="currentColor">θ at A:</text><text x="300" y="134" font-size="10" fill="currentColor">between</text><text x="300" y="148" font-size="10" fill="currentColor">AB, AC</text>
+</svg><p class="cap">Ex 10.4 (book's Fig a, redrawn). All charges positive, so both forces on A point away from B and from C.</p></div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p194, Ex 10.4: "<b>calculaling</b> tan α, α = 16.93°". Should be "calculating". Checked on the page image, pdf p204.</p>
+</div>
+<div class="unit"><span class="utag">Can you tell (book's box, answered)</span>
+<p><b>Three charges q each sit at the vertices of an equilateral triangle. What is the force on a charge q at the centroid?</b> Zero. The three force vectors are equal in magnitude and point 120° apart, so they cancel in pairs.</p>
+</div>
+
+<h2>10.6 Electric field</h2>
+<div class="unit"><span class="utag">The idea</span>
+<p>The space around a charge Q is modified. Bring a test charge there and it feels a coulomb force. That region is the electric field of the charge. The field exists whether or not another charge is present. The force crosses empty vacuum with no intervening medium.</p>
+<p><b>Definition:</b> electric field = force per unit charge:</p>
+<p class="f">E = F/q = (1/4πε₀)(Q/r²) r̂ — Eq (10.11)</p>
+<p>E is a vector, along the coulomb force on a positive test charge. For a point charge Q, |E| is the same everywhere on a sphere of radius r, pointing radially out if Q is positive.</p>
+<p><b>Precise definition:</b> the field is the force on a test charge in the limit q → 0. The test charge is positive and so small that it does not disturb the surroundings of the given charge.</p>
+<p class="f">SI unit: newton per coulomb (NC⁻¹) · practical unit: volt per metre (Vm⁻¹), see 10.6.2</p>
+<p class="f">[E] = F/q₀ → [LMT⁻²]/[IT] = [LMT⁻³I⁻¹]</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p195, precise-definition box: "it <b>dose</b> not affect the surroundings". Should be "does". Checked on the page image, pdf p205.</p>
+</div>
+<div class="unit"><span class="utag">10.6.1 Field inside a material medium</span>
+<p>Point charge q in a medium of dielectric constant K. A test charge q₀ at P, distance r away, feels F = (1/4πε₀K)(qq₀/r²) r̂. Divide by q₀:</p>
+<p class="f">E = (1/4πε₀K)(q/r²) — Eq (10.12) · for air or vacuum K = 1</p>
+<p>Direction: along OP for positive q, along PO for negative q. Force and field both follow the inverse square law: F ∝ 1/r², E ∝ 1/r².</p>
+</div>
+<div class="unit"><span class="utag">Uniform and non-uniform fields</span>
+<p><b>Uniform:</b> same magnitude and direction everywhere. Example: the field between two parallel plates.</p>
+<p><b>Non-uniform:</b> magnitude or direction varies. Example: a point charge, whose field has equal magnitude at distance r in any direction but a different direction at each point.</p>
+</div>
+<div class="unit"><span class="utag">10.6.2 The practical formula: E = V/d</span>
+<p>Two parallel plates carry a potential difference V across a gap d. The field between them is uniform, directed from the positive plate A to the negative plate B.</p>
+<p>Move charge +q from B to A against the field: work W = Fd. But W = Vq by the definition of potential difference. So Vq = Fd, and F/q = V/d:</p>
+<p class="f">E = V/d — Eq (10.13), the commonly used definition</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.5 · Spark plug field</span>
+<p>Spark-plug gap 1.25 mm, applied potential 20 V. Field between the electrodes?</p>
+<p class="f">E = V/d = 20 V/(1.25×10⁻³ m) = 16×10⁻³ → <b>1.6×10⁴ V/m</b> ✓</p>
+<p>Enough to ionize the compressed fuel-air mixture and ignite it. That is why a small voltage can produce a reasonably large field: the gap is tiny (book's Can-you-tell, answered).</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.6 · Field at the midpoint of a hypotenuse</span>
+<p>Right isosceles triangle: +10 µC at A and C, +2 µC at B, equal sides 5 cm. P is the midpoint of the hypotenuse AC. Find the resultant field at P.</p>
+<p class="f">E_A = E_C in magnitude, and they point opposite → E_A + E_C = 0</p>
+<p class="f">so E_P = E_B = 2×10⁻⁶/(4πε₀ (BP)²) with BP = 5/√2 cm</p>
+<p class="f">E_P = (2×10⁻⁶ × 9×10⁹)/((5/√2)×10⁻²)² = (2×9×10³ × 2)/25 = (36/25)×10³</p>
+<p class="f">E_P = <b>1.44×10³ NC⁻¹</b> along BP ✓ (recomputed)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p197, Ex 10.6: the last line prints "= 1.44×10<b>15</b> NC⁻¹". The exponent should be 3: the line above reads (36/25)×10³, and 36/25 = 1.44. Checked on the page image (200 dpi), pdf p207.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 200" role="img" aria-label="Ex 10.6. Right isosceles triangle B at lower left, C above B, A to the right of B, 5 cm sides. P at midpoint of hypotenuse CA. Field vectors at P: E_A toward A, E_C toward C, equal and opposite, E_B along BP away from B.">
+<defs><marker id="e10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="90" cy="160" r="4" fill="currentColor"/><text x="74" y="176" font-size="11" fill="currentColor">B +2µC</text>
+<circle cx="90" cy="40" r="4" fill="currentColor"/><text x="56" y="36" font-size="11" fill="currentColor">C +10µC</text>
+<circle cx="250" cy="160" r="4" fill="currentColor"/><text x="238" y="178" font-size="11" fill="currentColor">A +10µC</text>
+<line x1="90" y1="44" x2="90" y2="156" stroke="currentColor" stroke-width="1"/><text x="78" y="104" font-size="10" fill="currentColor" text-anchor="end">5 cm</text>
+<line x1="94" y1="160" x2="246" y2="160" stroke="currentColor" stroke-width="1"/><text x="170" y="174" font-size="10" fill="currentColor" text-anchor="middle">5 cm</text>
+<line x1="94" y1="44" x2="246" y2="156" stroke="currentColor" stroke-width="1"/>
+<circle cx="170" cy="100" r="3.5" fill="currentColor"/><text x="178" y="96" font-size="11" fill="currentColor">P</text>
+<line x1="170" y1="100" x2="206" y2="136" stroke="currentColor" stroke-width="1.5" marker-end="url(#e10)"/><text x="212" y="146" font-size="10" fill="currentColor">E_A</text>
+<line x1="170" y1="100" x2="134" y2="64" stroke="currentColor" stroke-width="1.5" marker-end="url(#e10)"/><text x="102" y="60" font-size="10" fill="currentColor">E_C</text>
+<line x1="170" y1="100" x2="218" y2="52" stroke="currentColor" stroke-width="1.5" marker-end="url(#e10)"/><text x="224" y="50" font-size="10" fill="currentColor">E_B</text>
+</svg><p class="cap">Ex 10.6 (book's Fig a, redrawn). P is equidistant from A and C, so E_A and E_C cancel. Only E_B survives.</p></div>
+<div class="ex"><span class="etag">Ex. 10.7 · The proton's field inside a hydrogen atom</span>
+<p>Electron orbits a proton at 5.3×10⁻¹¹ m. Proton charge +1.6×10⁻¹⁹ C. Field at that distance?</p>
+<p class="f">E = q/(4πε₀ r²) = (1.6×10⁻¹⁹ × 9×10⁹)/(5.3×10⁻¹¹)² = <b>5.1×10¹¹ NC⁻¹</b> ✓</p>
+<p>Force on the electron from F = qE:</p>
+<p class="f">F = -1.6×10⁻¹⁹ C × 5.1×10¹¹ NC⁻¹ = <b>-8.16×10⁻⁸ N</b> (recomputed), attractive</p>
+<p>Cross-check with Coulomb's law:</p>
+<p class="f">F = 9×10⁹ × (-1.6×10⁻¹⁹)(+1.6×10⁻¹⁹)/(5.3×10⁻¹¹)² ≈ <b>-8.2×10⁻⁸ N</b> (recomputed)</p>
+<p>Knowing E at a point gives the force on any charge placed there.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p197, Ex 10.7: the book prints "F = -1.6×10⁻¹⁹ C × 5.1×10¹¹ NC⁻¹ = -8.16×10<b>8</b> N" and the Coulomb cross-check "= -8.6×10<b>8</b> N". Both exponents are wrong: 1.6×10⁻¹⁹ × 5.1×10¹¹ = 8.16×10⁻⁸, and the Coulomb recheck gives ≈ 8.2×10⁻⁸, not 8.6. Checked on the page image (200 dpi), pdf p207.</p>
+</div>
+
+<h2>10.6.3 Electric lines of force</h2>
+<div class="unit"><span class="utag">Faraday's picture</span>
+<p>Faraday (1791-1867) invented lines of force to visualize electric and magnetic fields. A line of force is an imaginary curve whose tangent at any point gives the field direction there. A unit positive charge released in the field would move along one.</p>
+<p>Density of lines = strength of field: crowded lines mean strong field, sparse lines weak field.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Left panel: uniform field, parallel evenly spaced arrows between two plates. Right panel: point charge field, arrows spreading out radially from a positive charge.">
+<defs><marker id="f10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="20" y1="20" x2="20" y2="150" stroke="currentColor" stroke-width="2"/><text x="14" y="90" font-size="11" fill="currentColor" text-anchor="middle">+</text>
+<line x1="150" y1="20" x2="150" y2="150" stroke="currentColor" stroke-width="2"/><text x="144" y="90" font-size="11" fill="currentColor" text-anchor="middle">-</text>
+<line x1="34" y1="45" x2="140" y2="45" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="34" y1="85" x2="140" y2="85" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="34" y1="125" x2="140" y2="125" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<text x="85" y="172" font-size="10" fill="currentColor" text-anchor="middle">uniform field</text>
+<circle cx="280" cy="85" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="280" y="89" font-size="11" fill="currentColor" text-anchor="middle">+</text>
+<line x1="292" y1="85" x2="340" y2="85" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="268" y1="85" x2="220" y2="85" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="280" y1="73" x2="280" y2="25" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="280" y1="97" x2="280" y2="145" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="289" y1="76" x2="323" y2="42" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="271" y1="76" x2="237" y2="42" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="289" y1="94" x2="323" y2="128" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<line x1="271" y1="94" x2="237" y2="128" stroke="currentColor" stroke-width="1" marker-end="url(#f10)"/>
+<text x="280" y="172" font-size="10" fill="currentColor" text-anchor="middle">point charge</text>
+</svg><p class="cap">Field-line pictures (book Figs 10.9, 10.13, redrawn). Parallel and evenly spaced for a uniform field. Radial and spreading for a point charge: the field thins as 1/r².</p></div>
+<div class="unit"><span class="utag">The eight characteristics</span>
+<p><b>1)</b> Lines start on positive charge and end on negative charge.</p>
+<p><b>2)</b> Lines never intersect or meet. A crossing would give the field two directions at one point.</p>
+<p><b>3)</b> Lines leave or meet a conductor at right angles to its surface.</p>
+<p><b>4)</b> Lines do not pass through conductors: the field inside a conductor is always zero. They do pass through insulators.</p>
+<p><b>5)</b> Field strength ∝ number of lines per unit area, on a surface held perpendicular to the field.</p>
+<p><b>6)</b> Lines crowd where the field is strong.</p>
+<p><b>7)</b> Lines spread apart where the field is weak.</p>
+<p><b>8)</b> A uniform field has parallel, equally spaced lines.</p>
+<p>Lines of force are a geometric construction only. They have no physical existence. Still, they are practical: they map direction and relative strength at a glance (book's Can-you-tell, answered).</p>
+</div>
+<h2>10.7 Electric flux</h2>
+<div class="unit"><span class="utag">From line-counting to an integral</span>
+<p>Field strength is the number of lines per unit area:</p>
+<p class="f">E = (number of lines)/(area enclosing them) — Eq (10.14)</p>
+<p>so the number of lines = E × area. For an area S tilted at angle θ to the field, only the component along E counts:</p>
+<p class="f">dφ = E (dS cos θ) = E dS cos θ → dφ = E·dS — Eq (10.15)</p>
+<p class="f">Φ = ∫dφ = ∫ E·dS = E·S — Eq (10.16), over the whole surface</p>
+<p class="f">SI unit: Φ = E·S = (V/m)·m² = Vm</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 150" role="img" aria-label="Flux through a tilted area. Parallel field arrows E horizontal. A rectangle area S tilted, its normal making angle theta with E.">
+<defs><marker id="f10b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="20" y1="40" x2="120" y2="40" stroke="currentColor" stroke-width="1" marker-end="url(#f10b)"/>
+<line x1="20" y1="75" x2="120" y2="75" stroke="currentColor" stroke-width="1" marker-end="url(#f10b)"/>
+<line x1="20" y1="110" x2="120" y2="110" stroke="currentColor" stroke-width="1" marker-end="url(#f10b)"/>
+<text x="124" y="79" font-size="11" fill="currentColor">E</text>
+<line x1="185" y1="20" x2="235" y2="130" stroke="currentColor" stroke-width="2"/>
+<line x1="235" y1="130" x2="305" y2="118" stroke="currentColor" stroke-width="2"/>
+<line x1="305" y1="118" x2="255" y2="8" stroke="currentColor" stroke-width="2"/>
+<line x1="255" y1="8" x2="185" y2="20" stroke="currentColor" stroke-width="2"/>
+<line x1="245" y1="69" x2="330" y2="69" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="245" y1="69" x2="315" y2="25" stroke="currentColor" stroke-width="1.5" marker-end="url(#f10b)"/>
+<text x="322" y="24" font-size="11" fill="currentColor">S</text>
+<path d="M 290 69 A 45 45 0 0 0 285 45" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="292" y="52" font-size="12" fill="currentColor">θ</text>
+</svg><p class="cap">Flux through a tilted area (book Fig 10.14, redrawn). Only dS cos θ faces the field, so dφ = E dS cos θ.</p></div>
+
+<h2>10.8 Gauss' law</h2>
+<div class="unit"><span class="utag">What it says</span>
+<p>Karl Friedrich Gauss (1777-1855) linked electric charge to its field in a second way. Gauss' law is analogous to Coulomb's law: both connect charge and field. It gives an equivalent method for finding field strength, relating the field over a closed surface to the total charge inside it.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p199: "Gauss' law is <b>analongous</b> to Coulomb's law". Should be "analogous". Checked on the page image (200 dpi), pdf p209.</p>
+</div>
+<div class="unit"><span class="utag">Derivation in five lines</span>
+<p>Charge +q sits at point O inside a closed surface of any shape. Take a small area dS at point P, distance r from O.</p>
+<p class="f">E at P = (1/4πε₀)(q/r²), pointing away from O</p>
+<p class="f">dφ = E cos θ dS = (q/4πε₀)(dS cos θ/r²) = (q/4πε₀) dω — Eq (10.17)</p>
+<p>dω = dS cos θ/r² is the solid angle that dS subtends at O. Integrate over the whole surface:</p>
+<p class="f">Φ_E = ∫ E·dS = (q/4πε₀) ∫ dω = (q/4πε₀)(4π) = q/ε₀ — Eq (10.18)</p>
+<p>The full solid angle around O is 4π, whatever the shape. So every enclosed charge q_i contributes q_i/ε₀, and superposition adds them: Φ_E = Σ q_i/ε₀ = Q/ε₀.</p>
+</div>
+<div class="unit"><span class="utag">Statement and signs</span>
+<p class="f">∮ E·dS = Q/ε₀ — flux through a closed surface = enclosed charge / ε₀</p>
+<p>Positive flux points outwards, away from the enclosed positive charge. Negative charge: the flux points inwards. A charge outside the surface adds zero net flux: every line that enters also leaves.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p200: "the flux is directed outwards, <b>away form</b> the charge" (from) and "the flux <b>will be is</b> directed inwards" (one verb too many). Checked on the page image, pdf p210.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10.8 · Flux through a sphere around 5 C</span>
+<p>A charge of 5.0 C sits at the centre of a sphere of radius 1 m. Flux through the sphere? What if the radius doubles?</p>
+<p class="f">E = q/(4πε₀ r²) = 9×10⁹ × 5.0/(1.0)² = 4.5×10¹⁰ NC⁻¹ ✓</p>
+<p class="f">Φ = E × 4πR² = 4.5×10¹⁰ × 4π(1)² = <b>5.65×10¹¹ Vm</b> ✓</p>
+<p>Doubling the radius changes nothing: E falls as 1/r² while the area grows as r². Gauss' law says the same: Φ = q/ε₀ has no radius in it. The flux is independent of the shape and size of the closed surface.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 180" role="img" aria-label="Flux independence. A positive charge at the centre, two concentric circles r1 and r2 around it, radial arrows crossing both circles.">
+<defs><marker id="g10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="185" cy="90" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="185" y="94" font-size="11" fill="currentColor" text-anchor="middle">+q</text>
+<circle cx="185" cy="90" r="45" fill="none" stroke="currentColor" stroke-width="1"/>
+<circle cx="185" cy="90" r="75" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="185" y="50" font-size="10" fill="currentColor" text-anchor="middle">r₁</text><text x="185" y="18" font-size="10" fill="currentColor" text-anchor="middle">r₂</text>
+<line x1="185" y1="90" x2="185" y2="4" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="185" y2="176" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="100" y2="90" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="270" y2="90" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="245" y2="30" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="125" y2="30" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="245" y2="150" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+<line x1="185" y1="90" x2="125" y2="150" stroke="currentColor" stroke-width="1" marker-end="url(#g10)"/>
+</svg><p class="cap">Every line of force crosses both surfaces (book Fig 10.17, redrawn). Same flux through r₁ and r₂.</p></div>
+<div class="unit"><span class="utag">Do you know (book's box): Gaussian surfaces</span>
+<p>All lines of force from a point charge pierce any closed surface around it. The total flux is q/ε₀ for every shape, because the same lines cross each surface.</p>
+<p>Computing ∫E·dS is easier on a regular surface with the symmetry of the charge distribution. Such a surface is a Gaussian surface. For a point charge, pick a sphere. For a line of charge, pick a cylinder along the line.</p>
+<p>A Gaussian surface is purely imaginary. It does not exist physically.</p>
+</div>
+
+<h2>10.9 Electric dipole</h2>
+<div class="unit"><span class="utag">Dipole and dipole moment</span>
+<p>An electric dipole is a pair of equal and opposite charges, -q and +q, a finite distance apart. The line through the two charges is the dipole axis. Any line along it is an axial line. The line through the centre, perpendicular to the axis, is the equatorial line.</p>
+<p>Measure its strength by the dipole moment. With 2l the vector from -q to +q:</p>
+<p class="f">p = q(2l) — Eq (10.19) · direction: negative → positive</p>
+<p class="f">unit: coulomb-metre (Cm) or Debye (D) · 1 D = 3.33×10⁻³⁰ Cm</p>
+<p>Charges ±e held 1.0 Å apart give p = 1.6×10⁻²⁹ Cm = 4.8 D. A water molecule carries a permanent dipole moment of 6.172×10⁻³⁰ Cm = 1.85 D, directed from oxygen to hydrogen.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p201: "The unit of dipole moment is <b>Columb</b>-meter (Cm)". Should be "Coulomb-meter". Checked on the page image, pdf p211.</p>
+</div>
+<div class="unit"><span class="utag">Natural dipoles (book's box)</span>
+<p>Water is non-linear: the two O-H bonds sit at 105°. Positive charge concentrates on the hydrogen side, negative on the oxygen side. The molecule carries a built-in charge separation and a permanent dipole moment.</p>
+<p><b>Polar molecules</b> (water, ammonia, sulphur dioxide, sodium chloride): centres of positive and negative charge are naturally separated.</p>
+<p><b>Non-polar molecules</b> (H₂, Cl₂, CO₂, CH₄): both centres coincide, no permanent dipole. An external field displaces the centres and induces one.</p>
+</div>
+<div class="unit"><span class="utag">10.9.1 Torque on a dipole in a uniform field</span>
+<p>Dipole at angle θ to a uniform field E. Force on -q at A: F_A = -qE, against the field. Force on +q at B: F_B = +qE, along it. Equal and opposite forces at a distance apart form a couple. Torque = force × perpendicular distance between them:</p>
+<p class="f">τ = BP × qE = qE·2l sin θ — Eq (10.20)</p>
+<p class="f">τ = pE sin θ — Eq (10.21) · vector form: τ = p × E — Eq (10.22)</p>
+<p>θ = 90°: sin θ = 1, torque maximum, τ = pE. θ = 0: torque zero, the minimum. Torque always turns the dipole to align with the field.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p202: "<b>It</b> θ = 0 then τ = 0". Should be "If". Checked on the page image, pdf p212.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Dipole in a uniform field. Field arrows point right. Dipole tilted at angle theta to the field, minus q at lower left A, plus q at upper right B. Force qE on plus q along the field, force qE on minus q against it, making a couple.">
+<defs><marker id="h10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="20" y1="45" x2="120" y2="45" stroke="currentColor" stroke-width="1" marker-end="url(#h10)"/>
+<line x1="20" y1="90" x2="120" y2="90" stroke="currentColor" stroke-width="1" marker-end="url(#h10)"/>
+<line x1="20" y1="135" x2="120" y2="135" stroke="currentColor" stroke-width="1" marker-end="url(#h10)"/>
+<text x="124" y="94" font-size="11" fill="currentColor">E</text>
+<line x1="185" y1="120" x2="285" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="185" cy="120" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="185" y="124" font-size="10" fill="currentColor" text-anchor="middle">-</text><text x="162" y="140" font-size="10" fill="currentColor">A -q</text>
+<circle cx="285" cy="60" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="285" y="64" font-size="10" fill="currentColor" text-anchor="middle">+</text><text x="296" y="52" font-size="10" fill="currentColor">B +q</text>
+<line x1="185" y1="120" x2="285" y2="120" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M 230 120 A 45 45 0 0 0 228 103" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="232" y="106" font-size="12" fill="currentColor">θ</text>
+<line x1="292" y1="60" x2="340" y2="60" stroke="currentColor" stroke-width="1.5" marker-end="url(#h10)"/><text x="330" y="50" font-size="10" fill="currentColor">+qE</text>
+<line x1="178" y1="120" x2="130" y2="120" stroke="currentColor" stroke-width="1.5" marker-end="url(#h10)"/><text x="110" y="110" font-size="10" fill="currentColor">-qE</text>
+</svg><p class="cap">Couple on a dipole (book Fig 10.19, redrawn). The two forces are equal and opposite, so the dipole only turns. τ = pE sin θ.</p></div>
+<div class="ex"><span class="etag">Ex. 10.9 · Charge on a torqued dipole</span>
+<p>Dipole length 2.0 cm, axis at 30° to a uniform field of 10⁵ N/C. Torque 10√3 Nm. Find the charge.</p>
+<p class="f">τ = qE·2l sin θ → 10√3 = q × 10⁵ × 2.0×10⁻² × (1/2)</p>
+<p class="f">q = 10√3/10³ = √3×10⁻² = <b>1.73×10⁻² C</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">10.9.2 Field on the axis (Case 1)</span>
+<p>-q at A, +q at B, 2l apart. P on the axis, distance r from the centre C. Distances: AP = r + l, BP = r - l.</p>
+<p class="f">E_A = (1/4πε₀)(-q)/(r+l)² along PD · E_B = (1/4πε₀)(+q)/(r-l)² along PQ</p>
+<p>|E_B| &gt; |E_A| because BP &lt; AP. Adding:</p>
+<p class="f">|E_a| = (q/4πε₀)[1/(r-l)² - 1/(r+l)²] = (1/4πε₀)·2(2lq)r/(r²-l²)²</p>
+<p class="f">|E_a| = (1/4πε₀)·2pr/(r²-l²)² — Eq (10.23) · far away (r ≫ l): |E_a| = (1/4πε₀)·2p/r³ — Eq (10.24)</p>
+<p>Direction: along PQ, the direction of p, from negative to positive charge.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p203, Case 1: "(Because <b>BP &lt; AB</b>)". Should be BP &lt; AP: P is closer to B than to A, which is why |E_B| &gt; |E_A|. Checked on the page image, pdf p213.</p>
+</div>
+<div class="unit"><span class="utag">Field on the equatorial line (Case 2)</span>
+<p>P on the equatorial line, distance r from C. Then AP = BP = √(r² + l²):</p>
+<p class="f">|E_A| = |E_B| = (1/4πε₀)·q/(r²+l²) — Eqs (10.25), (10.26)</p>
+<p>Resolve each along and across the axis. The sin θ components (across) are equal and opposite and cancel. The cos θ components (along the axis) add:</p>
+<p class="f">|E_eq| = E_A cos θ + E_B cos θ = 2E_A cos θ — Eq (10.27) · cos θ = l/√(r²+l²)</p>
+<p class="f">|E_eq| = (1/4πε₀)·2ql/(r²+l²)³ᐟ² · far away: |E_eq| = (1/4πε₀)·p/r³ — Eq (10.28)</p>
+<p>Direction: antiparallel to p. Compare with Case 1: at the same distance, the axial field is twice the equatorial field.</p>
+</div>
+<h2>10.10 Continuous charge distribution</h2>
+<div class="unit"><span class="utag">When charges blur into a smear</span>
+<p>Charges packed far closer together than the distance to the field point look continuous. The smear can run along a line, a surface or a volume. Three densities measure it:</p>
+<p class="f">λ = q/l — Eq (10.29) · linear density, C/m · e.g. a thin rod or nylon thread · uneven: dq = λ dl</p>
+<p class="f">σ = q/A — Eq (10.30) · surface density, C/m² · e.g. a thin disc or synthetic cloth · uneven: dq = σ dA</p>
+<p class="f">ρ = q/V — Eq (10.31) · volume density, C/m³ · e.g. a solid plastic sphere or cube · uneven: dq = ρ dV</p>
+<p>The field of a continuous distribution is the sum of the fields of all its small charges.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p204: "distributed along a <b>liner</b> conductor" (linear), "not distributed <b>uniformally</b> over the surface" (uniformly), "not distributed <b>uniformaly</b> over the volume" (uniformly). Checked on the page image, pdf p214.</p>
+</div>
+<div class="unit"><span class="utag">Can you tell (book's box, answered)</span>
+<p><b>Earth's surface charge density is σ = -1.33 nC/m², about 8.3×10⁹ electrons per square metre. Why don't we feel it?</b> Check: 1.33×10⁻⁹/(1.6×10⁻¹⁹) ≈ 8.3×10⁹ ✓. We do not feel it because our bodies are conductors in contact with the ground. Charge spreads through us to Earth, so no charge builds up on us.</p>
+</div>
+<div class="unit"><span class="utag">Do you know (book's box): static charge, useful and harmful</span>
+<p><b>Useful.</b> Rubbing an insulator such as rubber or ebonite against cloth moves electrons across. This runs the photocopier, the inkjet printer, the painting of metal panels, and electrostatic precipitators and separators.</p>
+<p><b>Harmful. i)</b> A large transferred charge sparks: lightning is the giant example.</p>
+<p><b>ii)</b> Sparking while refuelling a vehicle is dangerous.</p>
+<p><b>iii)</b> A large transferred charge can give a static shock.</p>
+<p><b>iv)</b> Static on computer or TV screens collects dust and dirt.</p>
+<p><b>Precautions:</b> ground home appliances. Avoid rubber-soled footwear. Keep surroundings humid, because dry air retains static charges.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p205, static-charge box: "Photocopier, Inkjet printer, <b>Panting</b> metal panels". Should be "Painting". Checked on the page image, pdf p215.</p>
+</div>
+<div class="unit"><span class="utag">Internet my friend (book's links)</span>
+<p>physicsclassroom.com · courses.lumenlearning.com · khanacademy.org · topper.com. Search each for "electrostatics".</p>
+</div>
+
+<h2 class="ch">Exercises</h2>
+<h3>Q1 · Choose the correct option</h3>
+<div class="unit"><span class="utag">i) Positive glass rod near an isolated metallic rod: charge on the far side?</span>
+<p>(A) same as that on the glass rod and equal in quantity. (B) opposite to that on the glass rod and equal in quantity. (C) same but lesser. (D) same but more.</p>
+<p>Induction: near side gets the opposite charge, far side the same kind, equal in amount because the rod was neutral.</p>
+<p class="key">Answer: (A) same as that on the glass rod and equal in quantity.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p205, Q1 i option (B): "opposite to that on the glass <b>of and</b> equal in quantity". The "of" should be "rod". Checked on the page image, pdf p215.</p>
+</div>
+<div class="unit"><span class="utag">ii) Electron between parallel plates, battery switched on: the electron will</span>
+<p>(A) be attracted to the +ve plate (B) be attracted to the -ve plate (C) remain stationary (D) move parallel to the plates.</p>
+<p>The field points from + to -, but the electron is negative, so the force on it runs against the field, toward the positive plate.</p>
+<p class="key">Answer: (A) be attracted to the +ve plate.</p>
+</div>
+<div class="unit"><span class="utag">iii) +7 µC at the centre of two concentric spheres, radii 2.0 cm and 4.0 cm: ratio of the fluxes?</span>
+<p>(A) 1:4 (B) 1:2 (C) 1:1 (D) 1:16.</p>
+<p>Gauss' law: Φ = Q/ε₀, no radius in it. Both spheres enclose the same 7 µC.</p>
+<p class="key">Answer: (C) 1:1.</p>
+</div>
+<div class="unit"><span class="utag">iv) Two charges of 1.0 C each, 1 m apart in free space: the force?</span>
+<p>(A) 1.0 N (B) 9×10⁹ N (C) 9×10⁻⁹ N (D) 10 N.</p>
+<p>F = 9×10⁹ × 1×1/1² = 9×10⁹ N. This is the definition of the coulomb (10.4.3).</p>
+<p class="key">Answer: (B) 9×10⁹ N.</p>
+</div>
+<div class="unit"><span class="utag">v) +5 µC pair, force drops from 80×10⁻³ N to 2.0×10⁻³ N (book's number): new distance?</span>
+<p>(A) 1/4 the previous distance (B) double (C) four times (D) half.</p>
+<p>F ∝ 1/r², so r_new/r_old = √(80/2.0) = √40 ≈ 6.3. No option matches. With the corrected figure 20×10⁻³ N (see slip): √(80/20) = √4 = 2.</p>
+<p class="key">Answer: (B) double the previous distance.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p205, Q1 v: "the force is now <b>2.0×10⁻³</b> N". Should be 20×10⁻³ N. As printed, the distance ratio is √40 ≈ 6.3 and no option fits. With 20×10⁻³ N the ratio is 2, matching the intended option (B). Checked on the page image, pdf p215.</p>
+</div>
+<div class="unit"><span class="utag">vi) Sphere A at +50 µC touched to isolated sphere B of half the radius: final charge ratio?</span>
+<p>(A) 1:2 (B) 2:1 (C) 4:1 (D) 1:1.</p>
+<p>On contact both spheres reach the same potential. Q = 4πε₀RV, so charge splits in proportion to radius: 2:1.</p>
+<p class="key">Answer: (B) 2:1.</p>
+</div>
+<div class="unit"><span class="utag">vii) Which produces a uniform electric field?</span>
+<p>(A) point charge (B) linear charge (C) two parallel plates (D) charge distributed on a circular ring.</p>
+<p>Point and line charges give inverse-law fields. Between parallel plates the field has the same magnitude and direction everywhere (10.6).</p>
+<p class="key">Answer: (C) two parallel plates.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p205, Q1 vii option (D): "charge distributed <b>an circular any</b>". Garbled. Read it as "on a circular ring". Checked on the page image, pdf p215.</p>
+</div>
+<div class="unit"><span class="utag">viii) A = +5 µC and B = -5 µC, 5 cm apart. C = 1 µC on the perpendicular bisector, 3 cm from the centre: force on C points</span>
+<p>(A) towards point A (B) towards point B (C) parallel to line AB (D) along the perpendicular bisector.</p>
+<p>A repels C, B attracts it, with equal magnitudes. The bisector components cancel and the AB-parallel components add. The sum runs parallel to AB, from A toward B. This is the equatorial field of a dipole: antiparallel to p.</p>
+<p class="key">Answer: (C) a direction parallel to line AB.</p>
+</div>
+<h3>Q2 · Answer the following</h3>
+<div class="unit"><span class="utag">i) Charge on an electron?</span>
+<p class="key">e = 1.6×10⁻¹⁹ C, the elementary charge (10.3.2).</p>
+</div>
+<div class="unit"><span class="utag">ii) Law of conservation of charge?</span>
+<p class="key">In any physical process charge may transfer between parts of a system, but the total stays constant. For an isolated system, charge is neither created nor destroyed.</p>
+</div>
+<div class="unit"><span class="utag">iii) Define a unit charge.</span>
+<p class="key">One coulomb: the charge that, placed 1 m from an equal charge in vacuum, experiences a force of 9×10⁹ N.</p>
+</div>
+<div class="unit"><span class="utag">iv) Plates 10 V apart, gap 0.5 mm: field strength?</span>
+<p class="key">E = V/d = 10/(0.5×10⁻³) = 2×10⁴ V/m.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q2 iv: "what will be the strength of electric <b>charge</b>". Should be "electric field". Checked on the page image, pdf p216.</p>
+</div>
+<div class="unit"><span class="utag">v) What is a uniform electric field?</span>
+<p class="key">A field whose magnitude and direction are the same at all points. Example: the field between two parallel plates.</p>
+</div>
+<div class="unit"><span class="utag">vi) What would intersecting lines of force mean?</span>
+<p class="key">Two lines crossing at a point would give the electric field two directions there. That is impossible, so lines of force never intersect.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q2 vi: "If two lines of force intersect <b>of</b> one point". Should be "at". Checked on the page image, pdf p216.</p>
+</div>
+<div class="unit"><span class="utag">vii) Units of linear charge density?</span>
+<p class="key">C/m (coulomb per metre).</p>
+</div>
+<div class="unit"><span class="utag">viii) Unit of dipole moment?</span>
+<p class="key">Coulomb-metre (Cm), or Debye (D) with 1 D = 3.33×10⁻³⁰ Cm.</p>
+</div>
+<div class="unit"><span class="utag">ix) What is relative permittivity?</span>
+<p class="key">ε_r = ε/ε₀, the permittivity of a medium relative to vacuum. Equivalently F_vac/F_med: how many times the medium cuts the force between two charges. Dimensionless.</p>
+</div>
+
+<h3>Q3 · Solve numerical examples</h3>
+<div class="ex"><span class="etag">Q3 i · Two charged spheres</span>
+<p>Two small spheres 18 cm apart carry equal negative charges and repel with 6×10⁻³ N. Total charge on both spheres?</p>
+<p class="f">q² = Fr²/K = 6×10⁻³ × (0.18)²/(9×10⁹) = 2.16×10⁻¹⁴</p>
+<p class="f">q = 1.47×10⁻⁷ C each → total 2q = <b>2.94×10⁻⁷ C</b> (recomputed)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 i: the printed answer is "q = 2.94×10<b>⁻¹⁰</b> C". The exponent should be -7: Fr²/K = 6×10⁻³×3.24×10⁻²/(9×10⁹) = 2.16×10⁻¹⁴, so each sphere carries 1.47×10⁻⁷ C and the pair 2.94×10⁻⁷ C. Checked on the page image, pdf p216.</p>
+</div>
+<div class="ex"><span class="etag">Q3 ii · Unknown charge from the force</span>
+<p>+q pushes -2q with a force of magnitude 0.2 N at 25.0 cm. Find q.</p>
+<p class="f">F = K·2q²/r² → q² = 0.2 × (0.25)²/(2×9×10⁹) = 6.94×10⁻¹³</p>
+<p class="f">q = 8.33×10⁻⁷ C = <b>0.8333 µC</b> ✓ (matches the book)</p>
+</div>
+<div class="ex"><span class="etag">Q3 iii · Four charges on a square</span>
+<p>Four charges of +6×10⁻⁸ C at the corners of a square of side 3 cm. Resultant force on each charge, and its direction on a diagram drawn to scale.</p>
+<p class="f">from each neighbour: F = 9×10⁹(6×10⁻⁸)²/(0.03)² = 3.6×10⁻² N, at right angles</p>
+<p class="f">from the far corner (diagonal a√2): F_d = F/2 = 1.8×10⁻² N, along the diagonal</p>
+<p class="f">√2 × 3.6×10⁻² = 5.09×10⁻² along the diagonal → total 5.09 + 1.8 = <b>6.89×10⁻² N</b> ✓</p>
+<p>Direction: outward along the diagonal through the opposite corner.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 iii: "show its direction on a <b>digram</b> drawn to scale". Should be "diagram". Checked on the page image, pdf p216.</p>
+</div>
+<div class="ex"><span class="etag">Q3 iv · Flux through a square in three orientations</span>
+<p>E = 5.0 (the book prints kN/C, see slip) in a region. Square of side 10.0 cm. Flux when (a) the square lies in the XY plane, (b) in the XZ plane, (c) its normal makes 45° with the Z axis. The book's answers imply E points along the Z axis.</p>
+<p class="f">(a) normal along Z: Φ = EA = 5.0 × (0.1)² = <b>5.0×10⁻² Vm</b> ✓</p>
+<p class="f">(b) normal along Y, perpendicular to E: Φ = <b>zero</b> ✓</p>
+<p class="f">(c) Φ = EA cos 45° = 5.0×10⁻² × 0.707 = <b>3.5×10⁻² Vm</b> ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 iv: "E = 5.0 <b>kN/C</b>". Should be 5.0 N/C. All three printed answers match 5.0 N/C: with 5.0 kN/C part (a) alone would be 50 Vm, not 5.0×10⁻² Vm. Checked on the page image, pdf p216.</p>
+</div>
+<div class="ex"><span class="etag">Q3 v · Charge at the right-angle corner</span>
+<p>Three equal charges of 10×10⁻⁸ C at the corners of a 15 cm, 20 cm, 25 cm right triangle. Force on the charge at the 90° corner.</p>
+<p class="f">F₁ = 9×10⁹(10×10⁻⁸)²/(0.15)² = 4.0×10⁻³ N · F₂ = 9×10⁹(10×10⁻⁸)²/(0.20)² = 2.25×10⁻³ N</p>
+<p class="f">the legs are perpendicular: F = √(4.0² + 2.25²)×10⁻³ = √21.06×10⁻³ = <b>4.59×10⁻³ N</b> ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 v: the printed answer carries a stray full stop, "4.59<b>.</b>×10⁻³ N". The value itself is right. Checked on the page image, pdf p216.</p>
+</div>
+<div class="ex"><span class="etag">Q3 vi · Oil drop between plates</span>
+<p>5000 V across plates 5 cm apart. Oil drop with q = 9.6×10⁻¹⁹ C. (a) Field between the plates. (b) Force on the drop.</p>
+<p class="f">(a) E = V/d = 5000/0.05 = <b>1.0×10⁵ N/C</b> ✓</p>
+<p class="f">(b) F = qE = 9.6×10⁻¹⁹ × 1.0×10⁵ = <b>9.6×10⁻¹⁴ N</b> ✓ (both match the book)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 vi: "plates 5 cm <b>a part a</b> small oil drop". Should be "apart, a". Checked on the page image, pdf p216.</p>
+</div>
+<div class="ex"><span class="etag">Q3 vii · Field of a point charge</span>
+<p>Field due to -8.0×10⁻⁸ C at 5.0 cm.</p>
+<p class="f">E = 9×10⁹ × 8.0×10⁻⁸/(0.05)² = 720/(2.5×10⁻³) = <b>2.88×10⁵ N/C</b> (recomputed), directed toward the charge</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p206, Q3 vii: the printed answer is "2.88×10<b>⁻²</b> N/C". Should be 2.88×10⁵ N/C: 9×10⁹ × 8.0×10⁻⁸ = 720, and 720/(0.05)² = 2.88×10⁵. Checked on the page image, pdf p216.</p>
+</div>
+<h2 class="ch">Final check</h2>
+<p>No looking back. Answer each, then check.</p>
+<ol class="fc">
+<li>State the three basic properties of electric charge, one line each.</li>
+<li>A body shows a charge of 4.8×10⁻¹⁹ C. How many excess or missing electrons is that?</li>
+<li>Write Coulomb's law in vacuum and in a medium of dielectric constant K. What does ε_r = 80 for water do to the force?</li>
+<li>Define one coulomb. Why do practical problems use µC and nC?</li>
+<li>What does the principle of superposition say, and what does it let you ignore?</li>
+<li>Define electric field two ways: from force, and from potential difference. Give both units.</li>
+<li>Give four characteristics of lines of force. Why can two lines never cross?</li>
+<li>State Gauss' law. Why is the flux through any closed surface around 5 C the same, whatever its shape or size?</li>
+<li>Define dipole moment. When is the torque on a dipole maximum, and when zero?</li>
+<li>At distance r from a dipole, how do the axial and equatorial fields compare in size and direction?</li>
+<li>Write λ, σ and ρ with their SI units.</li>
+</ol>
+<div class="soln">
+<p>1. Additive: total charge is the algebraic sum, signs included. Quantized: q = ±ne, e = 1.6×10⁻¹⁹ C. Conserved: the total charge of an isolated system never changes.</p>
+<p>2. n = q/e = 4.8×10⁻¹⁹/1.6×10⁻¹⁹ = 3 electrons.</p>
+<p>3. F = (1/4πε₀)q₁q₂/r² in vacuum, F = (1/4πε₀K)q₁q₂/r² in the medium. Water cuts the force to 1/80 of its vacuum value.</p>
+<p>4. The charge that feels 9×10⁹ N at 1 m from an equal charge in vacuum. A whole coulomb is unreachably large (about a million truck-loads of force), so µC, nC and pC are the working units.</p>
+<p>5. The resultant force on a charge is the vector sum of the forces from all other charges, each computed as if that pair were alone. You can ignore the other charges while computing each pair.</p>
+<p>6. E = F/q (force per unit charge, NC⁻¹) and E = V/d between parallel plates (Vm⁻¹). Both describe the same field.</p>
+<p>7. Any four: start on positive, end on negative. Never intersect. Meet conductors at right angles. Absent inside conductors. Crowd where the field is strong. Parallel and even for a uniform field. A crossing would mean two field directions at one point, which is impossible.</p>
+<p>8. ∮E·dS = Q/ε₀. The right side holds only the enclosed charge. No radius or shape appears, so every closed surface around the same charge carries the same flux.</p>
+<p>9. p = q(2l), from the negative to the positive charge. Torque τ = pE sin θ: maximum at θ = 90°, zero at θ = 0.</p>
+<p>10. Axial: (1/4πε₀)2p/r³ along p. Equatorial: (1/4πε₀)p/r³ antiparallel to p. Same distance: axial is twice equatorial.</p>
+<p>11. λ = q/l in C/m, σ = q/A in C/m², ρ = q/V in C/m³.</p>
+</div>
+<p>Done. You can now move charge three ways and quote its three properties. You can run Coulomb's law in any medium, add forces and fields as vectors, and read lines of force. And you can apply Gauss' law and size up a dipole.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write q = ±ne, F = Kq₁q₂/r², E = F/q, E = V/d, ∮E·dS = Q/ε₀, τ = pE sin θ, E_a = 2p/(4πε₀r³) and E_eq = p/(4πε₀r³) from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Ex 10.4, Ex 10.6 and Q3 iii without looking. Derive Gauss' law from the solid angle, and both dipole fields in the far limit.</li>
+<li><b>In a week (15 min):</b> redo Q1 and the numericals Q3 i, iv, vii. Explain to a friend why 1 C is impractically large, why field lines never cross, and why a Gaussian surface need not be real.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p10');
+  if (!root) return;
+  var KEY = 'kg-phys-ch10';
+  var NODES = {'A': 'charging: friction contact induction', 'B': 'properties of charge', 'C': 'Coulomb law + permittivity', 'D': 'superposition', 'E': 'E field + E=V/d', 'F': 'lines of force + flux', 'G': 'Gauss law', 'H': 'dipole + densities'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p10-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p10-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 5: Sets and Relations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the grammar of all mathematics. A set is a collection you can test: given any object, you can say yes or no. Roster form lists the members. Set-builder form describes them by a rule. Operations combine sets the way + and × combine numbers. Complements flip membership, and De Morgan's laws tell you exactly how. Counting formulas turn overlapping groups into arithmetic, which solves survey and exam problems. Intervals package whole stretches of the number line. Ordered pairs build the cartesian product, and relations live inside it. Reflexive, symmetric and transitive tests then sort relations, and the ones passing all three earn the name equivalence relation.</p>
+<p class="progress">Chapter 5 of 9 · Sets and Relations</p>
+<h1>Chapter 5 · Sets and Relations</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A set is a well-defined collection of objects. Write it by listing, like A = {2, 3, 5, 7}, or by rule, like {x / x ∈ N, x is prime, x &lt; 10}. The count of distinct members is n(A). A set with m members has 2ᵐ subsets, collected in the power set P(A). Sets combine by union (or), intersection (and), difference (in one, not the other), symmetric difference (in exactly one) and complement (everything else). De Morgan's laws swap the pair: (A∪B)' = A'∩B' and (A∩B)' = A'∪B'. Overlap counting runs on n(A∪B) = n(A) + n(B) − n(A∩B). An interval is a connected piece of R, round brackets exclude the ends, square brackets include them. An ordered pair (a, b) keeps order, so (a, b) ≠ (b, a) unless a = b. All ordered pairs from two sets form A×B, and any subset of A×B is a relation. First components form the domain, second components the range. A relation on A that is reflexive, symmetric and transitive is an equivalence relation.</p>
+<p><b>Five facts carry the chapter.</b> (1) Well-defined is the whole test: "days in a week" is a set, "clever students" is not. (2) n(P(A)) = 2ᵐ, so three members give eight subsets. (3) Complement turns ∪ into ∩ and back: that is De Morgan. (4) Every overlap count starts by subtracting the double-counted intersection. (5) A relation is nothing but a chosen subset of A×B, and equivalence means R, S and T all hold.</p>
+</div>
+<p><b>Time:</b> about 210 minutes for the core, plus 160 minutes for the exercises. <b>Next:</b> rate yourself, then meet the definition.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">5 Sets and Relations</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Write sets in roster and set-builder form</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Tell empty, singleton, finite, infinite, equal and equivalent sets apart</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use subsets, power sets and the universal set</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Combine sets with union, intersection, difference and complement</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Count elements with n(A∪B) and n(A∪B∪C)</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Read and write intervals, and solve inequalities with them</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Build cartesian products and relations, and find domain and range</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Test reflexive, symmetric and transitive, and spot equivalence relations</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-m5"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="74" y1="50" x2="109" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="196" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="283" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="300" y1="73" x2="57" y2="197" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="300" y1="73" x2="144" y2="197" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="55" y1="73" x2="209" y2="197" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="220" x2="283" y2="220" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">roster/rule</text></g><g class="kg-node" data-skill="B" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">types</text></g><g class="kg-node" data-skill="C" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">subsets</text></g><g class="kg-node" data-skill="D" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">operations</text></g><g class="kg-node" data-skill="E" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">counting</text></g><g class="kg-node" data-skill="F" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">intervals</text></g><g class="kg-node" data-skill="G" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">products</text></g><g class="kg-node" data-skill="H" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">equiv</text></g></svg><div class="kg-status" id="kg-m5-status">Next: A - roster/rule</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. Is "clever students in your class" a set?</b><br>
+Answer: no. "Clever" has no test everyone agrees on, so the collection is not well-defined. That one word, well-defined, opens the chapter.</p>
+<p><b>2. How many subsets does {a, b, c} have?</b><br>
+Answer: 2³ = 8. Each member is in or out, two choices each, so 2 × 2 × 2. This is the power-set count coming in 5.1.4.</p>
+<p><b>3. Is (3, 4) the same as (4, 3)?</b><br>
+Answer: no. In an ordered pair the order matters, so (3, 4) ≠ (4, 3). Ordered pairs build every relation in 5.2.</p>
+</div>
+
+<h2 class="ch">5.1.1 What a set is</h2>
+<div class="unit"><span class="utag">The definition</span>
+<p>A set is a collection of well-defined objects. Well-defined means one clear test: given any object, everyone agrees whether it is in or out.</p>
+<p>Every object in a set is an element, also called a member.</p>
+<p>George Cantor (1845-1918) developed the concept of a set.</p>
+</div>
+<div class="unit"><span class="utag">Well-defined, tested</span>
+<p>Successful persons in your city: not a set. "Successful" has no agreed test.</p>
+<p>Happy people in your town: not a set. Same reason.</p>
+<p>Clever students in your class: not a set. Same reason.</p>
+<p>Days in a week: a set. Everyone lists the same seven.</p>
+<p>First five natural numbers: a set. The test gives {1, 2, 3, 4, 5} and nothing else.</p>
+</div>
+<div class="unit"><span class="utag">Notation</span>
+<p>Sets take capital letters A, B, C. Elements take small letters a, b, c, x, y, z.</p>
+<p>x ∈ A reads "x belongs to A". x ∉ A reads "x does not belong to A".</p>
+<p>Ex. — zero is a whole number but not a natural number. So 0 ∈ W and 0 ∉ N.</p>
+</div>
+<h2 class="ch">5.1.2 Writing a set: roster, rule, picture</h2>
+<div class="unit"><span class="utag">Method 1 — roster (list) form</span>
+<p>List every element inside braces { }, separated by commas.</p>
+<p>Ex. — B is the set of all days in a week. B = {Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday}.</p>
+<p>Ex. — C is the set of all vowels in English alphabets. C = {a, e, i, o, u}.</p>
+<p>Two listing rules. Repeated elements are written only once. The order of listing does not matter.</p>
+</div>
+<div class="unit"><span class="utag">Method 2 — set-builder (rule) form</span>
+<p>State the property that picks out exactly the elements. Write {x / property of x}.</p>
+<p>Ex. — Y = {Jan, Feb, Mar, Apr, …, Dec} becomes Y = {x / x is a month of a year}.</p>
+<p>Ex. — B = {1, 4, 9, 16, 25, …} becomes B = {x / x ∈ N and x is a square}.</p>
+</div>
+<div class="unit"><span class="utag">Method 3 — Venn diagram</span>
+<p>A Venn diagram pictures a set as a closed figure. Circles, rectangles, triangles all work. Elements sit inside as points.</p>
+<p>John Venn, an English logician, introduced these diagrams.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 150" width="380" role="img" aria-label="Three sets drawn as an oval, a rectangle and a triangle, with their elements as points"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="70" cy="70" rx="45" ry="55"/><rect x="160" y="15" width="100" height="110"/><path d="M330 125 L375 20 L420 125 Z"/></g><g fill="currentColor"><circle cx="60" cy="45" r="3"/><circle cx="70" cy="75" r="3"/><circle cx="62" cy="105" r="3"/><circle cx="185" cy="40" r="3"/><circle cx="235" cy="40" r="3"/><circle cx="185" cy="80" r="3"/><circle cx="235" cy="80" r="3"/><circle cx="185" cy="112" r="3"/><circle cx="235" cy="112" r="3"/><circle cx="372" cy="60" r="3"/><circle cx="360" cy="100" r="3"/><circle cx="385" cy="100" r="3"/></g><g font-family="Georgia,serif" font-size="13" fill="currentColor"><text x="66" y="50">1</text><text x="76" y="80">2</text><text x="68" y="110">3</text><text x="191" y="45">a</text><text x="241" y="45">d</text><text x="191" y="85">b</text><text x="241" y="85">e</text><text x="191" y="117">c</text><text x="241" y="117">f</text><text x="378" y="65">4</text><text x="352" y="105">5</text><text x="391" y="105">6</text><text x="64" y="142">A</text><text x="204" y="142">B</text><text x="368" y="142">C</text></g></svg><p class="figcap">Fig 5.1, redrawn as my own diagram. A = {1, 2, 3}, B = {a, b, c, d, e, f}, C = {4, 5, 6}. Any closed figure can hold a set.</p></div>
+<h2 class="ch">5.1.3 Counting the elements</h2>
+<div class="unit"><span class="utag">Cardinality</span>
+<p>n(A) is the number of distinct elements in a finite set A.</p>
+<p>Ex. — A = {5, 2, 3, 4} gives n(A) = 4.</p>
+<p>n(A) is also called the cardinality of A.</p>
+</div>
+
+<h2 class="ch">5.1.4 Types of sets</h2>
+<div class="unit"><span class="utag">Empty and singleton</span>
+<p>Empty set: no elements. Also called null set or void set. Written φ or { }.</p>
+<p>Ex. — A = {x / x ∈ N, 1 &lt; x &lt; 2} = { }. Here n(A) = 0.</p>
+<p>Singleton set: exactly one element.</p>
+<p>Ex. — A = all integers that are neither positive nor negative. So A = {0}, and n(A) = 1.</p>
+</div>
+<div class="unit"><span class="utag">Finite and infinite</span>
+<p>Finite set: the empty set, or a set with a finite count of elements.</p>
+<p>Ex. — letters of the word BEAUTIFUL: A = {B, E, A, U, T, I, F, L}, n(A) = 7. Finite.</p>
+<p>Infinite set: any set that is not finite.</p>
+<p>Ex. — the set of natural numbers, the set of rational numbers.</p>
+<p>Two notes. An empty set is a finite set. N, Z and the set of all points on a circle are infinite sets.</p>
+</div>
+<div class="unit"><span class="utag">Subset and superset</span>
+<p>A ⊆ B means every element of A is also an element of B. Read: A is a subset of B.</p>
+<p>Two facts. φ is a subset of every set. Every set is a subset of itself, A ⊆ A.</p>
+<p>If A ⊆ B, then B is a superset of A, written B ⊇ A.</p>
+<p>Proper subset: A ⊆ B and A ≠ B, written A ⊂ B. Every element of A sits in B, and B has at least one more.</p>
+<p>Ex. — A = {1, 3, 5}, B = {1, 3, 5, 7}. Every element of A is in B and A ≠ B. So A ⊂ B.</p>
+<p>Remark: one counter-example kills a subset claim. If even one element of A is not in B, then A ⊄ B.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 89 prints "evey element" in the proper-subset example, and the remark prints "we wrtie, A ⊄ B". Read "every" and "write".</p></div>
+<div class="unit"><span class="utag">Power set</span>
+<p>P(A) is the set of all subsets of A. Every element of a power set is itself a set.</p>
+<p>Ex. — A = {a, b}. The subsets: φ (φ sits in every set), {a}, {b}, {a, b}. So P(A) = {φ, {a}, {b}, {a, b}}, four subsets.</p>
+<p>Count pattern: m members give 2ᵐ subsets. Keep this for the cardinality rules ahead.</p>
+</div>
+<div class="unit"><span class="utag">Equal, equivalent, universal</span>
+<p>Equal sets: same elements, that is A ⊆ B and B ⊆ A. Write A = B.</p>
+<p>Ex. — X = letters of ABBA, Y = letters of BABA. Then X = {A, B} and Y = {B, A}. So X = Y.</p>
+<p>Equivalent sets: finite sets with n(A) = n(B).</p>
+<p>Ex. — A = {d, o, m, e}, B = {r, a, c, k}. n(A) = n(B) = 4, so A and B are equivalent.</p>
+<p>Universal set: when every set in a discussion is a subset of one set U, that U is the universal set. Also denoted X.</p>
+<p>Ex. — N and Z are both subsets of R. For that discussion, R is the universal set.</p>
+</div>
+
+<h2 class="ch">5.1.5 Operations on sets</h2>
+<div class="unit"><span class="utag">1 — complement</span>
+<p>A' (or Aᶜ) is everything in the universal set that A does not contain: A' = {x / x ∈ U, x ∉ A}.</p>
+<p>Ex. — X = {0, 1, 2, 3, 4, 5, 6, 7, 8} as universal set, A = {2, 4, 6, 8}. Then A' = {0, 1, 3, 5, 7}.</p>
+<p>Properties: (A')' = A. φ' = U. U' = φ.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 130" width="380" role="img" aria-label="Complement: a rectangle U with a circle A inside; the region outside the circle is shaded"><rect x="30" y="12" width="340" height="105" stroke="currentColor" stroke-width="2" fill="none"/><path d="M30 12 H370 V117 H30 Z M200 65 m-40 0 a40 40 0 1 0 80 0 a40 40 0 1 0 -80 0" fill="currentColor" fill-opacity="0.25" fill-rule="evenodd" stroke="none"/><circle cx="200" cy="65" r="40" stroke="currentColor" stroke-width="2" fill="none"/><g font-family="Georgia,serif" font-size="14" fill="currentColor"><text x="348" y="30">U</text><text x="196" y="70">A</text><text x="52" y="105">A' (shaded)</text></g></svg><p class="figcap">Fig 5.2, redrawn as my own diagram. The shaded part is A', everything in U outside A.</p></div>
+<div class="unit"><span class="utag">2 — union</span>
+<p>A ∪ B = {x / x ∈ A or x ∈ B}. The "or" is inclusive: in A, in B, or in both.</p>
+<p>Ex. — A = {x / x is a prime number less than 10} = {2, 3, 5, 7}, B = {x / x ∈ N, x is a factor of 8} = {1, 2, 4, 8}. Then A ∪ B = {1, 2, 3, 4, 5, 7, 8}.</p>
+<p>Properties of union:</p>
+<p>i) A ∪ B = B ∪ A (commutativity). ii) (A ∪ B) ∪ C = A ∪ (B ∪ C) (associativity). iii) A ∪ φ = A (identity for union). iv) A ∪ A = A (idempotent law). v) A ∪ A' = U. vi) if A ⊂ B then A ∪ B = B. vii) U ∪ A = U. viii) A ⊂ (A ∪ B), B ⊂ (A ∪ B).</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 130" width="380" role="img" aria-label="Union: two overlapping circles A and B inside rectangle U, both circles shaded"><rect x="30" y="12" width="340" height="105" stroke="currentColor" stroke-width="2" fill="none"/><g fill="currentColor" fill-opacity="0.25"><circle cx="172" cy="65" r="40"/><circle cx="228" cy="65" r="40"/></g><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="172" cy="65" r="40"/><circle cx="228" cy="65" r="40"/></g><g font-family="Georgia,serif" font-size="14" fill="currentColor"><text x="348" y="30">U</text><text x="140" y="68">A</text><text x="248" y="68">B</text><text x="40" y="108">A ∪ B (shaded)</text></g></svg><p class="figcap">Figs 5.3-5.4, redrawn as my own diagram. Union shades both circles. Disjoint circles still shade both, they simply do not touch.</p></div>
+<div class="unit"><span class="utag">3 — intersection</span>
+<p>A ∩ B = {x / x ∈ A and x ∈ B}. Only the shared elements survive.</p>
+<p>Ex. — A = {1, 3, 5, 7, 9}, B = {1, 2, 3, 4, 5, 6, 7, 8}. Then A ∩ B = {1, 3, 5, 7}.</p>
+<p>Ex. (activity, solved) — A = factors of 12 = {1, 2, 3, 4, 6, 12}, B = factors of 18 = {1, 2, 3, 6, 9, 18}. Then A ∩ B = {1, 2, 3, 6}, the common factors of 12 and 18.</p>
+<p>Ex. — A = {1, 3, 5, 7, 9}, B = {2, 4, 6, 8, 10}. Then A ∩ B = { } = φ. When A ∩ B = φ, the sets are disjoint.</p>
+<p>Properties of intersection:</p>
+<p>i) A ∩ B = B ∩ A (commutativity). ii) (A ∩ B) ∩ C = A ∩ (B ∩ C) (associativity). iii) φ ∩ A = φ. iv) A ∩ A = A (idempotent law). v) A ∩ A' = φ. vi) if A ⊂ B then A ∩ B = A. vii) U ∩ A = A (identity for intersection). viii) (A ∩ B) ⊂ A, (A ∩ B) ⊂ B. ix) distributivity: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), and A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 91 lists intersection property v) as "A∩ A = ∅" with a gap where the prime belongs. That contradicts property iv) right above it. Read v) as A ∩ A' = ∅: a set shares nothing with its own complement.</p></div>
+<div class="unit"><span class="utag">De Morgan's laws</span>
+<p>For any two sets A and B:</p>
+<p>1) (A ∪ B)' = A' ∩ B'. 2) (A ∩ B)' = A' ∪ B'.</p>
+<p>Memory hook: the complement splits at the operator and flips it. Union flips to intersection, intersection flips to union.</p>
+<p>Verify (as the book asks), with U = {1, 2, 3, 4, 5}, A = {1, 3, 4}, B = {4, 5}:</p>
+<p>Ex. — A ∪ B = {1, 3, 4, 5}, so (A ∪ B)' = {2}. A' = {2, 5}, B' = {1, 2, 3}, so A' ∩ B' = {2}. Match. ✓</p>
+<p>Ex. — A ∩ B = {4}, so (A ∩ B)' = {1, 2, 3, 5}. A' ∪ B' = {1, 2, 3, 5}. Match. ✓</p>
+</div>
+
+<div class="unit"><span class="utag">4 — difference</span>
+<p>A − B = {x / x ∈ A, x ∉ B}. Keep what A has, throw away anything B touches. Same set as A ∩ B'.</p>
+<p>Similarly B − A = {y / y ∈ B, y ∉ A} = A' ∩ B.</p>
+<p>Notes: i) A − B ⊆ A and B − A ⊆ B. ii) A − B, A ∩ B and B − A are mutually disjoint: any two of them meet in φ. iii) A − B = A ∩ B', B − A = A' ∩ B. iv) A ∪ B = (A − B) ∪ (A ∩ B) ∪ (B − A), the union split into three disjoint zones.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 130" width="380" role="img" aria-label="Difference: two overlapping circles A and B; only the part of A outside B is shaded"><rect x="30" y="12" width="340" height="105" stroke="currentColor" stroke-width="2" fill="none"/><path d="M200 36.4 A40 40 0 1 0 200 93.6 A40 40 0 0 1 200 36.4 Z" fill="currentColor" fill-opacity="0.3"/><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="172" cy="65" r="40"/><circle cx="228" cy="65" r="40"/></g><g font-family="Georgia,serif" font-size="14" fill="currentColor"><text x="348" y="30">U</text><text x="143" y="68" font-size="12">A−B</text><text x="236" y="68" font-size="12">B−A</text></g></svg><p class="figcap">Figs 5.6-5.7, redrawn as my own diagram. The left crescent is A − B. The right crescent is B − A. The lens between them is A ∩ B. All three zones make A ∪ B.</p></div>
+<div class="unit"><span class="utag">5 — symmetric difference</span>
+<p>A ∆ B = (A − B) ∪ (B − A). Elements in exactly one of the two sets, never in both.</p>
+<p>Illustration — A = {4, 5, 6, 7, 8}, B = {3, 5, 6, 8, 9}. Then A − B = {4, 7}, B − A = {3, 9}, and A ∆ B = {4, 7} ∪ {3, 9} = {3, 4, 7, 9}.</p>
+<p>Properties: i) A ∆ B = (A ∪ B) − (A ∩ B). ii) A ∆ A = φ. iii) A ∆ φ = A. iv) if A ∆ B = A ∆ C then B = C. v) A ∆ B = B ∆ A. vi) A ∩ (B ∆ C) = (A ∩ B) ∆ (A ∩ C).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 91 prints property vi) with the right side "(A∩B) ∆ (A∩B)". The last set must be (A ∩ C), matching the left side's (B ∆ C). The corrected line is the distributive law of ∩ over ∆.</p></div>
+
+<h2 class="ch">Cardinality: counting with unions and intersections</h2>
+<div class="unit"><span class="utag">The master formula</span>
+<p>For given sets A, B: n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</p>
+<p>Why subtract: the intersection sits inside both counts, so plain addition counts it twice. One subtraction fixes that.</p>
+<p>Disjoint case: when A ∩ B = φ, the formula collapses to n(A ∪ B) = n(A) + n(B), because n(A ∩ B) = 0.</p>
+</div>
+<div class="unit"><span class="utag">Eight counting properties</span>
+<p>1) n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</p>
+<p>2) Disjoint A, B: n(A ∪ B) = n(A) + n(B).</p>
+<p>3) n(A ∩ B') + n(A ∩ B) = n(A). Split A into "in B" and "not in B".</p>
+<p>4) n(A' ∩ B) + n(A ∩ B) = n(B). Same split on B.</p>
+<p>5) n(A ∩ B') + n(A ∩ B) + n(A' ∩ B) = n(A ∪ B). The three zones of the union.</p>
+<p>6) n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(A ∩ C) + n(A ∩ B ∩ C).</p>
+<p>7) If n(A) = m, then n[P(A)] = 2ᵐ, where P(A) is the power set of A.</p>
+<p>8) n(A ∆ B) = n(A) + n(B) − 2n(A ∩ B). Both copies of the overlap leave.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 180" width="380" role="img" aria-label="Three overlapping circles P, M and C inside a rectangle, with the zone counts of the exam-failure example written in"><rect x="15" y="6" width="370" height="168" stroke="currentColor" stroke-width="2" fill="none"/><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="165" cy="70" r="52"/><circle cx="235" cy="70" r="52"/><circle cx="200" cy="115" r="52"/></g><g font-family="Georgia,serif" font-size="14" fill="currentColor"><text x="352" y="26">U</text><text x="110" y="24">P</text><text x="282" y="24">M</text><text x="262" y="164">C</text><text x="30" y="160" font-size="12">outside: 282</text><text x="136" y="62">8</text><text x="256" y="62">5</text><text x="194" y="152">13</text><text x="194" y="52">15</text><text x="158" y="108">12</text><text x="232" y="108">10</text><text x="195" y="88">5</text></g></svg><p class="figcap">Fig 5.17, redrawn as my own diagram. Zone counts for the failed-exam example (Solved Ex. 8). P is failed Physics, M is failed Maths, C is failed Chemistry. Add zones for any region you need, instead of memorising one big formula.</p></div>
+<div class="unit"><span class="utag">Largest and smallest counts</span>
+<p>(a) min{n(A ∪ B)} = max{n(A), n(B)}, when one set sits inside the other.</p>
+<p>(b) max{n(A ∪ B)} = n(A) + n(B), when the sets are disjoint.</p>
+<p>(c) min{n(A ∩ B)} = 0, when the sets are disjoint.</p>
+<p>(d) max{n(A ∩ B)} = min{n(A), n(B)}, when one set sits inside the other.</p>
+<p>Illustration — n(A) = 10, n(B) = 20. Then min{n(A ∪ B)} = max{10, 20} = 20 and max{n(A ∪ B)} = 10 + 20 = 30, so 20 ≤ n(A ∪ B) ≤ 30. Also min{n(A ∩ B)} = 0 and max{n(A ∩ B)} = min{10, 20} = 10, so 0 ≤ n(A ∩ B) ≤ 10.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 10 — least and most overlap</span>
+<p>Survey of 100 consumers: 72 like product A, 45 like product B. Find the least and the most that liked both.</p>
+<p>n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 72 + 45 − n(A ∩ B) = 117 − n(A ∩ B).</p>
+<p>Only 100 consumers exist, so n(A ∪ B) ≤ 100. Then 117 − n(A ∩ B) ≤ 100, so 17 ≤ n(A ∩ B). Least = <b>17</b>.</p>
+<p>The overlap cannot exceed either set: n(A ∩ B) ≤ min{72, 45} = 45. Most = <b>45</b>.</p>
+</div>
+
+<h2 class="ch">5.1.6 Intervals</h2>
+<div class="unit"><span class="utag">The four finite types</span>
+<p>Take a, b ∈ R with a &lt; b. An interval is all real numbers between two marks, with or without the marks.</p>
+<p>1) Open: (a, b) = {x / x ∈ R, a &lt; x &lt; b}. Both ends excluded.</p>
+<p>2) Closed: [a, b] = {x / x ∈ R, a ≤ x ≤ b}. Both ends included.</p>
+<p>3) Semi-closed: [a, b) = {x / x ∈ R, a ≤ x &lt; b}. Includes a, excludes b.</p>
+<p>4) Semi-open: (a, b] = {x / x ∈ R, a &lt; x ≤ b}. Excludes a, includes b.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 150" width="380" role="img" aria-label="Number lines for the four interval types between a and b"><g stroke="currentColor" stroke-width="1.5"><line x1="40" y1="28" x2="380" y2="28"/><line x1="40" y1="66" x2="380" y2="66"/><line x1="40" y1="104" x2="380" y2="104"/><line x1="40" y1="142" x2="380" y2="142"/></g><g stroke="currentColor" stroke-width="4"><line x1="140" y1="28" x2="280" y2="28"/><line x1="140" y1="66" x2="280" y2="66"/><line x1="140" y1="104" x2="280" y2="104"/><line x1="140" y1="142" x2="280" y2="142"/></g><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="140" cy="28" r="5"/><circle cx="280" cy="28" r="5"/><circle cx="280" cy="104" r="5"/><circle cx="140" cy="142" r="5"/></g><g fill="currentColor"><circle cx="140" cy="66" r="5"/><circle cx="280" cy="66" r="5"/><circle cx="140" cy="104" r="5"/><circle cx="280" cy="142" r="5"/></g><g font-family="Georgia,serif" font-size="12" fill="currentColor"><text x="10" y="32">(a,b)</text><text x="10" y="70">[a,b]</text><text x="10" y="108">[a,b)</text><text x="10" y="146">(a,b]</text><text x="134" y="16">a</text><text x="274" y="16">b</text></g></svg><p class="figcap">Figs 5.8-5.11, redrawn as my own diagram. Filled dot = endpoint included. Open circle = endpoint excluded.</p></div>
+<div class="unit"><span class="utag">Rays and the whole line</span>
+<p>5) i) Greater than a: (a, ∞) = {x / x ∈ R, x &gt; a}. ii) At least a: [a, ∞) = {x / x ∈ R, x ≥ a}.</p>
+<p>6) i) Less than b: (−∞, b) = {x / x ∈ R, x &lt; b}. ii) At most b: (−∞, b] = {x / x ∈ R, x ≤ b}.</p>
+<p>7) The whole real line: R = (−∞, ∞) = {x / x ∈ R, −∞ &lt; x &lt; ∞}.</p>
+<p>Infinity is never included. It always takes a round bracket.</p>
+</div>
+<div class="unit"><span class="utag">Rules of inequality</span>
+<p>1) If 0 &lt; a &lt; b and k &gt; 0, then a ± k &lt; b ± k, ka &lt; kb, aᵏ &lt; bᵏ. Adding or multiplying by a positive keeps the order.</p>
+<p>2) If 0 &lt; a &lt; b and k &lt; 0, then ka &gt; kb, aᵏ &gt; bᵏ. A negative multiplier flips the order.</p>
+</div>
+<div class="unit"><span class="utag">Inline Ex. — solving inequalities</span>
+<p>a) −7 &lt; 2x + 5 ≤ 9. Subtract 5: −12 &lt; 2x ≤ 4. Divide by 2: −6 &lt; x ≤ 2. So x ∈ <b>(−6, 2]</b>.</p>
+<p>b) x² + 2x &lt; 15. Then x² + 2x − 15 &lt; 0, so p(x) = (x − 3)(x + 5) &lt; 0. Critical points x = 3 and x = −5 split the line into three regions.</p>
+<p>Sign table: at test point −6, (x−3)(x+5) = (−9)(−1) = 9, positive. At 0, (−3)(5) = −15, negative. At 4, (1)(9) = 9, positive. p(x) &lt; 0 only in the middle region. So x ∈ <b>(−5, 3)</b>.</p>
+<p>c) x/(x − 3) ≥ 4. Do not multiply by (x − 3): its sign is unknown. Instead bring 4 over: x/(x−3) − 4 ≥ 0, so (x − 4(x−3))/(x−3) ≥ 0, that is (−3x + 12)/(x − 3) ≥ 0. Divide by −3 (flip): (x − 4)/(x − 3) ≤ 0. Call this p(x).</p>
+<p>Critical points x = 3 and x = 4 split the line. Test 2: (x−4) −ve, (x−3) −ve, p(x) &gt; 0. Test 3.5: (x−4) −ve, (x−3) +ve, p(x) &lt; 0. Test 5: both +ve, p(x) &gt; 0. p(x) ≤ 0 holds only between 3 and 4. Also x = 3 makes the denominator 0, so 3 is out. So x ∈ <b>(3, 4]</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 93 ends part c) with the solution "x ∈ (−∞, 3) ∪ [4, ∞)". That is where p(x) &gt; 0, the opposite of what the working finds. The book's own sign table shows p(x) &lt; 0 only between 3 and 4. Check x = 3.5: 3.5/0.5 = 7 ≥ 4. ✓ The correct answer is (3, 4].</p></div>
+<div class="unit"><span class="utag">Inline Ex. 8 — nine interval operations</span>
+<p>A = [−5, 3], B = (3, 7), C = (5, 8].</p>
+<p>(a) A ∪ B = [−5, 7). (b) B ∪ C = (3, 8]. (c) A ∪ C = [−5, 3] ∪ (5, 8]. (d) A ∩ B = φ, since 3 sits in A but outside B. (e) B ∩ C = (5, 7). (f) A ∩ C = φ. (g) A ∪ C' = [−5, 3] ∪ {(−∞, 5] ∪ (8, ∞)} = (−∞, 5] ∪ (8, ∞). (h) B − C = (3, 5]. (i) C − B = [7, 8].</p>
+</div>
+
+<h2 class="ch">5.1 Solved examples, Ex. 1 to 5</h2>
+<div class="unit"><span class="utag">Ex. 1 — differences of factor sets</span>
+<p>A = factors of 6 = {1, 2, 3, 6}. B = factors of 8 = {1, 2, 4, 8}.</p>
+<p>A − B = {3, 6}. B − A = {4, 8}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 — reciprocal sets</span>
+<p>A = {1/x / x ∈ N, x &lt; 8} = {1, 1/2, 1/3, 1/4, 1/5, 1/6, 1/7}. B = {1/(2x) / x ∈ N, x ≤ 8} = {1/2, 1/4, 1/6, 1/8, 1/10, 1/12, 1/14, 1/16}.</p>
+<p>A − B: drop what B holds (1/2, 1/4, 1/6). A − B = {1, 1/3, 1/5, 1/7}.</p>
+<p>B − A: drop what A holds. B − A = {1/8, 1/10, 1/12, 1/14, 1/16}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 — union chains and equivalence</span>
+<p>A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, C = {5, 6, 7, 8}, D = {7, 8, 9, 10}.</p>
+<p>i) A ∪ B = {1, 2, 3, 4, 5, 6}. ii) A ∪ B ∪ C = {1, 2, 3, 4, 5, 6, 7, 8}. iii) B ∪ C ∪ D = {3, 4, 5, 6, 7, 8, 9, 10}.</p>
+<p>n(A) = n(B) = n(C) = n(D) = 4, so A, B, C, D are equivalent sets.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4 — complements</span>
+<p>U = {1, …, 10}, A = {1, 3, 5, 7, 9}, B = {2, 3, 4, 6, 8, 10}, C = {6, 7, 8, 9}.</p>
+<p>i) A' = {2, 4, 6, 8, 10}.</p>
+<p>ii) A ∩ C = {7, 9}, so (A ∩ C)' = {1, 2, 3, 4, 5, 6, 8, 10}.</p>
+<p>iii) (A')' = {2, 4, 6, 8, 10}' = {1, 3, 5, 7, 9} = A.</p>
+<p>iv) B − C = {2, 3, 4, 10}, so (B − C)' = {1, 5, 6, 7, 8, 9}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5 — verify De Morgan</span>
+<p>X = {1, …, 10}, A = {1, 2, 3, 4, 5}, B = {1, 2, 5, 6, 7}.</p>
+<p>A ∪ B = {1, 2, 3, 4, 5, 6, 7}, A' = {6, 7, 8, 9, 10}, B' = {3, 4, 8, 9, 10}, A ∩ B = {1, 2, 5}.</p>
+<p>i) (A ∪ B)' = {8, 9, 10} and A' ∩ B' = {8, 9, 10}. Equal. ✓</p>
+<p>ii) (A ∩ B)' = {3, 4, 6, 7, 8, 9, 10} and A' ∪ B' = {3, 4, 6, 7, 8, 9, 10}. Equal. ✓</p>
+</div>
+
+<h2 class="ch">5.1 Solved examples, Ex. 6 to 9</h2>
+<div class="unit"><span class="utag">Ex. 6 — sets from quadratics</span>
+<p>P: x² + 14x + 40 = 0 gives (x+10)(x+4) = 0, so P = {−10, −4}.</p>
+<p>Q: x² − 5x + 6 = 0 gives Q = {2, 3}. R: x² + 17x − 60 = 0 gives (x+20)(x−3) = 0, so R = {−20, 3}.</p>
+<p>Universal set X = {−20, −10, −4, 2, 3, 4}.</p>
+<p>i) P ∪ Q = {−10, −4, 2, 3}. ii) Q ∩ R = {3}. iii) P ∪ (Q ∩ R) = {−10, −4, 3}. iv) P ∩ (Q ∪ R) = P ∩ {−20, 2, 3} = φ.</p>
+<p>v) (P ∪ Q)' = {−20, 4}. vi) Q' = {−20, −10, −4, 4}, R' = {−10, −4, 2, 4}, so Q' ∩ R' = {−10, −4, 4}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7 — two-set counting</span>
+<p>n(X) = 50, n(A) = 35, n(B) = 22, n(A' ∩ B') = 3.</p>
+<p>i) n(A ∪ B) = n(X) − n((A ∪ B)') = 50 − n(A' ∩ B') = 50 − 3 = <b>47</b>. De Morgan does the work.</p>
+<p>ii) n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = 35 + 22 − 47 = <b>10</b>.</p>
+<p>iii) n(A' ∩ B) = n(B) − n(A ∩ B) = 22 − 10 = <b>12</b>.</p>
+<p>iv) n(A ∪ B') = n(X) − n(A' ∩ B) = 50 − 12 = <b>38</b>. (Complement of A ∪ B' is A' ∩ B.)</p>
+</div>
+<div class="unit"><span class="utag">Ex. 8 — board exam failures</span>
+<p>P, C, M = failed Physics, Chemistry, Maths. n(X) = 350, n(P) = 40, n(C) = 40, n(M) = 35. n(M∩P) = 20, n(P∩C) = 17, n(M∩C) = 15, n(M∩P∩C) = 5.</p>
+<p>Failed at least one: 35 + 40 + 40 − 20 − 17 − 15 + 5 = 68.</p>
+<p>Failed none: 350 − 68 = <b>282</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 9 — three products, 1600 consumers</span>
+<p>n(A) = 1250, n(B) = 930, n(C) = 1000. n(A∩B) = 650, n(B∩C) = 610, n(A∩C) = 700. None liked: 30.</p>
+<p>At least one product: 1600 − 30 = 1570.</p>
+<p>i) 1570 = 1250 + 930 + 1000 − 650 − 610 − 700 + n(A∩B∩C). The sum 1250 + 930 + 1000 = 3180 and 650 + 610 + 700 = 1960. So n(A∩B∩C) = 1570 − 3180 + 1960 = <b>350</b>.</p>
+<p>ii) Exactly A and B: 650 − 350 = 300. Exactly B and C: 610 − 350 = 260. Exactly A and C: 700 − 350 = 350.</p>
+<p>Only two products: 300 + 260 + 350 = <b>910</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 5.1, solved — Q1-6</h2>
+<p><i>Every answer below is my own working, rechecked by brute-force listing.</i></p>
+<div class="unit"><span class="utag">Q1 — roster form</span>
+<p>i) Letters of MOVEMENT, each once: A = <b>{M, O, V, E, N, T}</b>.</p>
+<p>ii) Integers with −3/2 &lt; x &lt; 9/2, that is −1.5 &lt; x &lt; 4.5: B = <b>{−1, 0, 1, 2, 3, 4}</b>.</p>
+<p>iii) x = 2n + 1, n ∈ N: C = <b>{3, 5, 7, 9, …}</b>. The odd numbers from 3 upward, since N starts at 1.</p>
+</div>
+<div class="unit"><span class="utag">Q2 — set-builder form</span>
+<p>i) {0} = {x / x = 0}. Equally {x / x ∈ Z, x is neither positive nor negative}.</p>
+<p>ii) {0, ±1, ±2, ±3} = {x / x ∈ Z, |x| ≤ 3}.</p>
+<p>iii) 1/2, 2/5, 3/10, 4/17, 5/26, 6/37, 7/50. Numerator n, denominator n² + 1. Check: 7² + 1 = 50. So {n/(n²+1) / n ∈ N, n ≤ 7}.</p>
+<p>iv) {0, −1, 2, −3, 4, −5, 6, …}: sign alternates and size is n. So {x / x = (−1)ⁿ·n, n ∈ W}. Check: n = 0 gives 0, n = 1 gives −1, n = 2 gives 2.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Q2 ii) prints the set as "(0, ±1, ±2, ±3}" with a round opening bracket. It must open with a curly brace.</p></div>
+<div class="unit"><span class="utag">Q3 — union and intersection of three solution sets</span>
+<p>A: 6x² + x − 15 = (3x + 5)(2x − 3) = 0, so A = {−5/3, 3/2}.</p>
+<p>B: 2x² − 5x − 3 = (2x + 1)(x − 3) = 0, so B = {−1/2, 3}.</p>
+<p>C: 2x² − x − 3 = (2x − 3)(x + 1) = 0, so C = {3/2, −1}.</p>
+<p>i) A ∪ B ∪ C = <b>{−5/3, −1, −1/2, 3/2, 3}</b>. The value 3/2 sits in A and C, listed once.</p>
+<p>ii) A ∩ B ∩ C = <b>φ</b>. No value is in all three.</p>
+</div>
+<div class="unit"><span class="utag">Q4 — verify A − (B ∪ C) = (A − B) ∩ (A − C)</span>
+<p>A = letters of college = {c, o, l, e, g}. B = marriage = {m, a, r, i, g, e}. C = luggage = {l, u, g, a, e}.</p>
+<p>B ∪ C = {m, a, r, i, g, e, l, u}. A − (B ∪ C) = {c, o}.</p>
+<p>A − B = {c, o, l}. A − C = {c, o}. Their intersection = {c, o}. Equal. ✓</p>
+</div>
+<div class="unit"><span class="utag">Q5 — ten verifications</span>
+<p>A = {1, 2, 3, 4}, B = {3, 4, 5, 6}, C = {4, 5, 6, 7, 8}, X = {1, …, 10}.</p>
+<p>i) B ∩ C = {4, 5, 6}, so A ∪ (B ∩ C) = {1, 2, 3, 4, 5, 6}. A ∪ B = {1, …, 6}, A ∪ C = {1, …, 8}, and their intersection = {1, …, 6}. ✓</p>
+<p>ii) B ∪ C = {3, …, 8}, so A ∩ (B ∪ C) = {3, 4}. A ∩ B = {3, 4}, A ∩ C = {4}. The true law: (A ∩ B) ∪ (A ∩ C) = {3, 4}. ✓ (See the slip below for the printed form.)</p>
+<p>iii) (A ∪ B)' = {7, 8, 9, 10}. A' = {5, …, 10}, B' = {1, 2, 7, 8, 9, 10}, so A' ∩ B' = {7, 8, 9, 10}. ✓ (De Morgan, corrected form.)</p>
+<p>iv) A ∩ B = {3, 4}, so (A ∩ B)' = {1, 2, 5, …, 10} = A' ∪ B'. ✓</p>
+<p>v) A ∩ B = {3, 4}, A ∩ B' = {1, 2}. Union = {1, 2, 3, 4} = A. ✓</p>
+<p>vi) A' ∩ B = {5, 6}. With {3, 4}: {3, 4, 5, 6} = B. ✓</p>
+<p>vii) A − B = {1, 2}, A ∩ B = {3, 4}, B − A = {5, 6}. Union = {1, …, 6} = A ∪ B. ✓</p>
+<p>viii) B ∆ C = {3, 7, 8}, so A ∩ (B ∆ C) = {3}. (A ∩ B) ∆ (A ∩ C) = {3, 4} ∆ {4} = {3}. ✓</p>
+<p>ix) n(A ∪ B) = 6 = 4 + 4 − 2. ✓</p>
+<p>x) n(B) = n(A' ∩ B) + n(A ∩ B) = 2 + 2 = 4. ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Q5 ii) prints "A∩(B∪C) = (A∩B) ∪ (A∪C)". The right side must be (A∩B) ∪ (A∩C). As printed it gives {1, …, 8}, not {3, 4}, so the "law" fails.</p></div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Q5 iii) prints "(A∪B)' = (A'∩B)'". The stray prime on the right is wrong. De Morgan says (A∪B)' = A'∩B'. As printed the right side is {1, 2, 3, 4, 7, 8, 9, 10}, which is not {7, 8, 9, 10}.</p></div>
+<div class="unit"><span class="utag">Q6 — n(X) = 50, n(A) = 35, n(B) = 20, n(A'∩B') = 5</span>
+<p>i) n(A ∪ B) = 50 − 5 = <b>45</b>.</p>
+<p>ii) n(A ∩ B) = 35 + 20 − 45 = <b>10</b>.</p>
+<p>iii) n(A' ∩ B) = n(B) − n(A ∩ B) = 20 − 10 = <b>10</b>.</p>
+<p>iv) n(A ∩ B') = n(A) − n(A ∩ B) = 35 − 10 = <b>25</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 5.1, solved — Q7-15</h2>
+<div class="unit"><span class="utag">Q7 — 200 students, three entrance exams</span>
+<p>CET 35, NEET 40, JEE 40. CET∩NEET 20, NEET∩JEE 17, CET∩JEE 15. All three 5.</p>
+<p>i) Failed at least one: 35 + 40 + 40 − 20 − 17 − 15 + 5 = 68. Failed none: 200 − 68 = <b>132</b>.</p>
+<p>ii) Failed NEET or JEE: 40 + 40 − 17 = <b>63</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q8 — 2000 literate people, newspapers</span>
+<p>Marathi: 70% of 2000 = 1400. English: 50% = 1000. Both: 32.5% = 650.</p>
+<p>i) At least one: 1400 + 1000 − 650 = <b>1750</b>.</p>
+<p>ii) Neither: 2000 − 1750 = <b>250</b>.</p>
+<p>iii) Only one: (1400 − 650) + (1000 − 650) = 750 + 350 = <b>1100</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q9 — hostel beverages</span>
+<p>Tea 25, coffee 20, milk 15. Tea∩coffee 10, milk∩coffee 8. Tea∩milk 0, so the triple overlap is 0. Everyone takes at least one drink.</p>
+<p>Total = 25 + 20 + 15 − 10 − 8 − 0 + 0 = <b>42</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q10 — 260 persons, two chemicals</span>
+<p>A 150, B 74, both 36.</p>
+<p>i) A but not B: 150 − 36 = <b>114</b>. ii) B but not A: 74 − 36 = <b>38</b>. iii) A or B: 150 + 74 − 36 = <b>188</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q11 — power set of {1, 2, 3}</span>
+<p>2³ = 8 subsets. P(A) = <b>{φ, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}}</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Q11 prints the set as "{1,2,3)" with a round closing bracket. Read it as {1, 2, 3}. More mismatched brackets appear later in the chapter. The typo note at the end lists them.</p></div>
+<div class="unit"><span class="utag">Q12 — intervals in set-builder form</span>
+<p>i) (−3, 0) = {x / x ∈ R, −3 &lt; x &lt; 0}. ii) [6, 12] = {x / x ∈ R, 6 ≤ x ≤ 12}.</p>
+<p>iii) (6, ∞) = {x / x ∈ R, x &gt; 6}. iv) (−∞, 5] = {x / x ∈ R, x ≤ 5}.</p>
+<p>v) (2, 5] = {x / x ∈ R, 2 &lt; x ≤ 5}. vi) [−3, 4) = {x / x ∈ R, −3 ≤ x &lt; 4}.</p>
+</div>
+<div class="unit"><span class="utag">Q13 — medals</span>
+<p>Medals: 38 + 15 + 20 = 73. Players: 58. Three sports: 3 players.</p>
+<p>Players with exactly one medal count once, exactly two count twice, all three count three times. So 73 − 58 = (exactly two) + 2·3. That gives 15 = (exactly two) + 6.</p>
+<p>Exactly two sports: <b>9</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q14 — inequalities</span>
+<p>i) −9 &lt; 2x + 7 ≤ 19. Subtract 7: −16 &lt; 2x ≤ 12. Divide by 2: −8 &lt; x ≤ 6. So <b>(−8, 6]</b>.</p>
+<p>ii) x² − x &gt; 20 gives x² − x − 20 &gt; 0, so (x − 5)(x + 4) &gt; 0. Positive outside the roots. So <b>(−∞, −4) ∪ (5, ∞)</b>.</p>
+<p>iii) 2x/(x − 4) ≤ 5. Move: 2x/(x−4) − 5 ≤ 0, so (2x − 5x + 20)/(x−4) ≤ 0, that is (20 − 3x)/(x − 4) ≤ 0. Flip sign: (3x − 20)/(x − 4) ≥ 0. Critical points 4 and 20/3. Test 0: (−20)/(−4) = 5 ≥ 0 ✓. Test 5: (−5)/1 &lt; 0 ✗. Test 7: 1/3 ≥ 0 ✓. x = 4 is out (zero denominator), x = 20/3 is in. So <b>(−∞, 4) ∪ [20/3, ∞)</b>.</p>
+<p>iv) 6x² + 1 ≤ 5x gives 6x² − 5x + 1 ≤ 0, so (2x − 1)(3x − 1) ≤ 0. Roots 1/3 and 1/2, and the product is negative between them. So <b>[1/3, 1/2]</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q15 — ten interval operations</span>
+<p>A = (−7, 3], B = [2, 6], C = [4, 9].</p>
+<p>i) A ∪ B = <b>(−7, 6]</b>. ii) B ∪ C = <b>[2, 9]</b>. iii) A ∪ C = <b>(−7, 3] ∪ [4, 9]</b>.</p>
+<p>iv) A ∩ B = <b>[2, 3]</b>. v) B ∩ C = <b>[4, 6]</b>. vi) A ∩ C = <b>φ</b>.</p>
+<p>vii) A' = (−∞, −7] ∪ (3, ∞). A' ∩ B = <b>(3, 6]</b>.</p>
+<p>viii) B' ∩ C' = (B ∪ C)' = <b>(−∞, 2) ∪ (9, ∞)</b>.</p>
+<p>ix) B − C = <b>[2, 4)</b>. x) A − B = <b>(−7, 2)</b>.</p>
+</div>
+
+<h2 class="ch">5.2.1 Ordered pair</h2>
+<div class="unit"><span class="utag">Definition</span>
+<p>An ordered pair (a, b) is a pair of numbers where the order matters.</p>
+<p>In (a, b), a is the first component and b is the second component.</p>
+<p>(a, b) and (b, a) are different pairs.</p>
+<p>Rule i) (a, b) = (c, d) if and only if a = c and b = d.</p>
+<p>Rule ii) (a, b) = (b, a) if and only if a = b.</p>
+<p>Ex. — find x, y when (x + 3, 2) = (4, y − 3). Match components: x + 3 = 4 and 2 = y − 3. So x = 1 and y = 5.</p>
+</div>
+<h2 class="ch">5.2.2 Cartesian product of two sets</h2>
+<div class="unit"><span class="utag">Definition</span>
+<p>For non-empty sets A and B: A × B = {(a, b) / a ∈ A, b ∈ B}. All pairs with first part from A and second from B.</p>
+<p>Ex. — A = {1, 2}, B = {a, b, c}. Then A × B = {(1, a), (1, b), (1, c), (2, a), (2, b), (2, c)}.</p>
+<p>If A = φ or B = φ, then A × B = φ by definition.</p>
+<p>Count: if n(A) = m and n(B) = n, then n(A × B) = mn.</p>
+<p>Ex. — A = {1, 3}, B = {2, 3, 4}. n(A) = 2, n(B) = 3, so n(A × B) = 2 × 3 = 6.</p>
+</div>
+<div class="unit"><span class="utag">Cartesian product of a set with itself</span>
+<p>A × A = A² = {(a, b) / a, b ∈ A}. A³ = A × A × A = {(a, b, c) / a, b, c ∈ A}, built of ordered triplets.</p>
+<p>Ex. — A = {4, 5}. A² = {(4, 4), (4, 5), (5, 4), (5, 5)}.</p>
+<p>A³ = {(4,4,4), (4,4,5), (4,5,4), (4,5,5), (5,4,4), (5,4,5), (5,5,4), (5,5,5)}.</p>
+<p>Count: n(A³) = [n(A)]³. In general n(A × A × … r times) = n(A)ʳ. Here 2³ = 8 triplets. ✓</p>
+<p>Notes: R is the real number line. R × R is the cartesian plane (ordered pairs). R × R × R is three-dimensional space (ordered triplets).</p>
+</div>
+<h2 class="ch">5.2.4 Relation, domain, co-domain, range</h2>
+<div class="unit"><span class="utag">What a relation is</span>
+<p>Two objects are related if there is a recognisable link. Family: A is friend of B, F is father of S. Integers: m is a factor of n. If R is "is a factor of", then 2R4, 3R6, 5R10.</p>
+<p>A well-defined relation between A and B is aRb with a ∈ A and b ∈ B. It gives ordered pairs (a, b). Those pairs form a subset of A × B.</p>
+<p>Ex. — A = {2, 3, 4, 5, 6}, B = {6, 7, 8, 10}. Relation: a is a factor of b. The subset: {(2,6), (2,8), (2,10), (3,6), (4,8), (5,10)}.</p>
+<p>Other direction: take S' = {(2,7), (3,10), (4,7)} ⊂ A × B. It defines a relation R' with 2R'7, 3R'10, 4R'7.</p>
+<p>So every relation between A and B is a subset of A × B, and every subset of A × B is a relation.</p>
+</div>
+<div class="unit"><span class="utag">Domain, co-domain, range</span>
+<p>Domain: the set of all first components. domain(R) = {a / (a, b) ∈ R}.</p>
+<p>Range: the set of all second components. range(R) = {b / (a, b) ∈ R}.</p>
+<p>Co-domain: for a relation from A to B, the set B itself.</p>
+<p>Range is always a subset of the co-domain (check: every second component lies in B).</p>
+</div>
+<div class="unit"><span class="utag">Ex. — x &lt; y from A to B</span>
+<p>A = {1, 2, 3, 4, 5}, B = {1, 4, 5}. R: (x, y) ∈ R when x &lt; y.</p>
+<p>x = 1: y = 4, 5. x = 2: y = 4, 5. x = 3: y = 4, 5. x = 4: y = 5. x = 5: none.</p>
+<p>R = {(1,4), (1,5), (2,4), (2,5), (3,4), (3,5), (4,5)}. Seven pairs.</p>
+<p>The arrow diagram draws one arrow from each x in A to its y in B.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 190" width="380" role="img" aria-label="Arrow diagram: set A with 1 to 5 on the left, set B with 1, 4, 5 on the right, seven arrows for x less than y"><g stroke="currentColor" stroke-width="2" fill="none"><ellipse cx="90" cy="95" rx="45" ry="85"/><ellipse cx="310" cy="95" rx="45" ry="85"/></g><g font-family="Georgia,serif" font-size="14" fill="currentColor"><text x="28" y="24">A</text><text x="366" y="24">B</text><text x="84" y="48">1</text><text x="84" y="76">2</text><text x="84" y="104">3</text><text x="84" y="132">4</text><text x="84" y="160">5</text><text x="304" y="76">1</text><text x="304" y="104">4</text><text x="304" y="132">5</text></g><g stroke="currentColor" stroke-width="1.4" fill="none"><path d="M108 44 L296 100"/><path d="M108 44 L296 128"/><path d="M108 72 L296 100"/><path d="M108 72 L296 128"/><path d="M108 100 L296 100"/><path d="M108 100 L296 128"/><path d="M108 128 L296 128"/></g></svg><p class="figcap">Fig 5.19, redrawn as my own diagram. Arrows run from each x in A to every y in B with x &lt; y. Element 5 of A sends no arrow. Element 1 of B receives none.</p></div>
+
+<h2 class="ch">5.2.5 to 5.2.7 Binary relations and their types</h2>
+<div class="unit"><span class="utag">Binary relation on a set</span>
+<p>For non-empty A, every subset of A × A is a binary relation on A.</p>
+<p>Ex. — A = {1, 2, 3}, R = {(1,2), (2,2), (3,1), (3,2)}. R ⊂ A × A, so R is a binary relation on A.</p>
+<p>Ex. — R = {(a, b) / a, b ∈ N, 2a + b = 10}. Then R = {(1,8), (2,6), (3,4), (4,2)}.</p>
+<p>Domain(R) = {1, 2, 3, 4}. Range(R) = {2, 4, 6, 8}. The book takes the co-domain equal to the range here. Strictly, a relation on N has co-domain N, and the range {2, 4, 6, 8} sits inside it.</p>
+<p>Two special relations on A. Empty (void) relation: φ ⊂ A × A. Universal relation: R = A × A.</p>
+<p>Ex. — A = {2, 4, 6}. R = A × A = {(2,2), (2,4), (2,6), (4,2), (4,4), (4,6), (6,2), (6,4), (6,6)} is the universal relation.</p>
+<p>Count of relations from A to B: each relation is a subset of A × B. With n(A) = m₁ and n(B) = m₂, n(A × B) = m₁m₂, so there are 2^(m₁m₂) relations.</p>
+<p>Count of relations on A: with n(A) = m, there are 2^(m²) relations.</p>
+</div>
+<div class="unit"><span class="utag">Identity relation</span>
+<p>If aRa for every a ∈ A, the relation is the diagonal subset {(a, a) / a ∈ A}. That is aRb exactly when b = a. This is the identity relation.</p>
+</div>
+<div class="unit"><span class="utag">The three tests</span>
+<p>Let R be a binary relation on a non-empty set A. Then R is:</p>
+<p>Reflexive: (a, a) ∈ R for every a ∈ A. Everyone relates to themselves.</p>
+<p>Symmetric: (a, b) ∈ R ⇒ (b, a) ∈ R, for all a, b. Every arrow has a return arrow.</p>
+<p>Transitive: (a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R, for all a, b, c. Two steps collapse into one.</p>
+<p>⇒ reads "implies".</p>
+<p>Equivalence relation: reflexive, symmetric and transitive, all three.</p>
+</div>
+<div class="unit"><span class="utag">Congruence modulo m</span>
+<p>Let m be a positive integer. a ≡ b (mod m) means (a − b) is divisible by m. Read "a is congruent to b modulo m".</p>
+<p>Ex. — 14 ≡ 4 (mod 5), since 14 − 4 = 10 is divisible by 5.</p>
+<p>Claim: R = {(a, b) : a, b ∈ Z, a ≡ b (mod m)} is an equivalence relation.</p>
+<p>Reflexive: a − a = 0 is divisible by m. So a ≡ a.</p>
+<p>Symmetric: if m divides a − b, then m divides b − a. So b ≡ a.</p>
+<p>Transitive: a − c = (a − b) + (b − c), a sum of two multiples of m. So a ≡ c. ∴ R is an equivalence relation.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 101 prints "transitivie" in the congruence-modulo proof. Read "transitive".</p></div>
+<div class="unit"><span class="utag">Illustrative Ex. 1 — integer difference on Q</span>
+<p>R = {(a, b) / a, b ∈ Q and a − b ∈ Z}. Show R is an equivalence relation.</p>
+<p>Reflexive: a − a = 0 ∈ Z. So (a, a) ∈ R.</p>
+<p>Symmetric: (a, b) ∈ R means a − b is an integer. Then −(a − b) = b − a is an integer. So (b, a) ∈ R.</p>
+<p>Transitive: a − b and b − c are integers. Their sum a − c is an integer. So (a, c) ∈ R.</p>
+<p>All three hold. ∴ R is an equivalence relation.</p>
+</div>
+<div class="unit"><span class="utag">Illustrative Ex. 2 — congruent triangles</span>
+<p>S = all triangles in a plane. Relation: "is congruent to".</p>
+<p>Reflexive: every triangle is congruent to itself.</p>
+<p>Symmetric: Δ₁ ≅ Δ₂ means Δ₂ ≅ Δ₁.</p>
+<p>Transitive: Δ₁ ≅ Δ₂ and Δ₂ ≅ Δ₃ give Δ₁ ≅ Δ₃.</p>
+<p>∴ congruence is an equivalence relation.</p>
+</div>
+<div class="unit"><span class="utag">Illustrative Ex. 3 and 4</span>
+<p>Ex. 3 — on Z × Z, R' means (a + b) is even. R means (a − b) is even.</p>
+<p>These two define the same relation. a + b and a − b differ by 2b, which is even, so they have the same parity. Both hold exactly when a and b are both even or both odd.</p>
+<p>Ex. 4 — A = {2, 4, 6}. R = A × A has the nine pairs listed under "Universal relation" above, so R is the universal relation on A.</p>
+</div>
+
+<h2 class="ch">5.2 Solved examples, Ex. 1 to 9</h2>
+<div class="unit"><span class="utag">Ex. 1-2 — equal pairs and A × A</span>
+<p>Ex. 1 — (x+1, y−2) = (3, 1). Components match: x + 1 = 3 and y − 2 = 1. So x = 2 and y = 3.</p>
+<p>Ex. 2 — A = {1, 2}. A × A = {(1,1), (1,2), (2,1), (2,2)}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 — A × B ≠ B × A</span>
+<p>A = {1, 3, 5}, B = {2, 3}.</p>
+<p>A × B = {(1,2), (1,3), (3,2), (3,3), (5,2), (5,3)}.</p>
+<p>B × A = {(2,1), (2,3), (2,5), (3,1), (3,3), (3,5)}.</p>
+<p>Only (3, 3) sits in both. The rest differ. So A × B ≠ B × A.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4 — recover A and B from A × B</span>
+<p>A × B = {(3,2), (3,4), (5,2), (5,4)}.</p>
+<p>A = all first components = {3, 5}. B = all second components = {2, 4}.</p>
+<p>Check: |A × B| = 2 × 2 = 4. ✓</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5 — the missing elements</span>
+<p>A × B has 6 elements. Three known: (1,3), (2,5), (3,3).</p>
+<p>First components give A ⊇ {1, 2, 3}. Second components give B ⊇ {3, 5}. Sizes: 3 × 2 = 6, so A = {1, 2, 3} and B = {3, 5} exactly.</p>
+<p>A × B = {(1,3), (1,5), (2,3), (2,5), (3,3), (3,5)}. Remaining: <b>(1,5), (2,3), (3,5)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 6 — x² + y² = 25 on whole numbers</span>
+<p>x = 0 gives y = 5. x = 3 gives y = 4. x = 4 gives y = 3. x = 5 gives y = 0.</p>
+<p>The set = <b>{(0,5), (3,4), (4,3), (5,0)}</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7 — a relation from A to B</span>
+<p>A = {1, 2, 3}, B = {2, 4, 6}, R = {(1,2), (1,4), (3,2), (3,4)}.</p>
+<p>R ⊂ A × B, so R is a relation from A to B.</p>
+<p>i) Domain = first components = {1, 3}. ii) Co-domain = B = {2, 4, 6}. iii) Range = second components = {2, 4}.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 8 — 2x &lt; y</span>
+<p>A = {1, 2, 3, 4, 5}, B = {1, 4, 5}. (x, y) ∈ R when 2x &lt; y.</p>
+<p>x = 1: need y &gt; 2, so y = 4, 5. x = 2: need y &gt; 4, so y = 5. x = 3: need y &gt; 6, none.</p>
+<p>i) R = {(1,4), (1,5), (2,5)}.</p>
+<p>ii) Domain = {1, 2}. Range = {4, 5}. Co-domain = {1, 4, 5} = B.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 9 — y = x + 1</span>
+<p>A = {1, 2, 3, 4, 5, 6}. R = {(x, y) / y = x + 1}.</p>
+<p>R = {(1,2), (2,3), (3,4), (4,5), (5,6)}. Pair (6,7) fails: 7 ∉ A.</p>
+<p>Domain = {1, 2, 3, 4, 5}. Range = {2, 3, 4, 5, 6}. Co-domain = {1, 2, 3, 4, 5, 6}.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 101 solved Ex. 1 prints "order pairs" and "coresponding". Page 102 Ex. 8 prints "Domian", and its list of R ends with a stray comma before the closing brace. Ex. 9 loses the closing brace on R. Read "ordered", "corresponding", "Domain", and close the braces.</p></div>
+
+<h2 class="ch">Exercise 5.2, solved — Q1-8</h2>
+<p><i>No answer key in the book. These are my own workings, rechecked by listing.</i></p>
+<div class="unit"><span class="utag">Q1-Q2 — equal pairs</span>
+<p>Q1. (x−1, y+4) = (1, 2). x − 1 = 1 gives x = 2. y + 4 = 2 gives y = −2. <b>x = 2, y = −2.</b></p>
+<p>Q2. (x + 1/3, y/3 − 1) = (1/2, 3/2). x = 1/2 − 1/3 = 1/6. y/3 = 3/2 + 1 = 5/2, so y = 15/2. <b>x = 1/6, y = 15/2.</b></p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Q3 prints B = (x, y} and Q4 prints P = {1, 2, 3) and the Exercise 5.1 Q11 set {1,2,3). Brackets must match: curly open, curly close.</p></div>
+<div class="unit"><span class="utag">Q3 — A × B, B × A, A × A, B × B</span>
+<p>A = {a, b, c}, B = {x, y}.</p>
+<p>A × B = {(a,x), (a,y), (b,x), (b,y), (c,x), (c,y)}. Six pairs.</p>
+<p>B × A = {(x,a), (x,b), (x,c), (y,a), (y,b), (y,c)}. Six pairs.</p>
+<p>A × A = {(a,a), (a,b), (a,c), (b,a), (b,b), (b,c), (c,a), (c,b), (c,c)}. Nine pairs.</p>
+<p>B × B = {(x,x), (x,y), (y,x), (y,y)}. Four pairs.</p>
+</div>
+<div class="unit"><span class="utag">Q4 — P × Q and Q × P</span>
+<p>P = {1, 2, 3}, Q = {1, 4}.</p>
+<p>P × Q = {(1,1), (1,4), (2,1), (2,4), (3,1), (3,4)}.</p>
+<p>Q × P = {(1,1), (1,2), (1,3), (4,1), (4,2), (4,3)}.</p>
+</div>
+<div class="unit"><span class="utag">Q5 — two distributive laws for products</span>
+<p>A = {1, 2, 3, 4}, B = {4, 5, 6}, C = {5, 6}.</p>
+<p>i) B ∩ C = {5, 6}. A × (B ∩ C) = {(a, 5), (a, 6) / a ∈ A}, eight pairs. A × B has second part in {4, 5, 6}. A × C has second part in {5, 6}. Their intersection has second part in {5, 6}: the same eight pairs. ✓</p>
+<p>ii) B ∪ C = {4, 5, 6} = B. So A × (B ∪ C) = A × B, twelve pairs. A × C ⊂ A × B, so (A × B) ∪ (A × C) = A × B. ✓</p>
+</div>
+<div class="unit"><span class="utag">Q6-Q7 — circle on whole numbers, null and universal relations</span>
+<p>Q6. x² + y² = 100 with x, y whole numbers. x = 0, y = 10. x = 6, y = 8. x = 8, y = 6. x = 10, y = 0. Set: <b>{(0,10), (6,8), (8,6), (10,0)}</b>.</p>
+<p>Q7. A = {6, 8}, B = {1, 3, 5}. Every a is even and every b is odd.</p>
+<p>R₁: a − b is odd for every pair, so never even. R₁ has no elements. R₁ = φ, a null relation. ✓</p>
+<p>R₂: a + b is odd for every pair, so every pair of A × B qualifies. R₂ = A × B, a universal relation. ✓</p>
+</div>
+<div class="unit"><span class="utag">Q8 i-iv — roster, domain, range</span>
+<p>i) R₁ = {(a, a²) / a prime, a &lt; 15}. Primes: 2, 3, 5, 7, 11, 13. R₁ = {(2,4), (3,9), (5,25), (7,49), (11,121), (13,169)}. Domain {2, 3, 5, 7, 11, 13}. Range {4, 9, 25, 49, 121, 169}.</p>
+<p>ii) R₂ = {(a, 1/a) / 0 &lt; a ≤ 5, a ∈ N} = {(1,1), (2,1/2), (3,1/3), (4,1/4), (5,1/5)}. Domain {1, 2, 3, 4, 5}. Range {1, 1/2, 1/3, 1/4, 1/5}.</p>
+<p>iii) R₃: y = 3x with x ∈ {1, 2, 3} and y ∈ {3, 6, 9, 12}. x = 1 gives 3, x = 2 gives 6, x = 3 gives 9. R₃ = {(1,3), (2,6), (3,9)}. Domain {1, 2, 3}. Range {3, 6, 9}. (y = 12 would need x = 4, which is not allowed.)</p>
+<p>iv) R₄: y &gt; x + 1, x ∈ {1, 2}, y ∈ {2, 4, 6}. x = 1: y &gt; 2, so 4, 6. x = 2: y &gt; 3, so 4, 6. R₄ = {(1,4), (1,6), (2,4), (2,6)}. Domain {1, 2}. Range {4, 6}.</p>
+</div>
+<div class="unit"><span class="utag">Q8 v-viii</span>
+<p>v) R₅: x + y = 3, x, y ∈ {0, 1, 2, 3}. R₅ = {(0,3), (1,2), (2,1), (3,0)}. Domain {0, 1, 2, 3}. Range {0, 1, 2, 3}.</p>
+<p>vi) R₆: a ∈ N, a &lt; 6, b = 4. R₆ = {(1,4), (2,4), (3,4), (4,4), (5,4)}. Domain {1, 2, 3, 4, 5}. Range {4}.</p>
+<p>vii) R₇: a, b ∈ N, a + b = 6. R₇ = {(1,5), (2,4), (3,3), (4,2), (5,1)}. Domain {1, 2, 3, 4, 5}. Range {1, 2, 3, 4, 5}.</p>
+<p>viii) R₈: b = a + 2, a ∈ Z, 0 &lt; a &lt; 5. R₈ = {(1,3), (2,4), (3,5), (4,6)}. Domain {1, 2, 3, 4}. Range {3, 4, 5, 6}.</p>
+</div>
+
+<h2 class="ch">Exercise 5.2, solved — Q9, the activity table</h2>
+<div class="unit"><span class="utag">How to test each relation</span>
+<p>Reflexive: does every element relate to itself? Symmetric: if a relates to b, does b relate to a? Transitive: if a→b and b→c, does a→c?</p>
+<p>One counter-example kills a property. A proof is needed to keep it.</p>
+</div>
+<div class="unit"><span class="utag">Row by row</span>
+<p>1) a − b is an integer on Z. a − a = 0 ✓. b − a is an integer too ✓. (a − b) + (b − c) = a − c ✓. <b>✓ ✓ ✓</b></p>
+<p>2) a + b is even on N. a + a = 2a is even ✓. a + b = b + a ✓. If a + b and b + c are even, then a + c = (a + b) + (b + c) − 2b is even ✓. <b>✓ ✓ ✓</b></p>
+<p>3) a divides b on N. a divides a ✓. 2 divides 4, but 4 does not divide 2 ✗. a | b and b | c give a | c ✓. <b>✓ ✗ ✓</b></p>
+<p>4) a² − 4ab + 3b² = 0 on N. Factor: (a − b)(a − 3b) = 0, so a = b or a = 3b. Reflexive: a = a ✓. Symmetric: (3, 1) is in R, but (1, 3) is not (1 ≠ 3 and 1 ≠ 9) ✗. Transitive: (9, 3) and (3, 1) are in R, but (9, 1) is not ✗. <b>✓ ✗ ✗</b></p>
+<p>5) a is sister of b, within a set of girls. Reflexive: nobody is her own sister ✗. Symmetric: if a is sister of b, then b, a girl, is sister of a ✓. Transitive: a sister of b and b sister of a would force a sister of a ✗. <b>✗ ✓ ✗</b></p>
+<p>6) Line a is perpendicular to line b in a plane. Reflexive: a line is not perpendicular to itself ✗. Symmetric ✓. Transitive: a ⊥ b and b ⊥ c make a parallel to c, not perpendicular ✗. <b>✗ ✓ ✗</b></p>
+<p>7) a &lt; b on R. Reflexive: a &lt; a is false ✗. Symmetric: 1 &lt; 2, but 2 &lt; 1 is false ✗. Transitive: a &lt; b &lt; c gives a &lt; c ✓. <b>✗ ✗ ✓</b></p>
+<p>8) a ≤ b³ on R. Reflexive: ½ ≤ ⅛ is false ✗. Symmetric: 1 ≤ 8 holds, but 2 ≤ 1 does not ✗. Transitive: take a = −0.125, b = −0.5, c = −0.7. Then a ≤ b³ since −0.125 ≤ −0.125. Next b ≤ c³ since −0.5 ≤ −0.343. But a ≤ c³ means −0.125 ≤ −0.343, which is false ✗. <b>✗ ✗ ✗</b></p>
+</div>
+<table class="ref">
+<tr><th>Row</th><th>Reflexive</th><th>Symmetric</th><th>Transitive</th></tr>
+<tr><td>1 a−b ∈ Z</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>2 a+b even</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>3 a divides b</td><td>✓</td><td>✗</td><td>✓</td></tr>
+<tr><td>4 a²−4ab+3b²=0</td><td>✓</td><td>✗</td><td>✗</td></tr>
+<tr><td>5 sister of</td><td>✗</td><td>✓</td><td>✗</td></tr>
+<tr><td>6 perpendicular</td><td>✗</td><td>✓</td><td>✗</td></tr>
+<tr><td>7 a &lt; b</td><td>✗</td><td>✗</td><td>✓</td></tr>
+<tr><td>8 a ≤ b³</td><td>✗</td><td>✗</td><td>✗</td></tr>
+</table>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>The activity table on page 103 comes with row 2 pre-filled as ✓ ✓ ✗. The Transitive cross is wrong. a + c = (a + b) + (b + c) − 2b is even, so row 2 is transitive. Row 2 is an equivalence relation. The header also prints "Symmetrice".</p></div>
+
+<h2 class="ch">Let's Remember</h2>
+<div class="unit"><span class="utag">The chapter on one card</span>
+<p>A ∪ B = {x / x ∈ A or x ∈ B}. A ∩ B = {x / x ∈ A and x ∈ B}.</p>
+<p>A' = {x / x ∈ U, x ∉ A}. A − B = {x / x ∈ A, x ∉ B}. A ∆ B = (A − B) ∪ (B − A).</p>
+<p>n(A ∪ B) = n(A) + n(B) − n(A ∩ B).</p>
+<p>n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(A ∩ C) + n(A ∩ B ∩ C).</p>
+<p>A × B = {(x, y) / x ∈ A, y ∈ B}. A relation from A to B is a subset of A × B.</p>
+<p>Domain of R = {x / (x, y) ∈ R} ⊆ A. Range of R = {y / (x, y) ∈ R} ⊆ B, the co-domain.</p>
+<p>Reflexive: (x, x) ∈ R for all x. Symmetric: (x, y) ∈ R ⇒ (y, x) ∈ R. Transitive: (x, y), (y, z) ∈ R ⇒ (x, z) ∈ R.</p>
+<p>Reflexive, symmetric and transitive together: equivalence relation.</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 5 (I), solved — multiple choice</h2>
+<div class="unit"><span class="utag">Q1-Q5</span>
+<p>1. A = {a, b, c, d, e}. a is an element, so a ∈ A. {a} and {a, b} are subsets, not elements. Answer <b>C</b>.</p>
+<p>2. 6N ∩ 8N = multiples of both 6 and 8 = multiples of lcm(6, 8) = 24. Answer <b>D</b>, 24N.</p>
+<p>3. A = φ. P(A) = {φ}, one element. P(P(A)) = {φ, {φ}}, two elements. P(P(P(A))) has 2² = 4 elements. Answer <b>D</b>, 4.</p>
+<p>4. Car or bus = 20% + 50% − 10% = 60%. Answer <b>C</b>.</p>
+<p>5. A × B ∩ B × A = (A ∩ B) × (B ∩ A) = (A ∩ B)². With 43 common elements, that is 43² pairs. Answer <b>A</b>, 43².</p>
+</div>
+<div class="unit"><span class="utag">Q6-Q10</span>
+<p>6. R: 2x + y = 41 on N. Reflexive needs 3x = 41, no. Symmetric fails: (1, 39) is in R, but 2·39 + 1 = 79 ≠ 41. Transitive fails: (11, 19) and (19, 3) are in R (22 + 19 = 41, 38 + 3 = 41), but (11, 3) is not (22 + 3 = 25). Answer <b>D</b>, none of these.</p>
+<p>7. ">" on N: a &gt; b and b &gt; c give a &gt; c. Not reflexive, not symmetric. Answer <b>C</b>, transitive.</p>
+<p>8. A relation between A and B is a subset of A × B. Answer <b>D</b>.</p>
+<p>9. xy = x² on N × N means y = x (since x ≠ 0). R is the identity relation: reflexive, symmetric and transitive. Answer <b>D</b>, equivalence.</p>
+<p>10. A has 3 elements, so A × A has 9 pairs, and there are 2⁹ subsets, hence 2⁹ relations. Answer <b>D</b>, 2⁹.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 5 (II), solved — Q1-8</h2>
+<div class="unit"><span class="utag">Q1 — set-builder form</span>
+<p>i) {10, 20, 30, 40, 50} = {x / x = 10n, n ∈ N, n ≤ 5}.</p>
+<p>ii) {a, e, i, o, u} = {x / x is a vowel of the English alphabet}.</p>
+<p>iii) {Sunday, …, Saturday} = {x / x is a day of the week}.</p>
+</div>
+<div class="unit"><span class="utag">Q2 — six set operations</span>
+<p>U = {1, …, 12}, A = {1, 4, 7, 10}, B = {2, 4, 6, 7, 11}, C = {3, 5, 8, 9, 12}.</p>
+<p>i) A ∪ B = <b>{1, 2, 4, 6, 7, 10, 11}</b>. ii) B ∩ C = <b>φ</b>. iii) A − B = <b>{1, 10}</b>.</p>
+<p>iv) C' = {1, 2, 4, 6, 7, 10, 11}, so B ∩ C' = <b>{2, 4, 6, 7, 11}</b> = B.</p>
+<p>v) A ∪ B ∪ C = <b>{1, 2, …, 12}</b> = U. vi) B ∪ C = {2, 3, 4, 5, 6, 7, 8, 9, 11, 12}, so A ∩ (B ∪ C) = <b>{4, 7}</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q3-Q4 — counting</span>
+<p>Q3. 425 students, 115 apple, 160 orange, 80 both. Drink either: 115 + 160 − 80 = 195. Neither: 425 − 195 = <b>230</b>.</p>
+<p>Q4. 20 teachers teach Maths or Physics. 12 teach Maths. 4 teach both. 20 = 12 + n(Physics) − 4, so n(Physics) = <b>12</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5 — products</span>
+<p>i) A = {1, 2, 3}, B = {2, 4}.</p>
+<p>A × A = {(1,1), (1,2), (1,3), (2,1), (2,2), (2,3), (3,1), (3,2), (3,3)}.</p>
+<p>A × B = {(1,2), (1,4), (2,2), (2,4), (3,2), (3,4)}. B × A = {(2,1), (2,2), (2,3), (4,1), (4,2), (4,3)}.</p>
+<p>B × B = {(2,2), (2,4), (4,2), (4,4)}. (A × B) ∩ (B × A) = <b>{(2,2)}</b>.</p>
+<p>ii) A = {−1, 1}. A × A × A = {(−1,−1,−1), (−1,−1,1), (−1,1,−1), (−1,1,1), (1,−1,−1), (1,−1,1), (1,1,−1), (1,1,1)}. Eight triplets.</p>
+</div>
+<div class="unit"><span class="utag">Q6 — is it a relation from A to B?</span>
+<p>A = {1, 2, 3}, B = {4, 5, 6}. A relation from A to B must have first parts in A and second parts in B.</p>
+<p>R₁ = {(1,4), (1,5), (1,6)}: yes. Domain {1}. Range {4, 5, 6}.</p>
+<p>R₂ = {(1,5), (2,4), (3,6)}: yes. Domain {1, 2, 3}. Range {4, 5, 6}.</p>
+<p>R₃ = {(1,4), (1,5), (3,6), (2,6), (3,4)}: yes. Domain {1, 2, 3}. Range {4, 5, 6}.</p>
+<p>R₄ = {(4,2), (2,6), (5,1), (2,4)}: no. 4 and 5 are first parts but are not in A. Also 2 and 1 are second parts but not in B.</p>
+</div>
+<div class="unit"><span class="utag">Q7 — domain and range</span>
+<p>i) R = {(a, b) / a ∈ N, a &lt; 5, b = 4} = {(1,4), (2,4), (3,4), (4,4)}. Domain {1, 2, 3, 4}. Range {4}.</p>
+<p>ii) R = {(a, b) / b = |a − 1|, a ∈ Z, |a| &lt; 3}. a runs over −2, −1, 0, 1, 2. b = 3, 2, 1, 0, 1. R = {(−2,3), (−1,2), (0,1), (1,0), (2,1)}. Domain {−2, −1, 0, 1, 2}. Range {0, 1, 2, 3}.</p>
+</div>
+<div class="unit"><span class="utag">Q8 — relations on {1, 2, 3, 4}</span>
+<p>i) R = {(a, b) / a − b = 10}. The largest difference in A is 3, so no pair works. R = <b>φ</b>, the empty relation.</p>
+<p>ii) R = {(a, b) / |a − b| ≥ 0}. An absolute value is never negative, so every pair works. R = <b>A × A</b>, sixteen pairs, the universal relation.</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 5 (II), solved — Q9-12</h2>
+<div class="unit"><span class="utag">Q9 — three tests on one relation</span>
+<p>R = {(1,1), (2,2), (3,3), (1,2), (2,3)} on {1, 2, 3}.</p>
+<p>a) Reflexive: (1,1), (2,2), (3,3) all present. <b>Yes.</b></p>
+<p>b) Symmetric: (1,2) is in R but (2,1) is not. <b>No.</b></p>
+<p>c) Transitive: (1,2) and (2,3) are in R, but (1,3) is not. <b>No.</b></p>
+</div>
+<div class="unit"><span class="utag">Q10-Q11 — parity relations</span>
+<p>Q10. R = {(a, b) / 2 divides a − b} on Z. Reflexive: 2 divides 0. Symmetric: 2 divides a − b, so 2 divides b − a. Transitive: a − c = (a − b) + (b − c), a sum of two even numbers. Equivalence. ✓ (It is congruence mod 2.)</p>
+<p>Q11. R = {(a, b) / |a − b| is even} on {1, 2, 3, 4, 5}. Reflexive: 0 is even. Symmetric: |a − b| = |b − a|. Transitive: a − b and b − c are even, so a − c is even. Equivalence. ✓ It splits A into {1, 3, 5} and {2, 4}.</p>
+</div>
+<div class="unit"><span class="utag">Q12 — three equivalence relations</span>
+<p>a) Books, related when they have the same number of pages. Reflexive: a book matches itself. Symmetric: same count either way. Transitive: equal counts chain. ✓</p>
+<p>b) A = {x ∈ Z / 0 ≤ x ≤ 12}, related when |a − b| is a multiple of 4. Reflexive: 0 is a multiple of 4. Symmetric: |a − b| = |b − a|. Transitive: a − b = 4k and b − c = 4l give a − c = 4(k + l). ✓</p>
+<p>c) A = {x ∈ N / x ≤ 10}, related when a = b. Reflexive, symmetric and transitive all hold, since this is the identity relation. ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Miscellaneous II numbers two parts "ii)" in both Q1 and Q6. Q2 prints "8 9" without a comma. Q8 i) loses its opening brace and ii) has a stray bracket. Q9 prints "R = {1,2,3} → {1,2,3}" where it means a relation on A, and drops a comma in "(1,2) (2,3)". Read the corrected forms used above.</p></div>
+
+<h2 class="ch">Small typos in this chapter</h2>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Spelling slips, all harmless. "evey" and "wrtie" in the subset text. "proudcts" and "perference" in a solved survey example. "bot" for both in a survey question. "Domian" in a domain answer. "relflexive" and "symmentric" in Misc II Q9. "in a place" for in a plane in the perpendicular-lines relation. The inequality table in the interval example prints its header cells overlapping at 3 and 4.</p></div>
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>Is "tall students in your class" a set? Is "days in a week"? Why?</li>
+<li>Write all subsets of {a, b, c}. How many are there?</li>
+<li>With U = {1, …, 10}, A = {1, 3, 5, 7, 9}, B = {2, 3, 5, 7}, find A ∪ B, A ∩ B, A − B, A' and (A ∪ B)'.</li>
+<li>State De Morgan's two laws and verify one on the sets in question 3.</li>
+<li>In a class of 50, 30 play cricket, 25 play football and 8 play neither. How many play both?</li>
+<li>Write [−2, 5), (−∞, 3] and (1, 4] as set-builder sets. Solve 2x − 1 ≤ 7 and give the interval.</li>
+<li>Let A = {1, 2}, B = {a, b, c}. List A × B. What is n(B × A)?</li>
+<li>For A = {1, 2, 3}, R = {(1,1), (2,2), (3,3), (1,2), (2,1)}: test reflexive, symmetric, transitive. Is R an equivalence relation?</li>
+<li>Show that "a − b is divisible by 3" is an equivalence relation on Z.</li>
+</ol>
+<div class="soln">
+<p>1. "Tall" has no agreed test, so not a set. "Days in a week" has one answer for each object, so it is a set.</p>
+<p>2. φ, {a}, {b}, {c}, {a,b}, {a,c}, {b,c}, {a,b,c}. 2³ = 8.</p>
+<p>3. A ∪ B = {1, 2, 3, 5, 7, 9}. A ∩ B = {3, 5, 7}. A − B = {1, 9}. A' = {2, 4, 6, 8, 10}. (A ∪ B)' = {4, 6, 8, 10}.</p>
+<p>4. (A ∪ B)' = A' ∩ B' and (A ∩ B)' = A' ∪ B'. Check the first: A' ∩ B' = {2,4,6,8,10} ∩ {1,4,6,8,9,10} = {4, 6, 8, 10}. ✓</p>
+<p>5. Play at least one: 50 − 8 = 42. 42 = 30 + 25 − both, so both = 13.</p>
+<p>6. [−2, 5) = {x / −2 ≤ x &lt; 5}. (−∞, 3] = {x / x ≤ 3}. (1, 4] = {x / 1 &lt; x ≤ 4}. 2x ≤ 8 gives x ≤ 4, so (−∞, 4].</p>
+<p>7. A × B = {(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)}. n(B × A) = 3 × 2 = 6.</p>
+<p>8. Reflexive: yes. Symmetric: (1,2) has (2,1), and the rest are diagonal, so yes. Transitive: (1,2) and (2,1) need (1,1), present. (2,1) and (1,2) need (2,2), present. Others reduce to diagonal pairs. Yes. R is an equivalence relation.</p>
+<p>9. Reflexive: a − a = 0 is divisible by 3. Symmetric: 3 divides a − b, so 3 divides b − a. Transitive: a − c = (a − b) + (b − c), a sum of two multiples of 3.</p>
+</div>
+<p>Done. You can now write sets by roster and by rule, tell the types apart, and use subsets, power sets and the universal set. You can run union, intersection, difference, symmetric difference and complement, and count overlaps with the n(A∪B) formulas. You can read and solve with intervals. You can build products and relations, find domain and range, and test equivalence. That covers every section and exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write both De Morgan laws, the two overlap formulas and the three relation tests from memory.</li>
+<li><b>In 3 days (15 min):</b> rework two solved counting examples from 5.1 and two solved relation examples from 5.2 without looking.</li>
+<li><b>In a week (15 min):</b> redo the interval and inequality questions of Exercise 5.1, the Exercise 5.2 Q9 table and Miscellaneous II Q9. Explain to a friend why a − b divisible by 3 is an equivalence relation.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m5');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch5';
+  var NODES = {'A': 'roster and set-builder', 'B': 'types of sets', 'C': 'subsets and power set', 'D': 'set operations', 'E': 'counting', 'F': 'intervals', 'G': 'products and relations', 'H': 'equivalence relations'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m5-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m5-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 8: Continuity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> a function is continuous when you can draw its graph without lifting the pen. Limits turn that picture into a test you can compute.</p>
+<p class="progress">Chapter 8 of 9 · Continuity</p>
+<h1>Chapter 8 · Continuity</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>f is continuous at a ⇔ three things hold. (1) f(a) exists. (2) lim(x→a) f(x) exists. (3) The limit equals f(a).</p>
+<p>Piecewise function? Check each join. Compare left limit, right limit and f(a). Plug in first. Got 0/0? Use the Chapter 7 tricks.</p>
+<p>Left limit ≠ right limit ⇒ jump. Limit exists but f(a) is missing or different ⇒ removable (redefine f(a) = the limit). Limit is ±∞ ⇒ infinite.</p>
+<p>Polynomials, sin, cos, eˣ and log are continuous on their domains. Sum, difference, product, quotient (bottom ≠ 0) and composite keep continuity.</p>
+<p>IVT: f continuous on [a, b] and y₀ between f(a) and f(b) ⇒ f(c) = y₀ for some c. Use it to prove a root exists.</p>
+</div>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">8 Continuity</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Test the three conditions at a point</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Check left and right continuity at a join</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Name continuous functions and use the rules</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Classify jump, removable and infinite breaks</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Find k, a, b that make a function continuous</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Decide continuity on an interval</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Use the intermediate value theorem</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Redefine a function to remove a break</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+
+<div class="kg" id="kg-m8"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="74" y1="50" x2="100" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="187" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="274" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="48" y1="76" x2="48" y2="185" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="74" y1="220" x2="100" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="220" x2="187" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="73" x2="119" y2="189" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="234" y1="73" x2="293" y2="189" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">meaning</text></g><g class="kg-node" data-skill="B" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">one-sided</text></g><g class="kg-node" data-skill="C" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">rules</text></g><g class="kg-node" data-skill="D" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">types</text></g><g class="kg-node" data-skill="E" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">constants</text></g><g class="kg-node" data-skill="F" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">interval</text></g><g class="kg-node" data-skill="G" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">IVT</text></g><g class="kg-node" data-skill="H" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">removable</text></g></svg><div class="kg-status" id="kg-m8-status">Next: A - what continuity means at a point</div></div>
+
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. f(x) = (x² − 4)/(x − 2) for x ≠ 2, and f(2) = 4. Is f continuous at 2?</b><br>
+Answer: yes. The limit is x + 2 → 4 and f(2) = 4. They match.</p>
+<p><b>2. f(x) = x for x &lt; 1 and f(x) = x + 1 for x ≥ 1. Is f continuous at 1?</b><br>
+Answer: no. Left limit = 1, right limit = 2. That is a jump.</p>
+<p><b>3. What does a removable discontinuity let you do?</b><br>
+Answer: fix it. The limit exists, so set f(a) equal to the limit.</p>
+</div>
+
+<h2 class="ch">8.1 Continuous and discontinuous functions</h2>
+<div class="unit"><span class="utag">The idea</span>
+<p>Continuous = no jump, break, gap or hole. Ex. an unbroken road, a flowing river, a railway track.</p>
+<p>Ex. Pune in winter: 14 °C at night, 29 °C in the afternoon. Every value between 14 and 29 shows up during the 12 hours ∴ the change is continuous.</p>
+<p>Continuous process = changes bit by bit, with no sudden jump.</p>
+</div>
+<h2 class="ch">8.1.1 Continuity at a point: three failures</h2>
+<div class="figure"><svg viewBox="0 0 385 135" width="380" role="img" aria-label="Three ways a graph can fail to be continuous at x = a"><g><line x1="10" y1="70.0" x2="120" y2="70.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="54.0" y1="10" x2="54.0" y2="100" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="87.0" y1="68.0" x2="87.0" y2="72.0" stroke="currentColor" stroke-width="1"/><text x="87.0" y="83.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">a</text><text x="122" y="74.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="58.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="10.0,92.5 10.5,92.2 10.9,91.9 11.4,91.6 11.8,91.2 12.3,90.9 12.8,90.6 13.2,90.3 13.7,90.0 14.1,89.7 14.6,89.4 15.0,89.1 15.5,88.8 16.0,88.4 16.4,88.1 16.9,87.8 17.3,87.5 17.8,87.2 18.2,86.9 18.7,86.6 19.2,86.2 19.6,85.9 20.1,85.6 20.5,85.3 21.0,85.0 21.5,84.7 21.9,84.4 22.4,84.1 22.8,83.8 23.3,83.4 23.8,83.1 24.2,82.8 24.7,82.5 25.1,82.2 25.6,81.9 26.0,81.6 26.5,81.2 27.0,80.9 27.4,80.6 27.9,80.3 28.3,80.0 28.8,79.7 29.2,79.4 29.7,79.1 30.2,78.8 30.6,78.4 31.1,78.1 31.5,77.8 32.0,77.5 32.5,77.2 32.9,76.9 33.4,76.6 33.8,76.2 34.3,75.9 34.8,75.6 35.2,75.3 35.7,75.0 36.1,74.7 36.6,74.4 37.0,74.1 37.5,73.8 38.0,73.4 38.4,73.1 38.9,72.8 39.3,72.5 39.8,72.2 40.2,71.9 40.7,71.6 41.2,71.2 41.6,70.9 42.1,70.6 42.5,70.3 43.0,70.0 43.5,69.7 43.9,69.4 44.4,69.1 44.8,68.8 45.3,68.4 45.8,68.1 46.2,67.8 46.7,67.5 47.1,67.2 47.6,66.9 48.0,66.6 48.5,66.2 49.0,65.9 49.4,65.6 49.9,65.3 50.3,65.0 50.8,64.7 51.2,64.4 51.7,64.1 52.2,63.7 52.6,63.4 53.1,63.1 53.5,62.8 54.0,62.5 54.5,62.2 54.9,61.9 55.4,61.6 55.8,61.2 56.3,60.9 56.8,60.6 57.2,60.3 57.7,60.0 58.1,59.7 58.6,59.4 59.0,59.1 59.5,58.8 60.0,58.4 60.4,58.1 60.9,57.8 61.3,57.5 61.8,57.2 62.2,56.9 62.7,56.6 63.2,56.2 63.6,55.9 64.1,55.6 64.5,55.3 65.0,55.0 65.5,54.7 65.9,54.4 66.4,54.1 66.8,53.7 67.3,53.4 67.8,53.1 68.2,52.8 68.7,52.5 69.1,52.2 69.6,51.9 70.0,51.6 70.5,51.2 71.0,50.9 71.4,50.6 71.9,50.3 72.3,50.0 72.8,49.7 73.2,49.4 73.7,49.1 74.2,48.8 74.6,48.4 75.1,48.1 75.5,47.8 76.0,47.5 76.5,47.2 76.9,46.9 77.4,46.6 77.8,46.2 78.3,45.9 78.8,45.6 79.2,45.3 79.7,45.0 80.1,44.7 80.6,44.4 81.0,44.1 81.5,43.8 82.0,43.4 82.4,43.1 82.9,42.8 83.3,42.5 83.8,42.2 84.2,41.9 84.7,41.6 85.2,41.2 85.6,40.9 86.1,40.6 86.5,40.3 87.0,40.0 87.5,39.7 87.9,39.4 88.4,39.1 88.8,38.7 89.3,38.4 89.8,38.1 90.2,37.8 90.7,37.5 91.1,37.2 91.6,36.9 92.0,36.6 92.5,36.2 93.0,35.9 93.4,35.6 93.9,35.3 94.3,35.0 94.8,34.7 95.2,34.4 95.7,34.1 96.2,33.8 96.6,33.4 97.1,33.1 97.5,32.8 98.0,32.5 98.5,32.2 98.9,31.9 99.4,31.6 99.8,31.2 100.3,30.9 100.8,30.6 101.2,30.3 101.7,30.0 102.1,29.7 102.6,29.4 103.0,29.1 103.5,28.8 104.0,28.4 104.4,28.1 104.9,27.8 105.3,27.5 105.8,27.2 106.2,26.9 106.7,26.6 107.2,26.2 107.6,25.9 108.1,25.6 108.5,25.3 109.0,25.0 109.5,24.7 109.9,24.4 110.4,24.1 110.8,23.8 111.3,23.4 111.8,23.1 112.2,22.8 112.7,22.5 113.1,22.2 113.6,21.9 114.0,21.6 114.5,21.2 115.0,20.9 115.4,20.6 115.9,20.3 116.3,20.0 116.8,19.7 117.2,19.4 117.7,19.1 118.2,18.8 118.6,18.4 119.1,18.1 119.5,17.8 120.0,17.5"/><circle cx="87.0" cy="40.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="65.0" y="127" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Fig 8.1 hole</text></g><g><line x1="135" y1="70.0" x2="245" y2="70.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="179.0" y1="10" x2="179.0" y2="100" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="212.0" y1="68.0" x2="212.0" y2="72.0" stroke="currentColor" stroke-width="1"/><text x="212.0" y="83.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">a</text><text x="247" y="74.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="183.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="135.0,92.5 135.3,92.3 135.6,92.1 136.0,91.8 136.3,91.6 136.6,91.4 136.9,91.2 137.2,91.0 137.6,90.8 137.9,90.5 138.2,90.3 138.5,90.1 138.8,89.9 139.2,89.7 139.5,89.4 139.8,89.2 140.1,89.0 140.5,88.8 140.8,88.6 141.1,88.3 141.4,88.1 141.7,87.9 142.1,87.7 142.4,87.5 142.7,87.2 143.0,87.0 143.3,86.8 143.7,86.6 144.0,86.4 144.3,86.2 144.6,85.9 144.9,85.7 145.3,85.5 145.6,85.3 145.9,85.1 146.2,84.8 146.6,84.6 146.9,84.4 147.2,84.2 147.5,84.0 147.8,83.8 148.2,83.5 148.5,83.3 148.8,83.1 149.1,82.9 149.4,82.7 149.8,82.4 150.1,82.2 150.4,82.0 150.7,81.8 151.0,81.6 151.4,81.3 151.7,81.1 152.0,80.9 152.3,80.7 152.6,80.5 153.0,80.2 153.3,80.0 153.6,79.8 153.9,79.6 154.2,79.4 154.6,79.2 154.9,78.9 155.2,78.7 155.5,78.5 155.9,78.3 156.2,78.1 156.5,77.8 156.8,77.6 157.1,77.4 157.5,77.2 157.8,77.0 158.1,76.8 158.4,76.5 158.7,76.3 159.1,76.1 159.4,75.9 159.7,75.7 160.0,75.4 160.3,75.2 160.7,75.0 161.0,74.8 161.3,74.6 161.6,74.3 161.9,74.1 162.3,73.9 162.6,73.7 162.9,73.5 163.2,73.2 163.6,73.0 163.9,72.8 164.2,72.6 164.5,72.4 164.8,72.2 165.2,71.9 165.5,71.7 165.8,71.5 166.1,71.3 166.4,71.1 166.8,70.8 167.1,70.6 167.4,70.4 167.7,70.2 168.0,70.0 168.4,69.8 168.7,69.5 169.0,69.3 169.3,69.1 169.7,68.9 170.0,68.7 170.3,68.4 170.6,68.2 170.9,68.0 171.3,67.8 171.6,67.6 171.9,67.3 172.2,67.1 172.5,66.9 172.9,66.7 173.2,66.5 173.5,66.2 173.8,66.0 174.1,65.8 174.5,65.6 174.8,65.4 175.1,65.2 175.4,64.9 175.7,64.7 176.1,64.5 176.4,64.3 176.7,64.1 177.0,63.8 177.3,63.6 177.7,63.4 178.0,63.2 178.3,63.0 178.6,62.8 179.0,62.5 179.3,62.3 179.6,62.1 179.9,61.9 180.2,61.7 180.6,61.4 180.9,61.2 181.2,61.0 181.5,60.8 181.8,60.6 182.2,60.3 182.5,60.1 182.8,59.9 183.1,59.7 183.4,59.5 183.8,59.2 184.1,59.0 184.4,58.8 184.7,58.6 185.1,58.4 185.4,58.2 185.7,57.9 186.0,57.7 186.3,57.5 186.7,57.3 187.0,57.1 187.3,56.8 187.6,56.6 187.9,56.4 188.3,56.2 188.6,56.0 188.9,55.8 189.2,55.5 189.5,55.3 189.9,55.1 190.2,54.9 190.5,54.7 190.8,54.4 191.1,54.2 191.5,54.0 191.8,53.8 192.1,53.6 192.4,53.3 192.8,53.1 193.1,52.9 193.4,52.7 193.7,52.5 194.0,52.2 194.4,52.0 194.7,51.8 195.0,51.6 195.3,51.4 195.6,51.2 196.0,50.9 196.3,50.7 196.6,50.5 196.9,50.3 197.2,50.1 197.6,49.8 197.9,49.6 198.2,49.4 198.5,49.2 198.8,49.0 199.2,48.8 199.5,48.5 199.8,48.3 200.1,48.1 200.4,47.9 200.8,47.7 201.1,47.4 201.4,47.2 201.7,47.0 202.1,46.8 202.4,46.6 202.7,46.3 203.0,46.1 203.3,45.9 203.7,45.7 204.0,45.5 204.3,45.3 204.6,45.0 204.9,44.8 205.3,44.6 205.6,44.4 205.9,44.2 206.2,43.9 206.5,43.7 206.9,43.5 207.2,43.3 207.5,43.1 207.8,42.8 208.2,42.6 208.5,42.4 208.8,42.2 209.1,42.0 209.4,41.8 209.8,41.5 210.1,41.3 210.4,41.1 210.7,40.9 211.0,40.7 211.4,40.4 211.7,40.2 212.0,40.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="212.0,10.0 212.1,9.9 212.3,9.8 212.4,9.7 212.6,9.6 212.7,9.5 212.8,9.4 213.0,9.3 213.1,9.2 213.2,9.2 213.4,9.1 213.5,9.0 213.7,8.9 213.8,8.8 213.9,8.7 214.1,8.6 214.2,8.5 214.3,8.4 214.5,8.3 214.6,8.2"/><circle cx="212.0" cy="40.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="212.0" cy="10.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="190.0" y="127" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Fig 8.2 break</text></g><g><line x1="260" y1="70.0" x2="370" y2="70.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="304.0" y1="10" x2="304.0" y2="100" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="337.0" y1="68.0" x2="337.0" y2="72.0" stroke="currentColor" stroke-width="1"/><text x="337.0" y="83.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">a</text><text x="372" y="74.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="308.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="260.0,92.5 260.5,92.2 260.9,91.9 261.4,91.6 261.8,91.2 262.3,90.9 262.8,90.6 263.2,90.3 263.7,90.0 264.1,89.7 264.6,89.4 265.0,89.1 265.5,88.8 266.0,88.4 266.4,88.1 266.9,87.8 267.3,87.5 267.8,87.2 268.2,86.9 268.7,86.6 269.2,86.2 269.6,85.9 270.1,85.6 270.5,85.3 271.0,85.0 271.5,84.7 271.9,84.4 272.4,84.1 272.8,83.8 273.3,83.4 273.8,83.1 274.2,82.8 274.7,82.5 275.1,82.2 275.6,81.9 276.0,81.6 276.5,81.2 277.0,80.9 277.4,80.6 277.9,80.3 278.3,80.0 278.8,79.7 279.2,79.4 279.7,79.1 280.2,78.8 280.6,78.4 281.1,78.1 281.5,77.8 282.0,77.5 282.5,77.2 282.9,76.9 283.4,76.6 283.8,76.2 284.3,75.9 284.8,75.6 285.2,75.3 285.7,75.0 286.1,74.7 286.6,74.4 287.0,74.1 287.5,73.8 288.0,73.4 288.4,73.1 288.9,72.8 289.3,72.5 289.8,72.2 290.2,71.9 290.7,71.6 291.2,71.2 291.6,70.9 292.1,70.6 292.5,70.3 293.0,70.0 293.5,69.7 293.9,69.4 294.4,69.1 294.8,68.8 295.3,68.4 295.8,68.1 296.2,67.8 296.7,67.5 297.1,67.2 297.6,66.9 298.0,66.6 298.5,66.2 299.0,65.9 299.4,65.6 299.9,65.3 300.3,65.0 300.8,64.7 301.2,64.4 301.7,64.1 302.2,63.7 302.6,63.4 303.1,63.1 303.5,62.8 304.0,62.5 304.5,62.2 304.9,61.9 305.4,61.6 305.8,61.2 306.3,60.9 306.8,60.6 307.2,60.3 307.7,60.0 308.1,59.7 308.6,59.4 309.0,59.1 309.5,58.8 310.0,58.4 310.4,58.1 310.9,57.8 311.3,57.5 311.8,57.2 312.2,56.9 312.7,56.6 313.2,56.2 313.6,55.9 314.1,55.6 314.5,55.3 315.0,55.0 315.5,54.7 315.9,54.4 316.4,54.1 316.8,53.7 317.3,53.4 317.8,53.1 318.2,52.8 318.7,52.5 319.1,52.2 319.6,51.9 320.0,51.6 320.5,51.2 321.0,50.9 321.4,50.6 321.9,50.3 322.3,50.0 322.8,49.7 323.2,49.4 323.7,49.1 324.2,48.8 324.6,48.4 325.1,48.1 325.5,47.8 326.0,47.5 326.5,47.2 326.9,46.9 327.4,46.6 327.8,46.2 328.3,45.9 328.8,45.6 329.2,45.3 329.7,45.0 330.1,44.7 330.6,44.4 331.0,44.1 331.5,43.8 332.0,43.4 332.4,43.1 332.9,42.8 333.3,42.5 333.8,42.2 334.2,41.9 334.7,41.6 335.2,41.2 335.6,40.9 336.1,40.6 336.5,40.3 337.0,40.0 337.5,39.7 337.9,39.4 338.4,39.1 338.8,38.7 339.3,38.4 339.8,38.1 340.2,37.8 340.7,37.5 341.1,37.2 341.6,36.9 342.0,36.6 342.5,36.2 343.0,35.9 343.4,35.6 343.9,35.3 344.3,35.0 344.8,34.7 345.2,34.4 345.7,34.1 346.2,33.8 346.6,33.4 347.1,33.1 347.5,32.8 348.0,32.5 348.5,32.2 348.9,31.9 349.4,31.6 349.8,31.2 350.3,30.9 350.8,30.6 351.2,30.3 351.7,30.0 352.1,29.7 352.6,29.4 353.0,29.1 353.5,28.8 354.0,28.4 354.4,28.1 354.9,27.8 355.3,27.5 355.8,27.2 356.2,26.9 356.7,26.6 357.2,26.2 357.6,25.9 358.1,25.6 358.5,25.3 359.0,25.0 359.5,24.7 359.9,24.4 360.4,24.1 360.8,23.8 361.3,23.4 361.8,23.1 362.2,22.8 362.7,22.5 363.1,22.2 363.6,21.9 364.0,21.6 364.5,21.2 365.0,20.9 365.4,20.6 365.9,20.3 366.3,20.0 366.8,19.7 367.2,19.4 367.7,19.1 368.2,18.8 368.6,18.4 369.1,18.1 369.5,17.8 370.0,17.5"/><circle cx="337.0" cy="40.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><circle cx="337.0" cy="17.5" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="315.0" y="127" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Fig 8.3 f(a) off the line</text></g></svg><p class="figcap">Own figures for 8.1.1. Left: a hole, f(a) missing. Middle: a break, the two sides head for different heights. Right: f(a) sits off the line while the line has a hole.</p></div>
+<div class="unit"><span class="utag">Fig 8.1 · hole</span>
+<p>f is not defined at a ∴ the graph has a hole.</p>
+</div>
+<div class="unit"><span class="utag">Fig 8.2 · break</span>
+<p>The graph breaks at a. The two sides head for different heights ∴ the pen must lift.</p>
+</div>
+<div class="unit"><span class="utag">Fig 8.3 · f(a) off the line</span>
+<p>The line is heading for one height at a. The value f(a) sits at another height ∴ the point floats off the line.</p>
+</div>
+<h2 class="ch">8.1.2 Definition of continuity</h2>
+<div class="unit"><span class="utag">Definition: three conditions</span>
+<p>f is continuous at x = a if all three hold.</p>
+<p>(i) f has a value on an open interval around a.</p>
+<p>(ii) lim(x→a) f(x) exists.</p>
+<p>(iii) lim(x→a) f(x) = f(a).</p>
+<p>Check Figs 8.1 to 8.3. Fig 8.1 fails (i), 8.2 fails (ii), 8.3 fails (iii).</p>
+</div>
+<div class="unit"><span class="utag">Same test, other form</span>
+<p>f is continuous at a ⇔ f has values near a and lim(h→0) [f(a + h) − f(a)] = 0.</p>
+<p>Why: put x = a + h. Then x → a is the same as h → 0, and (iii) says f(a + h) − f(a) → 0.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 1 · f(x) = |x| at 0</span>
+<p>|x| = −x for x &lt; 0, and x for x ≥ 0. f(0) = 0.</p>
+<p>Left limit = lim(−x) = 0. Right limit = lim(x) = 0. Both = f(0) ∴ continuous at 0.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 2 · f(x) = x² at 2</span>
+<p>f(2) = 4. lim(x→2) x² = 4. Equal ∴ continuous at 2.</p>
+<p>Same for x³, x⁴, ... at every point ⇒ every polynomial is continuous everywhere.</p>
+<p>A function defined by different rules on each side of a point? Check the limit from the left and from the right.</p>
+</div>
+<h2 class="ch">8.1.3 Continuity from the right and from the left</h2>
+<div class="unit"><span class="utag">One-sided continuity</span>
+<p>Continuous from the right at a: lim(x→a⁺) f(x) = f(a).</p>
+<p>Continuous from the left at a: lim(x→a⁻) f(x) = f(a).</p>
+<p>Both hold ⇒ f is continuous at a ∵ left limit = f(a) = right limit.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 3 · [x] on [2, 4) at x = 3</span>
+<p>[x] = greatest integer ≤ x (the floor). On [2, 3) it is 2. On [3, 4) it is 3.</p>
+<p>f(3) = 3. Left limit = 2. Right limit = 3. 2 ≠ 3 ∴ discontinuous at 3.</p>
+<p>Right-continuous at 3 though: right limit 3 = f(3).</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Graph of the greatest integer function on 2 to 4"><g><line x1="30" y1="140.0" x2="250" y2="140.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="10" x2="30.0" y2="140" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="118.0" y1="138.0" x2="118.0" y2="142.0" stroke="currentColor" stroke-width="1"/><text x="118.0" y="153.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="162.0" y1="138.0" x2="162.0" y2="142.0" stroke="currentColor" stroke-width="1"/><text x="162.0" y="153.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">3</text><line x1="206.0" y1="138.0" x2="206.0" y2="142.0" stroke="currentColor" stroke-width="1"/><text x="206.0" y="153.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">4</text><line x1="28.0" y1="75.0" x2="32.0" y2="75.0" stroke="currentColor" stroke-width="1"/><text x="21.0" y="78.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">2</text><line x1="28.0" y1="42.5" x2="32.0" y2="42.5" stroke="currentColor" stroke-width="1"/><text x="21.0" y="46.0" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">3</text><text x="252" y="144.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="118.0,75.0 118.2,75.0 118.4,75.0 118.5,75.0 118.7,75.0 118.9,75.0 119.1,75.0 119.3,75.0 119.5,75.0 119.6,75.0 119.8,75.0 120.0,75.0 120.2,75.0 120.4,75.0 120.6,75.0 120.7,75.0 120.9,75.0 121.1,75.0 121.3,75.0 121.5,75.0 121.7,75.0 121.8,75.0 122.0,75.0 122.2,75.0 122.4,75.0 122.6,75.0 122.8,75.0 122.9,75.0 123.1,75.0 123.3,75.0 123.5,75.0 123.7,75.0 123.9,75.0 124.0,75.0 124.2,75.0 124.4,75.0 124.6,75.0 124.8,75.0 125.0,75.0 125.1,75.0 125.3,75.0 125.5,75.0 125.7,75.0 125.9,75.0 126.1,75.0 126.2,75.0 126.4,75.0 126.6,75.0 126.8,75.0 127.0,75.0 127.2,75.0 127.3,75.0 127.5,75.0 127.7,75.0 127.9,75.0 128.1,75.0 128.3,75.0 128.4,75.0 128.6,75.0 128.8,75.0 129.0,75.0 129.2,75.0 129.4,75.0 129.5,75.0 129.7,75.0 129.9,75.0 130.1,75.0 130.3,75.0 130.5,75.0 130.6,75.0 130.8,75.0 131.0,75.0 131.2,75.0 131.4,75.0 131.6,75.0 131.7,75.0 131.9,75.0 132.1,75.0 132.3,75.0 132.5,75.0 132.7,75.0 132.8,75.0 133.0,75.0 133.2,75.0 133.4,75.0 133.6,75.0 133.8,75.0 133.9,75.0 134.1,75.0 134.3,75.0 134.5,75.0 134.7,75.0 134.8,75.0 135.0,75.0 135.2,75.0 135.4,75.0 135.6,75.0 135.8,75.0 135.9,75.0 136.1,75.0 136.3,75.0 136.5,75.0 136.7,75.0 136.9,75.0 137.0,75.0 137.2,75.0 137.4,75.0 137.6,75.0 137.8,75.0 138.0,75.0 138.1,75.0 138.3,75.0 138.5,75.0 138.7,75.0 138.9,75.0 139.1,75.0 139.2,75.0 139.4,75.0 139.6,75.0 139.8,75.0 140.0,75.0 140.2,75.0 140.3,75.0 140.5,75.0 140.7,75.0 140.9,75.0 141.1,75.0 141.3,75.0 141.4,75.0 141.6,75.0 141.8,75.0 142.0,75.0 142.2,75.0 142.4,75.0 142.5,75.0 142.7,75.0 142.9,75.0 143.1,75.0 143.3,75.0 143.5,75.0 143.6,75.0 143.8,75.0 144.0,75.0 144.2,75.0 144.4,75.0 144.6,75.0 144.7,75.0 144.9,75.0 145.1,75.0 145.3,75.0 145.5,75.0 145.7,75.0 145.8,75.0 146.0,75.0 146.2,75.0 146.4,75.0 146.6,75.0 146.8,75.0 146.9,75.0 147.1,75.0 147.3,75.0 147.5,75.0 147.7,75.0 147.9,75.0 148.0,75.0 148.2,75.0 148.4,75.0 148.6,75.0 148.8,75.0 149.0,75.0 149.1,75.0 149.3,75.0 149.5,75.0 149.7,75.0 149.9,75.0 150.1,75.0 150.2,75.0 150.4,75.0 150.6,75.0 150.8,75.0 151.0,75.0 151.2,75.0 151.3,75.0 151.5,75.0 151.7,75.0 151.9,75.0 152.1,75.0 152.2,75.0 152.4,75.0 152.6,75.0 152.8,75.0 153.0,75.0 153.2,75.0 153.3,75.0 153.5,75.0 153.7,75.0 153.9,75.0 154.1,75.0 154.3,75.0 154.4,75.0 154.6,75.0 154.8,75.0 155.0,75.0 155.2,75.0 155.4,75.0 155.5,75.0 155.7,75.0 155.9,75.0 156.1,75.0 156.3,75.0 156.5,75.0 156.6,75.0 156.8,75.0 157.0,75.0 157.2,75.0 157.4,75.0 157.6,75.0 157.7,75.0 157.9,75.0 158.1,75.0 158.3,75.0 158.5,75.0 158.7,75.0 158.8,75.0 159.0,75.0 159.2,75.0 159.4,75.0 159.6,75.0 159.8,75.0 159.9,75.0 160.1,75.0 160.3,75.0 160.5,75.0 160.7,75.0 160.9,75.0 161.0,75.0 161.2,75.0 161.4,75.0 161.6,75.0 161.8,75.0 162.0,75.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="162.0,42.5 162.2,42.5 162.4,42.5 162.5,42.5 162.7,42.5 162.9,42.5 163.1,42.5 163.3,42.5 163.5,42.5 163.6,42.5 163.8,42.5 164.0,42.5 164.2,42.5 164.4,42.5 164.6,42.5 164.7,42.5 164.9,42.5 165.1,42.5 165.3,42.5 165.5,42.5 165.7,42.5 165.8,42.5 166.0,42.5 166.2,42.5 166.4,42.5 166.6,42.5 166.8,42.5 166.9,42.5 167.1,42.5 167.3,42.5 167.5,42.5 167.7,42.5 167.9,42.5 168.0,42.5 168.2,42.5 168.4,42.5 168.6,42.5 168.8,42.5 169.0,42.5 169.1,42.5 169.3,42.5 169.5,42.5 169.7,42.5 169.9,42.5 170.1,42.5 170.2,42.5 170.4,42.5 170.6,42.5 170.8,42.5 171.0,42.5 171.2,42.5 171.3,42.5 171.5,42.5 171.7,42.5 171.9,42.5 172.1,42.5 172.3,42.5 172.4,42.5 172.6,42.5 172.8,42.5 173.0,42.5 173.2,42.5 173.4,42.5 173.5,42.5 173.7,42.5 173.9,42.5 174.1,42.5 174.3,42.5 174.5,42.5 174.6,42.5 174.8,42.5 175.0,42.5 175.2,42.5 175.4,42.5 175.6,42.5 175.7,42.5 175.9,42.5 176.1,42.5 176.3,42.5 176.5,42.5 176.7,42.5 176.8,42.5 177.0,42.5 177.2,42.5 177.4,42.5 177.6,42.5 177.8,42.5 177.9,42.5 178.1,42.5 178.3,42.5 178.5,42.5 178.7,42.5 178.8,42.5 179.0,42.5 179.2,42.5 179.4,42.5 179.6,42.5 179.8,42.5 179.9,42.5 180.1,42.5 180.3,42.5 180.5,42.5 180.7,42.5 180.9,42.5 181.0,42.5 181.2,42.5 181.4,42.5 181.6,42.5 181.8,42.5 182.0,42.5 182.1,42.5 182.3,42.5 182.5,42.5 182.7,42.5 182.9,42.5 183.1,42.5 183.2,42.5 183.4,42.5 183.6,42.5 183.8,42.5 184.0,42.5 184.2,42.5 184.3,42.5 184.5,42.5 184.7,42.5 184.9,42.5 185.1,42.5 185.3,42.5 185.4,42.5 185.6,42.5 185.8,42.5 186.0,42.5 186.2,42.5 186.4,42.5 186.5,42.5 186.7,42.5 186.9,42.5 187.1,42.5 187.3,42.5 187.5,42.5 187.6,42.5 187.8,42.5 188.0,42.5 188.2,42.5 188.4,42.5 188.6,42.5 188.7,42.5 188.9,42.5 189.1,42.5 189.3,42.5 189.5,42.5 189.7,42.5 189.8,42.5 190.0,42.5 190.2,42.5 190.4,42.5 190.6,42.5 190.8,42.5 190.9,42.5 191.1,42.5 191.3,42.5 191.5,42.5 191.7,42.5 191.9,42.5 192.0,42.5 192.2,42.5 192.4,42.5 192.6,42.5 192.8,42.5 193.0,42.5 193.1,42.5 193.3,42.5 193.5,42.5 193.7,42.5 193.9,42.5 194.1,42.5 194.2,42.5 194.4,42.5 194.6,42.5 194.8,42.5 195.0,42.5 195.2,42.5 195.3,42.5 195.5,42.5 195.7,42.5 195.9,42.5 196.1,42.5 196.2,42.5 196.4,42.5 196.6,42.5 196.8,42.5 197.0,42.5 197.2,42.5 197.3,42.5 197.5,42.5 197.7,42.5 197.9,42.5 198.1,42.5 198.3,42.5 198.4,42.5 198.6,42.5 198.8,42.5 199.0,42.5 199.2,42.5 199.4,42.5 199.5,42.5 199.7,42.5 199.9,42.5 200.1,42.5 200.3,42.5 200.5,42.5 200.6,42.5 200.8,42.5 201.0,42.5 201.2,42.5 201.4,42.5 201.6,42.5 201.7,42.5 201.9,42.5 202.1,42.5 202.3,42.5 202.5,42.5 202.7,42.5 202.8,42.5 203.0,42.5 203.2,42.5 203.4,42.5 203.6,42.5 203.8,42.5 203.9,42.5 204.1,42.5 204.3,42.5 204.5,42.5 204.7,42.5 204.9,42.5 205.0,42.5 205.2,42.5 205.4,42.5 205.6,42.5 205.8,42.5 206.0,42.5"/><circle cx="118.0" cy="75.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="162.0" cy="75.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><circle cx="162.0" cy="42.5" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="206.0" cy="42.5" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="167" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Illustration 3: floor of x on [2, 4)</text></g></svg><p class="figcap">Own figure for Fig 8.5. Height 2 on [2, 3), height 3 on [3, 4). Filled dot at 3 on the upper step. Left limit 2, right limit 3.</p></div>
+<div class="unit"><span class="utag">Illustration 4 · x² + 3/2 for 0 ≤ x ≤ 3, 5x − 4.5 for 3 &lt; x ≤ 5, at x = 3</span>
+<p>f(3) = 9 + 1.5 = 10.5.</p>
+<p>Left limit = 9 + 1.5 = 10.5. Right limit = 15 − 4.5 = 10.5.</p>
+<p>Both = f(3) ∴ continuous at 3.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 300 185" width="300" role="img" aria-label="Piecewise function joined at x = 3"><g><line x1="30" y1="150.0" x2="260" y2="150.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="10" x2="30.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="162.7" y1="148.0" x2="162.7" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="162.7" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">3</text><line x1="251.2" y1="148.0" x2="251.2" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="251.2" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">5</text><line x1="28.0" y1="58.1" x2="32.0" y2="58.1" stroke="currentColor" stroke-width="1"/><text x="21.0" y="61.6" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">10.5</text><text x="262" y="154.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="162.7" y1="150.0" x2="162.7" y2="58.1" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="30.0" y1="58.1" x2="162.7" y2="58.1" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,136.9 30.6,136.9 31.1,136.9 31.7,136.9 32.2,136.9 32.8,136.8 33.3,136.8 33.9,136.8 34.4,136.8 35.0,136.8 35.5,136.7 36.1,136.7 36.6,136.7 37.2,136.6 37.7,136.6 38.3,136.6 38.8,136.5 39.4,136.5 40.0,136.4 40.5,136.4 41.1,136.3 41.6,136.3 42.2,136.2 42.7,136.2 43.3,136.1 43.8,136.0 44.4,136.0 44.9,135.9 45.5,135.8 46.0,135.7 46.6,135.6 47.1,135.6 47.7,135.5 48.2,135.4 48.8,135.3 49.4,135.2 49.9,135.1 50.5,135.0 51.0,134.9 51.6,134.8 52.1,134.7 52.7,134.6 53.2,134.5 53.8,134.3 54.3,134.2 54.9,134.1 55.4,134.0 56.0,133.9 56.5,133.7 57.1,133.6 57.6,133.5 58.2,133.3 58.8,133.2 59.3,133.0 59.9,132.9 60.4,132.7 61.0,132.6 61.5,132.4 62.1,132.3 62.6,132.1 63.2,132.0 63.7,131.8 64.3,131.6 64.8,131.4 65.4,131.3 65.9,131.1 66.5,130.9 67.0,130.7 67.6,130.6 68.1,130.4 68.7,130.2 69.3,130.0 69.8,129.8 70.4,129.6 70.9,129.4 71.5,129.2 72.0,129.0 72.6,128.8 73.1,128.6 73.7,128.3 74.2,128.1 74.8,127.9 75.3,127.7 75.9,127.5 76.4,127.2 77.0,127.0 77.5,126.8 78.1,126.5 78.7,126.3 79.2,126.0 79.8,125.8 80.3,125.6 80.9,125.3 81.4,125.1 82.0,124.8 82.5,124.5 83.1,124.3 83.6,124.0 84.2,123.7 84.7,123.5 85.3,123.2 85.8,122.9 86.4,122.7 86.9,122.4 87.5,122.1 88.1,121.8 88.6,121.5 89.2,121.2 89.7,120.9 90.3,120.6 90.8,120.3 91.4,120.0 91.9,119.7 92.5,119.4 93.0,119.1 93.6,118.8 94.1,118.5 94.7,118.2 95.2,117.8 95.8,117.5 96.3,117.2 96.9,116.9 97.5,116.5 98.0,116.2 98.6,115.9 99.1,115.5 99.7,115.2 100.2,114.8 100.8,114.5 101.3,114.1 101.9,113.8 102.4,113.4 103.0,113.1 103.5,112.7 104.1,112.3 104.6,112.0 105.2,111.6 105.7,111.2 106.3,110.8 106.9,110.5 107.4,110.1 108.0,109.7 108.5,109.3 109.1,108.9 109.6,108.5 110.2,108.1 110.7,107.7 111.3,107.3 111.8,106.9 112.4,106.5 112.9,106.1 113.5,105.7 114.0,105.3 114.6,104.9 115.1,104.5 115.7,104.0 116.2,103.6 116.8,103.2 117.4,102.7 117.9,102.3 118.5,101.9 119.0,101.4 119.6,101.0 120.1,100.6 120.7,100.1 121.2,99.7 121.8,99.2 122.3,98.7 122.9,98.3 123.4,97.8 124.0,97.4 124.5,96.9 125.1,96.4 125.6,96.0 126.2,95.5 126.8,95.0 127.3,94.5 127.9,94.0 128.4,93.6 129.0,93.1 129.5,92.6 130.1,92.1 130.6,91.6 131.2,91.1 131.7,90.6 132.3,90.1 132.8,89.6 133.4,89.1 133.9,88.6 134.5,88.0 135.0,87.5 135.6,87.0 136.2,86.5 136.7,85.9 137.3,85.4 137.8,84.9 138.4,84.4 138.9,83.8 139.5,83.3 140.0,82.7 140.6,82.2 141.1,81.6 141.7,81.1 142.2,80.5 142.8,80.0 143.3,79.4 143.9,78.9 144.4,78.3 145.0,77.7 145.6,77.2 146.1,76.6 146.7,76.0 147.2,75.4 147.8,74.8 148.3,74.3 148.9,73.7 149.4,73.1 150.0,72.5 150.5,71.9 151.1,71.3 151.6,70.7 152.2,70.1 152.7,69.5 153.3,68.9 153.8,68.3 154.4,67.7 155.0,67.0 155.5,66.4 156.1,65.8 156.6,65.2 157.2,64.6 157.7,63.9 158.3,63.3 158.8,62.7 159.4,62.0 159.9,61.4 160.5,60.7 161.0,60.1 161.6,59.4 162.1,58.8 162.7,58.1"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="162.7,58.1 163.1,57.8 163.4,57.4 163.8,57.0 164.2,56.7 164.5,56.3 164.9,55.9 165.3,55.6 165.6,55.2 166.0,54.8 166.4,54.5 166.7,54.1 167.1,53.8 167.5,53.4 167.9,53.0 168.2,52.7 168.6,52.3 169.0,51.9 169.3,51.6 169.7,51.2 170.1,50.8 170.4,50.5 170.8,50.1 171.2,49.7 171.5,49.4 171.9,49.0 172.3,48.6 172.6,48.3 173.0,47.9 173.4,47.6 173.8,47.2 174.1,46.8 174.5,46.5 174.9,46.1 175.2,45.7 175.6,45.4 176.0,45.0 176.3,44.6 176.7,44.3 177.1,43.9 177.4,43.5 177.8,43.2 178.2,42.8 178.5,42.4 178.9,42.1 179.3,41.7 179.6,41.4 180.0,41.0 180.4,40.6 180.8,40.3 181.1,39.9 181.5,39.5 181.9,39.2 182.2,38.8 182.6,38.4 183.0,38.1 183.3,37.7 183.7,37.3 184.1,37.0 184.4,36.6 184.8,36.2 185.2,35.9 185.5,35.5 185.9,35.2 186.3,34.8 186.7,34.4 187.0,34.1 187.4,33.7 187.8,33.3 188.1,33.0 188.5,32.6 188.9,32.2 189.2,31.9 189.6,31.5 190.0,31.1 190.3,30.8 190.7,30.4 191.1,30.1 191.4,29.7 191.8,29.3 192.2,29.0 192.5,28.6 192.9,28.2 193.3,27.9 193.7,27.5 194.0,27.1 194.4,26.8 194.8,26.4 195.1,26.0 195.5,25.7 195.9,25.3 196.2,24.9 196.6,24.6 197.0,24.2 197.3,23.9 197.7,23.5 198.1,23.1 198.4,22.8 198.8,22.4 199.2,22.0 199.6,21.7 199.9,21.3 200.3,20.9 200.7,20.6 201.0,20.2 201.4,19.8 201.8,19.5 202.1,19.1 202.5,18.8 202.9,18.4 203.2,18.0 203.6,17.7 204.0,17.3 204.3,16.9 204.7,16.6 205.1,16.2 205.4,15.8 205.8,15.5 206.2,15.1 206.6,14.7 206.9,14.4 207.3,14.0 207.7,13.6 208.0,13.3 208.4,12.9 208.8,12.6 209.1,12.2 209.5,11.8 209.9,11.5 210.2,11.1 210.6,10.7 211.0,10.4 211.3,10.0 211.7,9.6 212.1,9.3 212.5,8.9 212.8,8.5 213.2,8.2 213.6,7.8 213.9,7.4"/><circle cx="162.7" cy="58.1" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="145.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Illustration 4: both pieces meet at (3, 10.5)</text></g></svg><p class="figcap">Own figure for Fig 8.6. x² + 3/2 on the left, 5x − 4.5 on the right. Both give 10.5 at x = 3, so the graph has no gap.</p></div>
+<h2 class="ch">8.1.4 Examples of continuous functions</h2>
+<table class="lk"><tr><th>Function</th><th>Continuous where</th></tr>
+<tr><td>Constant f(x) = k</td><td>every point of R</td></tr>
+<tr><td>Power xⁿ (n a positive integer)</td><td>every point of R</td></tr>
+<tr><td>Polynomial aₙxⁿ + ... + a₀</td><td>every point of R</td></tr>
+<tr><td>sin x and cos x</td><td>every point of R</td></tr>
+<tr><td>aˣ (a &gt; 0)</td><td>every point of R</td></tr>
+<tr><td>log_b x (b &gt; 0, b ≠ 1)</td><td>every x &gt; 0</td></tr>
+<tr><td>Rational P(x)/Q(x)</td><td>every a with Q(a) ≠ 0</td></tr></table>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 162, item (5) says log_b x is continuous "on R". log_b x only exists for x &gt; 0, so it is continuous on (0, ∞). I wrote x &gt; 0 in the table.</p></div>
+<h2 class="ch">8.1.5 Properties of continuous functions</h2>
+<div class="unit"><span class="utag">f and g both continuous at a ⇒</span>
+<p>f + g and f − g are continuous at a.</p>
+<p>k·f is continuous at a, for any real k.</p>
+<p>f·g is continuous at a.</p>
+<p>f/g is continuous at a, if g(a) ≠ 0.</p>
+<p>f∘g and g∘f are continuous at a (f(g(x)) needs g continuous at a and f continuous at g(a)).</p>
+</div>
+
+<h2 class="ch">8.1.6 to 8.1.9 Types of discontinuity</h2>
+<table class="lk"><tr><th>Type</th><th>Test at a</th><th>Fixable?</th></tr>
+<tr><td>Jump</td><td>left limit and right limit both exist, but differ</td><td>no</td></tr>
+<tr><td>Removable</td><td>lim exists, but f(a) is missing or ≠ lim</td><td>yes: set f(a) = lim</td></tr>
+<tr><td>Infinite</td><td>a one-sided limit is +∞ or −∞</td><td>no</td></tr></table>
+<div class="unit"><span class="utag">8.1.7 Jump</span>
+<p>Both one-sided limits exist but differ ∴ the graph jumps at a.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 5 · x² − x − 5 for −4 ≤ x &lt; −2, x³ − 4x − 3 for −2 ≤ x ≤ 1, at x = −2</span>
+<p>f(−2) = −8 + 8 − 3 = −3.</p>
+<p>Left limit = 4 + 2 − 5 = 1. Right limit = −8 + 8 − 3 = −3.</p>
+<p>1 ≠ −3 ⇒ the limit does not exist ∴ jump at −2.</p>
+</div>
+<div class="unit"><span class="utag">8.1.8 Removable</span>
+<p>The limit exists at a, but f(a) is undefined or differs from the limit.</p>
+<p>Fix: define or redefine f(a) = lim(x→a) f(x). The new function is continuous at a.</p>
+<p>If f(a) had no value, call the new function the extension of f.</p>
+<p>Figs 8.1 and 8.3 show this case: a hole, or a point off the line.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 6 · (x² + 3x − 10)/(x³ − 8), x ≠ 2</span>
+<p>f(2) is not defined.</p>
+<p>Factor: (x − 2)(x + 5) / [(x − 2)(x² + 2x + 4)] = (x + 5)/(x² + 2x + 4).</p>
+<p>At 2: 7/(4 + 4 + 4) = <b>7/12</b>. The limit exists ⇒ removable.</p>
+<p>Extension: same rule for x ≠ 2, and f(2) = 7/12.</p>
+</div>
+<div class="unit"><span class="utag">8.1.9 Infinite · f(x) = 1/x at 0</span>
+<p>x → 0⁺ ⇒ f → +∞. x → 0⁻ ⇒ f → −∞. f(0) is undefined.</p>
+<p>Rule: infinite discontinuity at a if lim(x→a⁻) f = ±∞ or lim(x→a⁺) f = ±∞.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Graph of 1 over x"><g><line x1="20" y1="80.0" x2="260" y2="80.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="10" x2="140.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="80.0" y1="78.0" x2="80.0" y2="82.0" stroke="currentColor" stroke-width="1"/><text x="80.0" y="93.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">-2</text><line x1="200.0" y1="78.0" x2="200.0" y2="82.0" stroke="currentColor" stroke-width="1"/><text x="200.0" y="93.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="138.0" y1="115.0" x2="142.0" y2="115.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="118.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">-2</text><line x1="138.0" y1="45.0" x2="142.0" y2="45.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="48.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">2</text><text x="262" y="84.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="144.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="147.5,10.0 148.0,14.1 148.4,17.8 148.9,21.1 149.4,24.0 149.8,26.7 150.3,29.1 150.8,31.3 151.2,33.3 151.7,35.2 152.2,36.9 152.7,38.5 153.1,40.0 153.6,41.4 154.1,42.7 154.5,43.9 155.0,45.0 155.5,46.1 155.9,47.1 156.4,48.0 156.9,48.9 157.3,49.7 157.8,50.5 158.3,51.3 158.8,52.0 159.2,52.7 159.7,53.3 160.2,54.0 160.6,54.5 161.1,55.1 161.6,55.7 162.0,56.2 162.5,56.7 163.0,57.1 163.4,57.6 163.9,58.0 164.4,58.5 164.8,58.9 165.3,59.3 165.8,59.6 166.2,60.0 166.7,60.4 167.2,60.7 167.7,61.0 168.1,61.3 168.6,61.6 169.1,61.9 169.5,62.2 170.0,62.5 170.5,62.8 170.9,63.0 171.4,63.3 171.9,63.5 172.3,63.8 172.8,64.0 173.3,64.2 173.8,64.4 174.2,64.7 174.7,64.9 175.2,65.1 175.6,65.3 176.1,65.5 176.6,65.6 177.0,65.8 177.5,66.0 178.0,66.2 178.4,66.3 178.9,66.5 179.4,66.7 179.8,66.8 180.3,67.0 180.8,67.1 181.2,67.3 181.7,67.4 182.2,67.6 182.7,67.7 183.1,67.8 183.6,68.0 184.1,68.1 184.5,68.2 185.0,68.3 185.5,68.5 185.9,68.6 186.4,68.7 186.9,68.8 187.3,68.9 187.8,69.0 188.3,69.1 188.8,69.2 189.2,69.3 189.7,69.4 190.2,69.5 190.6,69.6 191.1,69.7 191.6,69.8 192.0,69.9 192.5,70.0 193.0,70.1 193.4,70.2 193.9,70.3 194.4,70.3 194.8,70.4 195.3,70.5 195.8,70.6 196.2,70.7 196.7,70.7 197.2,70.8 197.7,70.9 198.1,71.0 198.6,71.0 199.1,71.1 199.5,71.2 200.0,71.2 200.5,71.3 200.9,71.4 201.4,71.5 201.9,71.5 202.3,71.6 202.8,71.6 203.3,71.7 203.8,71.8 204.2,71.8 204.7,71.9 205.2,71.9 205.6,72.0 206.1,72.1 206.6,72.1 207.0,72.2 207.5,72.2 208.0,72.3 208.4,72.3 208.9,72.4 209.4,72.4 209.8,72.5 210.3,72.5 210.8,72.6 211.2,72.6 211.7,72.7 212.2,72.7 212.7,72.8 213.1,72.8 213.6,72.9 214.1,72.9 214.5,73.0 215.0,73.0 215.5,73.0 215.9,73.1 216.4,73.1 216.9,73.2 217.3,73.2 217.8,73.3 218.3,73.3 218.8,73.3 219.2,73.4 219.7,73.4 220.2,73.5 220.6,73.5 221.1,73.5 221.6,73.6 222.0,73.6 222.5,73.6 223.0,73.7 223.4,73.7 223.9,73.7 224.4,73.8 224.8,73.8 225.3,73.8 225.8,73.9 226.2,73.9 226.7,73.9 227.2,74.0 227.7,74.0 228.1,74.0 228.6,74.1 229.1,74.1 229.5,74.1 230.0,74.2 230.5,74.2 230.9,74.2 231.4,74.3 231.9,74.3 232.3,74.3 232.8,74.3 233.3,74.4 233.8,74.4 234.2,74.4 234.7,74.5 235.2,74.5 235.6,74.5 236.1,74.5 236.6,74.6 237.0,74.6 237.5,74.6 238.0,74.6 238.4,74.7 238.9,74.7 239.4,74.7 239.8,74.7 240.3,74.8 240.8,74.8 241.2,74.8 241.7,74.8 242.2,74.9 242.7,74.9 243.1,74.9 243.6,74.9 244.1,75.0 244.5,75.0 245.0,75.0 245.5,75.0 245.9,75.0 246.4,75.1 246.9,75.1 247.3,75.1 247.8,75.1 248.3,75.2 248.8,75.2 249.2,75.2 249.7,75.2 250.2,75.2 250.6,75.3 251.1,75.3 251.6,75.3 252.0,75.3 252.5,75.3 253.0,75.4 253.4,75.4 253.9,75.4 254.4,75.4 254.8,75.4 255.3,75.4 255.8,75.5 256.2,75.5 256.7,75.5 257.2,75.5 257.7,75.5 258.1,75.6 258.6,75.6 259.1,75.6 259.5,75.6 260.0,75.6"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="20.0,84.4 20.5,84.4 20.9,84.4 21.4,84.4 21.9,84.4 22.3,84.5 22.8,84.5 23.3,84.5 23.8,84.5 24.2,84.5 24.7,84.6 25.2,84.6 25.6,84.6 26.1,84.6 26.6,84.6 27.0,84.6 27.5,84.7 28.0,84.7 28.4,84.7 28.9,84.7 29.4,84.7 29.8,84.8 30.3,84.8 30.8,84.8 31.2,84.8 31.7,84.8 32.2,84.9 32.7,84.9 33.1,84.9 33.6,84.9 34.1,85.0 34.5,85.0 35.0,85.0 35.5,85.0 35.9,85.0 36.4,85.1 36.9,85.1 37.3,85.1 37.8,85.1 38.3,85.2 38.8,85.2 39.2,85.2 39.7,85.2 40.2,85.3 40.6,85.3 41.1,85.3 41.6,85.3 42.0,85.4 42.5,85.4 43.0,85.4 43.4,85.4 43.9,85.5 44.4,85.5 44.8,85.5 45.3,85.5 45.8,85.6 46.2,85.6 46.7,85.6 47.2,85.7 47.7,85.7 48.1,85.7 48.6,85.7 49.1,85.8 49.5,85.8 50.0,85.8 50.5,85.9 50.9,85.9 51.4,85.9 51.9,86.0 52.3,86.0 52.8,86.0 53.3,86.1 53.8,86.1 54.2,86.1 54.7,86.2 55.2,86.2 55.6,86.2 56.1,86.3 56.6,86.3 57.0,86.3 57.5,86.4 58.0,86.4 58.4,86.4 58.9,86.5 59.4,86.5 59.8,86.5 60.3,86.6 60.8,86.6 61.2,86.7 61.7,86.7 62.2,86.7 62.7,86.8 63.1,86.8 63.6,86.9 64.1,86.9 64.5,87.0 65.0,87.0 65.5,87.0 65.9,87.1 66.4,87.1 66.9,87.2 67.3,87.2 67.8,87.3 68.3,87.3 68.8,87.4 69.2,87.4 69.7,87.5 70.2,87.5 70.6,87.6 71.1,87.6 71.6,87.7 72.0,87.7 72.5,87.8 73.0,87.8 73.4,87.9 73.9,87.9 74.4,88.0 74.8,88.1 75.3,88.1 75.8,88.2 76.2,88.2 76.7,88.3 77.2,88.4 77.7,88.4 78.1,88.5 78.6,88.5 79.1,88.6 79.5,88.7 80.0,88.8 80.5,88.8 80.9,88.9 81.4,89.0 81.9,89.0 82.3,89.1 82.8,89.2 83.3,89.3 83.8,89.3 84.2,89.4 84.7,89.5 85.2,89.6 85.6,89.7 86.1,89.7 86.6,89.8 87.0,89.9 87.5,90.0 88.0,90.1 88.4,90.2 88.9,90.3 89.4,90.4 89.8,90.5 90.3,90.6 90.8,90.7 91.2,90.8 91.7,90.9 92.2,91.0 92.7,91.1 93.1,91.2 93.6,91.3 94.1,91.4 94.5,91.5 95.0,91.7 95.5,91.8 95.9,91.9 96.4,92.0 96.9,92.2 97.3,92.3 97.8,92.4 98.3,92.6 98.8,92.7 99.2,92.9 99.7,93.0 100.2,93.2 100.6,93.3 101.1,93.5 101.6,93.7 102.0,93.8 102.5,94.0 103.0,94.2 103.4,94.4 103.9,94.5 104.4,94.7 104.8,94.9 105.3,95.1 105.8,95.3 106.2,95.6 106.7,95.8 107.2,96.0 107.7,96.2 108.1,96.5 108.6,96.7 109.1,97.0 109.5,97.2 110.0,97.5 110.5,97.8 110.9,98.1 111.4,98.4 111.9,98.7 112.3,99.0 112.8,99.3 113.3,99.6 113.8,100.0 114.2,100.4 114.7,100.7 115.2,101.1 115.6,101.5 116.1,102.0 116.6,102.4 117.0,102.9 117.5,103.3 118.0,103.8 118.4,104.3 118.9,104.9 119.4,105.5 119.8,106.0 120.3,106.7 120.8,107.3 121.2,108.0 121.7,108.7 122.2,109.5 122.7,110.3 123.1,111.1 123.6,112.0 124.1,112.9 124.5,113.9 125.0,115.0 125.5,116.1 125.9,117.3 126.4,118.6 126.9,120.0 127.3,121.5 127.8,123.1 128.3,124.8 128.8,126.7 129.2,128.7 129.7,130.9 130.2,133.3 130.6,136.0 131.1,138.9 131.6,142.2 132.0,145.9 132.5,150.0"/><text x="155.0" y="17.0" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">x→0⁺: +∞</text><text x="125.0" y="143.0" font-size="10" text-anchor="end" font-family="Georgia,serif" fill="currentColor">x→0⁻: −∞</text><text x="140.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">y = 1/x, infinite discontinuity at 0</text></g></svg><p class="figcap">Own figure for Fig 8.7. The curve shoots up on the right of 0 and down on the left of 0.</p></div>
+<h2 class="ch">8.1.10 Continuity on an interval</h2>
+<table class="lk"><tr><th>Interval</th><th>f is continuous on it when</th></tr>
+<tr><td>Open (a, b)</td><td>f is continuous at every x in (a, b)</td></tr>
+<tr><td>[a, b)</td><td>continuous on (a, b), and lim(x→a⁺) f = f(a)</td></tr>
+<tr><td>(a, b]</td><td>continuous on (a, b), and lim(x→b⁻) f = f(b)</td></tr>
+<tr><td>[a, b]</td><td>continuous on (a, b), right-continuous at a, left-continuous at b</td></tr></table>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 164, the (a, b] case prints lim(x→a⁺) f(x) = f(b). The endpoint is b, so the limit must come from the left: x → b⁻. I wrote x → b⁻ above.</p></div>
+<div class="unit"><span class="utag">Extension to a closed interval</span>
+<p>f continuous on (a, b), and lim(x→a⁺) f and lim(x→b⁻) f both exist ⇒ define f(a) and f(b) as those limits. Then f is continuous on [a, b].</p>
+</div>
+
+<h2 class="ch">Solved examples</h2>
+<div class="unit"><span class="utag">Ex. 1 · f(x) = |x − 3| at x = 3</span>
+<p>|x − 3| = −(x − 3) for x &lt; 3, and x − 3 for x ≥ 3. f(3) = 0.</p>
+<p>Left limit = −(3 − 3) = 0. Right limit = 3 − 3 = 0. Both = f(3) ∴ <b>continuous at 3</b>.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 180" width="290" role="img" aria-label="Graph of absolute value of x minus 3"><g><line x1="30" y1="118.3" x2="250" y2="118.3" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="57.5" y1="10" x2="57.5" y2="140" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="116.3" x2="140.0" y2="120.3" stroke="currentColor" stroke-width="1"/><text x="140.0" y="131.3" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">3</text><line x1="222.5" y1="116.3" x2="222.5" y2="120.3" stroke="currentColor" stroke-width="1"/><text x="222.5" y="131.3" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">6</text><line x1="55.5" y1="53.3" x2="59.5" y2="53.3" stroke="currentColor" stroke-width="1"/><text x="48.5" y="56.8" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">3</text><text x="252" y="122.3" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="61.5" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,31.7 30.9,32.4 31.8,33.1 32.8,33.8 33.7,34.6 34.6,35.3 35.5,36.0 36.4,36.7 37.3,37.4 38.2,38.2 39.2,38.9 40.1,39.6 41.0,40.3 41.9,41.1 42.8,41.8 43.8,42.5 44.7,43.2 45.6,43.9 46.5,44.7 47.4,45.4 48.3,46.1 49.2,46.8 50.2,47.6 51.1,48.3 52.0,49.0 52.9,49.7 53.8,50.4 54.8,51.2 55.7,51.9 56.6,52.6 57.5,53.3 58.4,54.1 59.3,54.8 60.2,55.5 61.2,56.2 62.1,56.9 63.0,57.7 63.9,58.4 64.8,59.1 65.8,59.8 66.7,60.6 67.6,61.3 68.5,62.0 69.4,62.7 70.3,63.4 71.2,64.2 72.2,64.9 73.1,65.6 74.0,66.3 74.9,67.1 75.8,67.8 76.8,68.5 77.7,69.2 78.6,69.9 79.5,70.7 80.4,71.4 81.3,72.1 82.2,72.8 83.2,73.6 84.1,74.3 85.0,75.0 85.9,75.7 86.8,76.4 87.8,77.2 88.7,77.9 89.6,78.6 90.5,79.3 91.4,80.1 92.3,80.8 93.2,81.5 94.2,82.2 95.1,82.9 96.0,83.7 96.9,84.4 97.8,85.1 98.8,85.8 99.7,86.6 100.6,87.3 101.5,88.0 102.4,88.7 103.3,89.4 104.2,90.2 105.2,90.9 106.1,91.6 107.0,92.3 107.9,93.1 108.8,93.8 109.8,94.5 110.7,95.2 111.6,95.9 112.5,96.7 113.4,97.4 114.3,98.1 115.2,98.8 116.2,99.6 117.1,100.3 118.0,101.0 118.9,101.7 119.8,102.4 120.8,103.2 121.7,103.9 122.6,104.6 123.5,105.3 124.4,106.1 125.3,106.8 126.2,107.5 127.2,108.2 128.1,108.9 129.0,109.7 129.9,110.4 130.8,111.1 131.8,111.8 132.7,112.6 133.6,113.3 134.5,114.0 135.4,114.7 136.3,115.4 137.2,116.2 138.2,116.9 139.1,117.6 140.0,118.3 140.9,117.6 141.8,116.9 142.8,116.2 143.7,115.4 144.6,114.7 145.5,114.0 146.4,113.3 147.3,112.6 148.2,111.8 149.2,111.1 150.1,110.4 151.0,109.7 151.9,108.9 152.8,108.2 153.8,107.5 154.7,106.8 155.6,106.1 156.5,105.3 157.4,104.6 158.3,103.9 159.2,103.2 160.2,102.4 161.1,101.7 162.0,101.0 162.9,100.3 163.8,99.6 164.8,98.8 165.7,98.1 166.6,97.4 167.5,96.7 168.4,95.9 169.3,95.2 170.2,94.5 171.2,93.8 172.1,93.1 173.0,92.3 173.9,91.6 174.8,90.9 175.8,90.2 176.7,89.4 177.6,88.7 178.5,88.0 179.4,87.3 180.3,86.6 181.2,85.8 182.2,85.1 183.1,84.4 184.0,83.7 184.9,82.9 185.8,82.2 186.8,81.5 187.7,80.8 188.6,80.1 189.5,79.3 190.4,78.6 191.3,77.9 192.2,77.2 193.2,76.4 194.1,75.7 195.0,75.0 195.9,74.3 196.8,73.6 197.8,72.8 198.7,72.1 199.6,71.4 200.5,70.7 201.4,69.9 202.3,69.2 203.2,68.5 204.2,67.8 205.1,67.1 206.0,66.3 206.9,65.6 207.8,64.9 208.8,64.2 209.7,63.4 210.6,62.7 211.5,62.0 212.4,61.3 213.3,60.6 214.2,59.8 215.2,59.1 216.1,58.4 217.0,57.7 217.9,56.9 218.8,56.2 219.8,55.5 220.7,54.8 221.6,54.1 222.5,53.3 223.4,52.6 224.3,51.9 225.2,51.2 226.2,50.4 227.1,49.7 228.0,49.0 228.9,48.3 229.8,47.6 230.8,46.8 231.7,46.1 232.6,45.4 233.5,44.7 234.4,43.9 235.3,43.2 236.2,42.5 237.2,41.8 238.1,41.1 239.0,40.3 239.9,39.6 240.8,38.9 241.8,38.2 242.7,37.4 243.6,36.7 244.5,36.0 245.4,35.3 246.3,34.6 247.2,33.8 248.2,33.1 249.1,32.4 250.0,31.7"/><circle cx="140.0" cy="118.3" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="167" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Ex. 1: y = |x − 3|</text></g></svg><p class="figcap">Own figure for Fig 8.8. A V shape with its tip at (3, 0). No gap.</p></div>
+<div class="unit"><span class="utag">Ex. 2 · 3x + 1 (x &lt; 2), 7 (2 ≤ x &lt; 4), x² − 8 (x ≥ 4)</span>
+<p>Each piece is a polynomial ∴ continuous inside its own interval. Only the joins at x = 2 and x = 4 need a test.</p>
+<p>At 2: f(2) = 7. Left limit = 3(2) + 1 = 7. Right limit = 7. All equal ∴ <b>continuous at 2</b>.</p>
+<p>At 4: f(4) = 16 − 8 = 8. Left limit = 7. Right limit = 16 − 8 = 8. 7 ≠ 8 ⇒ no limit.</p>
+<p><b>Jump discontinuity at 4.</b> f is continuous everywhere else.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 · (x² + 16x + 48)/(x + 4), x ≠ −4, and f(−4) = 8</span>
+<p>x² + 16x + 48 = (x + 4)(x + 12). Cancel (x + 4), valid since x ≠ −4.</p>
+<p>Limit = −4 + 12 = 8 = f(−4) ∴ <b>continuous at −4</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4 · f(x) = √(9 − x²) on [−3, 3]</span>
+<p>Domain: 9 − x² ≥ 0 ⇔ −3 ≤ x ≤ 3.</p>
+<p>Take any a in (−3, 3). lim(x→a) √(9 − x²) = √(9 − a²) = f(a) ∴ continuous at a.</p>
+<p>Right-continuous at −3: lim(x→−3⁺) = 0 = f(−3). Left-continuous at 3: lim(x→3⁻) = 0 = f(3).</p>
+<p>So f is continuous on [−3, 3].</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 166, Ex. 4 prints the function as √(9 − a²). The variable of the function is x. I wrote f(x) = √(9 − x²), which is what the solution uses.</p></div>
+<div class="unit"><span class="utag">Ex. 5 · f(x) = [x] on [−1, 2)</span>
+<p>f = −1 on [−1, 0). f = 0 on [0, 1). f = 1 on [1, 2).</p>
+<p>At 0: f(0) = 0. Left limit = −1. Right limit = 0. 0 ≠ −1 ∴ discontinuous at 0.</p>
+<p>At 1: f(1) = 1. Left limit = 0. Right limit = 1 ∴ discontinuous at 1.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 180" width="290" role="img" aria-label="Greatest integer function on minus 1 to 2"><g><line x1="30" y1="88.0" x2="250" y2="88.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="118.0" y1="10" x2="118.0" y2="140" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="74.0" y1="86.0" x2="74.0" y2="90.0" stroke="currentColor" stroke-width="1"/><text x="74.0" y="101.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">-1</text><line x1="162.0" y1="86.0" x2="162.0" y2="90.0" stroke="currentColor" stroke-width="1"/><text x="162.0" y="101.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">1</text><line x1="206.0" y1="86.0" x2="206.0" y2="90.0" stroke="currentColor" stroke-width="1"/><text x="206.0" y="101.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="116.0" y1="114.0" x2="120.0" y2="114.0" stroke="currentColor" stroke-width="1"/><text x="109.0" y="117.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">-1</text><line x1="116.0" y1="62.0" x2="120.0" y2="62.0" stroke="currentColor" stroke-width="1"/><text x="109.0" y="65.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">1</text><text x="252" y="92.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="122.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="74.0,114.0 74.2,114.0 74.4,114.0 74.5,114.0 74.7,114.0 74.9,114.0 75.1,114.0 75.3,114.0 75.5,114.0 75.6,114.0 75.8,114.0 76.0,114.0 76.2,114.0 76.4,114.0 76.6,114.0 76.7,114.0 76.9,114.0 77.1,114.0 77.3,114.0 77.5,114.0 77.7,114.0 77.8,114.0 78.0,114.0 78.2,114.0 78.4,114.0 78.6,114.0 78.8,114.0 78.9,114.0 79.1,114.0 79.3,114.0 79.5,114.0 79.7,114.0 79.9,114.0 80.0,114.0 80.2,114.0 80.4,114.0 80.6,114.0 80.8,114.0 81.0,114.0 81.1,114.0 81.3,114.0 81.5,114.0 81.7,114.0 81.9,114.0 82.1,114.0 82.2,114.0 82.4,114.0 82.6,114.0 82.8,114.0 83.0,114.0 83.2,114.0 83.3,114.0 83.5,114.0 83.7,114.0 83.9,114.0 84.1,114.0 84.3,114.0 84.4,114.0 84.6,114.0 84.8,114.0 85.0,114.0 85.2,114.0 85.4,114.0 85.5,114.0 85.7,114.0 85.9,114.0 86.1,114.0 86.3,114.0 86.5,114.0 86.6,114.0 86.8,114.0 87.0,114.0 87.2,114.0 87.4,114.0 87.6,114.0 87.7,114.0 87.9,114.0 88.1,114.0 88.3,114.0 88.5,114.0 88.7,114.0 88.8,114.0 89.0,114.0 89.2,114.0 89.4,114.0 89.6,114.0 89.8,114.0 89.9,114.0 90.1,114.0 90.3,114.0 90.5,114.0 90.7,114.0 90.8,114.0 91.0,114.0 91.2,114.0 91.4,114.0 91.6,114.0 91.8,114.0 91.9,114.0 92.1,114.0 92.3,114.0 92.5,114.0 92.7,114.0 92.9,114.0 93.0,114.0 93.2,114.0 93.4,114.0 93.6,114.0 93.8,114.0 94.0,114.0 94.1,114.0 94.3,114.0 94.5,114.0 94.7,114.0 94.9,114.0 95.1,114.0 95.2,114.0 95.4,114.0 95.6,114.0 95.8,114.0 96.0,114.0 96.2,114.0 96.3,114.0 96.5,114.0 96.7,114.0 96.9,114.0 97.1,114.0 97.3,114.0 97.4,114.0 97.6,114.0 97.8,114.0 98.0,114.0 98.2,114.0 98.4,114.0 98.5,114.0 98.7,114.0 98.9,114.0 99.1,114.0 99.3,114.0 99.5,114.0 99.6,114.0 99.8,114.0 100.0,114.0 100.2,114.0 100.4,114.0 100.6,114.0 100.7,114.0 100.9,114.0 101.1,114.0 101.3,114.0 101.5,114.0 101.7,114.0 101.8,114.0 102.0,114.0 102.2,114.0 102.4,114.0 102.6,114.0 102.8,114.0 102.9,114.0 103.1,114.0 103.3,114.0 103.5,114.0 103.7,114.0 103.9,114.0 104.0,114.0 104.2,114.0 104.4,114.0 104.6,114.0 104.8,114.0 105.0,114.0 105.1,114.0 105.3,114.0 105.5,114.0 105.7,114.0 105.9,114.0 106.1,114.0 106.2,114.0 106.4,114.0 106.6,114.0 106.8,114.0 107.0,114.0 107.2,114.0 107.3,114.0 107.5,114.0 107.7,114.0 107.9,114.0 108.1,114.0 108.2,114.0 108.4,114.0 108.6,114.0 108.8,114.0 109.0,114.0 109.2,114.0 109.3,114.0 109.5,114.0 109.7,114.0 109.9,114.0 110.1,114.0 110.3,114.0 110.4,114.0 110.6,114.0 110.8,114.0 111.0,114.0 111.2,114.0 111.4,114.0 111.5,114.0 111.7,114.0 111.9,114.0 112.1,114.0 112.3,114.0 112.5,114.0 112.6,114.0 112.8,114.0 113.0,114.0 113.2,114.0 113.4,114.0 113.6,114.0 113.7,114.0 113.9,114.0 114.1,114.0 114.3,114.0 114.5,114.0 114.7,114.0 114.8,114.0 115.0,114.0 115.2,114.0 115.4,114.0 115.6,114.0 115.8,114.0 115.9,114.0 116.1,114.0 116.3,114.0 116.5,114.0 116.7,114.0 116.9,114.0 117.0,114.0 117.2,114.0 117.4,114.0 117.6,114.0 117.8,114.0 118.0,114.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="118.0,88.0 118.2,88.0 118.4,88.0 118.5,88.0 118.7,88.0 118.9,88.0 119.1,88.0 119.3,88.0 119.5,88.0 119.6,88.0 119.8,88.0 120.0,88.0 120.2,88.0 120.4,88.0 120.6,88.0 120.7,88.0 120.9,88.0 121.1,88.0 121.3,88.0 121.5,88.0 121.7,88.0 121.8,88.0 122.0,88.0 122.2,88.0 122.4,88.0 122.6,88.0 122.8,88.0 122.9,88.0 123.1,88.0 123.3,88.0 123.5,88.0 123.7,88.0 123.9,88.0 124.0,88.0 124.2,88.0 124.4,88.0 124.6,88.0 124.8,88.0 125.0,88.0 125.1,88.0 125.3,88.0 125.5,88.0 125.7,88.0 125.9,88.0 126.1,88.0 126.2,88.0 126.4,88.0 126.6,88.0 126.8,88.0 127.0,88.0 127.2,88.0 127.3,88.0 127.5,88.0 127.7,88.0 127.9,88.0 128.1,88.0 128.3,88.0 128.4,88.0 128.6,88.0 128.8,88.0 129.0,88.0 129.2,88.0 129.4,88.0 129.5,88.0 129.7,88.0 129.9,88.0 130.1,88.0 130.3,88.0 130.5,88.0 130.6,88.0 130.8,88.0 131.0,88.0 131.2,88.0 131.4,88.0 131.6,88.0 131.7,88.0 131.9,88.0 132.1,88.0 132.3,88.0 132.5,88.0 132.7,88.0 132.8,88.0 133.0,88.0 133.2,88.0 133.4,88.0 133.6,88.0 133.8,88.0 133.9,88.0 134.1,88.0 134.3,88.0 134.5,88.0 134.7,88.0 134.8,88.0 135.0,88.0 135.2,88.0 135.4,88.0 135.6,88.0 135.8,88.0 135.9,88.0 136.1,88.0 136.3,88.0 136.5,88.0 136.7,88.0 136.9,88.0 137.0,88.0 137.2,88.0 137.4,88.0 137.6,88.0 137.8,88.0 138.0,88.0 138.1,88.0 138.3,88.0 138.5,88.0 138.7,88.0 138.9,88.0 139.1,88.0 139.2,88.0 139.4,88.0 139.6,88.0 139.8,88.0 140.0,88.0 140.2,88.0 140.3,88.0 140.5,88.0 140.7,88.0 140.9,88.0 141.1,88.0 141.3,88.0 141.4,88.0 141.6,88.0 141.8,88.0 142.0,88.0 142.2,88.0 142.4,88.0 142.5,88.0 142.7,88.0 142.9,88.0 143.1,88.0 143.3,88.0 143.5,88.0 143.6,88.0 143.8,88.0 144.0,88.0 144.2,88.0 144.4,88.0 144.6,88.0 144.7,88.0 144.9,88.0 145.1,88.0 145.3,88.0 145.5,88.0 145.7,88.0 145.8,88.0 146.0,88.0 146.2,88.0 146.4,88.0 146.6,88.0 146.8,88.0 146.9,88.0 147.1,88.0 147.3,88.0 147.5,88.0 147.7,88.0 147.9,88.0 148.0,88.0 148.2,88.0 148.4,88.0 148.6,88.0 148.8,88.0 149.0,88.0 149.1,88.0 149.3,88.0 149.5,88.0 149.7,88.0 149.9,88.0 150.1,88.0 150.2,88.0 150.4,88.0 150.6,88.0 150.8,88.0 151.0,88.0 151.2,88.0 151.3,88.0 151.5,88.0 151.7,88.0 151.9,88.0 152.1,88.0 152.2,88.0 152.4,88.0 152.6,88.0 152.8,88.0 153.0,88.0 153.2,88.0 153.3,88.0 153.5,88.0 153.7,88.0 153.9,88.0 154.1,88.0 154.3,88.0 154.4,88.0 154.6,88.0 154.8,88.0 155.0,88.0 155.2,88.0 155.4,88.0 155.5,88.0 155.7,88.0 155.9,88.0 156.1,88.0 156.3,88.0 156.5,88.0 156.6,88.0 156.8,88.0 157.0,88.0 157.2,88.0 157.4,88.0 157.6,88.0 157.7,88.0 157.9,88.0 158.1,88.0 158.3,88.0 158.5,88.0 158.7,88.0 158.8,88.0 159.0,88.0 159.2,88.0 159.4,88.0 159.6,88.0 159.8,88.0 159.9,88.0 160.1,88.0 160.3,88.0 160.5,88.0 160.7,88.0 160.9,88.0 161.0,88.0 161.2,88.0 161.4,88.0 161.6,88.0 161.8,88.0 162.0,88.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="162.0,62.0 162.2,62.0 162.4,62.0 162.5,62.0 162.7,62.0 162.9,62.0 163.1,62.0 163.3,62.0 163.5,62.0 163.6,62.0 163.8,62.0 164.0,62.0 164.2,62.0 164.4,62.0 164.6,62.0 164.7,62.0 164.9,62.0 165.1,62.0 165.3,62.0 165.5,62.0 165.7,62.0 165.8,62.0 166.0,62.0 166.2,62.0 166.4,62.0 166.6,62.0 166.8,62.0 166.9,62.0 167.1,62.0 167.3,62.0 167.5,62.0 167.7,62.0 167.9,62.0 168.0,62.0 168.2,62.0 168.4,62.0 168.6,62.0 168.8,62.0 169.0,62.0 169.1,62.0 169.3,62.0 169.5,62.0 169.7,62.0 169.9,62.0 170.1,62.0 170.2,62.0 170.4,62.0 170.6,62.0 170.8,62.0 171.0,62.0 171.2,62.0 171.3,62.0 171.5,62.0 171.7,62.0 171.9,62.0 172.1,62.0 172.3,62.0 172.4,62.0 172.6,62.0 172.8,62.0 173.0,62.0 173.2,62.0 173.4,62.0 173.5,62.0 173.7,62.0 173.9,62.0 174.1,62.0 174.3,62.0 174.5,62.0 174.6,62.0 174.8,62.0 175.0,62.0 175.2,62.0 175.4,62.0 175.6,62.0 175.7,62.0 175.9,62.0 176.1,62.0 176.3,62.0 176.5,62.0 176.7,62.0 176.8,62.0 177.0,62.0 177.2,62.0 177.4,62.0 177.6,62.0 177.8,62.0 177.9,62.0 178.1,62.0 178.3,62.0 178.5,62.0 178.7,62.0 178.8,62.0 179.0,62.0 179.2,62.0 179.4,62.0 179.6,62.0 179.8,62.0 179.9,62.0 180.1,62.0 180.3,62.0 180.5,62.0 180.7,62.0 180.9,62.0 181.0,62.0 181.2,62.0 181.4,62.0 181.6,62.0 181.8,62.0 182.0,62.0 182.1,62.0 182.3,62.0 182.5,62.0 182.7,62.0 182.9,62.0 183.1,62.0 183.2,62.0 183.4,62.0 183.6,62.0 183.8,62.0 184.0,62.0 184.2,62.0 184.3,62.0 184.5,62.0 184.7,62.0 184.9,62.0 185.1,62.0 185.3,62.0 185.4,62.0 185.6,62.0 185.8,62.0 186.0,62.0 186.2,62.0 186.4,62.0 186.5,62.0 186.7,62.0 186.9,62.0 187.1,62.0 187.3,62.0 187.5,62.0 187.6,62.0 187.8,62.0 188.0,62.0 188.2,62.0 188.4,62.0 188.6,62.0 188.7,62.0 188.9,62.0 189.1,62.0 189.3,62.0 189.5,62.0 189.7,62.0 189.8,62.0 190.0,62.0 190.2,62.0 190.4,62.0 190.6,62.0 190.8,62.0 190.9,62.0 191.1,62.0 191.3,62.0 191.5,62.0 191.7,62.0 191.9,62.0 192.0,62.0 192.2,62.0 192.4,62.0 192.6,62.0 192.8,62.0 193.0,62.0 193.1,62.0 193.3,62.0 193.5,62.0 193.7,62.0 193.9,62.0 194.1,62.0 194.2,62.0 194.4,62.0 194.6,62.0 194.8,62.0 195.0,62.0 195.2,62.0 195.3,62.0 195.5,62.0 195.7,62.0 195.9,62.0 196.1,62.0 196.2,62.0 196.4,62.0 196.6,62.0 196.8,62.0 197.0,62.0 197.2,62.0 197.3,62.0 197.5,62.0 197.7,62.0 197.9,62.0 198.1,62.0 198.3,62.0 198.4,62.0 198.6,62.0 198.8,62.0 199.0,62.0 199.2,62.0 199.4,62.0 199.5,62.0 199.7,62.0 199.9,62.0 200.1,62.0 200.3,62.0 200.5,62.0 200.6,62.0 200.8,62.0 201.0,62.0 201.2,62.0 201.4,62.0 201.6,62.0 201.7,62.0 201.9,62.0 202.1,62.0 202.3,62.0 202.5,62.0 202.7,62.0 202.8,62.0 203.0,62.0 203.2,62.0 203.4,62.0 203.6,62.0 203.8,62.0 203.9,62.0 204.1,62.0 204.3,62.0 204.5,62.0 204.7,62.0 204.9,62.0 205.0,62.0 205.2,62.0 205.4,62.0 205.6,62.0 205.8,62.0 206.0,62.0"/><circle cx="74.0" cy="114.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="118.0" cy="114.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><circle cx="118.0" cy="88.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="162.0" cy="88.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><circle cx="162.0" cy="62.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="206.0" cy="62.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="167" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Ex. 5: floor of x on [−1, 2)</text></g></svg><p class="figcap">Own figure for Fig 8.9. Steps at heights −1, 0 and 1. Jumps at x = 0 and x = 1.</p></div>
+<div class="unit"><span class="utag">Ex. 6 · x² sin(1/x) for x ≠ 0, f(0) = 0, at x = 0</span>
+<p>−1 ≤ sin(1/x) ≤ 1 for x ≠ 0. Multiply by x² (positive): −x² ≤ x² sin(1/x) ≤ x².</p>
+<p>lim(−x²) = 0 and lim(x²) = 0. Sandwich theorem ⇒ lim x² sin(1/x) = 0.</p>
+<p>The limit 0 = f(0) ∴ <b>continuous at 0</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7 · find k: (x eˣ + tan x)/sin 3x for x ≠ 0, f(0) = k</span>
+<p>Continuous at 0 ⇒ k = lim(x→0) f(x). Divide top and bottom by x.</p>
+<p>Top: eˣ + tan x/x → 1 + 1 = 2. Bottom: (sin 3x)/x = 3·(sin 3x)/(3x) → 3.</p>
+<p><b>k = 2/3.</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 8 · find a, b: sin(πx)/(x − 1) + a (x &lt; 1), 2π (x = 1), (1 + cos πx)/(π(1 − x)²) + b (x &gt; 1)</span>
+<p>Continuous at 1 ⇒ left limit = right limit = f(1) = 2π.</p>
+<p>Left. Put t = x − 1. sin(π + πt) = −sin πt. So −sin(πt)/t + a → −π + a. Set = 2π ⇒ <b>a = 3π</b>.</p>
+<p>Right. Put θ = 1 − x. cos(π − πθ) = −cos πθ. So (1 − cos πθ)/(πθ²) + b. Use 1 − cos πθ = 2 sin²(πθ/2).</p>
+<p>(2/π)·[sin(πθ/2)/(πθ/2)]²·(π/2)² → (2/π)(π²/4) = π/2. So π/2 + b = 2π ⇒ <b>b = 3π/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 9 · type of discontinuity</span>
+<p>(1) f = (x² − 3x − 18)/(x − 6). f(6) is undefined. (x − 6)(x + 3)/(x − 6) → 9. Limit exists ⇒ <b>removable</b> at 6.</p>
+<p>(2) g = 3x + 1 (x &lt; 3), 2 − 3x (x ≥ 3). g(3) = −7. Left limit = 10. Right limit = −7. 10 ≠ −7 ⇒ <b>jump</b> at 3.</p>
+<p>(3) h = 13 − x² (x &lt; 5), 13 − 5x (x &gt; 5). h(5) is undefined. Left limit = 13 − 25 = −12. Right limit = 13 − 25 = −12. Equal ⇒ limit −12 ⇒ <b>removable</b> at 5. Set h(5) = −12.</p>
+</div>
+<div class="unit"><span class="utag">Standard limits (stated in the book without proof)</span>
+<table class="lk"><tr><td>lim (eˣ − 1)/x = 1</td><td>lim (aˣ − 1)/x = log a</td></tr>
+<tr><td>lim (1 + t)^(1/t) = e</td><td>lim (1 − t)^(1/t) = e⁻¹ = 1/e</td></tr>
+<tr><td>lim log(1 + x)/x = 1</td><td>lim log(1 − x)/x = −1</td></tr></table>
+<p>All as x → 0. The book proves them with L'Hôpital's rule or power series, both later.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 10 · (5^cos x − e^(π/2 − x))/cot x for x ≠ π/2, f(π/2) = log 5 − e</span>
+<p>Put t = π/2 − x ⇒ t → 0. cos x = sin t. cot x = tan t.</p>
+<p>Limit = lim [5^(sin t) − e^t]/tan t = lim {[5^(sin t) − 1] − [e^t − 1]}/tan t.</p>
+<p>Split: [(sin t)/t]·[(5^(sin t) − 1)/sin t] − (e^t − 1)/t, all over (tan t)/t → (1)(log 5) − 1, over 1.</p>
+<p>lim = <b>log 5 − 1</b>. f(π/2) = log 5 − e. Not equal ⇒ <b>removable</b>.</p>
+<p>Redefine f(π/2) = log 5 − 1. Then f is continuous at π/2.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 11 · ((3x + 2)/(2 − 5x))^(1/x) for x ≠ 0. Find f(0) if f is continuous at 0</span>
+<p>f(0) = lim. Write the base as (1 + 3x/2)/(1 − 5x/2). Split the power: (1 + 3x/2)^(1/x) over (1 − 5x/2)^(1/x).</p>
+<p>(1 + 3x/2)^(1/x) = [(1 + 3x/2)^(2/(3x))]^(3/2) → e^(3/2). (1 − 5x/2)^(1/x) = [(1 − 5x/2)^(−2/(5x))]^(−5/2) → e^(−5/2).</p>
+<p>f(0) = e^(3/2)/e^(−5/2) = e^(3/2 + 5/2) = <b>e⁴</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 12 · [5^cos x + 5^(−cos x) − 2] / [3 cot x · log((2 + π − 2x)/2)], f(π/2) = (2 log 5)/3</span>
+<p>(2 + π − 2x)/2 = 1 + (π − 2x)/2. Put t = (π − 2x)/2 ⇒ t → 0. cos x = sin t. cot x = tan t.</p>
+<p>Limit = lim [5^(sin t) + 5^(−sin t) − 2] / [3 tan t · log(1 + t)].</p>
+<p>Top = [5^(sin t) − 1]² / 5^(sin t). Multiply and divide by sin² t.</p>
+<p>= [(5^(sin t) − 1)/sin t]² · (sin t / t)² / {3 (tan t / t)(log(1 + t)/t)·5^(sin t)} → (log 5)² · 1 / (3·1·1·5⁰) = (log 5)²/3.</p>
+<p>(log 5)²/3 ≠ 2 log 5/3 ∵ log 5 ≠ 2. So f is <b>discontinuous at π/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Activity 1 · (log x − log 5)/(x − 5) for x ≠ 5, f(5) = 1/5, at x = 5</span>
+<p>f(5) = 1/5 (I).</p>
+<p>Put t = x − 5 ⇒ t → 0. (log(5 + t) − log 5)/t = log(1 + t/5)/t = [log(1 + t/5)/(t/5)]·(1/5) → 1 × 1/5 = 1/5 (II).</p>
+<p>From (I) and (II): limit = f(5) ∴ <b>continuous at 5</b>.</p>
+<p>Filled boxes: 5 + t, t → 0, 5 + t, 1 + t/5, 5, 1/5, 1/5.</p>
+</div>
+
+<h2 class="ch">8.1.11 The intermediate value theorem</h2>
+<div class="unit"><span class="utag">Theorem (IVT)</span>
+<p>f continuous on [a, b]. y₀ is any value between f(a) and f(b). Then f(c) = y₀ for some c in [a, b].</p>
+<p>Picture: a horizontal line y = y₀ between the heights f(a) and f(b) crosses the curve at least once.</p>
+<p>Continuity on the whole interval is essential. One break can make the claim fail.</p>
+<p>The proof needs the completeness of the real numbers. It sits in advanced books.</p>
+</div>
+<div class="unit"><span class="utag">Illustration 1 · x³ − x − 1 = 0 has a root between 1 and 2</span>
+<p>f(x) = x³ − x − 1 is a polynomial ∴ continuous everywhere.</p>
+<p>f(1) = 1 − 1 − 1 = −1 &lt; 0. f(2) = 8 − 2 − 1 = 5 &gt; 0.</p>
+<p>0 lies between −1 and 5 ⇒ some c in (1, 2) has f(c) = 0 ∴ a root exists there.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 300 185" width="300" role="img" aria-label="Graph of x cubed minus x minus 1"><g><line x1="30" y1="115.0" x2="260" y2="115.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="10" x2="30.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="122.0" y1="113.0" x2="122.0" y2="117.0" stroke="currentColor" stroke-width="1"/><text x="122.0" y="128.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">1</text><line x1="214.0" y1="113.0" x2="214.0" y2="117.0" stroke="currentColor" stroke-width="1"/><text x="214.0" y="128.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="28.0" y1="132.5" x2="32.0" y2="132.5" stroke="currentColor" stroke-width="1"/><text x="21.0" y="136.0" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">-1</text><line x1="28.0" y1="27.5" x2="32.0" y2="27.5" stroke="currentColor" stroke-width="1"/><text x="21.0" y="31.0" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">5</text><text x="262" y="119.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="30.0" y1="115.0" x2="260.0" y2="115.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="151.4" y1="150.0" x2="151.4" y2="111.5" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,132.5 30.8,132.7 31.7,132.8 32.5,133.0 33.4,133.1 34.2,133.3 35.1,133.5 35.9,133.6 36.7,133.8 37.6,133.9 38.4,134.1 39.3,134.2 40.1,134.4 41.0,134.6 41.8,134.7 42.7,134.9 43.5,135.0 44.3,135.2 45.2,135.3 46.0,135.5 46.9,135.6 47.7,135.7 48.6,135.9 49.4,136.0 50.2,136.2 51.1,136.3 51.9,136.4 52.8,136.6 53.6,136.7 54.5,136.8 55.3,136.9 56.1,137.1 57.0,137.2 57.8,137.3 58.7,137.4 59.5,137.5 60.4,137.6 61.2,137.8 62.0,137.9 62.9,138.0 63.7,138.1 64.6,138.1 65.4,138.2 66.3,138.3 67.1,138.4 68.0,138.5 68.8,138.6 69.6,138.6 70.5,138.7 71.3,138.8 72.2,138.8 73.0,138.9 73.9,138.9 74.7,139.0 75.5,139.0 76.4,139.1 77.2,139.1 78.1,139.1 78.9,139.2 79.8,139.2 80.6,139.2 81.4,139.2 82.3,139.2 83.1,139.2 84.0,139.2 84.8,139.2 85.7,139.2 86.5,139.2 87.3,139.2 88.2,139.1 89.0,139.1 89.9,139.1 90.7,139.0 91.6,139.0 92.4,138.9 93.2,138.8 94.1,138.8 94.9,138.7 95.8,138.6 96.6,138.5 97.5,138.4 98.3,138.3 99.2,138.2 100.0,138.1 100.8,138.0 101.7,137.9 102.5,137.7 103.4,137.6 104.2,137.4 105.1,137.3 105.9,137.1 106.7,136.9 107.6,136.8 108.4,136.6 109.3,136.4 110.1,136.2 111.0,136.0 111.8,135.8 112.6,135.5 113.5,135.3 114.3,135.1 115.2,134.8 116.0,134.6 116.9,134.3 117.7,134.0 118.6,133.7 119.4,133.4 120.2,133.2 121.1,132.8 121.9,132.5 122.8,132.2 123.6,131.9 124.5,131.5 125.3,131.2 126.1,130.8 127.0,130.4 127.8,130.1 128.7,129.7 129.5,129.3 130.4,128.9 131.2,128.5 132.0,128.0 132.9,127.6 133.7,127.1 134.6,126.7 135.4,126.2 136.3,125.7 137.1,125.3 137.9,124.8 138.8,124.3 139.6,123.7 140.5,123.2 141.3,122.7 142.2,122.1 143.0,121.6 143.8,121.0 144.7,120.4 145.5,119.8 146.4,119.2 147.2,118.6 148.1,118.0 148.9,117.3 149.8,116.7 150.6,116.0 151.4,115.4 152.3,114.7 153.1,114.0 154.0,113.3 154.8,112.5 155.7,111.8 156.5,111.1 157.3,110.3 158.2,109.5 159.0,108.8 159.9,108.0 160.7,107.2 161.6,106.4 162.4,105.5 163.2,104.7 164.1,103.8 164.9,103.0 165.8,102.1 166.6,101.2 167.5,100.3 168.3,99.4 169.2,98.4 170.0,97.5 170.8,96.5 171.7,95.5 172.5,94.5 173.4,93.5 174.2,92.5 175.1,91.5 175.9,90.5 176.7,89.4 177.6,88.3 178.4,87.2 179.3,86.1 180.1,85.0 181.0,83.9 181.8,82.8 182.6,81.6 183.5,80.4 184.3,79.2 185.2,78.0 186.0,76.8 186.9,75.6 187.7,74.4 188.5,73.1 189.4,71.8 190.2,70.5 191.1,69.2 191.9,67.9 192.8,66.6 193.6,65.2 194.5,63.8 195.3,62.4 196.1,61.0 197.0,59.6 197.8,58.2 198.7,56.7 199.5,55.3 200.4,53.8 201.2,52.3 202.0,50.8 202.9,49.3 203.7,47.7 204.6,46.1 205.4,44.6 206.3,43.0 207.1,41.4 207.9,39.7 208.8,38.1 209.6,36.4 210.5,34.7 211.3,33.0 212.2,31.3 213.0,29.6 213.8,27.8 214.7,26.1 215.5,24.3 216.4,22.5 217.2,20.6 218.1,18.8 218.9,16.9 219.8,15.1 220.6,13.2 221.4,11.2 222.3,9.3 223.1,7.4"/><circle cx="122.0" cy="132.5" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="214.0" cy="27.5" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="145.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">x³ − x − 1: f(1) = −1, f(2) = 5</text></g></svg><p class="figcap">Own figure for the IVT illustration. The curve starts below the x-axis at x = 1 and ends above it at x = 2. It must cross the axis. The dashed line marks the crossing near x = 1.32.</p></div>
+<div class="unit"><span class="utag">Recipe for "show a root exists"</span>
+<p>1. Name f(x) = left side. Say it is continuous (polynomial, exponential).</p>
+<p>2. Find two points where f has opposite signs.</p>
+<p>3. IVT with y₀ = 0 ⇒ a root lies between them.</p>
+</div>
+<h2 class="ch">Let's Remember</h2>
+<table class="lk"><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Continuous at a</td><td>f(a) defined, lim exists, lim = f(a)</td></tr>
+<tr><td>Continuous from right at a</td><td>lim(x→a⁺) f = f(a)</td></tr>
+<tr><td>Continuous from left at b</td><td>lim(x→b⁻) f = f(b)</td></tr>
+<tr><td>Open interval</td><td>continuous at every point inside</td></tr>
+<tr><td>Closed [a, b]</td><td>continuous on (a, b), right at a, left at b</td></tr>
+<tr><td>Discontinuous at a</td><td>not continuous at a</td></tr>
+<tr><td>Infinite</td><td>lim(x→a⁻) f = ±∞ or lim(x→a⁺) f = ±∞</td></tr>
+<tr><td>Jump</td><td>both one-sided limits exist and differ</td></tr>
+<tr><td>Removable</td><td>lim exists, f(a) missing or different</td></tr>
+<tr><td>IVT</td><td>f continuous on [a, b], z between f(a) and f(b) ⇒ f(c) = z for some c in [a, b]</td></tr></table>
+
+<h2 class="ch">Exercise 8.1, solved</h2>
+<p><i>These are my own workings. I checked every limit by computing values very close to the point.</i></p>
+<div class="unit"><span class="utag">Q1 — examine continuity</span>
+<p>(i) f = x³ + 2x² − x − 2 at −2. Polynomial ⇒ continuous everywhere. Check: f(−2) = −8 + 8 + 2 − 2 = 0 and the limit is 0. <b>Continuous.</b></p>
+<p>(ii) sin x for x ≤ π/4, cos x for x &gt; π/4, at π/4. f(π/4) = sin(π/4) = √2/2. Left limit = √2/2. Right limit = cos(π/4) = √2/2. <b>Continuous.</b></p>
+<p>(iii) (x² − 9)/(x − 3) for x ≠ 3, f(3) = 8. Limit = lim(x + 3) = 6. 6 ≠ 8 ⇒ <b>discontinuous at 3</b> (removable: set f(3) = 6).</p>
+</div>
+<div class="unit"><span class="utag">Q2 — continuity at the given point</span>
+<p>(i) x³ − 2x + 1 for x ≤ 2, 3x − 2 for x &gt; 2, at 2. f(2) = 8 − 4 + 1 = 5. Left limit = 5. Right limit = 6 − 2 = 4. 5 ≠ 4 ⇒ <b>discontinuous (jump)</b>.</p>
+<p>(ii) (x² + 18x − 19)/(x − 1) for x ≠ 1, f(1) = 20. Top = (x + 19)(x − 1) ⇒ limit = 1 + 19 = 20 = f(1). <b>Continuous.</b></p>
+<p>(iii) x/tan 3x + 2 for x &lt; 0, 7/3 for x ≥ 0, at 0. Left limit = 1/3 + 2 = 7/3. Right limit = 7/3. f(0) = 7/3. <b>Continuous.</b></p>
+</div>
+<div class="unit"><span class="utag">Q3, Q4</span>
+<p>Q3. f(x) = [x] on (−3, 2). It jumps at every integer inside the interval: <b>x = −2, −1, 0, 1</b>. (−3 and 2 are not inside.) Between integers it is flat.</p>
+<p>Q4. f = |2x + 3| at −3/2. |u| is continuous and 2x + 3 is continuous ⇒ composite is continuous. Check: f(−3/2) = 0, left limit = 0, right limit = 0. <b>Continuous.</b></p>
+</div>
+<div class="unit"><span class="utag">Q5 (i) to (iv)</span>
+<p>(i) [√(x − 1) − (x − 1)^(1/3)]/(x − 2), f(2) = 1/5. Put t = x − 1 ⇒ t → 1. [t^(1/2) − t^(1/3)]/(t − 1) → 1/2 − 1/3 = 1/6. 1/6 ≠ 1/5 ⇒ <b>discontinuous</b> (removable, f(2) should be 1/6).</p>
+<p>(ii) (x³ − 8)/(√(x + 2) − √(3x − 2)), f(2) = −24. Multiply by the conjugate: bottom becomes (x + 2) − (3x − 2) = −2(x − 2). Limit = −(x² + 2x + 4)(√4 + √4)/2 = −12·4/2 = −24 = f(2). <b>Continuous.</b></p>
+<p>(iii) 4x + 1 for x ≤ 8/3, (59 − 9x)/3 for x &gt; 8/3, at 8/3. f(8/3) = 32/3 + 1 = 35/3. Right limit = (59 − 24)/3 = 35/3. <b>Continuous.</b></p>
+<p>(iv) [(27 − 2x)^(1/3) − 3]/[9 − 3(243 + 5x)^(1/5)], f(0) = 2. Top ≈ (1/3)(27)^(−2/3)(−2x) = −2x/27. Bottom = 9 − 9(1 + 5x/243)^(1/5) ≈ −9·(x/243) = −x/27. Ratio → 2 = f(0). <b>Continuous.</b></p>
+</div>
+<div class="unit"><span class="utag">Q5 (v) — at x = 2</span>
+<p>Near 2 (0 &lt; x &lt; 3, x ≠ 2): (x² + 8x − 20)/(2x² − 9x + 10) = (x + 10)(x − 2)/[(2x − 5)(x − 2)] = (x + 10)/(2x − 5).</p>
+<p>Limit at 2 = 12/(4 − 5) = −12. f(2) = 12. −12 ≠ 12 ⇒ <b>discontinuous at 2</b> (removable).</p>
+</div>
+<div class="unit"><span class="utag">Q6 — jump or removable</span>
+<p>(i) (x² − 10x + 21)/(x − 7) = (x − 3)(x − 7)/(x − 7) = x − 3 for x ≠ 7. f(7) is undefined, limit = 4 ⇒ <b>removable at 7</b>.</p>
+<p>(ii) x² + 3x − 2 (x ≤ 4), 5x + 3 (x &gt; 4). Left limit = 16 + 12 − 2 = 26. Right limit = 23 ⇒ <b>jump at 4</b>.</p>
+<p>(iii) x² − 3x − 2 (x &lt; −3), 3 + 8x (x &gt; −3). Left limit = 9 + 9 − 2 = 16. Right limit = 3 − 24 = −21. 16 ≠ −21 ⇒ <b>jump at −3</b>. (f(−3) itself is undefined.)</p>
+<p>(iv) 4 + sin x (x &lt; π), 3 − cos x (x &gt; π). Left limit = 4 + 0 = 4. Right limit = 3 + 1 = 4. Equal, but f(π) is undefined ⇒ <b>removable at π</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q7 — continuous extension</span>
+<p>(i) (1 − cos 2x)/sin x = 2 sin² x / sin x = 2 sin x → 0. <b>Extension: f(0) = 0.</b></p>
+<p>(ii) [3 sin² x + 2 cos x (1 − cos 2x)] / [2(1 − cos² x)]. Use 1 − cos 2x = 2 sin² x and 1 − cos² x = sin² x. Top = sin² x (3 + 4 cos x). Ratio = (3 + 4 cos x)/2 → 7/2. <b>Extension: f(0) = 7/2.</b></p>
+<p>(iii) (x² − 1)/(x³ + 1) = (x − 1)(x + 1)/[(x + 1)(x² − x + 1)] = (x − 1)/(x² − x + 1) → −2/3. <b>Extension: f(−1) = −2/3.</b></p>
+</div>
+<div class="unit"><span class="utag">Q8 — continuity at the point</span>
+<p>(i) (√3 − tan x)/(π − 3x), f(π/3) = 3/4. Put t = x − π/3. Top ≈ −sec²(π/3)·t = −4t. Bottom = −3t. Limit = 4/3. 4/3 ≠ 3/4 ⇒ <b>discontinuous</b> (removable).</p>
+<p>(ii) (e^(1/x) − 1)/(e^(1/x) + 1), f(0) = 1, at 0. Right: e^(1/x) → ∞ ⇒ ratio → 1. Left: e^(1/x) → 0 ⇒ ratio → −1. 1 ≠ −1 ⇒ <b>discontinuous (jump)</b>. It is right-continuous only, since 1 = f(0).</p>
+<p>(iii) (4ˣ − 2^(x+1) + 1)/(1 − cos 2x), f(0) = (log 2)²/2. Top = (2ˣ − 1)². Bottom = 2 sin² x. Limit = (log 2)²/2 = f(0). <b>Continuous.</b></p>
+</div>
+<div class="unit"><span class="utag">Q9 — removable? Redefine</span>
+<p>(i) (e^(5 sin x) − e^(2x))/(5 tan x − 3x), f(0) = 3/4. Top ≈ 5x − 2x = 3x. Bottom ≈ 5x − 3x = 2x. Limit = 3/2 ≠ 3/4 ⇒ <b>removable</b>. Redefine <b>f(0) = 3/2</b>.</p>
+<p>(ii) log_(1+3x)(1 + 5x) for x &gt; 0, (32ˣ − 1)/(8ˣ − 1) for x &lt; 0. Right: log(1 + 5x)/log(1 + 3x) → 5/3. Left: log 32/log 8 = 5 log 2/(3 log 2) = 5/3. Equal. f(0) is undefined ⇒ <b>removable</b>. Define <b>f(0) = 5/3</b>.</p>
+<p>(iii) ((3 − 8x)/(3 − 2x))^(1/x). Base = (1 − 8x/3)/(1 − 2x/3). Limit = e^(−8/3)/e^(−2/3) = e^(−2). f(0) is undefined ⇒ <b>removable</b>. Define <b>f(0) = e⁻²</b>.</p>
+<p>(iv) 3x + 2 (−4 ≤ x ≤ −2), 2x − 3 (−2 &lt; x ≤ 6). At −2: left = −4, right = −7 ⇒ <b>jump, not removable</b>.</p>
+<p>(v) (x³ − 8)/(x² − 4) (x &gt; 2), 3 (x = 2), (e^(3(x−2)²) − 1)/(2(x − 2)²) (x &lt; 2). Right limit = 12/4 = 3. Left limit = 3(x − 2)²/(2(x − 2)²) = 3/2. 3 ≠ 3/2 ⇒ <b>jump at 2, not removable</b>. f is right-continuous at 2.</p>
+</div>
+<div class="unit"><span class="utag">Q10 — find f at the point</span>
+<p>(i) (√(2 + sin x) − √3)/cos² x at π/2. Put t = π/2 − x. sin x = cos t ≈ 1 − t²/2. cos² x = sin² t ≈ t². Top = √(3 − t²/2) − √3 ≈ −t²/(4√3). Limit = <b>f(π/2) = −1/(4√3)</b> (= −√3/12).</p>
+<p>(ii) (cos² x − sin² x − 1)/(√(3x² + 1) − 1) at 0. Top = cos 2x − 1 = −2 sin² x. Multiply by (√(3x² + 1) + 1): bottom = 3x². Limit = −2·(sin² x/x²)·(1 + 1)/3 = <b>f(0) = −4/3</b>.</p>
+<p>(iii) (4^(x−π) + 4^(π−x) − 2)/(x − π)². Put t = x − π. Top = (4ᵗ − 1)²/4ᵗ. Limit = (log 4)² ⇒ <b>f(π) = (log 4)²</b> = 4(log 2)².</p>
+</div>
+<div class="unit"><span class="utag">Q11 — find k</span>
+<p>(i) (24ˣ − 8ˣ − 3ˣ + 1)/(12ˣ − 4ˣ − 3ˣ + 1). Top = (8ˣ − 1)(3ˣ − 1). Bottom = (4ˣ − 1)(3ˣ − 1). Cancel (3ˣ − 1). Limit = log 8/log 4 = 3/2 ⇒ <b>k = 3/2</b>.</p>
+<p>(ii) (5ˣ + 5⁻ˣ − 2)/x² = (5ˣ − 1)²/(x²·5ˣ) → (log 5)² ⇒ <b>k = (log 5)²</b>.</p>
+<p>(iii) sin 2x/(5x) − a (x &gt; 0), 4 (x = 0), x² + b − 3 (x &lt; 0). Right limit = 2/5 − a = 4 ⇒ <b>a = −18/5</b>. Left limit = b − 3 = 4 ⇒ <b>b = 7</b>.</p>
+<p>(iv) ax + 2b + 18 (x ≤ 0), x² + 3a − b (0 &lt; x ≤ 2), 8x − 2 (x &gt; 2). At 0: 2b + 18 = 3a − b ⇒ a = b + 6. At 2: 4 + 3a − b = 14 ⇒ 3a − b = 10. Substitute: 3b + 18 − b = 10 ⇒ b = −4, a = 2. <b>a = 2, b = −4.</b> Check: 2b + 18 = 10 = 3a − b ✓.</p>
+<p>(v) (x² − 4)/(x − 2) = x + 2 (x &lt; 2), ax² − bx + 3 (2 ≤ x &lt; 3), 2x − a + b (x ≥ 3). At 2: 4a − 2b + 3 = 4 ⇒ 4a − 2b = 1. At 3: 9a − 3b + 3 = 6 − a + b ⇒ 10a − 4b = 3. Double the first: 8a − 4b = 2. Subtract: 2a = 1. <b>a = 1/2, b = 1/2.</b></p>
+</div>
+<div class="unit"><span class="utag">Q12 to Q14</span>
+<p>Q12. |x + 1| on [−3, 2], |x − 5| on (2, 7]. Each piece is continuous. At 2: left limit = 3, right limit = |2 − 5| = 3, f(2) = 3. <b>Continuous on [−3, 7].</b></p>
+<p>Q13. Put u = sin x + cos x. Then sin 2x − 1 = u² − 2. (u³ − 2√2)/(u² − 2) = (u − √2)(u² + √2u + 2)/[(u − √2)(u + √2)] = (u² + √2u + 2)/(u + √2). At x = π/4, u = √2: (2 + 2 + 2)/(2√2) = 3/√2 = f(π/4). <b>Continuous at π/4.</b></p>
+<p>Q14. |x − 2| ≥ 1 ⇔ x ≤ 1 or x ≥ 3. At 1: x² + px + q → 1 + p + q must equal 1 + 1 = 2 ⇒ p + q = 1. At 3: 9 + 3p + q must equal 3 + 1 = 4 ⇒ 3p + q = −5. Subtract: 2p = −6. <b>p = −3, q = 4.</b></p>
+</div>
+<div class="unit"><span class="utag">Q15, Q16 — roots by IVT</span>
+<p>Q15. f = 2x³ − x − 16, a polynomial ⇒ continuous. f(2) = 16 − 2 − 16 = −2 &lt; 0. f(3) = 54 − 3 − 16 = 35 &gt; 0 ⇒ a root in (2, 3).</p>
+<p>Q16. f = x³ − 3x, a polynomial ⇒ continuous. f(1) = −2 &lt; 0. f(2) = 8 − 6 = 2 &gt; 0 ⇒ a root in (1, 2). (It is √3 ≈ 1.73.)</p>
+</div>
+<div class="figure"><svg viewBox="0 0 300 185" width="300" role="img" aria-label="Line joined to a parabola at x = 1"><g><line x1="30" y1="150.0" x2="260" y2="150.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="87.5" y1="10" x2="87.5" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="145.0" y1="148.0" x2="145.0" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="145.0" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">1</text><line x1="202.5" y1="148.0" x2="202.5" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="202.5" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="85.5" y1="90.0" x2="89.5" y2="90.0" stroke="currentColor" stroke-width="1"/><text x="78.5" y="93.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">6</text><text x="262" y="154.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="91.5" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="145.0" y1="150.0" x2="145.0" y2="90.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="145.0,90.0 145.4,89.9 145.7,89.7 146.1,89.6 146.4,89.5 146.8,89.4 147.2,89.2 147.5,89.1 147.9,89.0 148.2,88.8 148.6,88.7 149.0,88.6 149.3,88.4 149.7,88.3 150.0,88.2 150.4,88.0 150.8,87.9 151.1,87.8 151.5,87.6 151.8,87.5 152.2,87.3 152.5,87.2 152.9,87.1 153.3,86.9 153.6,86.8 154.0,86.6 154.3,86.5 154.7,86.3 155.1,86.2 155.4,86.0 155.8,85.9 156.1,85.7 156.5,85.6 156.9,85.4 157.2,85.3 157.6,85.1 157.9,85.0 158.3,84.8 158.7,84.7 159.0,84.5 159.4,84.4 159.7,84.2 160.1,84.1 160.5,83.9 160.8,83.7 161.2,83.6 161.5,83.4 161.9,83.3 162.2,83.1 162.6,82.9 163.0,82.8 163.3,82.6 163.7,82.4 164.0,82.3 164.4,82.1 164.8,81.9 165.1,81.8 165.5,81.6 165.8,81.4 166.2,81.3 166.6,81.1 166.9,80.9 167.3,80.7 167.6,80.6 168.0,80.4 168.4,80.2 168.7,80.0 169.1,79.9 169.4,79.7 169.8,79.5 170.2,79.3 170.5,79.2 170.9,79.0 171.2,78.8 171.6,78.6 172.0,78.4 172.3,78.2 172.7,78.1 173.0,77.9 173.4,77.7 173.8,77.5 174.1,77.3 174.5,77.1 174.8,76.9 175.2,76.7 175.5,76.6 175.9,76.4 176.3,76.2 176.6,76.0 177.0,75.8 177.3,75.6 177.7,75.4 178.1,75.2 178.4,75.0 178.8,74.8 179.1,74.6 179.5,74.4 179.9,74.2 180.2,74.0 180.6,73.8 180.9,73.6 181.3,73.4 181.7,73.2 182.0,73.0 182.4,72.8 182.7,72.6 183.1,72.4 183.5,72.2 183.8,71.9 184.2,71.7 184.5,71.5 184.9,71.3 185.2,71.1 185.6,70.9 186.0,70.7 186.3,70.5 186.7,70.2 187.0,70.0 187.4,69.8 187.8,69.6 188.1,69.4 188.5,69.2 188.8,68.9 189.2,68.7 189.6,68.5 189.9,68.3 190.3,68.0 190.6,67.8 191.0,67.6 191.4,67.4 191.7,67.1 192.1,66.9 192.4,66.7 192.8,66.5 193.2,66.2 193.5,66.0 193.9,65.8 194.2,65.5 194.6,65.3 195.0,65.1 195.3,64.8 195.7,64.6 196.0,64.4 196.4,64.1 196.8,63.9 197.1,63.7 197.5,63.4 197.8,63.2 198.2,62.9 198.5,62.7 198.9,62.5 199.3,62.2 199.6,62.0 200.0,61.7 200.3,61.5 200.7,61.2 201.1,61.0 201.4,60.7 201.8,60.5 202.1,60.2 202.5,60.0 202.9,59.7 203.2,59.5 203.6,59.2 203.9,59.0 204.3,58.7 204.7,58.5 205.0,58.2 205.4,58.0 205.7,57.7 206.1,57.5 206.5,57.2 206.8,56.9 207.2,56.7 207.5,56.4 207.9,56.2 208.2,55.9 208.6,55.6 209.0,55.4 209.3,55.1 209.7,54.8 210.0,54.6 210.4,54.3 210.8,54.0 211.1,53.8 211.5,53.5 211.8,53.2 212.2,53.0 212.6,52.7 212.9,52.4 213.3,52.1 213.6,51.9 214.0,51.6 214.4,51.3 214.7,51.0 215.1,50.8 215.4,50.5 215.8,50.2 216.2,49.9 216.5,49.7 216.9,49.4 217.2,49.1 217.6,48.8 218.0,48.5 218.3,48.2 218.7,48.0 219.0,47.7 219.4,47.4 219.8,47.1 220.1,46.8 220.5,46.5 220.8,46.2 221.2,45.9 221.5,45.7 221.9,45.4 222.3,45.1 222.6,44.8 223.0,44.5 223.3,44.2 223.7,43.9 224.1,43.6 224.4,43.3 224.8,43.0 225.1,42.7 225.5,42.4 225.9,42.1 226.2,41.8 226.6,41.5 226.9,41.2 227.3,40.9 227.7,40.6 228.0,40.3 228.4,40.0 228.7,39.7 229.1,39.4 229.5,39.1 229.8,38.7 230.2,38.4 230.5,38.1 230.9,37.8 231.2,37.5"/><polyline fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" points="30.0,90.0 30.5,90.0 31.0,90.0 31.4,90.0 31.9,90.0 32.4,90.0 32.9,90.0 33.4,90.0 33.8,90.0 34.3,90.0 34.8,90.0 35.3,90.0 35.8,90.0 36.2,90.0 36.7,90.0 37.2,90.0 37.7,90.0 38.1,90.0 38.6,90.0 39.1,90.0 39.6,90.0 40.1,90.0 40.5,90.0 41.0,90.0 41.5,90.0 42.0,90.0 42.5,90.0 42.9,90.0 43.4,90.0 43.9,90.0 44.4,90.0 44.9,90.0 45.3,90.0 45.8,90.0 46.3,90.0 46.8,90.0 47.2,90.0 47.7,90.0 48.2,90.0 48.7,90.0 49.2,90.0 49.6,90.0 50.1,90.0 50.6,90.0 51.1,90.0 51.6,90.0 52.0,90.0 52.5,90.0 53.0,90.0 53.5,90.0 54.0,90.0 54.4,90.0 54.9,90.0 55.4,90.0 55.9,90.0 56.4,90.0 56.8,90.0 57.3,90.0 57.8,90.0 58.3,90.0 58.8,90.0 59.2,90.0 59.7,90.0 60.2,90.0 60.7,90.0 61.1,90.0 61.6,90.0 62.1,90.0 62.6,90.0 63.1,90.0 63.5,90.0 64.0,90.0 64.5,90.0 65.0,90.0 65.5,90.0 65.9,90.0 66.4,90.0 66.9,90.0 67.4,90.0 67.9,90.0 68.3,90.0 68.8,90.0 69.3,90.0 69.8,90.0 70.2,90.0 70.7,90.0 71.2,90.0 71.7,90.0 72.2,90.0 72.6,90.0 73.1,90.0 73.6,90.0 74.1,90.0 74.6,90.0 75.0,90.0 75.5,90.0 76.0,90.0 76.5,90.0 77.0,90.0 77.4,90.0 77.9,90.0 78.4,90.0 78.9,90.0 79.4,90.0 79.8,90.0 80.3,90.0 80.8,90.0 81.3,90.0 81.8,90.0 82.2,90.0 82.7,90.0 83.2,90.0 83.7,90.0 84.1,90.0 84.6,90.0 85.1,90.0 85.6,90.0 86.1,90.0 86.5,90.0 87.0,90.0 87.5,90.0 88.0,90.0 88.5,90.0 88.9,90.0 89.4,90.0 89.9,90.0 90.4,90.0 90.9,90.0 91.3,90.0 91.8,90.0 92.3,90.0 92.8,90.0 93.2,90.0 93.7,90.0 94.2,90.0 94.7,90.0 95.2,90.0 95.6,90.0 96.1,90.0 96.6,90.0 97.1,90.0 97.6,90.0 98.0,90.0 98.5,90.0 99.0,90.0 99.5,90.0 100.0,90.0 100.4,90.0 100.9,90.0 101.4,90.0 101.9,90.0 102.4,90.0 102.8,90.0 103.3,90.0 103.8,90.0 104.3,90.0 104.8,90.0 105.2,90.0 105.7,90.0 106.2,90.0 106.7,90.0 107.1,90.0 107.6,90.0 108.1,90.0 108.6,90.0 109.1,90.0 109.5,90.0 110.0,90.0 110.5,90.0 111.0,90.0 111.5,90.0 111.9,90.0 112.4,90.0 112.9,90.0 113.4,90.0 113.9,90.0 114.3,90.0 114.8,90.0 115.3,90.0 115.8,90.0 116.2,90.0 116.7,90.0 117.2,90.0 117.7,90.0 118.2,90.0 118.6,90.0 119.1,90.0 119.6,90.0 120.1,90.0 120.6,90.0 121.0,90.0 121.5,90.0 122.0,90.0 122.5,90.0 123.0,90.0 123.4,90.0 123.9,90.0 124.4,90.0 124.9,90.0 125.4,90.0 125.8,90.0 126.3,90.0 126.8,90.0 127.3,90.0 127.8,90.0 128.2,90.0 128.7,90.0 129.2,90.0 129.7,90.0 130.1,90.0 130.6,90.0 131.1,90.0 131.6,90.0 132.1,90.0 132.5,90.0 133.0,90.0 133.5,90.0 134.0,90.0 134.5,90.0 134.9,90.0 135.4,90.0 135.9,90.0 136.4,90.0 136.9,90.0 137.3,90.0 137.8,90.0 138.3,90.0 138.8,90.0 139.2,90.0 139.7,90.0 140.2,90.0 140.7,90.0 141.2,90.0 141.6,90.0 142.1,90.0 142.6,90.0 143.1,90.0 143.6,90.0 144.0,90.0 144.5,90.0 145.0,90.0"/><circle cx="145.0" cy="90.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="145.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Q17: line ax + b meets x² + 5 at (1, 6)</text></g></svg><p class="figcap">Own figure for Q17 (Fig 8.11). A sample line (here a = 0, b = 6) is drawn flat. Any line with a + b = 6 meets the curve at the point (1, 6).</p></div>
+<div class="unit"><span class="utag">Q17 · Activity: ax + b joined to x² + 5 at x = 1</span>
+<p>Continuous at 1 ⇒ ax + b at x = 1 must meet x² + 5 at x = 1. Right piece at 1: 1 + 5 = 6.</p>
+<p>So a + b = 6. This is one equation for two unknowns.</p>
+<p><b>Answer: any a, b with a + b = 6</b>, for example a = 1, b = 5. The book asks for "the values". They are not unique.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 175, Q17 gives f(x) = ax + b and f(x) = x² + 5 for x ∈ R. A function cannot have two rules on all of R. Fig 8.11 shows x² + 5 for x &gt; 1, so I read ax + b as the rule for x ≤ 1. The question also says "the values", but a + b = 6 has many answers.</p></div>
+<div class="unit"><span class="utag">Q18 · Activity: px + 3 on [a, b], 5x² − q on (b, c]</span>
+<p>f(b) = pb + 3 (the first rule includes b).</p>
+<p>lim(x→b⁺) f(x) = 5b² − q.</p>
+<p>Continuous at b ⇒ pb + 3 = 5b² − q ⇒ <b>p = (5b² − q − 3)/b</b>.</p>
+<p>Filled boxes: f(b) = pb + 3. lim = 5b² − q. Then pb + 3 = 5b² − q. Then p = (5b² − q − 3)/b.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 8, solved</h2>
+<div class="unit"><span class="utag">Part I — multiple choice 1 to 5</span>
+<p>1. (2^(cot x) − 1)/(π − 2x), f(π/2) = log √2. Put t = π/2 − x: cot x = tan t, π − 2x = 2t. (2^(tan t) − 1)/(2t) → (log 2)/2 = log √2 = f(π/2). Continuous ⇒ <b>(A)</b>. (D) is wrong: the limit is log √2, not 2 log 3.</p>
+<p>2. (1 − √2 sin x)/(π − 4x), at π/4. Put t = π/4 − x: √2 sin x = cos t − sin t. Top = 1 − cos t + sin t ≈ t. Bottom = 4t. f(π/4) = <b>1/4 (D)</b>.</p>
+<p>3. sin 2x · tan 5x/(e^(2x) − 1)² → (2x)(5x)/(2x)² = 10/4. f(0) = <b>5/2 (D)</b>.</p>
+<p>4. (x² + 7x + 10)/(x² + 2x − 8) = (x + 2)(x + 5)/[(x + 4)(x − 2)] on [−6, −3]. Bottom is 0 at −4 and 2. Only −4 lies in [−6, −3] ⇒ <b>(B)</b>.</p>
+<p>5. ax² + bx + 1 for |x − 1| ≥ 3 (x ≤ −2 or x ≥ 4), 4x + 5 for −2 &lt; x &lt; 4. At −2: 4a − 2b + 1 = −3 ⇒ 2a − b = −2. At 4: 16a + 4b + 1 = 21 ⇒ 4a + b = 5. Add: 6a = 3 ⇒ a = 1/2, b = 3 ⇒ <b>(A)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part I — multiple choice 6 to 10</span>
+<p>6. (16ˣ − 1)(9ˣ − 1)/[(27ˣ − 1)(32ˣ − 1)] → (log 16)(log 9)/[(log 27)(log 32)] = (4·2)/(3·5) = 8/15. <b>k = 8/15 (B)</b>.</p>
+<p>7. (32ˣ − 8ˣ − 4ˣ + 1)/(4ˣ − 2^(x+1) + 1). Top = (4ˣ − 1)(8ˣ − 1) since 4·8 = 32. Bottom = (2ˣ − 1)². Limit = (log 4)(log 8)/(log 2)² = 2·3 = <b>6 (A)</b>.</p>
+<p>8. (12ˣ − 4ˣ − 3ˣ + 1)/(1 − cos 2x). Top = (4ˣ − 1)(3ˣ − 1). Bottom = 2 sin² x. Limit = (log 4)(log 3)/2 = (2 log 2)(log 3)/2 = <b>log 2 · log 3 (B)</b>.</p>
+<p>9. ((4 + 5x)/(4 − 7x))^(4/x) = [(1 + 5x/4)/(1 − 7x/4)]^(4/x) → e^(4·5/4) / e^(−4·7/4) = e⁵·e⁷ = <b>e¹² (C)</b>.</p>
+<p>10. [x] on (−1, 2). Jumps at 0 and 1. −1 and 2 are outside the interval ⇒ <b>(C)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — Q1 to Q4</span>
+<p>1. (x² − 3x − 10)/(x − 5) = x + 2 for x ≠ 5, f(5) = 10, on [3, 9]. Limit at 5 = 7 ≠ 10 ⇒ <b>discontinuous at 5</b> (removable). Everywhere else it equals x + 2, so continuous.</p>
+<p>2. Three pieces on [0, 7]. At 2: f(2) = 8 − 4 + 5 = 9. Right limit = (1 − 6 − 4)/(1 − 2) = 9 ✓. At 4: left limit = (1 − 12 − 16)/(1 − 4) = 9. f(4) = (16 − 25)/(4 − 5) = 9 ✓. At 5: limit of (x² − 25)/(x − 5) = 10, f(5) = 7 ⇒ <b>discontinuous only at 5</b> (removable).</p>
+<p>3. (cos 4x − cos 9x)/(1 − cos x). Top = 2 sin(13x/2) sin(5x/2). Bottom = 2 sin²(x/2). Limit = (13/2)(5/2)/(1/2)² = 65. f(0) = 68/15 ≠ 65 ⇒ <b>discontinuous at 0</b> (removable). Continuous elsewhere on [−π/2, π/2].</p>
+<p>4. sin²(πx)/(3(1 − x)²). Put t = x − 1: sin²(π + πt) = sin² πt. Limit = π²/3. f(1) = π² sin²(π/2)/(3 + 4 cos²(π/2)) = π²/3 ✓. <b>Continuous at 1.</b></p>
+</div>
+<div class="unit"><span class="utag">Part II — Q5 to Q7</span>
+<p>5. |x + 1|/(2x² + x − 1) = |x + 1|/[(2x − 1)(x + 1)], f(−1) = 0. Right: 1/(2x − 1) → −1/3. Left: −1/(2x − 1) → 1/3. Differ ⇒ <b>discontinuous at −1 (jump)</b>. Also note x = 1/2 is an infinite break.</p>
+<p>6. [x + 1] on [−2, 2). It jumps where x + 1 is an integer: <b>x = −1, 0, 1</b>. At −2 it is continuous from the right.</p>
+<p>7. 2x² + x + 1 for |x − 3| ≥ 2 (x ≤ 1 or x ≥ 5), x² + 3 for 1 &lt; x &lt; 5. At 1: 2 + 1 + 1 = 4 and 1 + 3 = 4 ✓. At 5: left limit = 28, f(5) = 50 + 5 + 1 = 56 ⇒ <b>jump at 5</b>. Continuous elsewhere.</p>
+</div>
+
+<div class="unit"><span class="utag">Part III — jump or removable</span>
+<p>1. x² + x − 3 on [−5, −2), x² − 5 on (−2, 5]. At −2: left limit = 4 − 2 − 3 = −1. Right limit = 4 − 5 = −1. Equal, but −2 is not in the domain. Limit exists ⇒ <b>removable at −2</b> (define f(−2) = −1).</p>
+<p>2. x² + 5x + 1 on [0, 3], x³ + x + 5 on (3, 6]. At 3: f(3) = 25. Right limit = 27 + 3 + 5 = 35 ⇒ <b>jump at 3</b>.</p>
+<p>3. (x² + x + 1)/(x + 1) on [0, 3), (3x + 4)/(x² − 5) on [3, 6]. At 3: left limit = 13/4. f(3) = 13/4. Neither bottom is 0 on its interval ⇒ <b>no discontinuity</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part IV — type and redefine</span>
+<p>1. (x + 3)(x² − 6x + 8)/(x² − x − 12) = (x + 3)(x − 2)(x − 4)/[(x − 4)(x + 3)] = x − 2. f is undefined at 4 and −3. Limits: 2 at 4, −5 at −3. <b>Both removable.</b> Redefine <b>f(4) = 2 and f(−3) = −5</b>.</p>
+<p>2. x² + 2x + 5 (x ≤ 3), x³ − 2x² − 5 (x &gt; 3). At 3: left limit = 9 + 6 + 5 = 20. Right limit = 27 − 18 − 5 = 4 ⇒ <b>jump at 3, not removable</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part V — find k</span>
+<p>1. ((5x − 8)/(8 − 3x))^(3/(2x − 4)) at 2. Base → 2/2 = 1. Put t = x − 2: base = (1 + 5t/2)/(1 − 3t/2), exponent = 3/(2t). Limit = e^((3/2)(5/2)) / e^(−(3/2)(3/2)) = e^(15/4 + 9/4) = <b>k = e⁶</b>.</p>
+<p>2. (45ˣ − 9ˣ − 5ˣ + 1)/[(kˣ − 1)(3ˣ − 1)], f(0) = 2/3. Top = (9ˣ − 1)(5ˣ − 1). Limit = (log 9)(log 5)/[(log k)(log 3)] = 2 log 5/log k. Set = 2/3 ⇒ log k = 3 log 5 ⇒ <b>k = 125</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part VI — find a, b</span>
+<p>1. x &lt; 0: (4 tan x + 5 sin x)/(aˣ − 1) → 9/log a. Set = 9/log 2 ⇒ <b>a = 2</b>. x &gt; 0: (11x + 7x cos x)/(bˣ − 1) → 18/log b. Set = 9/log 2 ⇒ log b = 2 log 2 ⇒ <b>b = 4</b>.</p>
+<p>2. ax² + bx + 1 for |2x − 3| ≥ 2 (x ≤ 1/2 or x ≥ 5/2), 3x + 2 for 1/2 &lt; x &lt; 5/2. At 1/2: a/4 + b/2 + 1 = 7/2 ⇒ a + 2b = 10. At 5/2: 25a/4 + 5b/2 + 1 = 19/2 ⇒ 25a + 10b = 34. From the first, a = 10 − 2b: 250 − 50b + 10b = 34 ⇒ b = 27/5. <b>a = −4/5, b = 27/5.</b></p>
+</div>
+<div class="unit"><span class="utag">Part VII — find f(a)</span>
+<p>1. (1 + cos πx)/(π(1 − x)²) at 1. Put t = x − 1: cos(π + πt) = −cos πt. (1 − cos πt)/(πt²) → (π²/2)/π. <b>f(1) = π/2.</b></p>
+<p>2. (1 − cos[7(x − π)])/(5(x − π)²). Put t = x − π: (1 − cos 7t)/(5t²) → (49/2)/5. <b>f(π) = 49/10.</b></p>
+</div>
+<div class="unit"><span class="utag">Part VIII — IVT</span>
+<p>1. f = 5ˣ − 6x is continuous. f(1) = 5 − 6 = −1 &lt; 0. f(2) = 25 − 12 = 13 &gt; 0 ⇒ a root in [1, 2].</p>
+<p>2. f = x³ − 5x² + 3x + 6 is a polynomial. f(1) = 5 &gt; 0. f(3) = 27 − 45 + 9 + 6 = −3 &lt; 0. f(5) = 125 − 125 + 15 + 6 = 21 &gt; 0.</p>
+<p>Sign change from 1 to 3 ⇒ a root in (1, 3). Sign change from 3 to 5 ⇒ a root in (3, 5). Those intervals do not overlap ⇒ <b>two roots between 1 and 5</b>. (Check: f(x) = (x − 2)(x² − 3x − 3), roots 2 and (3 + √21)/2 ≈ 3.79.)</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>f(x) = (x² − 9)/(x − 3) for x ≠ 3, f(3) = 5. Continuous at 3? If not, what type, and how do you fix it?</li>
+<li>f(x) = 2x + 1 for x &lt; 1, 5 − x for x ≥ 1. Continuous at 1?</li>
+<li>Find k so that f(x) = (eˣ − 1)/(3x) for x ≠ 0, f(0) = k, is continuous at 0.</li>
+<li>Find a so that f(x) = ax + 1 (x ≤ 2), x² − 1 (x &gt; 2) is continuous at 2.</li>
+<li>Name the type of break of 1/(x − 1) at 1.</li>
+<li>Is f(x) = [x] continuous on [1, 2)? On [1, 2]?</li>
+<li>Show x³ + x − 3 = 0 has a root between 1 and 2.</li>
+<li>Is f(x) = √(4 − x²) continuous on [−2, 2]?</li>
+<li>Does x² sin(1/x), with f(0) = 0, give a continuous function at 0?</li>
+</ol>
+<div class="soln">
+<p>1. Limit = x + 3 → 6. f(3) = 5. 6 ≠ 5 ⇒ discontinuous. Removable. Redefine f(3) = 6.</p>
+<p>2. Left limit = 3. Right limit = 4. f(1) = 4. 3 ≠ 4 ⇒ not continuous (jump).</p>
+<p>3. Limit = 1/3 ⇒ k = 1/3.</p>
+<p>4. f(2) = 2a + 1. Right limit = 3. 2a + 1 = 3 ⇒ a = 1.</p>
+<p>5. 1/(x − 1) → +∞ from the right and −∞ from the left ⇒ infinite discontinuity.</p>
+<p>6. [x] is flat at 1 on [1, 2): continuous there. On [1, 2] it jumps at 2: left limit 1, f(2) = 2 ⇒ not continuous on [1, 2].</p>
+<p>7. f = x³ + x − 3. f(1) = −1 &lt; 0. f(2) = 7 &gt; 0. Polynomial ⇒ continuous. IVT ⇒ a root in (1, 2).</p>
+<p>8. Yes. Continuous inside (−2, 2). Right-continuous at −2 (limit 0 = f(−2)). Left-continuous at 2 (limit 0 = f(2)).</p>
+<p>9. Yes. |x² sin(1/x)| ≤ x² → 0 by the sandwich theorem. Limit 0 = f(0).</p>
+</div>
+<p>Done. You can test the three conditions at a point and check both sides at a join. You can name the three kinds of break and fix the removable one. You can find constants that make a function continuous. You can test continuity on an interval and use the intermediate value theorem to prove a root exists. That covers every section and exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Say the three conditions and the three break types from memory.</li>
+<li><b>In 3 days (15 min):</b> redo Ex. 2 and Ex. 8 of the solved examples, then Exercise 8.1 Q11(iv) and Q14 without looking.</li>
+<li><b>In a week (15 min):</b> redo Exercise 8.1 Q9(ii), Misc Part I Q9 and Part V Q1. Explain to a friend why a limit can exist while f is still not continuous.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m8');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch8';
+  var NODES = {'A': 'what continuity means at a point', 'B': 'one-sided continuity', 'C': 'continuous functions and rules', 'D': 'jump, removable and infinite types', 'E': 'find k, a, b by continuity', 'F': 'continuity on an interval', 'G': 'intermediate value theorem', 'H': 'remove a discontinuity'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m8-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m8-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

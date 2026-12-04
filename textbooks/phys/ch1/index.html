@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 1: Units and Measurements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how physicists measure. Units, the systems they live in, how we measure distances from atoms to galaxies, and how honest a measurement can be.</p>
+<p class="progress">Chapter 1 of 14 · Units and Measurements</p>
+<h1>Chapter 1 · Units and Measurements</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A measurement is a number plus a unit, compared against an agreed standard. SI has seven fundamental units. Every other unit is built from them. Large distances come from parallax: D = b/θ. Dimensions track what a quantity is made of, and dimensional analysis checks equations, derives relations, and converts units. No measurement is exact: the honest answer is mean ± error, and the error follows fixed rules when quantities combine.</p>
+<p><b>Five facts carry the chapter.</b> (1) Seven fundamental quantities: length, mass, time, temperature, current, luminous intensity, amount of substance. (2) Parallax: D = b/θ, θ in radian. (3) Homogeneity: an equation is wrong if the two sides have different dimensions. (4) Errors add in sums and differences, relative errors add in products and quotients, powers multiply the relative error. (5) Significant figures = certain digits plus the first doubtful one.</p>
+</div>
+<p><b>Time:</b> about 120 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with units.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">1 Units and measurements</div><ul class="sm-list">
+<li><span class="sm-key">A</span> units: fundamental, derived <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> SI conventions, prefixes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> distances: parallax, AU, ly, pc <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> mass and time standards <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> dimensions, dimensional analysis <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> errors: types, estimation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> error rules, significant figures <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs A. D needs A. E needs A. F needs E. G needs F.</p>
+
+<div class="kg" id="kg-p1"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="87" y1="59" x2="281" y2="123" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="65" x2="160" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="157" y1="132" x2="90" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="147" x2="160" y2="198" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">units</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">SI rules</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">distances</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">mass+time</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">dimensions</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">errors</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">sig figs</text></g></svg><div class="kg-status" id="kg-p1-status">Next: A - units</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">How many seconds in one mean solar day?</span><br>Answer: 24 × 60 × 60 = 86400 s.</li>
+<li><span class="q">What is the SI unit of force built from?</span><br>Answer: kg m/s² (mass × acceleration).</li>
+<li><span class="q">How many radians in 180°?</span><br>Answer: π rad.</li>
+<li><span class="q">Is 0.003 one significant figure or three?</span><br>Answer: one. Leading zeros do not count.</li>
+</ol>
+
+<h2>1.1 to 1.2 Units and systems</h2>
+<div class="nb"><h4>What a unit is (1.1)</h4>
+<p class="l">Physics is quantitative: we measure. A measurement compares the quantity with an internationally accepted standard. The standard is the unit. The answer is a number times the unit: 5 m = 5 × metre.</p>
+<p class="l">Four systems: CGS (centimetre, gram, second), MKS (metre, kilogram, second), FPS (foot, pound, second), SI (System International). In 1971 the 14th general conference on weights and measures recommended SI. SI is decimal, so conversions inside it are simple.</p></div>
+<div class="nb"><h4>Fundamental quantities (1.2.1)</h4>
+<p class="l">Fundamental quantity: needs no other quantity for its measurement. There are exactly seven: length, mass, time, temperature, electric current, luminous intensity, amount of substance.</p>
+<table><tr><th>Fundamental quantity</th><th>SI unit</th><th>Symbol</th></tr><tr><td>Length</td><td>metre</td><td>m</td></tr><tr><td>Mass</td><td>kilogram</td><td>kg</td></tr><tr><td>Time</td><td>second</td><td>s</td></tr><tr><td>Temperature</td><td>kelvin</td><td>K</td></tr><tr><td>Electric current</td><td>ampere</td><td>A</td></tr><tr><td>Luminous intensity</td><td>candela</td><td>cd</td></tr><tr><td>Amount of substance</td><td>mole</td><td>mol</td></tr></table><p class="cap">Table 1.1: the seven fundamental quantities. Every other unit is built from these.</p>
+
+<p class="l">Derived quantity: built from the seven. Ex. velocity = displacement/time → m s<sup>-1</sup>. Momentum = mass × velocity → kg m s<sup>-1</sup>.</p></div>
+<div class="nb"><h4>Supplementary units: radian and steradian (1.2.2)</h4>
+<p class="l">Plane angle dθ = arc/radius = ds/r, measured in radian (rad). An angle θ in radian is written θ<sup>c</sup>. Conversion: π rad = 180°.</p>
+<p class="l">Solid angle dΩ = surface area/radius² = dA/r², measured in steradian (sr). A whole sphere: Ω = 4πr²/r² = 4π sr.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Plane angle arc over radius and solid angle area over radius squared" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="90" cy="70" r="46" fill="none" stroke="currentColor"/><line x1="90" y1="70" x2="132" y2="38" stroke="currentColor"/><line x1="90" y1="70" x2="134" y2="88" stroke="currentColor"/><path d="M 132 38 A 46 46 0 0 1 134 88" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="90" y="110">O</text><text x="146" y="62" font-size="9">ds</text><text x="112" y="86" font-size="9">r</text><text x="90" y="140">plane angle</text><text x="90" y="154" font-size="11">dθ = ds / r  (rad)</text><circle cx="268" cy="66" r="42" fill="none" stroke="currentColor"/><ellipse cx="268" cy="58" rx="20" ry="12" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/><line x1="268" y1="66" x2="252" y2="52" stroke="currentColor" stroke-dasharray="3 2"/><line x1="268" y1="66" x2="286" y2="54" stroke="currentColor" stroke-dasharray="3 2"/><text x="268" y="92">O</text><text x="268" y="44" font-size="8">dA</text><text x="268" y="140">solid angle</text><text x="268" y="154" font-size="11">dΩ = dA / r²  (sr)</text><text x="180" y="180" font-size="9">whole sphere at centre: Ω = 4πr²/r² = 4π sr</text></g></svg><p class="cap">Fig 1.1 redrawn. Both angles are ratios, so both are dimensionless. Radian and steradian are the two supplementary units.</p></div>
+
+<p class="l"><b>Ex. 1.1, solid angle of the moon:</b> diameter 3474 km, distance 3.84×10<sup>8</sup> m. Ω = π × (1.737×10<sup>3</sup>)² / (3.84×10<sup>5</sup>)² = 6.425 × 10<sup>-5</sup> sr.</p></div>
+<div class="nb"><h4>Conventions for writing SI units (1.2.3)</h4>
+<p class="l">1. Use the symbol, not the full name, with numbers.</p>
+<p class="l">2. Full names start small even after a person (1 newton, 1 joule). Symbols after a person are capital: N, J.</p>
+<p class="l">3. No plurals in symbols: 20 N, never 20 Ns.</p>
+<p class="l">4. No full stops after symbols: 25 kg, never 25 kg.</p>
+<p class="l">5. One ratio only: m/s² or m s<sup>-2</sup>, never m/s/s.</p>
+<p class="l">6. Do not mix name and symbol: J/kg K is right, joule/kg K is not.</p>
+<p class="l">7. Prefix + symbol makes one new symbol: 1 ms = 10<sup>-3</sup> s, 1 µs = 10<sup>-6</sup> s, 1 ns = 10<sup>-9</sup> s. No double prefixes: 10<sup>-6</sup> s = 1 µs, not 1 mms.</p>
+<p class="l">8. Use a space or hyphen when units multiply: m s<sup>-1</sup> or m·s<sup>-1</sup>, never ms<sup>-1</sup> (ms reads as millisecond).</p></div>
+<h2>1.3 Measuring length, from galaxies to atoms</h2>
+<div class="nb"><h4>The metre (1.3)</h4>
+<p class="l">1960: the metre came from the wavelength of orange-red light from krypton atoms. 1983: redefined as the path light travels in vacuum in 1/299792458 s. Possible because c = 299792458 m/s was known precisely.</p>
+<table><tr><th>Measurement</th><th>Length in metre</th></tr><tr><td>Distance to Andromeda Galaxy (from Earth)</td><td>2×10<sup>22</sup> m</td></tr><tr><td>Distance to nearest star after the Sun, Proxima Centauri (from Earth)</td><td>4×10<sup>16</sup> m</td></tr><tr><td>Distance to Pluto (from Earth)</td><td>6×10<sup>12</sup> m</td></tr><tr><td>Average radius of Earth</td><td>6×10<sup>6</sup> m</td></tr><tr><td>Height of Mount Everest</td><td>9×10<sup>3</sup> m</td></tr><tr><td>Thickness of this paper</td><td>1×10<sup>-4</sup> m</td></tr><tr><td>Length of a typical virus</td><td>1×10<sup>-8</sup> m</td></tr><tr><td>Radius of hydrogen atom</td><td>5×10<sup>-11</sup> m</td></tr><tr><td>Radius of proton</td><td>1×10<sup>-15</sup> m</td></tr></table><p class="cap">Table 1.2: some useful distances (the book prints "Proxima Centuari").</p>
+
+</div>
+<div class="nb"><h4>Parallax for large distances (1.3.1)</h4>
+<p class="l">Hold up your hand, close one eye, then the other: the hand seems to shift against the background. That apparent shift is parallax: the change in apparent position when the observer moves.</p>
+<p class="l">Two eyes at E₁ and E₂, parallax angle θ at the object: distance OP = E₁E₂/θ.</p>
+<p class="l">For a planet, two observers at far points A and B on Earth view the planet S at the same time. Baseline b, angle θ = ∠ASB. Since b &lt;&lt; D, treat b as an arc of a circle of radius D: θ = b/D, so <b>D = b/θ</b>, θ in radian.</p>
+<div class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Parallax geometry: baseline, parallax angle, distance equals baseline over angle" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="60" y1="150" x2="300" y2="150" stroke="currentColor" stroke-width="2"/><text x="60" y="168">A</text><text x="300" y="168">B</text><text x="180" y="168" font-size="9">baseline b (two far points on Earth)</text><circle cx="180" cy="34" r="7" fill="currentColor" fill-opacity="0.3" stroke="currentColor"/><text x="206" y="30">planet S</text><line x1="60" y1="150" x2="180" y2="34" stroke="currentColor" stroke-dasharray="4 3"/><line x1="300" y1="150" x2="180" y2="34" stroke="currentColor" stroke-dasharray="4 3"/><line x1="180" y1="150" x2="180" y2="44" stroke="currentColor" stroke-dasharray="2 2"/><text x="196" y="100" font-size="9">D</text><path d="M 168 44 A 12 12 0 0 0 192 44" fill="none" stroke="currentColor"/><text x="180" y="62" font-size="9">θ</text><text x="180" y="188" font-size="9">b &lt;&lt; D, so θ is tiny: treat b as arc, D as radius → θ = b/D → D = b/θ</text></g></svg><p class="cap">Fig 1.3 redrawn. Same trick as the angle formula: D = b/θ, θ in radian.</p></div>
+
+</div>
+<div class="nb"><h4>Stars are too far for one Earth (1.3.2)</h4>
+<p class="l">The nearest star after the Sun is 4.29 light years away. The parallax from any two points on Earth is too small. Use two points along Earth's orbit, 2 AU apart, six months apart.</p>
+<p class="l">Units: 1 AU = 1.496×10<sup>11</sup> m (mean Earth-Sun distance). 1 light year = 9.467×10<sup>15</sup> m. 1 parsec (pc) = 3.08×10<sup>16</sup> m ≈ 3.26 ly.</p>
+<p class="l">A parsec is the distance where 1 AU subtends 1 arc-second. A light year is the distance light covers in one year.</p>
+<p class="l"><b>Ex. 1.2, parallax of a star 5.5 ly away, baseline 2 AU:</b> θ = 2 AU/5.5 ly = (2×1.496×10<sup>11</sup>)/(5.5×9.46×10<sup>15</sup>) = 5.75×10<sup>-6</sup> rad. Convert: × 57.297 × 60 × 60 = 1.186 arcsec.</p></div>
+<div class="nb"><h4>Size of a planet (1.3.3)</h4>
+<p class="l">Angular diameter α: the angle the planet's diameter subtends at Earth. Same arc trick: <b>d = α × D</b>, with D the known distance.</p>
+<p class="l"><b>Ex. 1.3, diameter of the Earth from the moon's parallax:</b> moon distance 3.84×10<sup>8</sup> m, θ = 1° 54' = 114' = 114 × 2.91×10<sup>-4</sup> rad = 3.317×10<sup>-2</sup> rad. Diameter = θ × D = 3.317×10<sup>-2</sup> × 3.84×10<sup>8</sup> = 1.274×10<sup>7</sup> m.</p></div>
+<div class="nb"><h4>Very small distances (1.3.4)</h4>
+<p class="l">Atoms are too small for a vernier or screw gauge. Use an electron microscope or tunnelling electron microscope.</p>
+<p class="l">Small-distance units: 1 fermi = 1 fm = 10<sup>-15</sup> m. 1 angstrom = 1 Å = 10<sup>-10</sup> m.</p>
+<p class="l">A microscope resolves only objects larger than its wavelength. Visible light (4000 Å to 7000 Å) reaches down to about 4000 Å. Electrons in an electron microscope have wavelength ≈ 0.6 Å, so they resolve atomic sizes ≈ 1 Å.</p></div>
+<h2>1.4 and 1.5 Mass and time</h2>
+<div class="nb"><h4>The kilogram, old and new (1.4)</h4>
+<p class="l">1889: 1 kg = the mass of a platinum-iridium cylinder in Paris. Problem: the cylinder picks up micro-dirt and loses atoms to the atmosphere, so its mass drifts.</p>
+<p class="l">Since 20 May 2019: the kilogram comes from electric current. Current makes an electromagnet. The kg now rests on the current that lets an electromagnet balance one standard kg on a sensitive balance.</p>
+<p class="l"><b>Atomic mass unit:</b> 1 amu = (1/12) of the mass of an unexcited C¹² atom = 1.6605402×10<sup>-27</sup> kg (uncertainty 10 in the last two decimals). Why carbon? C¹² is the most abundant and most stable isotope, about 98% of all carbon. Hydrogen and oxygen have more isotopes in larger proportion, so they make a poorer standard.</p></div>
+<div class="nb"><h4>The second (1.5)</h4>
+<p class="l">Old standard: 1 s = 1/86400 of a mean solar day, and a mean solar day = 24 × 60 × 60 = 86400 s. Problem: Earth's rotation is slowing, so the day drifts.</p>
+<p class="l">New standard: the caesium atomic clock. It counts vibrations of the radiation from the transition between the two hyperfine states of Cs¹³³.</p><p class="l">1 s = the time for 9,192,631,770 of those vibrations.</p></div>
+<h2>1.6 Dimensions and dimensional analysis</h2>
+<div class="nb"><h4>Dimensional formula (1.6)</h4>
+<p class="l">Symbols for the base quantities: L length, M mass, T time, K temperature, I current, C luminous intensity, mol amount of substance.</p>
+<p class="l">Dimensions of a quantity = the powers of the fundamental units in its unit. Written in square brackets, no commas. This is the dimensional formula.</p>
+<p class="l"><b>Ex.</b> velocity = displacement/time → [L]/[T] = [L¹M⁰T<sup>-1</sup>]. Velocity gradient = velocity/distance → [LT<sup>-1</sup>]/[L] = [L⁰M⁰T<sup>-1</sup>]. Charge = current × time → [L⁰M⁰T¹I¹].</p>
+<div id="t13"><style>#t13 table{font-size:12px}#t13 td,#t13 th{padding:4px 5px}</style><table><tr><th>Quantity</th><th>Formula</th><th>SI unit</th><th>Dimensions</th></tr><tr><td>Density</td><td>ρ = M/V</td><td>kg/m<sup>3</sup></td><td>[L<sup>-3</sup>M<sup>1</sup>T<sup>0</sup>]</td></tr><tr><td>Acceleration</td><td>a = v/t</td><td>m/s<sup>2</sup></td><td>[L<sup>1</sup>M<sup>0</sup>T<sup>-2</sup>]</td></tr><tr><td>Momentum</td><td>p = mv</td><td>kg m/s</td><td>[L<sup>1</sup>M<sup>1</sup>T<sup>-1</sup>]</td></tr><tr><td>Force</td><td>F = ma</td><td>kg m/s<sup>2</sup> = newton (N)</td><td>[L<sup>1</sup>M<sup>1</sup>T<sup>-2</sup>]</td></tr><tr><td>Impulse</td><td>J = F·t</td><td>N s</td><td>[L<sup>1</sup>M<sup>1</sup>T<sup>-1</sup>]</td></tr><tr><td>Work</td><td>W = F·s</td><td>joule (J)</td><td>[L<sup>2</sup>M<sup>1</sup>T<sup>-2</sup>]</td></tr><tr><td>Kinetic energy</td><td>KE = ½mv<sup>2</sup></td><td>joule (J)</td><td>[L<sup>2</sup>M<sup>1</sup>T<sup>-2</sup>]</td></tr><tr><td>Pressure</td><td>P = F/A</td><td>kg/(m s<sup>2</sup>)</td><td>[L<sup>-1</sup>M<sup>1</sup>T<sup>-2</sup>]</td></tr></table><p class="cap">Table 1.3: common quantities, SI units and dimensional formulas.</p>
+</div>
+</div>
+<div class="nb"><h4>Use 1: check an equation (1.6.1)</h4>
+<p class="l">Principle of homogeneity: an equation is dimensionally correct only if every term on both sides has the same dimensions.</p>
+<p class="l"><b>Ex. v = u + at:</b> [v] = [LT<sup>-1</sup>], [u] = [LT<sup>-1</sup>], [at] = [LT<sup>-2</sup>][T] = [LT<sup>-1</sup>]. All match → dimensionally correct.</p></div>
+<div class="nb"><h4>Use 2: derive a relation (the pendulum)</h4>
+<p class="l">Period T depends on length l and g. Suppose T = k l<sup>a</sup> g<sup>b</sup>, k dimensionless.</p>
+<p class="l">Dimensions: [L⁰M⁰T¹] = [L¹]<sup>a</sup>[LT<sup>-2</sup>]<sup>b</sup> = [L<sup>a+b</sup>T<sup>-2b</sup>].</p>
+<p class="l">Match powers: a + b = 0 and -2b = 1 → b = -1/2, a = 1/2.</p>
+<p class="l">So T = k l<sup>1/2</sup> g<sup>-1/2</sup> = k √(l/g). Experiment fixes k = 2π → T = 2π √(l/g).</p></div>
+<div class="nb"><h4>Use 3: convert between systems (joule to erg)</h4>
+<p class="l">Let 1 J = x erg. Work has dimensions [L²M¹T<sup>-2</sup>]. SI uses kg, m, s and CGS uses g, cm, s.</p>
+<p class="l">x = (kg/g)¹ (m/cm)² (s/s)<sup>-2</sup> = (10³)(100)² = 10³ × 10⁴ = 10⁷.</p>
+<p class="l">So <b>1 joule = 10⁷ erg</b>.</p>
+<p class="l"><b>Ex. 1.4, calorie in alien units:</b> 1 cal = 4.2 J = 4.2 kg m² s<sup>-2</sup>. Their units: A = α kg, B = β m, C = γ s. 1 cal = 4.2 (kg/A)(m/B)²(s/C)<sup>-2</sup> = (4.2/αβ²γ<sup>-2</sup>) J' = (4.2 γ²/αβ²) J'.</p></div>
+<div class="nb"><h4>Limits of dimensional analysis (1.6.2)</h4>
+<p class="l">1. Dimensionless constants (like 2π) come only from experiment.</p>
+<p class="l">2. Trigonometric, exponential and logarithmic functions are dimensionless, so the method cannot derive relations involving them.</p>
+<p class="l">3. It fails if the constant of proportionality has dimensions. Ex. F = G m₁m₂/r²: G is not dimensionless, so the exponents cannot be found this way.</p>
+<p class="l">4. Extra terms of the same dimension hide from it. S = ½at² checks out dimensionally, but the full equation is S = ut + ½at².</p></div>
+<h2>1.7 Accuracy, precision, uncertainty</h2>
+<div class="nb"><h4>The two words are different (1.7)</h4>
+<p class="l">Accuracy: how close the value is to the true value. Precision: how close repeated values are to each other (reproducible). A measurement can be both, or neither. Aim for both.</p>
+<p class="l">Uncertainty creeps in through: quality of the instrument, skill of the experimenter, the method used, and external or internal factors during the experiment.</p></div>
+<h2>1.8 Errors in measurement</h2>
+<div class="nb"><h4>Systematic errors: one-directional (1.8a)</h4>
+<p class="l">Not chance. Built into the system. Always lean the same way, positive or negative. Three sources:</p>
+<p class="l"><b>Instrumental:</b> bad calibration or bad zeroing. Ex. thermometer zero graduated wrong, a balance pointer off zero with no load, an ammeter showing 0.5 A disconnected.</p>
+<p class="l"><b>Technique:</b> defective setting. Ex. graduated tube not held vertical → wrong volume.</p>
+<p class="l"><b>Personal:</b> the observer's bias or carelessness. Ex. reading a ruler from an angle → parallax error.</p>
+<p class="l">Minimise with a correct instrument, a proper procedure, and care.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p9 prints "the pointer of weighting balance" (weighing). Checked on the page image, pdf p19.</p></div></div>
+<div class="nb"><h4>Random errors: both directions (1.8b)</h4>
+<p class="l">These survive even good procedure. Positive or negative, from changing conditions: temperature, pressure, supply voltage drift. You cannot remove them, only shrink them: repeat and average.</p></div>
+<div class="nb"><h4>Estimation (1.8.1)</h4>
+<p class="l">Readings a₁, a₂, ..., a<sub>n</sub>. Arithmetic mean a<sub>mean</sub> = (a₁ + a₂ + ... + a<sub>n</sub>)/n = the most probable value. (1.3)</p>
+<p class="l">Absolute error of each reading: Δa₁ = |a<sub>mean</sub> - a₁|, and so on.</p>
+<p class="l">Mean absolute error Δa<sub>mean</sub> = (Δa₁ + Δa₂ + ... + Δa<sub>n</sub>)/n. (1.4)</p>
+<p class="l">Report the result as a = a<sub>mean</sub> ± Δa<sub>mean</sub>: the true value sits somewhere in that band.</p>
+<p class="l">Relative error = Δa<sub>mean</sub>/a<sub>mean</sub>. (1.5) Percentage error = relative error × 100. (1.6)</p>
+<p class="l"><b>Ex. 1.5, radius measured five times:</b> 5.63, 5.54, 5.44, 5.40, 5.35 m. Mean = 27.36/5 = 5.472 m. Absolute errors: 0.158, 0.068, 0.032, 0.072, 0.122 → mean = 0.452/5 = 0.0904 m. Relative = 0.0904/5.472 = 0.017. Percentage = 1.7%.</p></div>
+<div class="nb"><h4>Combining errors (1.8.2)</h4>
+<p class="l"><b>Sum or difference, Z = A ± B:</b> worst case is when both errors pile up the same way → ΔZ = ΔA + ΔB. Absolute errors add.</p>
+<p class="l"><b>Product or quotient, Z = AB or A/B:</b> (A ± ΔA)(B ± ΔB) = AB ± AΔB ± BΔA ± ΔAΔB. Drop the tiny ΔAΔB term and divide by AB → ΔZ/Z = ΔA/A + ΔB/B. Relative errors add. (1.7)</p>
+<p class="l"><b>Power, Z = A<sup>n</sup>:</b> apply the product rule n times → ΔZ/Z = n ΔA/A. (1.8)</p>
+<p class="l"><b>General, Z = A<sup>p</sup>B<sup>q</sup>/C<sup>r</sup>:</b> ΔZ/Z = p ΔA/A + q ΔB/B + r ΔC/C. (1.9) The biggest power carries the biggest share of the error.</p>
+<p class="l"><b>Ex. 1.6, volume from mass and density:</b> m = 5 ± 0.15 kg, ρ = 5 ± 0.2 kg/m³. V = m/ρ = 1 m³. ΔV/V = 0.15/5 + 0.2/5 = 0.03 + 0.04 = 0.07 → 7% error.</p>
+<p class="l"><b>Ex. 1.7, g from a pendulum:</b> l = 100 ± 0.1 cm, T = 2 ± 0.01 s. T = 2π√(l/g) → g = 4π²l/T². Δg/g = Δl/l + 2ΔT/T = 0.1/100 + 2(0.01/2) = 0.001 + 0.01 = 0.011 → 1.1% error.</p></div>
+<h2>1.9 Significant figures and order of magnitude</h2>
+<div class="nb"><h4>Least count and significant figures (1.9)</h4>
+<p class="l">Least count = the smallest division the instrument reads. A metre scale: 0.1 cm.</p>
+<p class="l">Rod measured 15.4, 15.4, 15.5 cm → mean 15.43 cm. We trust the 1 and the 5 and doubt the rest. Significant figures = the certain digits plus the first doubtful one → 3 significant figures here.</p>
+<p class="l">More significant figures → higher accuracy. A smaller least count buys more digits.</p></div>
+<div class="nb"><h4>Four rules for counting them</h4>
+<p class="l">1. Every nonzero digit counts: 178.43 cm³ → 5.</p>
+<p class="l">2. Zeros between nonzero digits count: 165.02 g → 5.</p>
+<p class="l">3. Zeros left of the first nonzero digit do not count: 0.001405 → 4.</p>
+<p class="l">4. Trailing zeros after a decimal point count: 1.500 and 0.01500 → 4 each. Without a decimal point they do not: 125 m = 12500 cm = 125000 mm has only 3.</p>
+<p class="l"><b>Fix for the ambiguity:</b> report in scientific notation. A×10ⁿ with 0.5 ≤ A &lt; 5, n = order of magnitude. Ex. radius of Earth = 6400 km = 0.64×10⁷ m → order 7, 2 significant figures. Charge on electron = 1.6×10<sup>-19</sup> C → order -19, 2 significant figures.</p></div>
+<div class="nb"><h4>The 2019 SI redefinition (Do you know box)</h4>
+<p class="l">The kg prototype was losing and gaining mass over time. In November 2018 the 26th CGPM approved new definitions, in force from 20 May 2019. Each of the seven units now rests on an exactly fixed constant:</p>
+<p class="l">Planck constant h = 6.62607015×10<sup>-34</sup> J s. Elementary charge e = 1.602176634×10<sup>-19</sup> C. Boltzmann constant k = 1.380649×10<sup>-23</sup> J/K. Avogadro constant N<sub>A</sub> = 6.02214076×10<sup>23</sup> /mol. Speed of light c = 299792458 m/s. Caesium-133 hyperfine frequency Δν<sub>Cs</sub> = 9192631770 Hz. Luminous efficacy K<sub>cd</sub> = 683 lm/W at 540×10<sup>12</sup> Hz.</p>
+<p class="l">Second and mole use their constant alone: 1 s = 9192631770 caesium periods, 1 mol = exactly 6.02214076×10<sup>23</sup> particles. The rest use one constant plus another unit: the metre uses c and the second. The kilogram uses h, the metre and the second, which ties mass to photon energy through h.</p></div>
+<h2 class="ch">Exercises: every question worked</h2>
+<h3>Q1. Choose the correct option</h3>
+<div class="nb">
+<p class="l"><b>i. C. Force.</b> [L¹M¹T<sup>-2</sup>] is kg m/s² = newton.</p>
+<p class="l"><b>ii. C. 2%.</b> Area = side × side → relative errors add: 1% + 1% = 2%.</p>
+<p class="l"><b>iii. C. Distance.</b> A light year is the distance light covers in one year.</p>
+<p class="l"><b>iv. C. Work.</b> KE and work share [L²M¹T<sup>-2</sup>].</p>
+<p class="l"><b>v. D. volt.</b> cm, kg and centigrade measure fundamental quantities. Volt is derived: potential difference = work/charge.</p></div>
+<h3>Q2. Answer the following</h3>
+<div class="nb">
+<p class="l"><b>i. Star B.</b> θ = b/D: the nearer star gives the larger parallax angle for the same baseline.</p>
+<p class="l"><b>ii.</b> √(l/g) = √([L]/[LT<sup>-2</sup>]) = √(T²) = T. So l√(l/g) → [L¹M⁰T¹].</p>
+<p class="l"><b>iii.</b> Absolute error: |mean - reading| for one reading. Mean absolute error: the average of those. Relative error: mean absolute error / mean. Percentage error: relative × 100.</p>
+<p class="l"><b>iv.</b> Significant figures: certain digits plus the first doubtful one. Order of magnitude: the power n when the quantity is written A×10ⁿ with 0.5 ≤ A &lt; 5.</p>
+<p class="l"><b>v.</b> Maximum error in A ± B is ΔA + ΔB: the worst case has both errors pointing the same way.</p>
+<p class="l"><b>vi.</b> Z = A/B. Worst case: (A + ΔA)/(B - ΔB) ≈ (A/B)(1 + ΔA/A)(1 + ΔB/B), using 1/(B - ΔB) ≈ (1 + ΔB/B)/B. Drop the tiny product: ΔZ/Z = ΔA/A + ΔB/B.</p>
+<p class="l"><b>vii.</b> Let KE = k m<sup>a</sup>v<sup>b</sup>. [L²M¹T<sup>-2</sup>] = [M]<sup>a</sup>[LT<sup>-1</sup>]<sup>b</sup> → a = 1, b = 2. So KE = k m v². (Experiment gives k = ½.)</p></div>
+<h3>Q3. Numericals</h3>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p14 heads this section "Solve numarical examples" (numerical). Checked on the page image, pdf p24.</p></div>
+<div class="nb">
+<p class="l"><b>i.</b> Total = 15.7 + 27.3 = 43.0 kg. Absolute errors add: 0.2 + 0.3 = 0.5 kg. Answer: (43.0 ± 0.5) kg. ✓ book.</p>
+<p class="l"><b>ii.</b> v = 5.2/100 = 0.052 m/s. Relative error = 0.1/5.2 + 1/100 = 0.0192 + 0.01 = 0.0292 (2.92%). Absolute error = 0.052 × 0.0292 = 0.0015 m/s. Answer: 0.052 ± 0.0015 m/s, relative error 0.0292.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p14 prints this answer as "± 0.0292 m s<sup>-1</sup>". 0.0292 is the relative error, which carries no units. The absolute error is 0.0015 m s<sup>-1</sup>. Checked on the page image, pdf p24.</p></div>
+<p class="l"><b>iii.</b> B = F/(ev) → [L¹M¹T<sup>-2</sup>] / ([I¹T¹][L¹T<sup>-1</sup>]) = [L⁰M¹T<sup>-2</sup>I<sup>-1</sup>]. ✓ book.</p>
+<p class="l"><b>iv.</b> Ball volume = (4/3)π(2)³ = 33.5 m³. Rope cross-section = (4×10<sup>-3</sup>)² = 1.6×10<sup>-5</sup> m². Length = 33.5/1.6×10<sup>-5</sup> ≈ 2×10⁶ m ≈ 10⁶ m = 10³ km. ✓ book.</p>
+<p class="l"><b>v.</b> With the printed formula: R = 1.3×10<sup>-16</sup> × 125<sup>1/3</sup> = 1.3×10<sup>-16</sup> × 5 = 6.5×10<sup>-16</sup> = 0.65×10<sup>-15</sup> m → order of magnitude -15. ✓ book. (The constant is off by 10×, see the slip note.)</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p14 prints the formula "R = 1.3×10<sup>-16</sup> A<sup>1/3</sup> m". The standard value is 1.3×10<sup>-15</sup> m (1.3 fm), which matches the book's own Table 1.2 (proton radius 1×10<sup>-15</sup> m). With the printed 10<sup>-16</sup>, R = 6.5×10<sup>-16</sup> = 0.65×10<sup>-15</sup> m and the order comes out -15 anyway. Checked on the page image, pdf p24.</p></div>
+<p class="l"><b>vi.</b> Mean = (3.11 + 3.13 + 3.14 + 3.14)/4 = 3.13 cm. Absolute errors: 0.02, 0, 0.01, 0.01 → mean 0.01 cm. Percentage = 0.01/3.13 × 100 = 0.32%. ✓ book.</p>
+<p class="l"><b>vii.</b> KE = ½mv² → error = Δm/m + 2Δv/v = 0.3/60 + 2(0.1/25) = 0.005 + 0.008 = 0.013 → 1.3%. ✓ book.</p>
+<p class="l"><b>viii.</b> Mean = 24.58/4 = 6.145 Ω. Absolute errors: 0.025, 0.055, 0.075, 0.005 → mean 0.04 Ω. Relative = 0.04/6.145 = 0.0065. Percentage = 0.65%. ✓ book.</p>
+<p class="l"><b>ix.</b> Let v = k g<sup>a</sup>h<sup>b</sup>. [LT<sup>-1</sup>] = [LT<sup>-2</sup>]<sup>a</sup>[L]<sup>b</sup> → a = 1/2, a + b = 1 → b = 1/2. So v = k√(gh). ✓ book.</p>
+<p class="l"><b>x.</b> v = at + b/(t + c) + v₀. Every term must be a velocity [LT<sup>-1</sup>]. So a = [LT<sup>-2</sup>]. c adds to t → c = [T¹]. b/(t+c) is a velocity → b = [L¹]. ✓ book.</p>
+<p class="l"><b>xi.</b> Area = 4.234 × 1.005 = 4.255 m² (4 sig figs). Volume = 4.255 × 0.0201 = 0.0855 m³ (3 sig figs, set by the thickness).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p15 prints the volume answer as "8.552 m³". That is 4.255 × 2.01, the thickness left in cm. With 2.01 cm = 0.0201 m, the volume is 0.0855 m³. Checked on the page image, pdf p25.</p></div>
+<p class="l"><b>xii.</b> ρ = m/(πr²l) → error = Δm/m + 2Δr/r + Δl/l = 0.01/6.25 + 2(0.001/0.025) + 0.001/4.00 = 0.0016 + 0.08 + 0.00025 = 0.0819 → 8.185%. ✓ book.</p>
+<p class="l"><b>xiii.</b> d = D × α = 824.7×10⁶ km × (35.72 × 4.848×10<sup>-6</sup> rad) = 824.7×10⁶ × 1.732×10<sup>-4</sup> = 1.428×10⁵ km. ✓ book.</p>
+<p class="l"><b>xiv.</b> X = a⁴b³/(c<sup>1/3</sup>d<sup>1/2</sup>) → error = 4(2%) + 3(3%) + (1/3)(3%) + (1/2)(4%) = 8 + 9 + 1 + 2 = 20%. ✓ book.</p>
+<p class="l"><b>xv.</b> 0.003 m² → 1. 0.1250 → 4. 6.4×10⁶ → 2. 1.6×10<sup>-19</sup> → 2. 9.1×10<sup>-31</sup> → 2. ✓ book.</p>
+<p class="l"><b>xvi.</b> V = (4/3)π(1.07)³ = 5.135 cm³ → 5.13 cm³ at 3 sig figs. ✓ book.</p></div>
+<h2 class="ch">Final check</h2>
+<div class="nb">
+<p class="l">1. How many fundamental quantities are there, and can you name them?<br>Answer: seven. Length, mass, time, temperature, current, luminous intensity, amount of substance.</p>
+<p class="l">2. A star shows a parallax of 0.5 arcsec from a 2 AU baseline. Roughly how far is it?<br>Answer: about 1 pc, since 1 pc is where 1 AU subtends 1 arcsec.</p>
+<p class="l">3. Is s = ut + ½at² dimensionally correct?<br>Answer: yes. Every term works out to [L].</p>
+<p class="l">4. Z = A²B. A has 1% error, B has 2%. Error in Z?<br>Answer: 2(1%) + 2% = 4%.</p>
+<p class="l">5. How many significant figures in 0.0250?<br>Answer: three. Leading zeros do not count, the trailing zero does.</p></div>
+<h2>Spaced review plan</h2>
+<div class="nb">
+<p class="l">1. <b>Tomorrow (10 min):</b> redo the Final check. Write the seven fundamental quantities and their SI units from memory.</p>
+<p class="l">2. <b>After 3 days (10 min):</b> redo Ex. 1.5 (five-radius error problem) and the pendulum derivation T = k lᵃgᵇ.</p>
+<p class="l">3. <b>After a week (10 min):</b> redo Q3 vii, xii and xiv (the power-rule error problems). Recite the three error rules: add absolutes for ±, add relatives for × and ÷, multiply by the power.</p></div>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">1 Units and measurements</div><ul class="sm-list">
+<li><span class="sm-key">A</span> units: fundamental, derived <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> SI conventions, prefixes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> distances: parallax, AU, ly, pc <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> mass and time standards <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> dimensions, dimensional analysis <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> errors: types, estimation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> error rules, significant figures <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<div class="win"><span class="tag">Done</span>
+<p>You finished Chapter 1, every exercise checked against the printed answers. Two printed answers were wrong (Q3 ii and xi) and are flagged with the right working. Next: Chapter 2, Mathematical Methods.</p></div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p1');
+  if (!root) return;
+  var KEY = 'kg-phys-ch1';
+  var NODES = {'A': 'units', 'B': 'SI rules', 'C': 'distances', 'D': 'mass+time', 'E': 'dimensions', 'F': 'errors', 'G': 'sig figs'};
+  var EDGES = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['A', 'E'], ['E', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p1-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p1-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

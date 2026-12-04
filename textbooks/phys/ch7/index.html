@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 7: Thermal Properties of Matter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how matter answers heat. Temperature scales and the gas laws that define absolute zero. The way solids, liquids and gases expand when heated. Specific heat and calorimetry. The changes of state with their latent heats. The three ways heat travels.</p>
+<p class="progress">Chapter 7 of 14 · Thermal Properties of Matter</p>
+<h1>Chapter 7 · Thermal Properties of Matter</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Heat is energy in transit. It moves from a hotter body to a colder one until both reach the same temperature. That final state is thermal equilibrium, and temperature is the property that decides it. Temperature measures the average kinetic energy per particle of a body, not its total thermal energy. To measure temperature we fix two points (ice point, steam point) or one (the triple point of water, 273.16 K) and read a thermometer. Three scales survive: Celsius, Fahrenheit and Kelvin, linked by (T_F - 32)/180 = T_C/100 = (T_K - 273.15)/100. The gas laws (Boyle, Charles, Gay-Lussac) point to one absolute zero at -273.15 °C and give the ideal gas equation PV = nRT. Heat a solid and its atoms vibrate harder, so it expands: Δl = αlΔT for length, ΔA = βAΔT for area, ΔV = γVΔT for volume, with β = 2α and γ = 3α. The heat a body needs per unit mass per degree is its specific heat capacity s, so Q = msΔT. Mix hot and cold in a calorimeter and heat lost equals heat gained. During a change of state the temperature stays fixed and the heat goes into breaking bonds: Q = mL. Heat then travels three ways. Conduction through solids (Q/t = kA(T₁ - T₂)/x). Convection by moving fluids. Radiation by EM waves that need no medium. A body cooling in still air follows Newton's law of cooling: the rate of fall of temperature is proportional to the excess over the surroundings.</p>
+<p><b>Five facts carry the chapter.</b> (1) Heat is energy in transit. Temperature is the average kinetic energy per particle. The same temperature can hide very different amounts of heat. (2) (T_F - 32)/180 = T_C/100 = (T_K - 273.15)/100, and T_K = T_C + 273.15. (3) β = 2α and γ = 3α, because area scales as length squared and volume as length cubed. (4) During a change of state, Q = mL and the temperature does not move. (5) Q/t = kA(T₁ - T₂)/x for conduction, and dT/dt = -C(T - T₀) for Newton's law of cooling.</p>
+</div>
+<p><b>Time:</b> about 200 minutes for the core, plus 70 minutes for the exercises. <b>Next:</b> rate yourself, then start with temperature and heat.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">7 Thermal Properties of Matter</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Separate temperature from heat</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Convert °C, °F and K</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Read the gas laws into PV = nRT</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Use α, β, γ with β = 2α, γ = 3α</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Apply Q = msΔT, specific and molar heat</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Run calorimetry and Q = mL for state changes</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Use the conduction law and Newton's cooling</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Solve the chapter numericals</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p7"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="185" y1="78" x2="185" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="162" y1="147" x2="85" y2="198" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="283" y1="141" x2="89" y2="205" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="155" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="280" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">temp vs heat</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">scales</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">gas laws</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">expansion</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">specific heat</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">calorimetry</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">heat transfer</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">numericals</text></g></svg><div class="kg-status" id="kg-p7-status">Next: A - temp vs heat</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<div class="q">
+<p><b>1. A bucket of lukewarm water and a red-hot pin. Which has the higher temperature, and which holds more heat?</b><br>
+Answer: the pin has the higher temperature, because temperature is the average kinetic energy per particle. The bucket holds more heat, because heat is total energy and the bucket has far more particles. High temperature and large heat content are not the same thing.</p>
+<p><b>2. A change of 1 °C and a change of 1 K. Which is bigger?</b><br>
+Answer: neither. They are the same size. The two scales differ only in where they put zero: T_K = T_C + 273.15. A difference of temperature cancels the offset.</p>
+<p><b>3. A metal lid is stuck on a glass jar. Why does holding the lid under hot water loosen it?</b><br>
+Answer: the metal lid expands more than the glass neck for the same rise in temperature, because its coefficient of expansion is larger. The lid's opening grows faster than the neck, and the grip loosens.</p>
+<p><b>4. Steam at 100 °C burns worse than boiling water at 100 °C. Why?</b><br>
+Answer: same temperature, extra heat. Each kilogram of steam carries the latent heat of vaporisation, 22.6×10⁵ J, on top of what boiling water holds. On your skin the steam condenses and dumps that extra heat into you.</p>
+</div>
+<h2>7.1 Introduction</h2>
+<div class="unit"><span class="utag">The fourth fundamental quantity</span>
+<p>Mechanics needed only three fundamental quantities: length, mass and time. Every other mechanical quantity was built from them.</p>
+<p>Heat phenomena need one more: <b>temperature</b>. This chapter lives on it.</p>
+<p>We call the properties and phenomena that involve temperature changes and heat exchanges <b>thermal phenomena</b>, or <b>thermal properties</b>.</p>
+</div>
+<div class="unit"><span class="utag">Why touch is not enough</span>
+<p>A mother checks a child's fever by touching its forehead. A cook flicks water drops on a pan to judge if it is hot enough for dosa batter. Both are comparisons, not measurements.</p>
+<p>Hot and cold are relative terms. Lukewarm water feels colder than hot water and hotter than cold water to the same hand. The hand reports a comparison, not a number.</p>
+<p>We give an object a property called <b>temperature</b> to state its degree of hotness. The higher the temperature, the hotter the body. To state it precisely we need a reproducible device: the <b>thermometer</b>.</p>
+</div>
+<div class="unit"><span class="utag">What this chapter explains</span>
+<p>Why the wind near a seashore reverses between day and night (convection, 7.9).</p>
+<p>Why a metal lid on a glass bottle comes off easily on heating (differential expansion, 7.5).</p>
+<p>Why two metal vessels locked together separate when the outer one is heated (expansion again, 7.5).</p>
+</div>
+<h2>7.2 Temperature and Heat</h2>
+<div class="unit"><span class="utag">Heat is energy in transit</span>
+<p>Put two bodies at different temperatures in contact. They exchange heat. After some time the exchange stops. That state is <b>thermal equilibrium</b>.</p>
+<p>The property that decides thermal equilibrium is <b>temperature</b>. It defines the thermodynamic state of a system.</p>
+<p>A glass of ice-cold water on a table warms up. A cup of hot tea on the same table cools down. Each exchanges heat with the surroundings until the temperatures match. Then there is no net transfer either way.</p>
+</div>
+<div class="unit"><span class="utag">Where the heat goes in a solid</span>
+<p>A solid is particles (ions, atoms or molecules) vibrating about fixed equilibrium positions. They hold kinetic energy from the motion and potential energy from the interatomic forces. That is why a solid has definite volume and shape.</p>
+<p>Heat the solid → the particles vibrate harder → the temperature rises (except near the melting point). The supplied energy does not disappear. It becomes internal energy, mostly as increased kinetic energy of the particles.</p>
+<p><b>Temperature is a measure of the average kinetic energy of the atoms or molecules of the body.</b> Greater average kinetic energy → faster particles → higher temperature.</p>
+</div>
+<div class="unit"><span class="utag">From solid to liquid to gas</span>
+<p>Keep heating and the solid starts to melt. Now the heat weakens the bonds instead of raising the kinetic energy, so the temperature stays put during melting.</p>
+<p>The melt keeps almost the same average particle spacing as the solid. So a liquid has nearly the solid's density and a definite volume, but no definite shape.</p>
+<p>Heat the liquid further → kinetic energy rises → temperature rises. At the boiling point the particles break free of the intermolecular forces and the spacing jumps. A gas has neither definite volume nor definite shape. For an ideal gas there are no forces between molecules at all.</p>
+<table><tr><th>State</th><th>Spacing</th><th>Shape</th><th>Volume</th></tr><tr><td>Solid</td><td>~10⁻¹⁰ m</td><td>definite</td><td>definite</td></tr><tr><td>Liquid</td><td>~2 × solid</td><td>not definite</td><td>definite</td></tr><tr><td>Gas (NTP)</td><td>~10⁻⁹ m</td><td>not definite</td><td>not definite</td></tr></table>
+</div>
+<div class="unit"><span class="utag">Temperature is not thermal energy</span>
+<p>The average kinetic energy per particle defines the temperature. Temperature measures the degree of hotness of an object, not the amount of its thermal energy.</p>
+<p>A glass of water, a gas in a container, a block of copper: each is a <b>system</b>. Heat flows between systems, or between a system and its surroundings, only by virtue of a temperature difference.</p>
+<p>SI unit of heat: joule (J). CGS unit: erg, with 1 J = 10⁷ erg. The older unit: calorie, with 1 cal = 4.184 J.</p>
+<p>SI unit of temperature: kelvin (K) or degree Celsius (°C). Heat being energy has dimensions [L²M¹T⁻²]. Temperature is its own fundamental dimension, [K¹].</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p116 prints the SI unit of temperature as "kelvin (K) or celcius (°C)". The spelling is <b>Celsius</b>, after Anders Celsius. The same mis-spelling recurs nine times in this chapter (pp116, 119, 121-123), including "Anders Celcius" himself, while p117 spells it correctly. Checked on the page images, pdf p126, p129 and p131.</p>
+</div>
+
+<h2>7.3 Measurement of Temperature</h2>
+<div class="unit"><span class="utag">Adiabatic and diathermic walls</span>
+<p>To isolate two systems we use containers and partitions of wood, plastic or glass wool. An ideal wall that allows no heat exchange at all is an <b>adiabatic wall</b>, drawn as a thick cross-shaded region. No real wall is perfectly adiabatic.</p>
+<p>To allow heat exchange we use a thin copper sheet. That is a <b>diathermic wall</b>, drawn as a thin dark region.</p>
+</div>
+<div class="unit"><span class="utag">The zeroth law</span>
+<p>Put systems A and B in a container separated by an adiabatic wall. Bring each into thermal equilibrium with a third system C. Now remove the wall between A and B. No heat flows. A and B are already in equilibrium with each other.</p>
+<p><b>If A and B are separately in thermal equilibrium with C, then A and B are in thermal equilibrium with each other.</b> Systems in thermal equilibrium share the same temperature.</p>
+<p>This is the <b>zeroth law of thermodynamics</b>. It looks like "if T_A = T_B and T_B = T_C then T_A = T_C", but it is not a mathematical statement. It is a physical law, and it makes thermometry possible. The thermometer is system C. Its reading tells us when two bodies share a temperature.</p>
+<p>The doctor's thermometer works exactly this way. The mercury is shaken down. The bulb goes under your tongue. Heat flows from body to thermometer until they share a temperature. Then the reading stops moving.</p>
+</div>
+<div class="unit"><span class="utag">Fixed points and degrees</span>
+<p><b>Thermometry</b> is the science of temperature and its measurement. To build a scale we need reproducible fixed points, exactly as a metre rule needs two fixed marks.</p>
+<p>Substances change state at fixed temperatures, so we use two of them:</p>
+<p><b>Ice point</b> = temperature at which pure water freezes (or ice melts) at one standard atmosphere.</p>
+<p><b>Steam point</b> = temperature at which pure water boils into steam (or steam condenses) at one standard atmosphere.</p>
+<p>The interval between them is divided into equal parts. Each part is a <b>degree</b>. Assigning numbers to the fixed points and counting divisions sets up an <b>empirical scale</b>.</p>
+<p>In 1750 the convention fixed ice point = 0° and steam point = 100°, giving 100 degrees between them. That was the centigrade scale, later renamed the <b>Celsius scale</b> after the Swedish scientist Anders Celsius (1701-1744).</p>
+</div>
+<div class="unit"><span class="utag">Celsius and Fahrenheit</span>
+<p><b>Celsius scale:</b> ice point 0, steam point 100, at normal atmospheric pressure (10⁵ Pa). The interval is divided into 100 equal parts, each written °C.</p>
+<p><b>Fahrenheit scale:</b> ice point 32, steam point 212. The interval is divided into 180 equal parts, each written °F.</p>
+<p>A plot of T_F against T_C is a straight line (Fig 7.1). Its equation converts the scales:</p>
+<p class="eq">(T_F - 32)/180 = T_C/100 — Eq (7.1)</p>
+<p>Why this shape: 100 Celsius degrees span the same gap as 180 Fahrenheit degrees, and the zero points differ by 32. So 1 °C = 1.8 °F in size, and the offset shifts the numbers.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p116 prints "They are describe below" introducing the two scales. Should be "described". Same page: "celcius scale", "Anders Celcius", "degree celcius", all mis-spelled (the scientist was Celsius). Book p117 prints "the ice point is market as 32" — "market" should be "marked". Checked on the page images, pdf p126 and p127.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Straight line graph of Fahrenheit versus Celsius through (0,32) and (100,212)" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="55" y1="160" x2="340" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="55" y1="160" x2="55" y2="15" stroke="currentColor" stroke-width="1.5"/><text x="338" y="164" text-anchor="end">T_C (°C)</text><text x="30" y="14">T_F (°F)</text><text x="50" y="173" text-anchor="end">0</text><text x="297" y="173" text-anchor="middle">100</text><text x="50" y="132" text-anchor="end">32</text><text x="50" y="28" text-anchor="end">212</text><line x1="55" y1="128" x2="297" y2="24" stroke="currentColor" stroke-width="2"/><circle cx="55" cy="128" r="3" fill="currentColor"/><circle cx="297" cy="24" r="3" fill="currentColor"/><text x="150" y="80" font-size="11">T_F = 1.8 T_C + 32</text><text x="297" y="40" text-anchor="middle" font-size="9">(100, 212)</text><text x="70" y="122" font-size="9">(0, 32)</text><text x="150" y="183" font-size="9" text-anchor="middle">slope 1.8 °F per °C, intercept 32</text></g></svg><p class="cap">Fig 7.1, own drawing. Fahrenheit versus Celsius is a straight line through (0, 32) and (100, 212). Slope 1.8, intercept 32. That is all Eq (7.1) says.</p></div>
+<div class="unit"><span class="utag">Ex. 7.1 · Room temperature in °F</span>
+<p>Given T_C = 27 °C.</p>
+<p>T_F = (180/100) × T_C + 32 = 1.8 × 27 + 32 = 48.6 + 32</p>
+<p>= <b>80.6 °F</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.2 · Body temperature in °C</span>
+<p>Given T_F = 98.4 °F.</p>
+<p>T_C = (100/180) × (T_F - 32) = (100/180) × 66.4</p>
+<p>= <b>36.89 °C</b></p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p117, Example 7.2: "Normal human body temperature in feherenheit is 98.4 °F". Spelling: <b>fahrenheit</b>. The same word is mis-spelled again as "fahernheit" in Example 7.6 on book p120. Checked on the page images, pdf p127 and p130.</p>
+</div>
+<div class="unit"><span class="utag">Thermometric property and substance</span>
+<p>Every thermometer rides on a physical property that changes with temperature. Length of a rod. Volume of a liquid. Electrical resistance of a wire. Pressure of a gas at constant volume.</p>
+<p>The property used is the <b>thermometric property</b>. The material carrying it is the <b>thermometric substance</b>. The property must vary continuously and monotonically with temperature, and a calibration ties it to a scale.</p>
+<p>A good thermometer wants four things. <b>Sensitivity</b>: the property moves noticeably for a small temperature change. Then <b>accuracy</b>, <b>reproducibility</b>, and quick <b>thermal equilibrium</b> with the body being measured.</p>
+</div>
+<div class="unit"><span class="utag">The calibration equation</span>
+<p>Let P₁ and P₂ be the values of the thermometric property at the ice point (0 °C) and steam point (100 °C). Let P_T be its value at the unknown temperature T. Assuming linear variation,</p>
+<p class="eq">T = 100 × (P_T - P₁)/(P₂ - P₁) — Eq (7.2)</p>
+<p>Read it as: how far the property has climbed from the ice point, as a fraction of the full ice-to-steam climb, times 100.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.3 · Mercury column length</span>
+<p>P is column length. P₁ = 25 mm (ice), P₂ = 180 mm (steam), P_T = 60 mm.</p>
+<p>T = 100 × (60 - 25)/(180 - 25) = 100 × 35/155</p>
+<p>= <b>22.58 °C</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.4 · Resistance thermometer</span>
+<p>P is resistance. P₁ = 95.2 Ω (ice), P₂ = 138.6 Ω (steam), T = 27 °C. Find R.</p>
+<p>27 = 100 × (R - 95.2)/(138.6 - 95.2)</p>
+<p>R = 27 × 43.4/100 + 95.2 = 11.72 + 95.2</p>
+<p>= <b>106.92 Ω</b></p>
+</div>
+<div class="unit"><span class="utag">The thermometer family</span>
+<p><b>Constant-volume gas thermometer:</b> pressure of a fixed volume of gas is the property. Accurate, but bulky. Gas thermometers agree with each other best.</p>
+<p><b>Liquid-in-glass thermometer:</b> volume of the liquid is the property. The liquid must be visible and must expand fast and by a large amount over a wide range. Mercury (-39 °C to 357 °C) and alcohol (-115 °C to 78 °C) are the common choices because they stay liquid over a wide range.</p>
+<p><b>Thermochromic liquids</b> change colour with temperature over a limited range near room temperature. Titanium dioxide and zinc oxide are white at room temperature and turn yellow on heating.</p>
+<p><b>Resistance thermometer:</b> electrical resistance of a metal wire. Accurate from -200 °C to 1200 °C, bulky, best for steady temperatures.</p>
+<p><b>Thermocouple:</b> two junctions of dissimilar metals (copper and iron) at two temperatures generate an emf, calibrated to temperature. The research-lab standard.</p>
+<p><b>Thermistor:</b> resistance of a semiconductor as the property. More in Chapter 14.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p118 prints the resistance thermometer's range as "<b>-2000 °C</b> to 1200 °C". No thermometer can read -2000 °C. It is below absolute zero (-273.15 °C). The real range is about <b>-200 °C</b> to 1200 °C. One extra zero slipped in. Checked on the page image, pdf p128.</p>
+</div>
+
+<h2>7.4 Absolute Temperature and Ideal Gas Equation</h2>
+<h3>7.4.1 Absolute zero and absolute temperature</h3>
+<div class="unit"><span class="utag">Gases expand linearly with temperature</span>
+<p>Experiments on gases at low densities: at constant pressure, V ∝ T_C. At constant volume, P ∝ T_C. Graphically: straight lines (Fig 7.2 a and b).</p>
+<p>Together: PV ∝ T_C. Equal steps in temperature → equal steps in volume or pressure. All gases behave alike, so a gas makes an excellent thermometer.</p>
+<p>The lines do not pass through the origin. Different gases give different slopes. Extend the lines backwards (pretend the gas never liquefies) and every line meets the temperature axis at the same point: <b>-273.15 °C</b>.</p>
+<p>At that point the extrapolated pressure or volume hits zero. No gas can be pushed below it, and the point does not depend on which gas you used. That is the <b>absolute zero of temperature</b>. Reaching it exactly is impossible in practice.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Volume versus temperature at constant pressure: straight lines for three gases, all extrapolating to minus 273.15 degrees Celsius" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="30" y1="150" x2="350" y2="150" stroke="currentColor" stroke-width="1.5"/><line x1="300" y1="150" x2="300" y2="20" stroke="currentColor" stroke-width="1.5"/><text x="352" y="154">T (°C)</text><text x="306" y="18">V (or P)</text><text x="40" y="163">-273.15</text><text x="200" y="163">-100</text><text x="295" y="163">0</text><line x1="55" y1="138" x2="330" y2="30" stroke="currentColor" stroke-width="2"/><line x1="55" y1="143" x2="330" y2="60" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/><line x1="55" y1="147" x2="330" y2="90" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><circle cx="55" cy="148" r="3.5" fill="currentColor"/><text x="62" y="170" font-size="9">all gases extrapolate</text><text x="62" y="181" font-size="9">to the same zero</text><text x="250" y="48" font-size="9">gas 1</text><text x="250" y="75" font-size="9">gas 2</text><text x="250" y="103" font-size="9">gas 3</text></g></svg><p class="cap">Fig 7.2 (a) and (b), own drawing. At constant pressure, V versus T is a straight line; at constant volume, P versus T is a straight line. Different gases give different slopes, but every line extrapolates to the same point, -273.15 °C. That shared intercept is absolute zero.</p></div>
+<div class="unit"><span class="utag">One fixed point: the triple point of water</span>
+<p>The two-fixed-point scale had a practical flaw: the steam point is very sensitive to pressure, so it was hard to reproduce precisely.</p>
+<p>In 1954 a <b>one-fixed-point scale</b> was adopted: the <b>absolute or thermodynamic (kelvin) scale</b>, named after Lord Kelvin (1824-1907).</p>
+<p>The fixed point is the <b>triple point of water</b>. That is the single unique combination of temperature and pressure where ice, liquid water and water vapour coexist in equilibrium, no phase dominating.</p>
+<p>Its assigned values: 273.16 K, at 6.11×10² Pa = 6.11×10⁻³ atm. On the Celsius scale that is 0.01 °C, not zero.</p>
+<p>One kelvin = 1/273.16 of the interval from absolute zero to the triple point = exactly one Celsius degree in size. Written K, without the ° symbol.</p>
+<p class="eq">T_C/100 = (T_F - 32)/180 = (T_K - 273.15)/100 — Eq (7.3)</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 225" role="img" aria-label="Three thermometers side by side in one bath: kelvin, celsius, fahrenheit, each showing the same mercury level for body temperature with different numbers" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="40" y1="35" x2="340" y2="35" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><text x="45" y="31" font-size="8.5">steam point</text><line x1="40" y1="110" x2="340" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/><text x="45" y="106" font-size="8.5">ice point</text><line x1="40" y1="185" x2="340" y2="185" stroke="currentColor" stroke-width="1"/><text x="45" y="181" font-size="8.5">abs. zero</text><rect x="88" y="42" width="16" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="178" y="42" width="16" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="268" y="42" width="16" height="140" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="90" y="82" width="12" height="98" fill="currentColor"/><rect x="180" y="82" width="12" height="98" fill="currentColor"/><rect x="270" y="82" width="12" height="98" fill="currentColor"/><text x="110" y="80" text-anchor="start" font-size="9">310 K</text><text x="200" y="80" text-anchor="start" font-size="9">37 °C</text><text x="290" y="80" text-anchor="start" font-size="9">98.6 °F</text><text x="96" y="202" text-anchor="middle">kelvin</text><text x="186" y="202" text-anchor="middle">celsius</text><text x="276" y="202" text-anchor="middle">fahrenheit</text><text x="180" y="219" text-anchor="middle" font-size="9">one bath at body temperature, one mercury level, three readings</text></g></svg><p class="cap">Fig 7.3, own drawing. Three identical thermometers in one bath at body temperature show the same level and different numbers: 310 K = 37 °C = 98.6 °F. The dashed marks are the fixed points: steam 373.15 K / 100 °C / 212 °F, ice 273.15 K / 0 °C / 32 °F, absolute zero 0 K / -273.15 °C / -459.67 °F.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p120, Fig 7.3 caption: "Thermometer <b>reading</b> are not to the scale". Should be "readings". Checked on the page image, pdf p130.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.5 · 24.57 K into °C and °F</span>
+<p>T_C = T_K - 273.15 = 24.57 - 273.15 = <b>-248.58 °C</b></p>
+<p>T_F = (9/5)(T_K - 273.15) + 32 = (9/5)(-248.58) + 32 = -447.44 + 32 = <b>-415.44 °F</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.6 · Where °F and K agree</span>
+<p>Let T_F = T_K = y. Then (y - 32)/180 = (y - 273.15)/100.</p>
+<p>5(y - 32) = 9(y - 273.15) → 5y - 160 = 9y - 2458.35</p>
+<p>4y = 2458.35 - 160 = 2298.35</p>
+<p>y = <b>574.59</b>. So 574.59 °F and 574.59 K are the same temperature.</p>
+<p>(Compare: °F and °C agree at -40. Different pairs, different meeting points.)</p>
+</div>
+<h3>7.4.2 Ideal Gas Equation</h3>
+<div class="unit"><span class="utag">The three gas laws on the kelvin scale</span>
+<p><b>Charles' law:</b> on the kelvin scale the volume-temperature graph (Fig 7.2 a) passes through the origin. So V ∝ T for a fixed mass at constant pressure:</p>
+<p class="eq">V/T = constant — Eq (7.4)</p>
+<p><b>Pressure (Gay-Lussac's) law:</b> the pressure-temperature graph behaves the same way. P ∝ T for a fixed mass at constant volume:</p>
+<p class="eq">P/T = constant — Eq (7.5)</p>
+<p><b>Boyle's law:</b> for a fixed mass at constant temperature, P ∝ 1/V:</p>
+<p class="eq">PV = constant — Eq (7.6)</p>
+<p>Combine the three:</p>
+<p class="eq">PV/T = constant — Eq (7.7)</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p120, in the statement of Charles' law, prints "In Fig. 7.2 (b), the volume-temperature graph passes through the origin…". The volume-temperature graph is <b>Fig. 7.2 (a)</b>. Fig. 7.2 (b) is the pressure-temperature graph, which belongs to the pressure law below it. Checked on the page image, pdf p130.</p>
+</div>
+<div class="unit"><span class="utag">The ideal gas equation</span>
+<p>For one mole, write the constant as R:</p>
+<p class="eq">PV/T = R, or PV = RT — Eq (7.8)</p>
+<p>For n moles:</p>
+<p class="eq">PV = nRT — Eq (7.9)</p>
+<p>R is the same for all gases, the <b>universal gas constant</b>: R = 8.31 J K⁻¹ mol⁻¹.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.7 · Pressure at the triple point</span>
+<p>Linear P-T relation: P_triple = 273.16 × (P/T).</p>
+<p>Given P = 1.367×10³ Pa at the steam point, T = 273.15 + 100 = 373.15 K.</p>
+<p>P_triple = 273.16 × (1.367×10³/373.15) = 273.16 × 3.6634</p>
+<p>= <b>1.000 × 10³ Pa</b></p>
+</div>
+
+<h2>7.5 Thermal Expansion</h2>
+<div class="unit"><span class="utag">Why matter expands</span>
+<p>Heat a solid → its atoms vibrate faster → they push each other a little farther apart → the body expands. The same story in liquids and gases, with free-moving molecules instead of vibrating atoms.</p>
+<p>The increase in dimensions due to a rise in temperature is <b>thermal expansion</b>. Three types: linear (length), areal (area), volume.</p>
+<p>Expansion is more in liquids than in solids. Gases expand even more.</p>
+</div>
+<h3>7.5.1 Linear Expansion</h3>
+<div class="unit"><span class="utag">The coefficient α</span>
+<p><b>Linear expansion</b> is the expansion in length due to thermal energy. For a rod of length l, the fractional change in length is directly proportional to the temperature change:</p>
+<p class="eq">Δl/l = αΔT — Eq (7.10)</p>
+<p>α is the <b>coefficient of linear expansion</b>, a property of the material.</p>
+<p class="eq">α = (l_T - l₀)/(l₀(T - T₀)) — Eq (7.11)</p>
+<p>l₀ = length at 0 °C, l_T = length at T °C. If l₀ = 1 and T - T₀ = 1 °C, then α = l_T - l₀ numerically.</p>
+<p><b>Definition:</b> α is the increase in length per unit original length at 0 °C for one degree rise in temperature. Unit: per degree Celsius or per kelvin (same size).</p>
+<p>α is very small and nearly constant for a material, so the initial temperature need not be 0 °C:</p>
+<p class="eq">α = (l₂ - l₁)/(l₁(T₂ - T₁)) — Eq (7.12)</p>
+</div>
+<table><tr><th>Material</th><th>α (K⁻¹)</th><th>Material</th><th>α (K⁻¹)</th></tr><tr><td>Carbon (diamond)</td><td>0.1×10⁻⁵</td><td>Silver</td><td>1.9×10⁻⁵</td></tr><tr><td>Glass</td><td>0.85×10⁻⁵</td><td>Aluminium</td><td>2.5×10⁻⁵</td></tr><tr><td>Iron</td><td>1.2×10⁻⁵</td><td>Sulphur</td><td>6.1×10⁻⁵</td></tr><tr><td>Steel</td><td>1.3×10⁻⁵</td><td>Mercury</td><td>6.1×10⁻⁵</td></tr><tr><td>Gold</td><td>1.4×10⁻⁵</td><td>Water</td><td>6.9×10⁻⁵</td></tr><tr><td>Copper</td><td>1.7×10⁻⁵</td><td>Carbon (graphite)</td><td>8.8×10⁻⁵</td></tr></table>
+<p class="cap">Table 7.1, values for 0-100 °C. Diamond expands least on this list, graphite most. Metals sit between, which is why metal lids loosen on glass jars.</p>
+<div class="unit"><span class="utag">Ex. 7.8 · α of a metal rod</span>
+<p>T₁ = 27 °C, T₂ = 387 °C, l₁ = 4 cm, l₂ = 4.02 cm.</p>
+<p>α = (l₂ - l₁)/(l₁(T₂ - T₁)) = 0.02×10⁻²/(4×10⁻² × 360)</p>
+<p>= <b>1.39×10⁻⁵ /°C</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.9 · Temperature for a target length</span>
+<p>Iron rod: T₁ = 27 °C, l₁ = 4.256 m, l₂ = 4.268 m, α = 1.2×10⁻⁵ K⁻¹. Find T₂.</p>
+<p>α = (l₂ - l₁)/(l₁T₂ - l₁T₁) → l₁T₂ = l₁T₁ + (l₂ - l₁)/α</p>
+<p>T₂ = (1/l₁)[l₁T₁ + (l₂ - l₁)/α] = (1/4.256)[114.912 + 0.012/1.2×10⁻⁵]</p>
+<p>= (1/4.256)[114.912 + 1000] = <b>261.96 °C</b></p>
+<p>Note the size of that second term: a 12 mm stretch on a 4 m rod needs a 235 °C climb, because α is tiny.</p>
+</div>
+<h3>7.5.2 Areal Expansion</h3>
+<div class="unit"><span class="utag">The coefficient β</span>
+<p><b>Areal (superficial) expansion</b> is the increase in surface area on heating. For a plate of area A, the fractional change in area is proportional to ΔT:</p>
+<p class="eq">ΔA/A = βΔT — Eq (7.13)</p>
+<p class="eq">β = (A_T - A₀)/(A₀(T - T₀)) — Eq (7.14)</p>
+<p><b>Definition:</b> β is the increase in area per unit original area at 0 °C for one degree rise in temperature. Unit: per degree Celsius or per kelvin.</p>
+<p>β is as steady as α, so any two temperatures work:</p>
+<p class="eq">β = (A₂ - A₁)/(A₁(T₂ - T₁)) — Eq (7.15)</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.10 · Aluminium plate</span>
+<p>T₁ = 20 °C, T₂ = 180 °C, A₁ = 286 cm², β = 4.9×10⁻⁵ /°C.</p>
+<p>A₂ = A₁[1 + β(T₂ - T₁)] = 286[1 + 4.9×10⁻⁵ × 160]</p>
+<p>= 286[1 + 0.00784] = 286 × 1.00784</p>
+<p>= <b>288.24 cm²</b></p>
+</div>
+<h3>7.5.3 Volume Expansion</h3>
+<div class="unit"><span class="utag">The coefficient γ</span>
+<p><b>Volume (cubical) expansion</b> is the increase in volume on heating. For a body of volume V:</p>
+<p class="eq">ΔV/V = γΔT — Eq (7.16)</p>
+<p class="eq">γ = (V_T - V₀)/(V₀(T - T₀)) — Eq (7.17)</p>
+<p><b>Definition:</b> γ is the increase in volume per unit original volume at 0 °C for one degree rise in temperature. Unit: per degree Celsius or per kelvin.</p>
+<p>Between any two temperatures:</p>
+<p class="eq">γ = (V₂ - V₁)/(V₁(T₂ - T₁)) — Eq (7.18)</p>
+<p>For fluids only volume expansion matters, since they take the shape of the container. But the container expands too. Overflow = expansion of liquid - expansion of container. In a closed container the extra volume becomes extra pressure on the walls. That is why a balloon can burst on its own on a hot day.</p>
+</div>
+<div class="unit"><span class="utag">Density, and water being odd</span>
+<p>Volume up on heating, mass unchanged → <b>density falls on heating</b>.</p>
+<p>Water breaks the rule between 0 °C and 4 °C. It expands on <b>cooling</b> from 4 °C to 0 °C.</p>
+<p>So its density falls in that range. That is the anomalous behaviour of water.</p>
+</div>
+<table><tr><th>Material</th><th>γ (K⁻¹)</th><th>Material</th><th>γ (K⁻¹)</th></tr><tr><td>Invar</td><td>2×10⁻⁶</td><td>Aluminium</td><td>6.9×10⁻⁵</td></tr><tr><td>Glass (ordinary)</td><td>2.5×10⁻⁵</td><td>Mercury</td><td>18.2×10⁻⁵</td></tr><tr><td>Steel</td><td>(3.3-3.9)×10⁻⁵</td><td>Water</td><td>20.7×10⁻⁵</td></tr><tr><td>Iron</td><td>3.55×10⁻⁵</td><td>Paraffin</td><td>58.8×10⁻⁵</td></tr><tr><td>Gold</td><td>4.2×10⁻⁵</td><td>Gasoline</td><td>95.0×10⁻⁵</td></tr><tr><td>Brass</td><td>5.7×10⁻⁵</td><td>Alcohol (ethyl)</td><td>110×10⁻⁵</td></tr></table>
+<p class="cap">Table 7.2, values for 0-100 °C. Liquids sit an order of magnitude above solids. Invar barely expands at all, which is exactly why it is used where dimensions must not drift.</p>
+<div class="unit"><span class="utag">γ depends on temperature</span>
+<p>γ is characteristic of the substance but not strictly constant. For copper it varies with T and settles to a constant only at very high temperatures (Fig 7.7). For this chapter's numericals, treat it as constant.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.11 · Overflow from a beaker</span>
+<p>V₁ = 600 cm³, 0 °C → 90 °C. γ_liquid = 1.75×10⁻⁴ /°C, γ_glass = 2.75×10⁻⁵ /°C.</p>
+<p>Beaker grows: γ_glass V₁ ΔT = 2.75×10⁻⁵ × 600 × 90 = 1.485 cm³</p>
+<p>Liquid grows: γ_liquid V₁ ΔT = 1.75×10⁻⁴ × 600 × 90 = 9.45 cm³</p>
+<p>Overflow = 9.45 - 1.485 = <b>7.965 cm³</b></p>
+</div>
+<h3>7.5.4 Relation between Coefficients of Expansion</h3>
+<div class="unit"><span class="utag">β = 2α</span>
+<p>Square plate, side l₀ at 0 °C. Heated to T: l_T = l₀(1 + αT).</p>
+<p>A₀ = l₀². A_T = l_T² = l₀²(1 + αT)² →</p>
+<p class="eq">A_T = A₀(1 + αT)² — Eq (7.19)</p>
+<p>From the definition of β:</p>
+<p class="eq">A_T = A₀(1 + βT) — Eq (7.20)</p>
+<p>Equate: 1 + 2αT + α²T² = 1 + βT. α is tiny, so α²T² is negligible:</p>
+<p class="eq">β = 2α — Eq (7.21)</p>
+<p>The result is general: any solid can be regarded as a collection of small squares.</p>
+</div>
+<div class="unit"><span class="utag">γ = 3α</span>
+<p>Cube, side l₀ at 0 °C. V₀ = l₀³, V_T = l_T³ = l₀³(1 + αT)³ →</p>
+<p class="eq">V_T = V₀(1 + αT)³ — Eq (7.22)</p>
+<p>From the definition of γ:</p>
+<p class="eq">V_T = V₀(1 + γT) — Eq (7.23)</p>
+<p>Equate: 1 + 3αT + 3α²T² + α³T³ = 1 + γT. Drop the higher powers of α:</p>
+<p class="eq">γ = 3α — Eq (7.24)</p>
+<p class="eq">α = β/2 = γ/3 — Eq (7.25)</p>
+<p>Same reasoning as for area: any solid is a collection of small cubes. Area scales as length², volume as length³, and the small-α expansion drops the higher terms. That is the whole content of β = 2α and γ = 3α.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.12 · α of brass from its area growth</span>
+<p>T₁ = 0 °C, T₂ = 100 °C, A₁ = 50×8 = 400 cm², A₂ = 401.57 cm².</p>
+<p>β = (A₂ - A₁)/(A₁(T₂ - T₁)) = 1.57/(400 × 100) = 0.3925×10⁻⁴ = 3.925×10⁻⁵ /°C</p>
+<p>α = β/2 = <b>1.962×10⁻⁵ /°C</b></p>
+</div>
+<div class="unit"><span class="utag">Can you tell — four everyday cases</span>
+<p><b>Why transmission wires sag:</b> they are strung with slack. On cold days they contract and tighten. The slack stops the contraction from snapping them or pulling the poles.</p>
+<p><b>Why railway tracks have gaps:</b> a continuous rail would expand on heating with nowhere to go and buckle. The gaps absorb the expansion.</p>
+<p><b>How a steel wheel is mounted on an axle:</b> heat the wheel, its bore expands, slip it on, let it cool. It contracts and grips the axle tight.</p>
+<p><b>Why lakes freeze at the surface first:</b> water is densest at 4 °C. Surface water cooling below 4 °C gets lighter and stays on top. So the top layer reaches 0 °C and freezes first. Ice then insulates the water below.</p>
+</div>
+<div class="unit"><span class="utag">Do you know — expansion facts</span>
+<p>At constant pressure, a solid or liquid changes volume very little compared with a gas for the same ΔT.</p>
+<p>γ for liquids is generally an order of magnitude larger than for solids. Metals have higher α than non-metals. γ changes with temperature more than α and β do.</p>
+<p>Water expands on freezing between 4 °C and 0 °C. The metals <b>bismuth</b> and <b>antimony</b> also expand on freezing. So solid Bi and Sb float on their own melts, like ice on water.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p125, Do you know box: "Other two substances, that <b>expnad</b> on freezing are metals bismuth (Bi) and antimony (Sb)". Spelling: <b>expand</b>. Checked on the page image, pdf p135.</p>
+</div>
+
+<h2>7.6 Specific Heat Capacity</h2>
+<h3>7.6.1 Specific Heat Capacity of Solids and Liquids</h3>
+<div class="unit"><span class="utag">Different substances, different appetites for heat</span>
+<p>Heat 1 kg of water and 1 kg of paraffin with the same heater for the same time. The paraffin rises about twice as much in temperature. Equal heat in, different temperature rise out.</p>
+<p>So each substance needs its own amount of heat for the same temperature rise of the same mass. That amount is the <b>specific heat capacity</b>:</p>
+<p class="eq">s = ΔQ/(mΔT) — Eq (7.26)</p>
+<p>If m = 1 kg and ΔT = 1 °C, then s = ΔQ. <b>Definition:</b> specific heat capacity is the amount of heat absorbed or given out per unit mass for a temperature change of one degree. One degree means 1 °C or 1 K.</p>
+<p>SI unit J/kg °C or J/kg K. CGS unit erg/g °C. It is a property of the substance. It depends weakly on temperature. Except at very low temperatures it is nearly constant.</p>
+</div>
+<table><tr><th>Substance</th><th>s (J kg⁻¹ K⁻¹)</th><th>Substance</th><th>s (J kg⁻¹ K⁻¹)</th></tr><tr><td>Steel</td><td>120</td><td>Glass</td><td>837</td></tr><tr><td>Lead</td><td>128</td><td>Aluminium</td><td>903.0</td></tr><tr><td>Gold</td><td>129</td><td>Kerosene</td><td>2118</td></tr><tr><td>Tungsten</td><td>134.4</td><td>Paraffin oil</td><td>2130</td></tr><tr><td>Silver</td><td>234</td><td>Alcohol (ethyl)</td><td>2400</td></tr><tr><td>Copper</td><td>387</td><td>Ethanol</td><td>2500</td></tr><tr><td>Iron</td><td>448</td><td>Water</td><td>4186.0</td></tr><tr><td>Carbon</td><td>506.5</td><td></td><td></td></tr></table>
+<p class="cap">Table 7.3, at room temperature and atmospheric pressure. Water tops the list by a wide margin. That is why it cools car radiators and fills hot-water bags: it stores the most heat per kilogram per degree.</p>
+<div class="unit"><span class="utag">Molar specific heat</span>
+<p>Count the substance in moles µ instead of kilograms and the same idea becomes the <b>molar specific heat</b>:</p>
+<p class="eq">C = (1/µ)(ΔQ/ΔT) — Eq (7.27)</p>
+<p>SI unit J/mol °C or J/mol K. Like s, it depends on the substance and its temperature.</p>
+</div>
+<h3>7.6.2 Specific Heat Capacity of Gas</h3>
+<div class="unit"><span class="utag">Why a gas needs two</span>
+<p>Heat a gas and both its volume and pressure can change. At constant pressure the gas expands and does work on the surroundings, and that work costs extra heat. So S_p &gt; S_v, and a gas needs two principal specific heats.</p>
+<p><b>S_v (constant volume):</b> the heat absorbed or released when unit mass of the gas rises or falls by 1 K (or 1 °C). The volume stays constant.</p>
+<p><b>S_p (constant pressure):</b> the same, with the pressure held constant.</p>
+<p><b>C_v and C_p (molar):</b> the same two definitions for one mole instead of unit mass.</p>
+<p class="eq">C_p = M × S_p and C_v = M × S_v</p>
+<p>where M is the molecular weight of the gas.</p>
+</div>
+<table><tr><th>Gas</th><th>C_p (J mol⁻¹ K⁻¹)</th><th>C_v (J mol⁻¹ K⁻¹)</th></tr><tr><td>He</td><td>20.8</td><td>12.5</td></tr><tr><td>H₂</td><td>28.8</td><td>20.4</td></tr><tr><td>N₂</td><td>29.1</td><td>20.8</td></tr><tr><td>O₂</td><td>29.4</td><td>21.1</td></tr><tr><td>CO₂</td><td>37.0</td><td>28.5</td></tr></table>
+<p class="cap">Table 7.4. Note C_p - C_v ≈ 8.3 for every row. That gap is R, the work cost of expanding at constant pressure.</p>
+<h3>7.6.3 Heat Equation</h3>
+<div class="unit"><span class="utag">Q = msΔT</span>
+<p>s = 1000 J/kg °C means 1000 J raises 1 kg by 1 °C, or 6000 J raises 2 kg by 3 °C. In general:</p>
+<p class="eq">Q = m × ΔT × s — Eq (7.28)</p>
+<p>The same equation gives the heat given out when the body cools.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.13 · Heat received</span>
+<p>m = 4 kg, s = 300 J/kg °C, 20 °C → 30 °C.</p>
+<p>Q = 4 × 10 × 300 = <b>12000 J</b></p>
+</div>
+<h3>7.6.4 Heat Capacity (Thermal Capacity)</h3>
+<div class="unit"><span class="utag">Per body, not per kilogram</span>
+<p><b>Heat capacity</b> of a body is the heat needed to raise the temperature of the whole body by 1 °C (or 1 K).</p>
+<p class="eq">heat capacity = m × s — Eq (7.29)</p>
+<p>Unit J/°C. Specific heat is per kilogram. Heat capacity is for the whole object.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.14 · Thermal capacity of a copper block</span>
+<p>m = 0.2 kg, s = 290 J/kg °C.</p>
+<p>Thermal capacity = 0.2 × 290 = <b>58 J/°C</b></p>
+</div>
+<h2>7.7 Calorimetry</h2>
+<div class="unit"><span class="utag">The calorimeter</span>
+<p><b>Calorimetry</b> is the experimental technique for measuring heat exchange quantitatively. The device is a <b>calorimeter</b> (Fig 7.8). It is a cylindrical copper or aluminium vessel with a stirrer and a lid. Insulation keeps heat from leaking in or out.</p>
+<p>Its key use: find the specific heat of a substance from the <b>principle of conservation of energy</b>. The system is isolated, so heat gained = heat lost.</p>
+</div>
+<div class="unit"><span class="utag">Method of mixtures</span>
+<p>Heat sample A to a measured high temperature. Drop it quickly into the calorimeter water. Stir until everything settles at one final temperature. The water and the calorimeter gain the heat the sample loses.</p>
+<p>m₁, s₁, T₁: mass, specific heat and initial temperature of the sample.</p>
+<p>m₂, s₂: mass and specific heat of the calorimeter and stirrer.</p>
+<p>m₃, s₃: mass and specific heat of the water.</p>
+<p>T₂: initial temperature of the calorimeter and water. T: final common temperature.</p>
+<p>Heat lost by sample = m₁s₁(T₁ - T)</p>
+<p>Heat gained by calorimeter + stirrer = m₂s₂(T - T₂)</p>
+<p>Heat gained by water = m₃s₃(T - T₂)</p>
+<p>No loss to the surroundings, so:</p>
+<p class="eq">m₁s₁(T₁ - T) = m₂s₂(T - T₂) + m₃s₃(T - T₂) — Eq (7.30)</p>
+<p>With s₃ = 4186 J kg⁻¹ K⁻¹ (water) and s₂ = 387 J kg⁻¹ K⁻¹ (copper), solve for the sample:</p>
+<p class="eq">s₁ = (m₂s₂ + m₃s₃)(T - T₂)/(m₁(T₁ - T)) — Eq (7.31)</p>
+<p>Or turn it around. If you know the calorimeter and sample specific heats, find the liquid's:</p>
+<p class="eq">s₃ = m₁s₁(T₁ - T)/(m₃(T - T₂)) - m₂s₂/m₃ — Eq (7.32)</p>
+<p>Note: the sample must be denser than the liquid, so it sinks and gives its heat to the liquid instead of floating.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p128, above Eq (7.32), the text reads "using the following expression, <b>it</b> the specific heat capacity of the material of calorimeter and sample…". The word should be <b>if</b>. Checked on the page image, pdf p138.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.15 · Specific heat of aluminium</span>
+<p>m₁ = 0.06 kg (sphere at 100 °C), m₂ = 0.12 kg (copper calorimeter), m₃ = 0.30 kg (water), T₂ = 25 °C, T = 28 °C. s₂ = 0.387×10³, s₃ = 4.18×10³ J kg⁻¹ K⁻¹.</p>
+<p>s₁ = (0.12×387 + 0.30×4180)(28 - 25)/(0.06 × (100 - 28))</p>
+<p>= (46.44 + 1254) × 3 / 4.32 = 3901.32 / 4.32</p>
+<p>= <b>903.08 J kg⁻¹ K⁻¹</b></p>
+<p>Matches Table 7.3's 903.0. The method works.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.16 · Latent heat of fusion of ice</span>
+<p>0.1 kg of ice at 0 °C mixed with 0.32 kg of water at 35 °C. Mixture settles at 7.8 °C. s_water = 4186 J kg⁻¹ K⁻¹. Find L_f.</p>
+<p>Heat lost by water = 0.32 × 4186 × (35 - 7.8) = 36434.944 J</p>
+<p>Heat to melt the ice = 0.1 × L_f</p>
+<p>Heat to raise the melted ice from 0 °C to 7.8 °C = 0.1 × 4186 × 7.8 = 3265.08 J</p>
+<p>Heat lost = Heat gained: 36434.944 = 0.1 L_f + 3265.08</p>
+<p>L_f = (36434.944 - 3265.08)/0.1 = 331698.64 = <b>3.31698 × 10⁵ J kg⁻¹</b></p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p133, Example 7.16, three slips in one solution. (1) The balance line reads "<b>Head lost</b> = Heat gained" — should be "<b>Heat lost</b>". (2) The given list prints "s_water = 4186 <b>kg K⁻¹</b>", missing the J. The unit is J kg⁻¹ K⁻¹. The problem statement itself has it right. (3) The intermediate step prints "= 3316.9864" where the arithmetic gives (36434.944 - 3265.08)/0.1 = <b>331698.64</b>. The final answer 3.31698×10⁵ J kg⁻¹ is correct. Checked on the page image, pdf p143.</p>
+</div>
+
+<h2>7.8 Change of State</h2>
+<div class="unit"><span class="utag">What a change of state is</span>
+<p>Matter normally exists as solid, liquid or gas. A transition from one to another is a <b>change of state</b>. The common ones: solid ↔ liquid and liquid ↔ gas, driven by heat exchange with the surroundings.</p>
+</div>
+<div class="unit"><span class="utag">The ice-to-steam activity</span>
+<p>Heat ice cubes in a beaker on a constant source, stir, and note the temperature every minute, past melting and on to boiling. Plot temperature against time and you get Fig 7.9.</p>
+<p><b>A → B:</b> temperature pinned at 0 °C while ice melts. Heat flows in, but it goes into changing state, not into raising temperature. Both solid and liquid coexist in thermal equilibrium through the whole melt.</p>
+<p><b>B → C:</b> all ice is water now, and the temperature climbs to nearly 100 °C.</p>
+<p><b>C → D:</b> temperature pinned again while water boils into vapour. Liquid and vapour coexist in equilibrium.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Temperature versus time for heated ice: plateau at 0 degrees during melting, rise to 100, plateau at 100 during boiling" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="45" y1="160" x2="345" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="45" y1="160" x2="45" y2="12" stroke="currentColor" stroke-width="1.5"/><text x="340" y="164" text-anchor="end">time</text><text x="20" y="14">T</text><line x1="45" y1="140" x2="345" y2="140" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3"/><text x="38" y="144" text-anchor="end">0°</text><line x1="45" y1="30" x2="345" y2="30" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3"/><text x="38" y="34" text-anchor="end">100°</text><line x1="60" y1="140" x2="130" y2="140" stroke="currentColor" stroke-width="2.5"/><line x1="130" y1="140" x2="220" y2="30" stroke="currentColor" stroke-width="2.5"/><line x1="220" y1="30" x2="320" y2="30" stroke="currentColor" stroke-width="2.5"/><circle cx="60" cy="140" r="3" fill="currentColor"/><circle cx="130" cy="140" r="3" fill="currentColor"/><circle cx="220" cy="30" r="3" fill="currentColor"/><circle cx="320" cy="30" r="3" fill="currentColor"/><text x="60" y="155">A</text><text x="130" y="155">B</text><text x="220" y="20">C</text><text x="320" y="20">D</text><text x="95" y="132" font-size="9" text-anchor="middle">ice + water at 0°</text><text x="175" y="95" font-size="9" text-anchor="middle">water warming</text><text x="270" y="48" font-size="9" text-anchor="middle">water + steam at 100°</text></g></svg><p class="cap">Fig 7.9, own drawing. Temperature versus time for ice heated at a steady rate. The plateaus are the changes of state: heat flows in, temperature does not move. A→B melting, B→C water warming, C→D boiling.</p></div>
+<div class="unit"><span class="utag">The vocabulary of the two plateaus</span>
+<p>Solid → liquid is <b>melting</b>, liquid → solid is <b>solidification</b>. The temperature at which solid and liquid coexist in equilibrium is the <b>melting point</b> of the solid (or freezing point of the liquid). It is characteristic of the substance and depends on pressure. At one standard atmosphere it is the <b>normal melting point</b>: 0 °C = 32 °F for ice/water.</p>
+<p>Liquid → vapour is <b>vapourisation</b>, vapour → liquid is <b>condensation</b>. The coexistence temperature is the <b>boiling point</b> (steam point). At one standard atmosphere: the <b>normal boiling point</b>, 100 °C for water.</p>
+<p>Past point D, steam can be heated hotter than 100 °C. And steam at 100 °C burns worse than water at 100 °C.</p>
+<p>Each kilogram carries an extra 22.6×10⁵ J of latent heat, dumped into your skin as it condenses.</p>
+</div>
+<div class="unit"><span class="utag">Evaporation versus boiling</span>
+<p>Spilled water dries without ever boiling. Where does it go? It evaporates: it becomes vapour and mixes with air.</p>
+<p>Both evaporation and boiling are liquid → vapour, but: evaporation happens at <b>any</b> temperature and only at the <b>surface</b>. Boiling happens at a <b>fixed</b> temperature (for a given pressure) throughout the <b>whole</b> liquid.</p>
+<p>The mechanism: molecules move at random speeds, and the fastest can overcome the intermolecular forces and escape the surface. Higher temperature → more fast molecules → faster evaporation. The escapees are the fastest, so the average kinetic energy of what remains drops: <b>evaporation cools the remaining liquid</b>.</p>
+<p>Rate of evaporation grows with exposed area and with temperature. That is why saris are spread out to dry, and why a spirit swab before an injection feels cold on the skin.</p>
+</div>
+<div class="unit"><span class="utag">Boiling point depends on pressure</span>
+<p>Flask of water on a burner, thermometer and steam outlet through the cork. First the dissolved air bubbles out. Then steam bubbles form at the bottom but condense in the cooler water above. Only when the whole mass reaches 100 °C do the bubbles survive to the surface: boiling.</p>
+<p>Close the steam outlet for a few seconds → pressure inside rises → <b>boiling stops</b>. More heat is now needed to restart it. Boiling point rises with pressure.</p>
+<p>Now remove the burner, let the water cool to about 80 °C, cork the flask airtight, invert it, and pour ice-cold water over it. The vapour inside condenses, the pressure above the water drops, and the <b>water boils again at the lower temperature</b>. Boiling point falls with pressure.</p>
+<p>That pair of facts answers two kitchen questions. Cooking is difficult at high altitude. The lower pressure drops the boiling point. The water boils before it is hot enough to cook fast. A pressure cooker raises the pressure, so the water boils at a higher temperature and cooking is faster.</p>
+</div>
+<h3>7.8.1 Sublimation</h3>
+<div class="unit"><span class="utag">Straight from solid to vapour</span>
+<p>Not every substance passes through all three states. Some go from solid to vapour directly, and back. That is <b>sublimation</b>, and the substance is said to sublime.</p>
+<p>Dry ice (solid CO₂) and iodine sublime. Camphor burning shows it too. During sublimation the solid and vapour coexist in thermal equilibrium. Most substances sublime only at very low pressures.</p>
+</div>
+<h3>7.8.2 Phase Diagram</h3>
+<div class="unit"><span class="utag">Reading a P-T diagram</span>
+<p>A <b>phase</b> is a homogeneous composition of a material. One substance can have several solid phases: graphite and diamond are both solid carbon, with different geometric arrangements of the atoms.</p>
+<p>A pressure-temperature diagram compares the phases at a glance. Three curves meet at one point (Fig 7.10, water and CO₂).</p>
+<p><b>Vapourisation curve (l-v):</b> liquid and vapour in equilibrium, i.e. boiling point versus pressure. It correctly shows water boiling at 100 °C at 1 atm, and lower at lower pressure.</p>
+<p><b>Fusion curve (l-s):</b> solid and liquid in equilibrium, i.e. freezing point versus pressure. For water it slopes up to the <b>left</b> (negative slope), true only of substances that expand on freezing. For CO₂ and most materials it slopes up to the right. CO₂ melts at -56 °C at 5.11 atm.</p>
+<p><b>Sublimation curve (s-v):</b> sublimation point versus pressure. Water sublimes below 0.0060 atm. Dry ice sublimes even at atmospheric pressure, at temperatures as low as -78 °C.</p>
+<p><b>Triple point:</b> where the three curves meet and all three phases coexist. One unique temperature and pressure per substance. Water: 273.16 K and 6.11×10² Pa (6.11×10⁻³ atm). CO₂: -56.6 °C and 5.11 atm (about 5.1×10⁵ Pa).</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Phase diagram: pressure versus temperature with fusion, vaporisation and sublimation curves meeting at the triple point" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="45" y1="170" x2="350" y2="170" stroke="currentColor" stroke-width="1.5"/><line x1="45" y1="170" x2="45" y2="15" stroke="currentColor" stroke-width="1.5"/><text x="352" y="174">T</text><text x="22" y="18">P</text><path d="M 140 168 L 128 40" stroke="currentColor" stroke-width="2" fill="none"/><path d="M 40 120 Q 90 118 140 128" stroke="currentColor" stroke-width="2" fill="none"/><path d="M 140 128 Q 230 110 320 30" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="140" cy="128" r="3.5" fill="currentColor"/><text x="145" y="142" font-size="9">triple point</text><text x="70" y="90" font-size="11">SOLID</text><text x="210" y="70" font-size="11">LIQUID</text><text x="230" y="150" font-size="11">VAPOUR</text><text x="112" y="32" font-size="9">fusion (l-s)</text><text x="345" y="24" font-size="9" text-anchor="end">vapourisation (l-v)</text><text x="52" y="112" font-size="9">sublimation (s-v)</text><text x="140" y="190" font-size="9" text-anchor="middle">water: fusion line leans left · CO₂: it leans right</text></g></svg><p class="cap">Fig 7.10, own schematic. Three equilibrium curves divide the P-T plane into solid, liquid and vapour regions and meet at the triple point. Water's fusion curve leans left because water expands on freezing. CO₂'s leans right.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p132 prints the triple-point pressures wrong twice. Water: "6.11×10⁻³ <b>Pa</b>" — should be 6.11×10⁻³ <b>atmosphere</b> = 6.11×10² Pa, exactly as the book itself says on p119 and as its own Fig 7.10 (a) shows (0.006 atm). CO₂: "5.1×10⁻⁵ <b>Pa</b>" — its own Fig 7.10 (b) marks the triple point at 5.11 atm ≈ 5.1×10⁵ Pa, so the printed exponent has the wrong sign. Checked on the page images, pdf p129, p141 and p142.</p>
+</div>
+<h3>7.8.3 Gas and Vapour</h3>
+<div class="unit"><span class="utag">The critical temperature separates them</span>
+<p>Pressure alone cannot liquefy a <b>gas</b>, however high the pressure. To liquefy it you must cool it below its <b>critical temperature</b> first.</p>
+<p><b>Gas:</b> gaseous phase above the critical temperature. <b>Vapour:</b> gaseous phase below the critical temperature. Pressure alone can liquefy a vapour. A vapour exerts pressure just like a gas.</p>
+<p>So nitrogen must be cooled below -147 °C before any pressure can liquefy it.</p>
+</div>
+<table><tr><th>Gas</th><th>Critical temp (°C)</th><th>Critical temp (K)</th></tr><tr><td>Air</td><td>-190</td><td>83</td></tr><tr><td>N₂</td><td>-147</td><td>126</td></tr><tr><td>O₂</td><td>-118</td><td>155</td></tr><tr><td>CO₂</td><td>31.1</td><td>304.1</td></tr><tr><td>Water vapour</td><td>374</td><td>647</td></tr></table>
+<p class="cap">Table 7.5. The °C and K columns are the same temperatures, 273.15 apart. Check any row: -190 + 273.15 = 83 ✓.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p132, Table 7.5, CO₂ row: printed "31.1 °C | 241.9 K". But 31.1 + 273.15 = <b>304.1 K</b>. The printed 241.9 K is what you get by <b>subtracting</b> 273.15 instead of adding (and would equal -31.25 °C, contradicting its own °C column). Every other row adds correctly. Corrected in the table above. Checked on the page image, pdf p142.</p>
+</div>
+<h3>7.8.4 Latent Heat</h3>
+<div class="unit"><span class="utag">Heat without a temperature change</span>
+<p>During a change of state, heat is absorbed or given out with <b>no change in temperature</b>.</p>
+<p><b>Latent heat</b> L is the heat needed to change the state of unit mass of a substance without changing its temperature. For mass m:</p>
+<p class="eq">Q = mL — Eq (7.33)</p>
+<p>L is characteristic of the substance, depends on pressure, and is quoted at one standard atmosphere. SI unit J/kg.</p>
+<p><b>L_f (fusion):</b> heat to convert unit mass from solid to liquid at the melting point. <b>L_v (vapourisation):</b> heat to convert unit mass from liquid to vapour at the boiling point.</p>
+<p>For water: L_f = 3.33×10⁵ J/kg and L_v = 22.6×10⁵ J/kg. So steam at 100 °C carries 22.6×10⁵ J/kg more heat than water at 100 °C, which is why steam burns are the worse ones.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Temperature versus heat added for water: slopes through ice, plateau at 0, slope through water, long plateau at 100, slope through steam" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="42" y1="160" x2="350" y2="160" stroke="currentColor" stroke-width="1.5"/><line x1="42" y1="160" x2="42" y2="12" stroke="currentColor" stroke-width="1.5"/><text x="350" y="174" text-anchor="end">heat added</text><text x="12" y="14">T (°C)</text><line x1="42" y1="120" x2="350" y2="120" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3"/><text x="38" y="124" text-anchor="end">0</text><line x1="42" y1="30" x2="350" y2="30" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3"/><text x="38" y="34" text-anchor="end">100</text><line x1="45" y1="150" x2="75" y2="120" stroke="currentColor" stroke-width="2.5"/><line x1="75" y1="120" x2="120" y2="120" stroke="currentColor" stroke-width="2.5"/><line x1="120" y1="120" x2="165" y2="30" stroke="currentColor" stroke-width="2.5"/><line x1="165" y1="30" x2="290" y2="30" stroke="currentColor" stroke-width="2.5"/><line x1="290" y1="30" x2="330" y2="14" stroke="currentColor" stroke-width="2.5"/><text x="52" y="146" font-size="9">ice</text><text x="97" y="112" font-size="9">melting: L_f = 3.33×10⁵ J/kg</text><text x="142" y="82" font-size="9">water</text><text x="227" y="48" font-size="9">boiling: L_v = 22.6×10⁵ J/kg</text><text x="310" y="12" font-size="9">steam</text></g></svg><p class="cap">Fig 7.11, own drawing. Temperature versus heat added for a fixed mass of water at one atmosphere. The plateau lengths are the latent heats: L_v dwarfs L_f because fully separating the molecules costs far more than loosening the solid's rigidity. The vapour also does expansion work against the atmosphere. The different slopes tell you the specific heats of ice, water and steam differ.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p132: "A plot of temperature versus heat energy for a given quantity of water is shown <b>is</b> Fig. 7.11". Should be "shown <b>in</b> Fig. 7.11". Checked on the page image, pdf p142.</p>
+</div>
+<table><tr><th>Substance</th><th>Melting pt (°C)</th><th>L_f (×10⁵ J/kg)</th><th>Boiling pt (°C)</th><th>L_v (×10⁵ J/kg)</th></tr><tr><td>Gold</td><td>1063</td><td>0.645</td><td>2660</td><td>15.8</td></tr><tr><td>Lead</td><td>328</td><td>0.25</td><td>1744</td><td>8.67</td></tr><tr><td>Water</td><td>0</td><td>3.33</td><td>100</td><td>22.6</td></tr><tr><td>Ethyl alcohol</td><td>-114</td><td>1.0</td><td>78</td><td>8.5</td></tr><tr><td>Mercury</td><td>-39</td><td>0.12</td><td>357</td><td>2.7</td></tr><tr><td>Nitrogen</td><td>-210</td><td>0.26</td><td>-196</td><td>2.0</td></tr><tr><td>Oxygen</td><td>-219</td><td>0.14</td><td>-183</td><td>2.1</td></tr></table>
+<p class="cap">Table 7.6, at one standard atmosphere. Water's L_v is the largest here. L_v &gt; L_f in every row, for the reason in the figure above.</p>
+
+<h2>7.9 Heat Transfer</h2>
+<div class="unit"><span class="utag">Three ways heat travels</span>
+<p><b>Conduction:</b> heat passes from molecule to molecule through a solid. The molecules vibrate harder but never leave their mean positions. Needs a medium.</p>
+<p><b>Convection:</b> heated molecules of a liquid or gas bodily move and carry the heat with them. Needs a medium.</p>
+<p><b>Radiation:</b> heat travels as electromagnetic waves at 3×10⁸ m/s. Needs <b>no</b> medium. The Sun's energy reaches us this way.</p>
+<p>Conduction is slow, convection is rapid, radiation is fastest because it moves at the speed of light.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p134: "Heat <b>transferes</b> through solids by conduction". Spelling: <b>transfers</b>. Checked on the page image, pdf p144.</p>
+</div>
+<h3>7.9.1 Conduction</h3>
+<div class="unit"><span class="utag">Molecules passing energy down the rod</span>
+<p>One end of a metal rod in a flame, the other in your hand. The hand end slowly heats up without touching the flame. The heated molecules vibrate faster, collide with slower neighbours, and hand energy down the rod, collision by collision.</p>
+<p>In principle the transfer continues until both ends share a temperature, but that takes infinite time. In practice each section of the rod settles at a steady temperature that differs along its length.</p>
+<p><b>Conduction</b> is heat flow from the hot end to the cold end of a solid without any net bodily movement of its particles.</p>
+<p>Good conductors: silver, copper, aluminium, brass (all metals). Bad conductors: wood, cloth, air, paper. As a rule, good conductors of heat are also good conductors of electricity, and bad with bad.</p>
+</div>
+<div class="unit"><span class="utag">Steady state and temperature gradient</span>
+<p>Heat one end of a rod. At first every section's temperature keeps rising: the <b>variable temperature state</b>. After some time each section holds a constant temperature, different along the rod: the <b>steady state</b>.</p>
+<p>In steady state the temperature falls uniformly with distance from hot end to cold end. That fall per unit length is the <b>temperature gradient</b>:</p>
+<p class="eq">temperature gradient = (T₁ - T₂)/x</p>
+<p>T₁ = hot end, T₂ = cold end, x = length of the rod.</p>
+</div>
+<div class="unit"><span class="utag">Coefficient of thermal conductivity</span>
+<p>Take a slab of face area A and thickness x, opposite faces held at T₁ and T₂ (T₁ &gt; T₂). In steady state, the heat Q flowing from hot face to cold face is:</p>
+<p>∝ A (area), ∝ (T₁ - T₂) (temperature difference), ∝ t (time), ∝ 1/x (thickness).</p>
+<p class="eq">Q = kA(T₁ - T₂)t/x — Eq (7.34)</p>
+<p>k is the <b>coefficient of thermal conductivity</b>, fixed by the material.</p>
+<p class="eq">k = Qx/(A(T₁ - T₂)t) — Eq (7.35)</p>
+<p>Set A = 1 m², T₁ - T₂ = 1 °C, t = 1 s, x = 1 m and Q = k. So k is also the heat flowing in one second between opposite faces of a 1 m cube held 1 °C apart. Equivalently, it is the rate of heat flow per unit area per unit temperature gradient through a thin parallel-sided slab.</p>
+<p>SI unit of k: J s⁻¹ m⁻¹ °C⁻¹ or J s⁻¹ m⁻¹ K⁻¹. Dimensions [L¹M¹T⁻³K⁻¹].</p>
+</div>
+<div class="unit"><span class="utag">Rate of heat flow</span>
+<p class="eq">Q/t = kA(T₁ - T₂)/x — Eq (7.36)</p>
+<p>Q/t, written P_cond, is the time rate of heat flow from the hotter face to the colder face, at right angles to the faces. SI unit watt. So k can also be written W m⁻¹ K⁻¹.</p>
+<p>With calculus: dQ/dt = -kA·dT/dx, where dT/dx is the temperature gradient. The minus sign says heat flows in the direction of <b>decreasing</b> temperature. If A = 1 m² and dT/dx = 1, then dQ/dt = k numerically.</p>
+</div>
+<table><tr><th>Substance</th><th>k (J s⁻¹ m⁻¹ K⁻¹)</th><th>Substance</th><th>k (J s⁻¹ m⁻¹ K⁻¹)</th></tr><tr><td>Silver</td><td>406</td><td>Brick and concrete</td><td>0.8</td></tr><tr><td>Copper</td><td>385</td><td>Glass</td><td>0.8</td></tr><tr><td>Aluminium</td><td>205</td><td>Water</td><td>0.8</td></tr><tr><td>Steel</td><td>50.2</td><td>Wood</td><td>0.04-0.12</td></tr><tr><td>Insulating brick</td><td>0.15</td><td>Air at 0 °C</td><td>0.024</td></tr></table>
+<p class="cap">Table 7.7. Metals beat insulators by three to four orders of magnitude. Air is the best insulator on the list, which is why so many insulating tricks are really ways of trapping air.</p>
+<div class="unit"><span class="utag">Thermal resistance</span>
+<p>Insulating houses in cold countries, carrying cold drinks or ice-cream in thermocol boxes: both need poor conductors. The useful quantity is the electrical analogy. Current flows under a potential difference, and V/I is resistance. Heat flows under a temperature difference, so:</p>
+<p class="eq">(T₁ - T₂)/P_cond = x/kA — Eq (7.38)</p>
+<p class="eq">P_cond = Q/t = kA(T₁ - T₂)/x — Eq (7.37)</p>
+<p><b>Thermal resistance</b> R_T = x/kA: the opposition of a body to the flow of heat through it. SI unit °C s/kcal or °C s/J, dimensions [M⁻¹L⁻²T³K¹].</p>
+<p>Higher k → smaller R_T. High R_T means a poor conductor and a good insulator. <b>Thermal resistivity</b> ρ_T = 1/k is the material property. R_T belongs to the slab and grows with its thickness.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.17 · Heat loss through a window</span>
+<p>k_glass = 1 W/m K, T₁ = 25 °C, T₂ = -20 °C, x = 5 mm = 5×10⁻³ m. ΔT = 45 K.</p>
+<p>P_cond/A = k(T₁ - T₂)/x = 1 × 45/(5×10⁻³)</p>
+<p>= <b>9 × 10³ W/m²</b></p>
+</div>
+<div class="unit"><span class="utag">Applications of thermal conductivity</span>
+<p><b>Cooking utensils:</b> metal bases conduct heat in fast, but the handles are wood or ebonite so the heat never reaches your hand.</p>
+<p><b>Cold storage:</b> thick brick walls, because brick is a bad conductor. Hollow bricks do better still: the trapped air conducts even less than brick.</p>
+<p><b>Ice in a gunny bag:</b> the bag is a poor conductor. The air in its interspaces is worse still. Outside heat reaches the ice slowly.</p>
+<p><b>The downside:</b> pour hot water into a glass beaker and the inner surface expands at once. Glass conducts so poorly that the outer surface stays cold and unexpanded. The mismatch cracks the glass.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.18 · k of an iron plate</span>
+<p>Q/At = 600 kcal/min m² = 10 kcal/s m², x = 2 cm = 2×10⁻² m, T₁ - T₂ = 10 °C.</p>
+<p>k = (Q/At) × x/(T₁ - T₂) = 10 × 2×10⁻²/10</p>
+<p>= <b>0.02 kcal/m s °C</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.19 · Rate of heat loss through glass</span>
+<p>A = 1000 cm² = 1000×10⁻⁴ m², k = 0.022 cal/s cm °C = 0.022×10² cal/m °C, x = 4 mm = 0.4×10⁻² m, T₁ = 27 °C, T₂ = -5 °C. ΔT = 32 °C.</p>
+<p>Q/t = kA(T₁ - T₂)/x = 0.022×10² × 1000×10⁻⁴ × 32/(0.4×10⁻²)</p>
+<p>= 2.2 × 0.1 × 32 / 0.004 = 7.04/0.004</p>
+<p>= <b>1.76 × 10³ cal/s = 1.76 kcal/s</b></p>
+</div>
+<h3>7.9.2 Convection</h3>
+<div class="unit"><span class="utag">Convection currents</span>
+<p>In conduction the molecules stay put. In <b>convection</b> the heated molecules themselves move and carry the heat. Only fluids can do this, because their molecules are free to move about.</p>
+<p>Water heated from below: the bottom layer warms, its density drops, it rises. Cooler denser water sinks to take its place, warms, and rises in turn. The loop is a <b>convection current</b>, and it heats the entire mass of water.</p>
+<p>Always remember: convection is heat transfer through a substance by the actual bodily movement of its heated particles.</p>
+</div>
+<div class="unit"><span class="utag">Applications</span>
+<p><b>Heating a room:</b> air at the heater warms and rises, cool denser air sinks to replace it, and the current spreads heat through the room. An air-conditioner runs the same loop in reverse to cool.</p>
+<p><b>Cooling a transformer:</b> the windings heat the oil around them. Convection currents carry the warm oil to the tank walls. The tank loses the heat to the surrounding air.</p>
+<p><b>Free (natural) convection:</b> air around a firewood removes heat on its own. Land and sea breezes are free convection currents in the atmosphere.</p>
+<p><b>Forced convection:</b> a fan drives a rapid circulation of fresh air. Heat convectors, air conditioners and IC engine radiators all work this way.</p>
+</div>
+<h3>7.9.3 Radiation</h3>
+<div class="unit"><span class="utag">Heat at the speed of light, no medium needed</span>
+<p><b>Radiation</b> is the transfer of heat by emission of EM energy. It travels in a straight line at the speed of light. It does not heat the intervening medium.</p>
+<p>No molecules needed: the Earth receives large quantities of heat from the Sun across empty space. Radiant heat shares all the properties of light.</p>
+<p>The mechanism is two-fold. Every object above 0 K has thermal energy, and the rapidly moving molecules of a hot body emit EM waves (<b>thermal radiations</b>). Those waves fall on a cold body, speed up its molecules, and its temperature rises. Thermal energy → waves → thermal energy. More on EM waves in Chapter 13.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p138, two slips in 7.9.3: "Earth receives large quantities of heat <b>form</b> the Sun" — should be "from". And "how heat transfer occurs <b>is</b> the absence of a medium" — should be "<b>in</b> the absence". Checked on the page image, pdf p148.</p>
+</div>
+<h2>7.10 Newton's Laws of Cooling</h2>
+<div class="unit"><span class="utag">The cooling experiment</span>
+<p>Fill a calorimeter two-thirds with boiling water, cover it, and suspend a thermometer through the lid so its bulb is fully immersed. Note the temperature every minute until it has fallen about 25 °C. Plot T against t: the <b>cooling curve</b> (Fig 7.13 a).</p>
+<p>The curve falls steeply at first, then flattens. Cooling is fastest when the water is hottest. The slope of a tangent at any point gives the rate of fall of temperature dT/dt there.</p>
+<p>Plot dT/dt against the temperature difference (T - T₀) and the points fall on a straight line through the origin (Fig 7.13 b).</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 180" role="img" aria-label="Cooling curve: temperature falling steeply at first then flattening toward the surroundings temperature" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="45" y1="150" x2="345" y2="150" stroke="currentColor" stroke-width="1.5"/><line x1="45" y1="150" x2="45" y2="15" stroke="currentColor" stroke-width="1.5"/><text x="350" y="154">t</text><text x="22" y="16">T</text><line x1="45" y1="118" x2="345" y2="118" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3"/><text x="44" y="132" text-anchor="end" font-size="9">T₀</text><path d="M 50 30 Q 90 100 170 112 Q 260 122 340 119" stroke="currentColor" stroke-width="2.5" fill="none"/><line x1="60" y1="42" x2="100" y2="78" stroke="currentColor" stroke-width="1.2"/><circle cx="80" cy="60" r="3" fill="currentColor"/><text x="105" y="66" font-size="9">steep tangent: fast cooling</text><line x1="230" y1="103" x2="290" y2="123" stroke="currentColor" stroke-width="1.2"/><circle cx="260" cy="113" r="3" fill="currentColor"/><text x="222" y="96" font-size="9">flat tangent: slow cooling</text><text x="180" y="170" font-size="9" text-anchor="middle">T falls fast at first, then levels off toward the surroundings T₀</text></g></svg><p class="cap">Fig 7.13 (a), own drawing. The cooling curve. Tangents steepen with the temperature excess over the surroundings, which is exactly what Newton's law says.</p></div>
+<div class="unit"><span class="utag">The law</span>
+<p><b>Newton's law of cooling:</b> the rate of loss of heat of a body is directly proportional to the temperature difference (T - T₀).</p>
+<p>T₀ is the temperature of the surroundings. This holds provided the difference is small.</p>
+<p class="eq">dT/dt = -C(T - T₀) — Eq (7.39)</p>
+<p>C is the constant of proportionality. The minus sign: T falls with time.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 7.20 · Rate of cooling at 40 °C</span>
+<p>A metal sphere cools at 1.6 °C/min at 70 °C. Surroundings T₀ = 30 °C. Rate at 40 °C?</p>
+<p>1.6 = C(70 - 30) → C = 1.6/40 = 0.04 /min</p>
+<p>Rate at 40 °C = C(40 - 30) = 0.04 × 10 = <b>0.4 °C/min</b></p>
+<p>The temperature excess dropped by a factor of four, so the cooling rate dropped by a factor of four. That proportionality is the law.</p>
+</div>
+
+<h2>Exercises</h2>
+<h3>Q1 · Choose the correct option</h3>
+<div class="unit"><span class="utag">i) Range of a clinical thermometer</span>
+<p>(A) 70 °C to 100 °C (B) 34 °C to 42 °C (C) 0 °F to 100 °F (D) 34 °F to 80 °F.</p>
+<p><b>Answer: (B) 34 °C to 42 °C.</b> It brackets every human body temperature, living or fevered, and nothing else.</p>
+</div>
+<div class="unit"><span class="utag">ii) A glass bottle filled with water cracks in the freezer because…</span>
+<p>(A) Bottle gets contracted (B) Bottle is expanded (C) Water expands on freezing (D) Water contracts on freezing.</p>
+<p><b>Answer: (C) Water expands on freezing.</b> The ice needs more room than the bottle has, and the bottle pays for it.</p>
+</div>
+<div class="unit"><span class="utag">iii) Two temperatures differ by 25 °C. The difference on the Fahrenheit scale is</span>
+<p>(A) 65° (B) 45° (C) 38° (D) 25°.</p>
+<p>Differences scale by 1.8, no offset: 25 × 1.8 = 45.</p>
+<p><b>Answer: (B) 45°.</b></p>
+</div>
+<div class="unit"><span class="utag">iv) α : β : γ equals</span>
+<p>(A) 1:3:2 (B) 1:2:3 (C) 2:3:1 (D) 3:1:2.</p>
+<p>β = 2α, γ = 3α.</p>
+<p><b>Answer: (B) 1:2:3.</b></p>
+</div>
+<div class="unit"><span class="utag">v) (I) α has dimension K⁻¹ (II) γ has dimension K⁻¹</span>
+<p>(A) I and II both correct (B) I correct, II wrong (C) II correct, I wrong (D) both wrong.</p>
+<p>Every expansion coefficient is a fractional change per degree, and the fractional change is dimensionless. So each carries only K⁻¹.</p>
+<p><b>Answer: (A) I and II are both correct.</b></p>
+</div>
+<div class="unit"><span class="utag">vi) Water falls 200 m. Temperature difference between top and bottom? (s = 4200 J kg⁻¹ °C⁻¹)</span>
+<p>(A) 0.96 °C (B) 1.02 °C (C) 0.46 °C (D) 1.16 °C.</p>
+<p>Potential energy becomes heat: mgh = msΔT → ΔT = gh/s = 9.8 × 200/4200 = 0.467.</p>
+<p><b>Answer: (C) 0.46 °C.</b></p>
+</div>
+<h3>Q2 · Answer the following</h3>
+<div class="unit"><span class="utag">i-iv</span>
+<p><b>i) Heat vs temperature:</b> heat is energy in transit between bodies at different temperatures. Temperature is the average kinetic energy per particle of a body, the property that decides the direction of that transit.</p>
+<p><b>ii) How a thermometer is calibrated:</b> fix two reproducible points, the ice point and the steam point at one atmosphere. Mark the thermometric property at each. Divide the interval into equal degrees. Then read unknown temperatures from the property's position between the marks.</p>
+<p><b>iii) Scales and their relation:</b> Celsius, Fahrenheit and Kelvin. T_C/100 = (T_F - 32)/180 = (T_K - 273.15)/100.</p>
+<p><b>iv) Absolute zero:</b> the temperature at which the pressure or volume of an ideal gas would extrapolate to zero, -273.15 °C = 0 K.</p>
+<p>It is the lowest temperature possible. It cannot be attained in practice.</p>
+</div>
+<div class="unit"><span class="utag">v-viii</span>
+<p><b>v) Deriving β = 2α, γ = 3α:</b> a square plate gives A_T = A₀(1+αT)² = A₀(1+βT); dropping α²T² leaves β = 2α. A cube gives V_T = V₀(1+αT)³ = V₀(1+γT); dropping the higher terms leaves γ = 3α.</p>
+<p><b>vi) Applications of thermal expansion:</b> gaps between rail sections. Slack in transmission wires. Steel wheels shrunk onto axles. Metal lids loosened with hot water. Bimetallic strips.</p>
+<p><b>vii) Why two specific heats for a gas:</b> at constant pressure the gas expands and spends energy on work against the surroundings. At constant volume it does not. So S_p &gt; S_v and the two must be defined separately.</p>
+<p><b>viii) Freezing point and melting point:</b> numerically the same temperature, the one where solid and liquid coexist in equilibrium. The names differ only in direction: melting point for solid → liquid, freezing point for liquid → solid.</p>
+</div>
+<div class="unit"><span class="utag">ix-xii</span>
+<p><b>ix) Definitions:</b> sublimation is the change from solid to vapour directly, without passing through the liquid state (dry ice, iodine). The triple point is the unique temperature and pressure at which the solid, liquid and vapour phases of a substance coexist in equilibrium.</p>
+<p><b>x) Steady state:</b> in conduction, every section of the rod holds a constant temperature, different along its length. The temperature falls uniformly from the hot end to the cold end.</p>
+<p><b>xi) Coefficient of thermal conductivity:</b> k = Qx/(A(T₁ - T₂)t), from Q ∝ A(T₁ - T₂)t/x. It is the heat flowing in one second between opposite faces of a 1 m cube held 1 °C apart.</p>
+<p><b>xii) Four applications of thermal conductivity:</b> metal bases with wooden handles on utensils. Thick or hollow brick walls of cold storages. Gunny bags round ice. And the disadvantage: a glass beaker cracking under hot water.</p>
+</div>
+<div class="unit"><span class="utag">xiii-xv</span>
+<p><b>xiii) Thermal resistance:</b> R_T = (T₁ - T₂)/P_cond = x/kA, the opposition of a body to the flow of heat through it. SI unit °C s/J (or °C s/kcal). Dimensions [M⁻¹L⁻²T³K¹].</p>
+<p><b>xiv) Radiation without a medium:</b> every object above 0 K emits EM waves from the thermal motion of its molecules. The waves cross empty space at the speed of light, and the cold body that absorbs them reconverts them to thermal energy. Heat as waves, not as moving matter.</p>
+<p><b>xv) Newton's law of cooling and its verification:</b> for small temperature differences, dT/dt = -C(T - T₀). Verify it with the calorimeter experiment of 7.10: plot the cooling curve, take tangents for dT/dt, and plot dT/dt against (T - T₀). The points fall on a straight line through the origin.</p>
+</div>
+<div class="unit"><span class="utag">xvi-xvii</span>
+<p><b>xvi) Thermal stress:</b> the stress set up in a body when its thermal expansion or contraction is forcibly prevented. Disadvantage example: hot water in a thick glass beaker cracks it. The inner surface expands while the poorly conducting glass keeps the outer surface from following. (Rail tracks buckling in summer where the gaps were left too small is another.)</p>
+<p><b>xvii) Thermal insulators:</b> materials of low k: wood, glass wool, thermocol, cork, and trapped air. They work because their thermal conductivity is tiny, so their thermal resistance x/kA is large.</p>
+</div>
+<h3>Q3 · Solve the following problems</h3>
+<div class="unit"><span class="utag">i) Overflow from a glass flask</span>
+<p>V = 1×10⁻⁴ m³, 30 °C → 100 °C. γ_glass = 1.2×10⁻⁵, γ_liquid = 75×10⁻⁵ /°C.</p>
+<p>Liquid grows: 75×10⁻⁵ × 10⁻⁴ × 70 = 525×10⁻⁷ m³</p>
+<p>Flask grows: 1.2×10⁻⁵ × 10⁻⁴ × 70 = 8.4×10⁻⁹ m³</p>
+<p>Overflow = 5250×10⁻⁹ - 84×10⁻⁹ = <b>516.6 × 10⁻⁸ m³</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">ii) Lead or copper, more energy?</span>
+<p>Lead: Q = 2.0 × 128 × 30 = 7680 J</p>
+<p>Copper: Q = 4.0 × 387 × 5 = 7740 J</p>
+<p><b>Copper needs more energy</b>, by 60 J. ✓</p>
+</div>
+<div class="unit"><span class="utag">iii) Energy to steam 5 g of water</span>
+<p>Q = mL = 5.0×10⁻³ kg × 2.26×10⁶ J/kg = <b>11.3 × 10³ J</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">iv) Surroundings from two cooling rates</span>
+<p>0.05 = C(70 - T₀) and 0.025 = C(50 - T₀). Divide: 2 = (70 - T₀)/(50 - T₀) → 100 - 2T₀ = 70 - T₀ → T₀ = <b>30 °C</b></p>
+<p>C = 0.05/40 = 1.25×10⁻³ /s. Rate at 40 °C = 1.25×10⁻³ × 10 = <b>0.0125 °C/s</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">v) Zero volume at what temperature?</span>
+<p>V ∝ T on the kelvin scale passes through the origin. Volume zero at T = 0 K = <b>-273.15 °C</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">vi) Gap between rail sections</span>
+<p>Δl = αlΔT = 1.2×10⁻⁵ × 10 × (45 - 27) = 2.16×10⁻³ m = <b>2.16 mm</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">vii) Heating the iron ring</span>
+<p>Ring 1.47 m must grow to the rim's 1.5 m: ΔT = 0.03/(1.47 × 1.2×10⁻⁵) = 1700.7 °C</p>
+<p>T = 27 + 1700.7 = <b>1727.7 °C</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">viii) A random scale X</span>
+<p>200 °X = 100 °C and 20 °X = 0 °C, so 180 X-degrees span 100 C-degrees.</p>
+<p>T_X = 20 + 1.8 × 62 = <b>131.6 °X</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">ix) Halved pressure and volume</span>
+<p>PV/T is constant: T₂ = T₁ × (P₂V₂)/(P₁V₁) = (900 + 273.15) × (½ × ½) = 1173.15/4 = <b>293.29 K</b> ✓</p>
+<p>Use kelvin here. The product PV is proportional to absolute temperature, never to Celsius.</p>
+</div>
+<div class="unit"><span class="utag">x) Rods 1.5 m apart at all temperatures</span>
+<p>The difference stays 1.5 m only if both rods expand equally per degree: α_Al·l_Al = α_Fe·l_Fe → 24.5 l_Al = 11.9 l_Fe.</p>
+<p>With l_Fe - l_Al = 1.5: l_Al = 11.9 × 1.5/(24.5 - 11.9) = 17.85/12.6 = <b>1.417 m</b>, l_Fe = <b>2.917 m</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">xi) Specific heat of the metal</span>
+<p>s = Q/(mΔT) = 50/(6 × 42) = <b>0.198 cal/kg °C</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">xii) Thermal resistance of the copper rod</span>
+<p>R_T = (T₁ - T₂)/P_cond = 30/1500 = <b>0.02 °C s/cal</b> ✓</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p141 prints this answer as "0.02 °C s cal", missing the division. Thermal resistance is temperature difference over heat flow rate, so the unit is <b>°C s/cal</b>. Checked on the page image, pdf p151.</p>
+</div>
+<div class="unit"><span class="utag">xiii) Latent heat from a kettle</span>
+<p>Same kettle, same power P. Heating: P × 20 min = m × 1 cal/g°C × 100 °C. Boiling away: P × 90 min = mL.</p>
+<p>Divide: L = (90/20) × 100 = <b>450 cal/g</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">xiv) ΔT across a steel plate</span>
+<p>Q/At = 400 kcal/min m² = 400/60 kcal/s m², x = 0.04 m, k = 0.026 kcal/m s K.</p>
+<p>ΔT = (Q/At) × x/k = (400/60) × 0.04/0.026 = 0.2667/0.026</p>
+<p>= <b>10.26 °C (10.26 K)</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">xv) Cooling from 60 °C to 40 °C</span>
+<p>The book's convention (rate at the starting temperature, exactly as in Q2/Q3 iv): C = (20/6)/(80 - 30) = 1/15 per min. Rate at 60 °C = (1/15) × 30 = 2 °C/min. Time = 20/2 = <b>10 min</b> ✓ (printed answer).</p>
+<p>Worth knowing: if you instead apply the law at the <b>mean</b> temperature of each interval, C = (20/6)/40 = 1/12, the rate averages 20/12 °C/min and the time comes out 12 min. The textbook's convention gives its printed 10 min. The mean-temperature convention gives 12. For the exam, follow the book.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p141, Q3 xv: "How much time <b>with</b> it take to cool from 60 °C to 40 °C" — should be "<b>will</b> it take". Checked on the page image, pdf p151.</p>
+</div>
+<h2 class="ch">Final check</h2>
+<div class="check"><span class="tag">Final check</span>
+<p class="q">1. Give the relation between the Celsius, Fahrenheit and Kelvin scales. Where do °F and °C agree numerically?</p>
+<p class="q">2. State Charles' law, the pressure law and Boyle's law, and assemble them into PV = nRT.</p>
+<p class="q">3. Define α, β and γ. Why is β = 2α and γ = 3α?</p>
+<p class="q">4. Why does a gas have two principal specific heats, and which is larger?</p>
+<p class="q">5. Write the method-of-mixtures equation and name every symbol.</p>
+<p class="q">6. Sketch temperature versus heat for water from ice to steam. Why is the second plateau the long one?</p>
+<p class="q">7. Write the conduction law and Newton's law of cooling, with units for k.</p>
+<div class="soln">
+<p>1. T_C/100 = (T_F - 32)/180 = (T_K - 273.15)/100. °F = °C at -40.</p>
+<p>2. V/T constant (fixed P), P/T constant (fixed V), PV constant (fixed T), all for fixed mass. Combined: PV/T = nR, so PV = nRT with R = 8.31 J K⁻¹ mol⁻¹.</p>
+<p>3. α = Δl/(lΔT), β = ΔA/(AΔT), γ = ΔV/(VΔT). Area scales as length² and volume as length³; expanding (1+αT)² and (1+αT)³ and dropping the tiny α² terms gives β = 2α and γ = 3α.</p>
+<p>4. At constant pressure the gas expands and does work on the surroundings, which costs extra heat. At constant volume no work is done. So S_p &gt; S_v.</p>
+<p>5. m₁s₁(T₁ - T) = m₂s₂(T - T₂) + m₃s₃(T - T₂). Sample 1, calorimeter + stirrer 2, water 3; T₁ hot sample, T₂ cold start, T final.</p>
+<p>6. Slopes through ice and water, plateau at 0 °C (L_f = 3.33×10⁵ J/kg), slope through water, long plateau at 100 °C (L_v = 22.6×10⁵ J/kg), slope through steam. L_v is larger because fully separating molecules and doing expansion work costs more than loosening the solid's bonds.</p>
+<p>7. Q/t = kA(T₁ - T₂)/x, k in J s⁻¹ m⁻¹ K⁻¹ (W m⁻¹ K⁻¹). dT/dt = -C(T - T₀) for small excess over the surroundings.</p>
+</div>
+</div>
+<p><b>Done.</b> You can now convert any scale. Expand any solid. Run a calorimeter. Price a change of state in joules. Follow heat through a wall, a breeze, or empty space.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the scale relation, β = 2α / γ = 3α, Q = msΔT, Q = mL and the conduction law from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Q3 iv, vi, x and xiv without looking. Sketch the phase diagram and mark the triple point.</li>
+<li><b>In a week (15 min):</b> redo Q1 and Q2. Explain to a friend why steam burns worse than boiling water and why a pressure cooker cooks faster.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p7');
+  if (!root) return;
+  var KEY = 'kg-phys-ch7';
+  var NODES = {'A': 'temp vs heat', 'B': 'scales', 'C': 'gas laws + abs zero', 'D': 'expansion', 'E': 'specific heat', 'F': 'calorimetry + states', 'G': 'heat transfer', 'H': 'numericals'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p7-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p7-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

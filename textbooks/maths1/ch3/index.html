@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 3: Permutations and Combination</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> counting without listing. How many ways can a committee form, a word scramble, a team sit at a round table? This chapter turns those questions into arithmetic. First come the two counting principles. Addition handles "either-or" choices. Multiplication handles "stage after stage" choices. Factorial notation compresses long products into one symbol. A permutation counts arrangements, where order matters. A combination counts selections, where order does not matter. Then the refinements. Repeated letters divide the count. Circular tables cut out rotations. And the formula nCr = n!/(r!(n−r)!) runs nearly every exam question of the chapter.</p>
+<p class="progress">Chapter 3 of 9 · Permutations and Combination</p>
+<h1>Chapter 3 · Permutations and Combination</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Addition principle: if a job splits into two exclusive cases with m ways and n ways, the job has m + n ways. Multiplication principle: if a job has two stages with m ways and n ways, the job has m × n ways. Both extend to any number of cases or stages. n! = n × (n−1) × … × 3 × 2 × 1, with 0! = 1. A permutation is an arrangement of some or all of n objects, and nPr = n!/(n−r)!. When repetition is allowed, nʳ. When p of the n objects are identical, divide by p!: n!/p!, and n!/(n<sub>1</sub>!n<sub>2</sub>!…n<sub>k</sub>!) for k identical groups. Around a circle, (n−1)!, and half that when the circle can flip. A combination is a selection, and nCr = n!/(r!(n−r)!). The twin identities nCr = nC(n−r) and nCr + nCr−1 = n+1Cr do most of the heavy lifting.</p>
+<p><b>Five facts carry the chapter.</b> (1) Multiplication principle: stages multiply, and "arrangement of r from n" is nPr = n!/(n−r)!. (2) Addition principle: exclusive cases add, so "at least" and "either" questions split before they multiply. (3) Identical objects divide: DIVYA has 5!/2! arrangements because the two Y's do not produce new orders. (4) Circular arrangements are (n−1)!, because a rotation is not a new arrangement. (5) nCr = n!/(r!(n−r)!), and nCr = nC(n−r) means choosing r always equals leaving out n−r.</p>
+</div>
+<p><b>Time:</b> about 240 minutes for the core, plus 150 minutes for the exercises. <b>Next:</b> rate yourself, then meet the two principles.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">3 Permutations and Combination</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Use the addition and multiplication principles</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Work with factorials and simplify n! expressions</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use nPr = n!/(n−r)! for arrangements of distinct objects</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Handle "together" and "never together" restrictions</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Count arrangements with identical objects, n!/(n<sub>1</sub>!n<sub>2</sub>!…)</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Count circular arrangements, (n−1)! and (n−1)!/2</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Use nCr = n!/(r!(n−r)!) and its properties</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Split mixed selection problems into cases</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-m3"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="74" y1="50" x2="109" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="196" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="283" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="48" y1="76" x2="48" y2="194" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="222" y1="76" x2="222" y2="194" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="74" y1="220" x2="109" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="220" x2="196" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="220" x2="283" y2="220" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">principles</text></g><g class="kg-node" data-skill="B" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">factorial</text></g><g class="kg-node" data-skill="C" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">nPr</text></g><g class="kg-node" data-skill="D" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">together</text></g><g class="kg-node" data-skill="E" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">identical</text></g><g class="kg-node" data-skill="F" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">circular</text></g><g class="kg-node" data-skill="G" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">nCr</text></g><g class="kg-node" data-skill="H" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">mixed</text></g></svg><div class="kg-status" id="kg-m3-status">Next: A - principles</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. A menu has 3 starters and 4 mains. One of each, how many meals?</b><br>
+Answer: 3 × 4 = 12. Each starter pairs with each main, and pairing is a stage, so the counts multiply. The two principles behind this number open the chapter.</p>
+<p><b>2. What is 5!?</b><br>
+Answer: 5 × 4 × 3 × 2 × 1 = 120. Factorials shrink long products to one symbol, and this chapter lives inside them.</p>
+<p><b>3. Does a lock combination care about order?</b><br>
+Answer: yes, and that is the trap. A "combination lock" is really a permutation lock, because 3-7-2 and 7-2-3 are different settings. In this chapter, combination means order does not matter.</p>
+</div>
+
+<h2 class="ch">3.1 Introduction — why count at all</h2>
+<div class="unit"><span class="utag">Two more ways to count</span>
+<p>Counting objects one by one was your first step in mathematics.</p>
+<p>Addition and multiplication made counting easy. Two more methods make complicated counting easy.</p>
+<p>Those methods are <b>permutations</b> and <b>combinations</b>.</p>
+<p><b>Permutation</b>: the number of different arrangements of given objects, when the order of objects is important.</p>
+<p><b>Combination</b>: the number of different selections from a given set of objects, when the order of objects is immaterial.</p>
+</div>
+<div class="unit"><span class="utag">Let's Recall + the photo problem</span>
+<p>You need only the number system and the four basic operations: addition, subtraction, multiplication, division.</p>
+<p>Now a harder example. The school cricket team has eleven players.</p>
+<p>The school wants a photograph of the players with the principal and the two vice-principals.</p>
+<p>Seven chairs stand in a row. The three middle chairs are reserved for the principal and the two vice-principals.</p>
+<p>Four players occupy the remaining four chairs. Seven players stand behind the chairs.</p>
+<p>In how many different ways can the eleven players take positions for the photograph?</p>
+<p>Keep this question. The tools arrive in section 3.5. The book says it will return to this problem, and never does. I solve it in 3.5.2.</p>
+</div>
+<h2 class="ch">3.2 Fundamental Principles of Counting</h2>
+<div class="unit"><span class="utag">Tree diagrams — see every branch first</span>
+<p>A Venn diagram shows subsets. A tree diagram shows the division of a set into disjoint subsets.</p>
+<p>Fig 3.1 idea: School Games &gt; Indoor &gt; chess, carrom, table tennis.</p>
+<p>School Games &gt; Outdoor &gt; cricket, volleyball, basketball, badminton.</p>
+<p>That is 3 indoor + 4 outdoor = 7 branches. The branches do not overlap, because the subsets are disjoint.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 250" width="380" role="img" aria-label="Tree diagram: what to wear, four shirts or three T-shirts, seven choices in all"><g font-family="Georgia,serif" font-size="13" fill="currentColor"><text x="10" y="124">What to wear?</text><text x="140" y="50">Shirt</text><text x="140" y="196">T-Shirt</text><text x="300" y="20">red</text><text x="300" y="56">green</text><text x="300" y="92">yellow</text><text x="300" y="128">orange</text><text x="300" y="174">white</text><text x="300" y="210">green</text><text x="300" y="246">blue</text></g><g stroke="currentColor" stroke-width="1" fill="none" opacity="0.7"><path d="M105 118 L134 48"/><path d="M105 130 L134 192"/><path d="M180 46 L292 16"/><path d="M180 46 L292 52"/><path d="M180 46 L292 88"/><path d="M180 46 L292 124"/><path d="M190 192 L292 170"/><path d="M190 192 L292 206"/><path d="M190 192 L292 242"/></g></svg><p class="figcap">Fig 3.2, redrawn as my own diagram. A boy has 4 shirts and 3 T-shirts. He wears one garment, so the choices add: 4 + 3 = 7.</p></div>
+<div class="unit"><span class="utag">3.2.1 Addition principle</span>
+<p><b>Statement.</b> One operation can be done in m ways. Another operation can be done in n ways. The two share no common way.</p>
+<p>If one of these operations is to be performed, there are m + n ways to do it.</p>
+<p>The word "OR" in a statement signals addition.</p>
+<p>Ex. 1 — five fruit juices and three milk shakes. A customer orders one drink.</p>
+<p>Juices give 5 ways, shakes give 3 ways. Only one drink is ordered, so 5 + 3 = <b>8 choices</b>.</p>
+<p>Ex. 2 — draw one card from 52 cards. How many ways is it a spade or a club?</p>
+<p>13 spades + 13 clubs = <b>26 ways</b>.</p>
+</div>
+<div class="unit"><span class="utag">3.2.2 Multiplication principle</span>
+<p>Ice cream comes in a cup or a cone, and in three flavours: vanilla, chocolate, strawberry.</p>
+<p>The tree has 2 × 3 = 6 branches. Cup or cone first, flavour second: the count is 6 either order.</p>
+<p><b>Statement.</b> One operation can be carried out in m ways. A second operation, independent of the first, can then be carried out in n ways.</p>
+<p>Then the two operations together can be carried out in m × n ways.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 1 — the thali</span>
+<p>A thali has four items: roti, rice, vegetable, dal. One option is selected for each item.</p>
+<p>Roti: chapati, tandoor roti. That is 2 choices.</p>
+<p>Rice: plain rice, jeera rice, dal khichadi. That is 3 choices.</p>
+<p>Vegetable: dum aloo, paneer masala, mixed veg. That is 3 choices.</p>
+<p>Dal: dal fry, dal tadka. That is 2 choices.</p>
+<p>Item after item, so multiply: 2 × 3 × 3 × 2 = <b>36 menus</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 — product labels</span>
+<p>A product code is two letters followed by three digits.</p>
+<p>Letters: 26 × 26 = 676 ways. Digits: 10 × 10 × 10 = 1000 ways.</p>
+<p>By the multiplication principle: 676 × 1000 = <b>6,76,000 labels</b>.</p>
+</div>
+<div class="unit"><span class="utag">Extended principles</span>
+<p>Extended addition: three choices with no common outcome, in m, n and r ways, give m + n + r ways when one choice is made.</p>
+<p>Extended multiplication: three independent activities with m, n and r outcomes give m × n × r outcomes.</p>
+<p>Both extend to any finite number of operations.</p>
+</div>
+<h2 class="ch">3.3 Invariance Principle</h2>
+<div class="unit"><span class="utag">The count does not depend on the method</span>
+<p>The result of counting objects in a set does not depend on the order of counting or on the method of counting.</p>
+<p>Example 1: choosing first from 4 shirts, then from 3 T-shirts, is the same as choosing first from 3 T-shirts, then from 4 shirts.</p>
+<p>Example 2: choosing the serving mode first, then the flavour, is the same as choosing the flavour first, then the mode.</p>
+<p>Activity 1: Suresh has 4 pencils and 2 erasers. He takes one pencil AND one eraser.</p>
+<p>"And" means two stages, so multiply: 4 × 2 = <b>8 ways</b>.</p>
+<p>Activity 2: Sunil has 4 ballpens of one company and 3 of another. He selects one ballpen.</p>
+<p>One pen from either group, so add: 4 + 3 = <b>7 ways</b>.</p>
+<p>The decision rule: "and" between independent stages multiplies. "Or" between exclusive cases adds.</p>
+</div>
+
+<h2 class="ch">3.2 Solved Examples</h2>
+<div class="unit"><span class="utag">Ex. 1 — routes from A to B</span>
+<p>From the map: one upper route is A → D → N → E → B. Another upper route goes through C, then F.</p>
+<p>A to N runs 2 ways. N to B runs 3 ways. So routes through N: 2 × 3 = 6.</p>
+<p>Routes through S: 2.</p>
+<p>The two paths are exclusive, so add: 6 + 2 = <b>8 routes</b>.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 190" width="380" role="img" aria-label="Route map: A to B splits through N with two then three roads, or through S with two routes"><g stroke="currentColor" fill="none" stroke-width="1.2"><path d="M60 95 C 120 55, 140 55, 185 60"/><path d="M60 95 C 120 105, 140 105, 185 100"/><path d="M215 60 C 260 40, 290 40, 340 95"/><path d="M215 72 C 260 72, 290 72, 340 95"/><path d="M215 100 C 260 130, 290 130, 340 95"/><path d="M60 95 C 120 155, 150 155, 190 158"/><path d="M210 158 C 255 155, 300 130, 340 95"/><path d="M210 168 C 260 180, 305 160, 340 102"/></g><g font-family="Georgia,serif" font-size="13" fill="currentColor"><text x="40" y="99">A</text><text x="192" y="48">N</text><text x="192" y="176">S</text><text x="348" y="99">B</text><text x="120" y="52">C</text><text x="130" y="122">D</text><text x="270" y="38">E</text><text x="272" y="70">F</text><text x="262" y="152">G</text><text x="118" y="168">H</text><text x="262" y="186">I</text></g></svg><p class="figcap">Fig 3.4, redrawn as my own diagram. A to B through N: 2 roads then 3 roads, so 6. Through S: 2 routes. Total 6 + 2 = 8.</p></div>
+<div class="unit"><span class="utag">Ex. 2 — chocolates for children</span>
+<p>5 chocolates of different types go to 4 children. A child can get any number of chocolates, including zero.</p>
+<p>The first chocolate can go to any of the 4 children: 4 ways.</p>
+<p>Each of the other chocolates also has 4 ways, because no child is excluded.</p>
+<p>Chocolate after chocolate, so multiply: 4 × 4 × 4 × 4 × 4 = 4⁵ = <b>1024 ways</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 — even numbers below 1000</span>
+<p>Form even numbers using the digits 2, 3, 7, 8. The number is less than 1000, so it has up to 3 digits.</p>
+<p>Even means the units digit is 2 or 8: 2 ways.</p>
+<p>Case i) one-digit numbers: only 2 or 8, so 2 ways.</p>
+<p>Case ii) two-digit numbers: units place 2 ways, tens place any of the 4 digits: 4 × 2 = 8.</p>
+<p>Case iii) three-digit numbers: units 2 ways, tens 4 ways, hundreds 4 ways: 4 × 4 × 2 = 32.</p>
+<p>The cases are exclusive, so add: 2 + 8 + 32 = <b>42</b>.</p>
+</div>
+<h2 class="ch">Exercise 3.1, solved</h2>
+<div class="unit"><span class="utag">Q1-Q7</span>
+<p>1. Monitor from 30 boys and 20 girls, either a girl or a boy: 30 + 20 = <b>50</b>.</p>
+<p>2. Signal from 2 flags stacked, 4 colours available: 4 × 3 = <b>12</b>.</p>
+<p>3. Two-letter words from the letters of SPACE. i) Repetition allowed: 5 × 5 = <b>25</b>. ii) No repetition: 5 × 4 = <b>20</b>.</p>
+<p>4. Three-digit numbers from 0, 1, 3, 5, 6. i) Repetition allowed: hundreds place cannot be 0, so 4 × 5 × 5 = <b>100</b>. ii) No repetition: 4 × 4 × 3 = <b>48</b>.</p>
+<p>5. Three-digit numbers from 2, 3, 4, 5, 6, repetition allowed: 5 × 5 × 5 = <b>125</b>.</p>
+<p>6. Letter lock with 3 rings, 5 letters per ring: 5 × 5 × 5 = 125 settings. Only one opens the lock, so false trials = 125 − 1 = <b>124</b>.</p>
+<p>7. Five true-or-false questions. Answer sheets: 2⁵ = 32. Nobody got all correct, and every student's answers differ, so students = 32 − 1 = <b>31</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q8-Q14</span>
+<p>8. Numbers between 100 and 1000 with 4 in the units place: units fixed, tens 10 ways, hundreds 9 ways: 9 × 10 = <b>90</b>.</p>
+<p>9. Numbers between 100 and 1000 with the digit 7 exactly once. Units = 7: hundreds 8 ways (1-9, not 7), tens 9 ways: 72. Tens = 7: 8 × 9 = 72. Hundreds = 7: 9 × 9 = 81. Total: 72 + 72 + 81 = <b>225</b>.</p>
+<p>10. Four-digit numbers not exceeding 7432, from 2, 3, 4, 7 without repetition. All 4! = 24 arrangements work: the largest arrangement is 7432 itself. So <b>24</b>.</p>
+<p>11. Numbers from 2, 3, 4, 5, 6 without repetition that exceed 400. Three-digit: hundreds 3 ways (4, 5, 6), then 4 × 3 = 12, giving 36. Four-digit: 5 × 4 × 3 × 2 = 120. Five-digit: 120. Total: 36 + 120 + 120 = <b>276</b>.</p>
+<p>12. Numbers from 0, 1, 2, 5, 7, 8, repetition allowed, between 13 and 1000. Two-digit: tens 5 ways (no 0), units 6 ways: 30, minus 10, 11, 12 which fall below 13: 27. Three-digit: 5 × 6 × 6 = 180. Total: 27 + 180 = <b>207</b>.</p>
+<p>13. Three gates, then four staircases: 3 × 4 = <b>12</b>.</p>
+<p>14. Five-digit numbers from 0, 1, 2, 3, 4, 5 without repetition, divisible by 5. Units = 0: 5 × 4 × 3 × 2 = 120. Units = 5: first digit 4 ways (not 0, not 5), then 4 × 3 × 2 = 24, giving 96. Total: 120 + 96 = <b>216</b>.</p>
+</div>
+
+<h2 class="ch">3.4 Factorial Notation</h2>
+<div class="unit"><span class="utag">Definition</span>
+<p>For a natural number n, the factorial of n, written n!, is the product of the natural numbers from 1 to n.</p>
+<p>So n! = 1 × 2 × 3 × … × (n−1) × n. Written the other way: n! = n × (n−1) × … × 3 × 2 × 1.</p>
+<p>For example, 5! = 5 × 4 × 3 × 2 × 1 = 120.</p>
+<p>0 is not a natural number, but we define 0! = 1.</p>
+</div>
+<div class="unit"><span class="utag">Properties of the factorial notation</span>
+<p>1. n! = n × (n−1)!.</p>
+<p>2. For n &gt; 1: n! = n × (n−1) × (n−2)!.</p>
+<p>3. For n &gt; 2: n! = n × (n−1) × (n−2) × (n−3)!.</p>
+<p>4. (m + n)! is always divisible by m! and by n!. For example, (3 + 4)! is divisible by 3! and by 4!.</p>
+<p>5. (m × n)! ≠ m! × n!.</p>
+<p>6. (m + n)! ≠ m! + n!.</p>
+<p>7. For m &gt; n: (m − n)! ≠ m! − n!, but m! is divisible by n!.</p>
+<p>8. (m ÷ n)! ≠ m! ÷ n!.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>The heading on page 48 prints "factorial notaction". Read it as "factorial notation".</p></div>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1: 6! = 6 × 5 × 4 × 3 × 2 × 1 = <b>720</b>.</p>
+<p>Ex. 2: show (7 − 3)! ≠ 7! − 3!. Left side: 4! = 24. Right side: 5040 − 6 = 5034. And 24 ≠ 5034.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — find n if (n+6)! = 56(n+4)!</span>
+<p>Strip the common tail: (n+6)(n+5)(n+4)! = 56(n+4)!, so (n+6)(n+5) = 56.</p>
+<p>Skip the quadratic. Write 56 as two consecutive numbers: 56 = 8 × 7.</p>
+<p>Equate the bigger factors: n + 6 = 8, so n = <b>2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4 — show 12!/(5!7!) + 12!/(6!6!) = 13!/(6!7!)</span>
+<p>Left side = 12![1/(5! × 7 × 6!) + 1/(5! × 6 × 6!)], because 7! = 7 × 6! and 6! = 6 × 5!.</p>
+<p>Pull out the common part: (12!/(5!6!))[1/7 + 1/6] = (12!/(5!6!))[13/42].</p>
+<p>= (12! × 13)/((5! × 6) × (6! × 7)) = 13!/(6! × 7!). That is the right side.</p>
+</div>
+<h2 class="ch">Exercise 3.2, solved</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. Evaluate. i) 8! = <b>40320</b>. ii) 10! = <b>3628800</b>. iii) 10! − 6! = 3628800 − 720 = <b>3628080</b>. iv) (10 − 6)! = 4! = <b>24</b>.</p>
+<p>2. Compute. i) 12!/6! = 12 × 11 × 10 × 9 × 8 × 7 = <b>665280</b>. ii) (12/6)! = 2! = <b>2</b>. iii) (3 × 2)! = 6! = <b>720</b>. iv) 3! × 2! = <b>12</b>.</p>
+<p>v) 9!/(3!6!) = 362880/4320 = <b>84</b>. vi) (6! − 4!)/4! = 696/24 = <b>29</b>. vii) 8!/(6! − 4!) = 40320/696 = <b>1680/29 ≈ 57.93</b>. viii) 8!/(6 − 4)! = 40320/2 = <b>20160</b>.</p>
+<p>3. Write in factorials. i) 5 × 6 × … × 10 = <b>10!/4!</b>. ii) 3 × 6 × 9 × 12 × 15 = 3⁵ × (1 × 2 × 3 × 4 × 5) = <b>3⁵·5!</b>. iii) 6 × 7 × 8 × 9 = <b>9!/5!</b>. iv) 5 × 10 × 15 × 20 = 5⁴ × 4! = <b>5⁴·4!</b>.</p>
+<p>4. Evaluate n!/(r!(n−r)!). i) n = 8, r = 6: 8!/(6!2!) = 56/2 = <b>28</b>. ii) n = 12, r = 12: 12!/(12!0!) = <b>1</b>. iii) n = 15, r = 10: 15!/(10!5!) = <b>3003</b>. iv) n = 15, r = 8: 15!/(8!7!) = <b>6435</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5 — find n</span>
+<p>i) n/8! = 3/6! + 1!/4!. So n = 8!(3/720 + 1/24) = 8! × (3 + 30)/720 = 56 × 33 = <b>1848</b>.</p>
+<p>ii) n/6! = 4/8! + 3/6!. Then n = 6!(4/8!) + 3 = 4/56 + 3 = 3 + 1/14.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 49, Exercise 3.2 Q5(ii). As printed, the equation gives n = 3 + 1/14, which is not a natural number. Every sibling question in Q5 yields a natural n, so the printed data is inconsistent. The working above shows exactly where it breaks.</p></div>
+<p>iii) 1!/n! = 1!/4! − 4/5!. So 1/n! = 1/24 − 1/30 = (5 − 4)/120 = 1/120, and n = <b>5</b>.</p>
+<p>iv) (n+1)! = 42(n−1)!. So (n+1)n = 42 = 7 × 6, and n = <b>6</b>.</p>
+<p>v) (n+3)! = 110(n+1)!. So (n+3)(n+2) = 110 = 11 × 10, and n + 3 = 11, so n = <b>8</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q6 — find n</span>
+<p>i) (17−n)!/(14−n)! = 5!. So (17−n)(16−n)(15−n) = 120 = 6 × 5 × 4, and 17 − n = 6, so n = <b>11</b>.</p>
+<p>ii) (15−n)!/(13−n)! = 12. So (15−n)(14−n) = 12 = 4 × 3, and n = <b>11</b>.</p>
+<p>iii) n!/(3!(n−3)!) : n!/(5!(n−5)!) = 5:3. The ratio is 5!(n−5)!/(3!(n−3)!) = 20/((n−3)(n−4)) = 5/3. So (n−3)(n−4) = 12 = 4 × 3, and n − 3 = 4, so n = <b>7</b>.</p>
+<p>iv) n!/(3!(n−3)!) : n!/(5!(n−7)!) = 1:6. The ratio is 20(n−7)!/(n−3)! = 1/6, so (n−3)(n−4)(n−5)(n−6) = 120 = 5 × 4 × 3 × 2. Then n − 3 = 5, so n = <b>8</b>.</p>
+<p>v) (2n)!/(7!(2n−7)!) : n!/(4!(n−4)!) = 24:1. So (2n)!/(2n−7)! ÷ n!/(n−4)! = 24 × 7!/4! = 5040. Try consecutive-product matching: n = 5 gives (10 × 9 × 8 × 7 × 6 × 5 × 4)/(5 × 4 × 3 × 2 × 1) = 5040. So n = <b>5</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q7-Q9 — proofs</span>
+<p>7. Show n!/(r!(n−r)!) + n!/((r−1)!(n−r+1)!) = (n+1)!/(r!(n−r+1)!). Left side = (n!/(r!(n−r+1)!))[(n−r+1) + r] = (n!(n+1))/(r!(n−r+1)!). That equals the right side. This is Pascal's rule, returning in 3.6.</p>
+<p>8. Show 9!/(3!6!) + 9!/(4!5!) = 10!/(4!6!). Left side = (9!/(4!6!))[4 + 6] = (9! × 10)/(4!6!) = 10!/(4!6!). Same trick as solved Ex. 4.</p>
+<p>9. Show (2n)!/n! = 2ⁿ(2n−1)(2n−3)…5·3·1. Split (2n)! into evens and odds: (2n)! = [2·4·6…2n] × [1·3·5…(2n−1)]. Pull a 2 from each even factor: 2·4·6…2n = 2ⁿ·n!. So (2n)!/n! = 2ⁿ × [1·3·5…(2n−1)].</p>
+</div>
+<div class="unit"><span class="utag">Q10 — simplify</span>
+<p>i) (2n+2)!/(2n)! = <b>(2n+2)(2n+1)</b>.</p>
+<p>ii) (n+3)!/((n²−4)(n+1)!) = (n+3)(n+2)/((n−2)(n+2)) = <b>(n+3)/(n−2)</b>.</p>
+<p>iii) 1/n! − 1/(n−1)! − 1/(n−2)! = (1 − n − n(n−1))/n! = <b>(1−n²)/n!</b>.</p>
+<p>iv) n[n! + (n−1)!] + n²(n−1)! + (n+1)! = n·n! + n! + n·n! + (n+1)n! = <b>(3n+2)n!</b>.</p>
+<p>v) (n+2)/n! − (3n+1)/(n+1)! = ((n+2)(n+1) − (3n+1))/(n+1)! = <b>(n²+1)/(n+1)!</b>.</p>
+<p>vi) 1/(n−1)! + (1−n)/(n+1)! = (n(n+1) + 1 − n)/(n+1)! = <b>(n²+1)/(n+1)!</b>.</p>
+<p>vii) 1/n! − 3/(n+1)! − (n²−4)/(n+2)! = ((n+1)(n+2) − 3(n+2) − (n²−4))/(n+2)! = <b>0</b>.</p>
+<p>viii) (n²−9)/(n+3)! + 6/(n+2)! − 1/(n+1)! = ((n²−9) + 6(n+3) − (n+3)(n+2))/(n+3)! = (n+3)/(n+3)! = <b>1/(n+2)!</b>.</p>
+</div>
+
+<h2 class="ch">3.5 Permutations — all objects distinct</h2>
+<div class="unit"><span class="utag">Counting arrangements directly</span>
+<p>Three persons A, B, C take 3 numbered chairs in a row. First chair: 3 ways. Second: 2 ways. Third: 1 way.</p>
+<p>Total: 3 × 2 × 1 = 3! = 6 arrangements. Check by listing: ABC, ACB, BAC, BCA, CAB, CBA.</p>
+<p>For n persons in n chairs in a row, the count is n!.</p>
+<p>Now 4 persons and only 2 chairs. First chair: 4 ways. Second: 3 ways. Total: 4 × 3 = 12.</p>
+<p>Check by listing: AB, AC, AD, BA, BC, BD, CA, CB, CD, DA, DB, DC.</p>
+<p>And 7 different objects into 3 boxes in a row: 7 × 6 × 5 ways.</p>
+</div>
+<div class="unit"><span class="utag">Definition and Theorem 1</span>
+<p>A <b>permutation</b> is an arrangement, in a definite order, of a number of objects taken some or all at a time.</p>
+<p><b>Theorem 1.</b> The number of permutations of n distinct objects taken r at a time, without repetition, is n × (n−1) × (n−2) × … × (n−r+1).</p>
+<p>Proof: fill r places in a row. Place 1 has n choices. Place 2 has n−1. Place 3 has n−2. The rth place has n−(r−1).</p>
+<p>Multiply by the multiplication principle: n × (n−1) × … × (n−r+1). That product is written <b>nPr</b>, also P(n,r).</p>
+<p>Multiply and divide by (n−r)! to compress it: <b>nPr = n!/(n−r)!</b> for r ≤ n.</p>
+<p>Corner case r = n: nPn = n × (n−1) × … × 1 = n!. The formula agrees, because n!/(n−n)! = n!/0! = n!.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1: 5P2 = 5!/(5−2)! = (5 × 4 × 3!)/3! = 5 × 4 = <b>20</b>.</p>
+<p>Ex. 2: arrange the letters of WORLD. All five: 5P5 = 5! = <b>120</b> ways.</p>
+<p>Beginning with R: fix R, arrange the remaining 4: 4P4 = 4! = <b>24</b> ways.</p>
+<p>Taking three letters at a time: 5P3 = 5!/2! = <b>60</b>.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 52 prints the first answer as "5! = 120!". The exclamation mark after 120 is a misprint. The number 120! is astronomical. The answer is 120.</p></div>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — three-digit numbers from 2, 4, 5, 6, 7</span>
+<p>No digit repeats, and every arrangement is a different number.</p>
+<p>So the task is arrangements of five digits taken three at a time: 5P3 = 5!/2! = <b>60</b>.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 52 prints "arrangements of five digits taken two at a time", but the formula used is 5P3. The correct phrase is "taken three at a time", and the answer 60 stands.</p></div>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4 — numbers from 3, 4, 6, 7, 8 and their sum</span>
+<p>All five digits at a time: 5P5 = 5! = <b>120 numbers</b>.</p>
+<p>Fix any digit in the units place. The other four digits arrange in 4P4 = 4! = 24 ways.</p>
+<p>So each digit appears in the units place 24 times. Units column sum: 24 × (3+4+6+7+8) = 24 × 28 = 672.</p>
+<p>The same holds for the tens, hundreds, thousands and ten-thousands places.</p>
+<p>Total: 672 × (1 + 10 + 100 + 1000 + 10000) = 672 × 11111 = <b>74,66,592</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 5-6</span>
+<p>Ex. 5: 2 English books, 3 Physics books, 4 Mathematics books, all different. Each subject's books stay together.</p>
+<p>Treat each subject as one set. Three sets E, P, M arrange in 3P3 = 3! = 6 ways.</p>
+<p>Inside the sets: English 2! = 2, Physics 3! = 6, Mathematics 4! = 24.</p>
+<p>Total: 6 × 2 × 6 × 24 = <b>1728</b>.</p>
+<p>Ex. 6: find n if nP5 = 42 × nP3.</p>
+<p>n(n−1)(n−2)(n−3)(n−4) = 42 × n(n−1)(n−2), so (n−3)(n−4) = 42 = 7 × 6.</p>
+<p>Then n − 3 = 7, so n = <b>10</b>.</p>
+</div>
+
+<h2 class="ch">3.5.2 Permutations — repetitions allowed</h2>
+<div class="unit"><span class="utag">Theorem 2</span>
+<p><b>Theorem 2.</b> The number of permutations of n distinct objects taken r at a time, when repetitions are allowed, is nʳ.</p>
+<p>Proof: r places, each fillable in n ways, because used objects return to the pool. Multiply: n × n × … × n (r times) = nʳ.</p>
+</div>
+<div class="unit"><span class="utag">The "together" theorem</span>
+<p><b>Theorem.</b> The number of permutations of n distinct objects, taken all at a time, when m specified objects always come together, is m!(n − m + 1)!.</p>
+<p>Proof: glue the m specified objects into one block. Now n − m + 1 objects arrange in (n − m + 1)! ways.</p>
+<p>Inside the block, the m objects rearrange in m! ways. Multiply: m!(n − m + 1)!.</p>
+<p>Remark 1: two specified objects always together: 2 × (n − 1)!.</p>
+<p>Remark 2: a specified object always included, r at a time: r × (n−1)P(r−1). Keep the object aside, arrange r−1 from n−1, then slot the object into any of r places.</p>
+<p>Remark 3: a specified object never included: (n−1)Pr.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1 — 8 books, two specified books</span>
+<p>i) Always together: glue the two into one block. 7 units arrange in 7! ways, the block arranges in 2! ways.</p>
+<p>Total: 2! × 7! = 2 × 5040 = <b>10080</b>.</p>
+<p>ii) Never together: place one of the two books with the other 6, in 7! ways. Then the remaining book has 8 − 2 = 6 safe places.</p>
+<p>Total: 6 × 7! = <b>30240</b>. Alternative: total minus together = 8! − 2 × 7! = 6 × 7! = 30240. Same number, two routes.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2-3</span>
+<p>Ex. 2: 7 examination papers, papers 6 and 7 never together.</p>
+<p>By the same argument: (7 − 2)(7 − 1)! = 5 × 6! = 5 × 720 = <b>3600</b>.</p>
+<p>Ex. 3: 3 brothers and 5 sisters line up for a photograph.</p>
+<p>i) All brothers together: one block plus 5 sisters makes 6 units: 6! = 720. Inside the block: 3! = 6. Total: 6! × 3! = <b>4320</b>.</p>
+<p>ii) No two brothers together: arrange the 5 sisters first: 5! = 120. Write the row as * S₁ * S₂ * S₃ * S₄ * S₅ *.</p>
+<p>The stars are 6 gap positions. Place 3 brothers in the gaps: 6P3 = 120. Total: 120 × 120 = <b>14400</b>.</p>
+</div>
+<div class="unit"><span class="utag">Back to the photo problem (my addition)</span>
+<p>The opening problem: 11 players, 7 chairs, the 3 middle chairs for the principal and two vice-principals.</p>
+<p>The book promised to return to it and never did. Here is the count with 3.5 tools.</p>
+<p>Stage 1: principal and two vice-principals in the 3 middle chairs: 3! = 6 ways.</p>
+<p>Stage 2: 4 of the 11 players in the remaining chairs: 11P4 = 7920 ways.</p>
+<p>Stage 3: the last 7 players stand behind: 7! = 5040 ways.</p>
+<p>Total: 6 × 7920 × 5040 = <b>2,39,50,080 arrangements</b>.</p>
+</div>
+<h2 class="ch">Exercise 3.3, solved</h2>
+<div class="unit"><span class="utag">Q1-Q5</span>
+<p>1. nP6 : nP3 = 120:1. So (n−3)(n−4)(n−5) = 120 = 6 × 5 × 4, and n − 3 = 6, so n = <b>9</b>.</p>
+<p>2. (m+n)P2 = 56 and (m−n)P2 = 12. So (m+n)(m+n−1) = 56 = 8 × 7 gives m + n = 8. And (m−n)(m−n−1) = 12 = 4 × 3 gives m − n = 4. Solve: m = <b>6</b>, n = <b>2</b>.</p>
+<p>3. 12P(r−2) : 11P(r−1) = 3:14. The ratio is 12/((14−r)(13−r)) = 3/14, so (14−r)(13−r) = 56 = 8 × 7. Then 14 − r = 8, so r = <b>6</b>.</p>
+<p>4. Show (n+1)(nPr) = (n−r+1)((n+1)Pr). Right side = (n−r+1) × (n+1)!/(n−r+1)! = (n+1)!/(n−r)! = (n+1) × n!/(n−r)! = left side.</p>
+<p>5. Four-letter words from MADHURI (7 distinct letters). a) Repetition allowed: 7⁴ = <b>2401</b>. b) No repetition: 7P4 = <b>840</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q6 — ALGORITHM (9 distinct letters)</span>
+<p>a) Vowels A, O, I together: one block plus 6 consonants = 7 units: 7! × 3! = <b>30240</b>.</p>
+<p>b) No two vowels together: arrange the 6 consonants: 6! = 720. Place the 3 vowels in 7 gaps: 7P3 = 210. Total: 720 × 210 = <b>151200</b>.</p>
+<p>c) Consonants at even positions: 4 even slots take 4 of the 6 consonants: 6P4 = 360. The remaining 5 letters fill the 5 odd slots: 5! = 120. Total: 360 × 120 = <b>43200</b>.</p>
+<p>d) O first and T last: the middle 7 letters arrange freely: 7! = <b>5040</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q7-Q9</span>
+<p>7. HISTORY (7 distinct letters). a) Y and T together: 6 units × 2! = 6! × 2 = <b>1440</b>. b) Y next to T in that order: 6 units, block order fixed: 6! = <b>720</b>. c) No restriction: 7! = <b>5040</b>. d) Begin and end with a vowel (I or O): 2 ways for the ends, 5! inside: 240. e) End in ST: 5! = <b>120</b>. f) Begin with S, end with T: 5! = <b>120</b>.</p>
+<p>8. SOLAPUR, consonants and vowels alternating. Pattern must be CVCVCVC. Consonants S, L, P, R: 4! = 24. Vowels O, A, U: 3! = 6. Total: 24 × 6 = <b>144</b>.</p>
+<p>9. Group photo: 6 teachers in row one, principal fixed in the middle. Arrange the teachers: 6! = 720. Row two: 18 students, 12 boys and 6 girls, no two girls together. Arrange the 12 boys: 12!. Place the 6 girls in 13 gaps: 13P6. Total: <b>6! × 12! × 13P6</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q10-Q13</span>
+<p>10. Four-digit numbers from 1, 2, 4, 5, 6, 8. a) Repetition allowed: 6⁴ = <b>1296</b>. b) No repetition: 6P4 = <b>360</b>.</p>
+<p>11. Numbers between 100 and 1000 from 0, 1, 2, 3, 4, 5, no repetition. Three-digit only: hundreds 5 ways, then 5 × 4: 5 × 20 = <b>100</b>.</p>
+<p>12. Six-digit numbers from 3, 4, 5, 6, 7, 8, no repetition: 6! = <b>720</b>. a) Divisible by 5: units must be 5, so 5! = <b>120</b>. b) Not divisible by 5: 720 − 120 = <b>600</b>.</p>
+<p>13. Code word: two different letters, then two distinct non-zero digits. 26 × 25 × 9 × 8 = <b>46800</b>. Ending with an even digit: last digit 4 ways (2, 4, 6, 8), the other digit 8 ways: 26 × 25 × 8 × 4 = <b>20800</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q14-Q17</span>
+<p>14. Post 5 letters in 3 post boxes, any number per box: each letter has 3 choices: 3⁵ = <b>243</b>.</p>
+<p>15. Arrangements of 11 distinct objects taken 4 at a time, one specified object: a) Always occurs: 4 × 10P3 = 4 × 720 = <b>2880</b>. b) Never occurs: 10P4 = <b>5040</b>.</p>
+<p>16. Five different books on a shelf. i) No restrictions: 5! = <b>120</b>. ii) Two books always together: 2! × 4! = <b>48</b>. iii) Two books never together: 120 − 48 = <b>72</b>.</p>
+<p>17. Three boys and three girls in a row. i) No restrictions: 6! = <b>720</b>. ii) A girl at each end: 3 × 2 × 4! = <b>144</b>. iii) Alternate: two patterns (BGBGBG or GBGBGB), each 3! × 3!: 2 × 36 = <b>72</b>. iv) All boys together: 4 units × 3! = 4! × 3! = <b>144</b>.</p>
+</div>
+
+<h2 class="ch">3.5.3 Permutations — some objects identical</h2>
+<div class="unit"><span class="utag">The word ODD first</span>
+<p>Words like GOOD, INDIA, GEOLOGY, MATHEMATICS, PHILOSOPHY repeat letters. Not all letters are distinct.</p>
+<p>Take ODD. Pretend the two D's are distinct: D₁ and D₂.</p>
+<p>Then 3! = 6 words: OD₁D₂, OD₂D₁, D₁OD₂, D₂OD₁, D₁D₂O, D₂D₁O.</p>
+<p>But D₁ and D₂ are identical, so each pair collapses into one word: ODD, DOD, DDO. That is 3!/2! = <b>3 words</b>.</p>
+</div>
+<div class="unit"><span class="utag">Theorem and remarks</span>
+<p><b>Theorem.</b> A set has n objects, of which n₁ are identical and the rest distinct. The number of permutations is n!/n₁!. Note n₁ &lt; n.</p>
+<p>Proof: let m be the count with the n₁ objects identical. If they were distinct, each arrangement would split into n₁! arrangements.</p>
+<p>So m × n₁! = n!, and m = n!/n₁!.</p>
+<p>Remark 1: n₁ identical of one type and n₂ of a second type, all n taken at a time: n!/(n₁!n₂!), with n₁ + n₂ ≤ n.</p>
+<p>Remark 2: k types with nᵢ identical of type i: n!/(n₁!n₂!…nₖ!), with n₁ + n₂ + … + nₖ ≤ n.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1 — UBUNTU</span>
+<p>UBUNTU has 6 letters. The letter U repeats 3 times.</p>
+<p>Number of permutations: 6!/3! = <b>120</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2 — CALCULATOR</span>
+<p>CALCULATOR has 10 letters. C repeats twice, A repeats twice, L repeats twice. The rest are different.</p>
+<p>All arrangements: 10!/(2!2!2!) = <b>453600</b>.</p>
+<p>Vowels together: the vowels are A, U, A, O. Glue them into one super-letter P.</p>
+<p>Now arrange 7 letters P, C, L, C, L, T, R with C twice and L twice: 7!/(2!2!) = 1260.</p>
+<p>Inside P, the 4 vowels with A twice arrange in 4!/2! = 12 ways.</p>
+<p>Vowels together: 1260 × 12 = <b>15120</b>.</p>
+</div>
+<h2 class="ch">Exercise 3.4, solved</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. i) DIVYA: all 5 distinct: 5! = <b>120</b>. ii) SHANTARAM: 9 letters, A thrice: 9!/3! = <b>60480</b>. iii) REPRESENT: 9 letters, E thrice, R twice: 9!/(3!2!) = <b>30240</b>. iv) COMBINE: all 7 distinct: 7! = <b>5040</b>. v) BALBHARATI: 10 letters, A thrice, B twice: 10!/(3!2!) = <b>302400</b>.</p>
+<p>2. Two identical English books, 3 identical Hindi books, 4 identical Mathematics books: 9!/(2!3!4!) = <b>1260</b>.</p>
+<p>3. A coin tossed 8 times. a) Exactly 4 heads and 4 tails: 8!/(4!4!) = <b>70</b>. b) At least 6 heads: 8!/(6!2!) + 8!/(7!1!) + 1 = 28 + 8 + 1 = <b>37</b>.</p>
+<p>4. Five red, 4 blue, 4 green marbles drawn one by one, colours recorded: 13!/(5!4!4!) = <b>90090</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q8</span>
+<p>5. MATHEMATICAL: 12 letters, A thrice, M twice, T twice: 12!/(3!2!2!) = <b>19958400</b>. Vowels together: vowels A, A, A, E, I as one block, with 7 consonants (M twice, T twice): 8!/(2!2!) = 10080, times 5!/3! = 20 inside the block: <b>201600</b>.</p>
+<p>6. MAHARASHTRA: 11 letters, A four times, H twice, R twice: 11!/(4!2!2!) = <b>415800</b>.</p>
+<p>a) Reading used: the two R's are never together and the two H's are never together. The wording is ambiguous, so I state the reading. Total minus (R's together or H's together). R's together: 10!/(4!2!) = 75600. H's together: 75600. Both together: 9!/4! = 15120. So 415800 − 75600 − 75600 + 15120 = <b>279720</b>.</p>
+<p>b) All vowels together: the four A's form one block. Arrange the block with 7 consonants (H twice, R twice): 8!/(2!2!) = <b>10080</b>.</p>
+<p>7. R used thrice, S and T twice each: 7 letters with repeats: 7!/(3!2!2!) = <b>210</b>.</p>
+<p>8. MUMBAI with B always next to A: glue B and A into one block. Arrange the block with M, U, M, I: 5!/2! = 60. The block reads BA or AB: × 2 = <b>120</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q9-Q12</span>
+<p>9. CONSTITUTION begins and ends with N: fix both N's at the ends. The middle 10 letters have T thrice, I twice, O twice: 10!/(3!2!2!) = <b>151200</b>.</p>
+<p>10. ARRANGE: 7 letters, A twice, R twice: 7!/(2!2!) = <b>1260</b>. The two R's not together and the two A's not together: 1260 − 6!/2! − 6!/2! + 5! = 1260 − 360 − 360 + 120 = <b>660</b>.</p>
+<p>11. Five-digit numbers from the digits 3, 2, 3, 2, 4, 5. Drop one digit at a time. Drop a 3: 5!/2! = 60. Drop a 2: 60. Drop the 4: 5!/(2!2!) = 30. Drop the 5: 30. Total: 60 + 60 + 30 + 30 = <b>180</b>.</p>
+<p>12. Six-digit numbers from 3, 4, 5, 6, 7, 8, 9, odd positions hold odd digits. Odd digits 3, 5, 7, 9 fill 3 odd slots: 4P3 = 24. Even digits 4, 6, 8 fill 3 even slots: 3! = 6. Total: 24 × 6 = <b>144</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q13-Q15</span>
+<p>13. Six-digit numbers from the digits of 659942 (9 repeats): 6!/2! = <b>360</b>. Divisible by 4: the last two digits must form a multiple of 4. Valid endings: 52, 92, 24, 64, 56, 96.</p>
+<p>Ending 92 or 96 leaves four distinct digits: 4! = 24 each. Ending 52, 24, 64 or 56 leaves two 9's: 4!/2! = 12 each. Total: 24 + 24 + 12 × 4 = <b>96</b>.</p>
+<p>14. INDIAN: 6 letters, I twice, N twice: 6!/(2!2!) = <b>180</b>. The two N's together: one block plus I, I, D, A: 5!/2! = <b>60</b>.</p>
+<p>15. PLATOON: 7 letters, O twice: total 7!/2! = 2520. a) The two O's never together: 2520 − 6! = 2520 − 720 = <b>1800</b>. b) Alternating: pattern CVCVCVC. Consonants P, L, T, N: 4! = 24. Vowels A, O, O: 3!/2! = 3. Total: 24 × 3 = <b>72</b>.</p>
+</div>
+
+<h2 class="ch">3.5.4 Circular Permutations</h2>
+<div class="unit"><span class="utag">Cut the circle</span>
+<p>A circular arrangement becomes a row if you cut the circle. The cut can be made at n places.</p>
+<p>So one circular arrangement of n objects equals n linear arrangements.</p>
+<p>Therefore circular arrangements = n!/n = <b>(n − 1)!</b>.</p>
+<p>Note 1: a circle has no fixed starting point. Rotations count as the same arrangement. Clockwise and anticlockwise still count as different.</p>
+<p>Note 2: if clockwise and anticlockwise count as the same, each circle matches 2n rows. The count is n!/(2n) = <b>(n − 1)!/2</b>.</p>
+<p>Mariner's compass: 4 coloured stickers on E, N, W, S. Rotation is not allowed, so the arrangement is linear: 4!. This is arrangement "with respect to the table".</p>
+</div>
+<div class="unit"><span class="utag">Identical objects on a circle</span>
+<p><b>Theorem.</b> Circular arrangements of n objects, of which m are identical: (n − 1)!/m!.</p>
+<p>Proof: same division trick as the linear case. The m identical objects permute in m! ways without changing the circle.</p>
+<p>Remark: circular permutations of r objects taken from n distinct objects.</p>
+<p>a) Clockwise and anticlockwise different: nPr/r.</p>
+<p>b) Clockwise and anticlockwise the same: nPr/(2r).</p>
+<p>Check for n = 6, r = 3: 6P3/3 = 120/3 = 40, and 6P3/6 = 20.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1: 8 students at a round table, 2 particular students together.</p>
+<p>i) With respect to each other: glue the pair into one unit. 7 units on a circle: 6!. The pair swaps: 2!. Total: 6! × 2! = <b>1440</b>.</p>
+<p>ii) With respect to the table (seats numbered): the arrangement is linear. 7 units in a row: 7!, pair swaps 2!. Total: 7! × 2! = <b>10080</b>.</p>
+<p>Ex. 2: 6 men and 3 women at a round table, every man has a woman by his side.</p>
+<p>Seat the 3 women on the circle: (3 − 1)! = 2 ways. Each woman creates a place on each side for a man, giving 6 man-places.</p>
+<p>Fill them with 6 men: 6! ways. Total: 6! × 2 = <b>1440</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3-5</span>
+<p>Ex. 3: 12 different flowers in a garland, 4 particular flowers always together.</p>
+<p>Glue the 4 into one flower: 9 flowers on a garland. A garland flips, so clockwise equals anticlockwise: 8!/2. Inside the group: 4!.</p>
+<p>Total: (8! × 4!)/2 = <b>483840</b>.</p>
+<p>Ex. 4: necklaces of 12 beads each, from 18 beads of different colours.</p>
+<p>A necklace flips, so use nPr/(2r): 18P12/24 = <b>18P12/24</b> necklaces.</p>
+<p>Ex. 5: three boys and three girls around a table. Boy X refuses girl neighbours, girl Y refuses boy neighbours.</p>
+<p>Then X sits between the other two boys B₂, B₃, and Y sits between the other two girls G₂, G₃.</p>
+<p>B₂, B₃ arrange in 2 ways, and G₂, G₃ arrange in 2 ways. Total: 2 × 2 = <b>4</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 6-7</span>
+<p>Ex. 6: 6 gentlemen and 6 ladies around a table.</p>
+<p>i) No restriction: 12 persons on a circle: (12 − 1)! = <b>11!</b>.</p>
+<p>ii) No two ladies side by side: seat the 6 gentlemen: 5! = 120. Six gaps open between them. Seat the 6 ladies in the gaps: 6!. Total: 5! × 6! = <b>86400</b>.</p>
+<p>Ex. 7: 4 married couples around a circular table.</p>
+<p>i) Spouses sit opposite each other: fix W₁ to kill the rotation. W₂ picks any of 6 seats, W₃ any of 4, W₄ any of 2. Each choice fixes a husband's seat.</p>
+<p>Total: 6 × 4 × 2 = <b>48</b>.</p>
+<p>ii) Men and women alternate: seat the 4 women on alternate seats: 3! = 6. The 4 empty seats take the 4 men: 4! = 24. Total: 4! × 3! = <b>144</b>.</p>
+</div>
+<div class="unit"><span class="utag">Properties of permutations — summary</span>
+<p>i) nPn = n!. ii) nP0 = 1. iii) nP1 = n.</p>
+<p>iv) nPr = n × (n−1)P(r−1) = n(n−1) × (n−2)P(r−2) = n(n−1)(n−2) × (n−3)P(r−3), and so on.</p>
+</div>
+<h2 class="ch">Exercise 3.5, solved</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. Eight friends around a table: (8 − 1)! = 7! = <b>5040</b>.</p>
+<p>2. A host plus 20 participants around a circular table: 21 persons, so 20! = <b>20!</b> ways. Two specified persons on either side of the host: fix the host, swap the pair in 2 ways, arrange the other 18: 2 × 18! = <b>2 × 18!</b>.</p>
+<p>3. Fifteen people, no two arrangements share the same neighbours: a flip keeps neighbours, so clockwise equals anticlockwise: (15 − 1)!/2 = <b>14!/2</b>.</p>
+<p>4. Delegates from 24 countries at a round table. a) Two specified delegates always together: one unit of 2, so 23 units on a circle: 22! × 2! = <b>2 × 22!</b>. b) Never together: 23! − 2 × 22! = (23 − 2) × 22! = <b>21 × 22!</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q7</span>
+<p>5. Committee of 10 around a table, president and vice-president together: one unit, so 9 units on a circle: 8! × 2! = 2 × 40320 = <b>80640</b>.</p>
+<p>6. Five men, two women and a child around a table. a) Child between the two women: block W-C-W with 2 internal orders, plus 5 men, is 6 units on a circle: 5! × 2 = <b>240</b>. b) Child between two men: pick and order 2 men for the block: 5P2 = 20. The block plus 3 men is 4 units on a circle: 3! = 6. Total: 20 × 6 = <b>120</b>.</p>
+<p>7. Eight men and six women, no two women together: seat the men on the circle: 7! = 5040. Eight gaps open. Place the 6 women in the gaps: 8P6 = 20160. Total: 5040 × 20160 = <b>101606400</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q8-Q10</span>
+<p>8. Three men and three women, exactly two women together. Seat the men on the circle: 2! = 2, opening 3 gaps. Choose and order the pair: 3P2 = 6. Place the pair-block and the lone woman in 2 different gaps: 3 × 2 = 6. Total: 2 × 6 × 6 = <b>72</b>.</p>
+<p>9. Ten objects, four alike, in a circular order: (10 − 1)!/4! = 9!/24 = <b>15120</b>.</p>
+<p>10. Fifteen persons, two specified persons not side by side: total 14! minus together 2 × 13!: 14! − 2 × 13! = (14 − 2) × 13! = <b>12 × 13!</b>.</p>
+</div>
+
+<h2 class="ch">3.6 Combinations</h2>
+<div class="unit"><span class="utag">Selection, not arrangement</span>
+<p>Permutations involve ordered arrangements. Now the order stops mattering. Only the selected set counts.</p>
+<p>A selection of objects without any consideration of order is a <b>combination</b>.</p>
+<p>Recall 2 chairs filled from 4 persons. Change the problem: select a group of 2, order free.</p>
+<p>The pairs AB and BA become one group. The 12 arrangements collapse into 6 groups: AB, AC, AD, BC, BD, CD.</p>
+<p>That count is 4P2/2! = (4 × 3)/(2 × 1) = 6, written <b>4C2</b>.</p>
+<p><b>Definition.</b> A combination of n distinct objects taken r at a time without repetition is an r-element subset of the n objects.</p>
+<p>Team of 3 from 8 players: order the picks first, 8P3, then divide by 3!, because each set of 3 gives 3! ordered versions.</p>
+</div>
+<div class="unit"><span class="utag">Theorem — the nCr formula</span>
+<p><b>nCr = n!/(r!(n−r)!)</b>, also written C(n,r).</p>
+<p>Proof: ordered sets of r from n number nPr = n!/(n−r)!. Each unordered set of r objects gives r! ordered arrangements.</p>
+<p>So the unordered count is nPr/r! = n!/(r!(n−r)!).</p>
+</div>
+<div class="unit"><span class="utag">3.6.1 Properties of combinations</span>
+<p>1. nCn−r = nCr for 0 &lt; r ≤ n. Choosing r to take equals choosing n−r to leave.</p>
+<p>2. nCr = nPr/r!.</p>
+<p>3. If nCr = nCs, then either s = r or s = n − r.</p>
+<p>4. nC0 + nC1 + nC2 + … + nCn = 2ⁿ.</p>
+<p>5. nCr + nCr−1 = (n+1)Cr. This is Pascal's rule.</p>
+<p>6. nCr = (n/r)(n−1)C(r−1) = (n/r)((n−1)/(r−1))(n−2)C(r−2) = …</p>
+<p>7. nC0 + nC2 + nC4 + … = nC1 + nC3 + nC5 + … = 2ⁿ⁻¹.</p>
+<p>8. nCr = n!/(r!(n−r)!).</p>
+<p>9. nCr is maximum at r = n/2 when n is even, and at r = (n−1)/2 or (n+1)/2 when n is odd.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1: i) 7C3 = (7 × 6 × 5)/(3 × 2 × 1) = <b>35</b>. ii) 10C7 = (10 × 9 × 8)/(3 × 2) = <b>120</b>. iii) 52C3 = (52 × 51 × 50)/6 = <b>22100</b>.</p>
+<p>Ex. 2: find n and r if nCr−1 : nCr : nCr+1 = 14:8:3.</p>
+<p>Ratio of neighbours: nCr/nCr−1 = (n−r+1)/r = 8/14 = 4/7, so 7(n−r+1) = 4r, that is 7n − 11r + 7 = 0.</p>
+<p>And nCr+1/nCr = (n−r)/(r+1) = 3/8, so 8(n−r) = 3(r+1), that is 8n − 11r − 3 = 0.</p>
+<p>Subtract the first equation from the second: n − 10 = 0, so n = 10. Then 77 − 11r = 0, so r = 7.</p>
+<p>Check: 10C6 : 10C7 : 10C8 = 210:120:45 = 14:8:3. So n = <b>10</b>, r = <b>7</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — lines and triangles from n points</span>
+<p>i) No three collinear: any two points give a line: nC2. Any three give a triangle: nC3.</p>
+<p>ii) p points collinear (p ≥ 3): those p points would give pC2 lines, but they merge into one line. So lines = nC2 − pC2 + 1.</p>
+<p>The same p points give no triangle at all, so triangles = nC3 − pC3.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4 — four cards from 52</span>
+<p>A pack has 4 suits of 13 cards. Clubs and spades are black, diamonds and hearts are red.</p>
+<p>Any 4 cards: 52C4 ways.</p>
+<p>i) One card of each suit: 13 × 13 × 13 × 13 = <b>13⁴ = 28561</b>.</p>
+<p>ii) All four of the same suit: pick the suit in 4 ways, then 4 of its 13 cards: 4 × 13C4 = 4 × 715 = <b>2860</b>.</p>
+<p>iii) All club cards: 13C4 = <b>715</b>.</p>
+<p>iv) At least one club: total minus no club: <b>52C4 − 39C4</b>.</p>
+<p>v) Three kings and one queen: 4C3 × 4C1 = 4 × 4 = <b>16</b>.</p>
+<p>vi) Three black and one red: 26C3 × 26C1 = 2600 × 26 = <b>67600</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 5-7</span>
+<p>Ex. 5: find n if nC8 = nC6. Since 8 ≠ 6, use property 3: 8 = n − 6, so n = <b>14</b>.</p>
+<p>Ex. 6: find r if 16C4 + 16C5 + 17C6 + 18C7 = 19Cr.</p>
+<p>Fuse pairs with Pascal's rule: (16C4 + 16C5) = 17C5. Then (17C5 + 17C6) = 18C6. Then (18C6 + 18C7) = 19C7.</p>
+<p>So 19C7 = 19Cr, and r = <b>7 or 12</b>.</p>
+<p>Ex. 7: difference between the maximum values of 8Cr and 11Cr.</p>
+<p>Maximum of 8Cr sits at r = 4: 8C4 = 70. Maximum of 11Cr sits at r = 5 or 6: 11C5 = 462.</p>
+<p>Difference: 462 − 70 = <b>392</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 3.6, solved</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. a) 15C4 = <b>1365</b>. b) 80C2 = <b>3160</b>. c) 15C4 + 15C5 = 16C5 = <b>4368</b>. d) 20C16 − 19C16 = 20C4 − 19C3 = 4845 − 969 = <b>3876</b>.</p>
+<p>2. a) 6P2 = n × 6C2: 30 = 15n, so n = <b>2</b>. b) 2nC3 : nC2 = 52:3. The ratio is 4(2n−1)/3 = 52/3, so 2n − 1 = 13, n = <b>7</b>. c) nC(n−3) = nC3 = 84. Try n = 9: 9C3 = 84. So n = <b>9</b>.</p>
+<p>3. 14C(2r) : 10C(2r−4) = 143:10. Try r = 4: 14C8 = 3003 and 10C4 = 210, and 3003/210 = 143/10. So r = <b>4</b>.</p>
+<p>4. a) nPr = 720 and nC(n−r) = nCr = 120. Then r! = 720/120 = 6, so r = 3, and nP3 = 720 = 10 × 9 × 8, so n = <b>10</b>, r = <b>3</b>. b) Ratio 20:35:42. Then (n−r+1)/r = 35/20 = 7/4 and (n−r)/(r+1) = 42/35 = 6/5. Solve the pair: n = <b>10</b>, r = <b>4</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q9</span>
+<p>5. nPr = 1814400 and nCr = 45. Then r! = 1814400/45 = 40320 = 8!, so r = 8. And nP8 = 1814400 gives n = 10. So (n+4)C(r+3) = 14C11 = 14C3 = <b>364</b>.</p>
+<p>6. nC(r−1) = 6435, nCr = 5005, nC(r+1) = 3003. Ratios give r/(n−r+1) = 9/7 and (r+1)/(n−r) = 5/3. Solve: n = 15, r = 9. Then rC5 = 9C5 = <b>126</b>.</p>
+<p>7. Nine balls, 3 of each colour, from 6 red, 8 green, 7 blue: 6C3 × 8C3 × 7C3 = 20 × 56 × 35 = <b>39200</b>.</p>
+<p>8. Team of 3 boys and 2 girls from 6 boys and 4 girls: 6C3 × 4C2 = 20 × 6 = <b>120</b>.</p>
+<p>9. Handshakes total 66: nC2 = 66, so n(n−1)/2 = 66, n(n−1) = 132 = 12 × 11, and n = <b>12</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q10-Q14</span>
+<p>10. Twenty points on a circle: every pair gives a chord: 20C2 = <b>190</b>.</p>
+<p>11. Diagonals of an n-gon: nC2 − n = n(n−3)/2. a) n = 10: <b>35</b>. b) n = 15: <b>90</b>. c) n = 12: <b>54</b>. d) n = 8: <b>20</b>.</p>
+<p>12. Twenty lines, no two parallel, no three concurrent: every pair meets once: 20C2 = <b>190</b>.</p>
+<p>13. Ten points in a plane. a) No three collinear: 10C2 = <b>45</b> lines. b) Four collinear: those 6 pairs merge into one line: 45 − 4C2 + 1 = 45 − 6 + 1 = <b>40</b>.</p>
+<p>14. Twelve points, triangles. a) No three collinear: 12C3 = <b>220</b>. b) Four collinear: 220 − 4C3 = 220 − 4 = <b>216</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q15-Q19</span>
+<p>15. Eight consonants and 3 vowels, form words with 4 consonants and 2 vowels. Choose: 8C4 × 3C2 = 70 × 3 = 210. Arrange the 6 letters: 6! = 720. Total: 210 × 720 = <b>151200</b>.</p>
+<p>16. i) nC8 = nC12: 8 + 12 = n, so n = <b>20</b>. ii) 23C(3n) = 23C(2n+3): 3n = 2n+3 gives n = 3, or 3n+2n+3 = 23 gives n = 4. So n = <b>3 or 4</b>. iii) 21C(6n) = 21C(n²+5): 6n = n²+5 gives n = 1 or 5, but n = 5 makes n²+5 = 30 &gt; 21, invalid. Or 6n+n²+5 = 21 gives n = 2. So n = <b>1 or 2</b>. iv) 2nC(r−1) = 2nC(r+1): (r−1)+(r+1) = 2n, so r = <b>n</b>. v) nC(n−2) = nC2 = 15, so n = <b>6</b>.</p>
+<p>17. nPr = x × nCr. Since nPr = r! × nCr, x = <b>r!</b>.</p>
+<p>18. 11C4 + 11C5 + 12C6 + 13C7 = 14Cr. Fuse: 12C5 + 12C6 = 13C6, then 13C6 + 13C7 = 14C7. So r = <b>7</b>.</p>
+<p>19. Sum of (21−r)C4 for r = 1 to 4: 20C4 + 19C4 + 18C4 + 17C4 = 4845 + 3876 + 3060 + 2380 = <b>14161</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q20-Q23</span>
+<p>20. Differences of greatest values. a) 14C7 − 12C6 = 3432 − 924 = <b>2508</b>. b) 13C6 − 8C4 = 1716 − 70 = <b>1646</b>. c) 15C7 − 11C5 = 6435 − 462 = <b>5973</b>.</p>
+<p>21. Invite at least 3 of 5 friends: 5C3 + 5C4 + 5C5 = 10 + 5 + 1 = <b>16</b>.</p>
+<p>22. Team of 6 from 9 men and 6 women, at least 3 women: 6C3×9C3 + 6C4×9C2 + 6C5×9C1 + 6C6 = 1680 + 540 + 54 + 1 = <b>2275</b>.</p>
+<p>23. Committee of 10 from 10 women and 8 men. At least 5 women: 10C5×8C5 + 10C6×8C4 + 10C7×8C3 + 10C8×8C2 + 10C9×8C1 + 10C10 = 14112 + 14700 + 6720 + 1260 + 80 + 1 = <b>36873</b>.</p>
+<p>Men in majority means at least 6 men, so at most 4 women: 10C4×8C6 + 10C3×8C7 + 10C2×8C8 = 5880 + 960 + 45 = <b>6885</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q24-Q26</span>
+<p>24. Answer 6 questions with at least 2 from each section (5 and 6 questions). Splits: (2,4), (3,3), (4,2).</p>
+<p>5C2×6C4 + 5C3×6C3 + 5C4×6C2 = 150 + 200 + 75 = <b>425</b>.</p>
+<p>25. Twenty-two players: 3 wicketkeepers, 5 bowlers, 14 others. Team of 11 with exactly one wicketkeeper and at least 4 bowlers.</p>
+<p>3C1 × (5C4×14C6 + 5C5×14C5) = 3 × (5 × 3003 + 2002) = 3 × 17017 = <b>51051</b>.</p>
+<p>26. Five students from 11. a) Two specified students selected: pick 3 more from 9: 9C3 = <b>84</b>. b) Two specified students not selected: pick 5 from 9: 9C5 = <b>126</b>.</p>
+</div>
+
+<h2 class="ch">Let's Remember — the chapter in one box</h2>
+<div class="unit"><span class="utag">Principles and formulas</span>
+<p>Addition principle: mutually exclusive cases of m and n ways give m + n ways.</p>
+<p>Multiplication principle: independent stages of m and n outcomes give m × n outcomes.</p>
+<p>Factorial: n! = 1 × 2 × 3 × … × (n−2)(n−1)n, and 0! = 1.</p>
+<p>Permutation: an arrangement, in a definite order, of objects taken some or all at a time.</p>
+<p>Linear, no repetition: nPr = n!/(n−r)!, r ≤ n. Linear, repetition allowed: nʳ.</p>
+<p>Identical kinds: n!/(p!q!r!) when p, q, r objects are of one kind each and the rest differ.</p>
+<p>Circular: (n−1)! for n different objects. With p alike: (n−1)!/p!.</p>
+<p>Combination: a selection. nCr = nPr/r! = n!/(r!(n−r)!).</p>
+<p>Properties of nCr: (a) nCr = nCn−r. (b) If nCx = nCy, then x = y or x + y = n.</p>
+<p>(c) nCr + nCr−1 = (n+1)Cr, Pascal's rule, 1 ≤ r ≤ n. (d) Selecting one or more from n different things: 2ⁿ − 1.</p>
+<p>(e) nCr is maximum at r = n/2 for even n, and at r = (n−1)/2 or (n+1)/2 for odd n.</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 3 (I) — MCQs, solved</h2>
+<div class="unit"><span class="utag">Q1-Q5</span>
+<p>1. Five morning courses and 3 evening courses, select exactly one course, either session: 5 + 3 = 8. Answer: <b>C) 8</b>.</p>
+<p>2. Seven morning courses and 3 evening courses, one of each: 7 × 3 = 21. Answer: <b>A) 21</b>.</p>
+<p>3. Eight Indians, 4 Americans, 4 Englishmen in a row, same nationality together: 3 blocks arrange in 3! ways, inside them 8!, 4!, 4!. Answer: <b>B) 3!4!8!4!</b>.</p>
+<p>4. Ten papers, best and worst never together: 10! − 2 × 9! = 9!(10 − 2) = 8 × 9!. Answer: <b>D) 8×9!</b>.</p>
+<p>5. Four boys and 3 girls alternate in a row: the pattern is BGBGBGB. Boys 4!, girls 3!: 24 × 6 = 144. Answer: <b>C) 144</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q6-Q10</span>
+<p>6. Triangles from the vertices of an octagon: 8C3 = 56. Answer: <b>B) 56</b>.</p>
+<p>7. Choose 8 questions from part A (10 questions) and 5 from part B (10 questions): 10C8 × 10C5 = 45 × 252 = 11340. Answer: <b>D) 11340</b>.</p>
+<p>8. Ten persons around a round table, exactly one person between two brothers. Fix one brother. The middle person: 8 choices. The other brother: 2 sides. The rest: 7!. Total: 8 × 2 × 7! = 2 × 8!. Answer: <b>B) 2!×8!</b>.</p>
+<p>9. BANANA with the two N's not adjacent: total 6!/(3!2!) = 60, minus N's together 5!/3! = 20: 40. Answer: <b>C) 40</b>.</p>
+<p>10. Five male and 2 female members around a round table, females not together: 6! − 2 × 5! = 720 − 240 = 480. Answer: <b>D) 480</b>.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 3 (II), solved — Q1-9</h2>
+<div class="unit"><span class="utag">Q1-Q3</span>
+<p>1. 56P(r+6) : 54P(r+3) = 30800:1. The ratio is (56 × 55 × 54!/(50−r)!) × ((51−r)!/54!) = 56 × 55 × (51−r).</p>
+<p>So 3080 × (51 − r) = 30800, giving 51 − r = 10, and r = <b>41</b>.</p>
+<p>2. Words from the letters of CROWN in different orders: 5 distinct letters: 5! = <b>120</b>.</p>
+<p>3. Words using all letters of REMAIN: 6! = <b>720</b>. Dictionary order: the letters sort as A, E, I, M, N, R.</p>
+<p>Words starting with A number 5! = 120, so the 40th word starts with A. With second letter E: 4! = 24 words. So the 40th word has second letter I.</p>
+<p>Third letter: E and M give 3! = 6 words each, covering positions 25-36. Positions 37-42 begin AIN.</p>
+<p>The AIN block runs AINEMR, AINERM, AINMER, AINMRE, AINREM, AINRME. The 40th word is <b>AINMRE</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q4-Q6</span>
+<p>4. Eleven mirror-symmetric letters: A, H, I, M, O, T, U, V, W, X, Y. Three-letter passwords from these, repetition allowed: 11 × 11 × 11 = <b>1331</b>.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 68 prints "symmentric" in this question. Read it as "symmetric".</p></div>
+<p>5. Numbers exceeding one million from the digits 3, 2, 0, 4, 3, 2, 3: all seven digits used, first digit not 0.</p>
+<p>Total arrangements: 7!/(3!2!) = 420. Starting with 0: 6!/(3!2!) = 60. Valid numbers: 420 − 60 = <b>360</b>.</p>
+<p>6. Ten students from 30, and 4 particular students are all in or all out. All in: pick 6 more from 26: 26C6 = 230230. All out: pick 10 from 26: 26C10 = 5311735. Total: <b>5541965</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q7-Q9</span>
+<p>7. Seven books, borrow three. Chemistry Part II only with Part I. Cases: both parts plus one other: 5. Part I without Part II, two others: 5C2 = 10. Neither part, three others: 5C3 = 10. Total: 5 + 10 + 10 = <b>25</b>.</p>
+<p>8. Thirty objects into groups of 7, 10 and 13: 30!/(7!10!13!) = <b>30!/(7!10!13!)</b>.</p>
+<p>9. A student passes with a minimum in each of 7 subjects. Each subject has 2 outcomes: 2⁷ = 128. Exactly one outcome is a pass. Ways to fail: 128 − 1 = <b>127</b>.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 3 (II), solved — Q10-18</h2>
+<div class="unit"><span class="utag">Q10-Q12</span>
+<p>10. Nine friends split into a car group and a train group, at least 3 in each. Sizes: (3,6), (4,5), (5,4), (6,3).</p>
+<p>9C3 + 9C4 + 9C5 + 9C6 = 84 + 126 + 126 + 84 = <b>420</b>.</p>
+<p>11. Twelve lamps, each independently on or off. Illuminating the hall means at least one lamp on: 2¹² − 1 = <b>4095</b>.</p>
+<p>12. Quadratic equations with coefficients from 0, 2, 4, 5, repetition allowed. The leading coefficient cannot be 0: 3 choices. The other two: 4 each. Total: 3 × 4 × 4 = <b>48</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q13-Q15</span>
+<p>13. Six-digit telephone numbers starting 45, no digit repeated: the remaining 4 digits come from the 8 unused digits: 8P4 = <b>1680</b>.</p>
+<p>14. Six questions, solve at least one: each question solved or skipped: 2⁶ − 1 = <b>63</b>.</p>
+<p>15. Divide 20 objects into groups of 8, 7 and 5: 20!/(8!7!5!) = <b>99768240</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q16-Q18</span>
+<p>16. Four doctors and 8 lawyers, team of 6 with at least one doctor: 12C6 − 8C6 = 924 − 28 = <b>896</b>.</p>
+<p>17. Four parallel lines cut by five parallel lines. A parallelogram needs 2 lines from each set: 4C2 × 5C2 = 6 × 10 = <b>60</b>.</p>
+<p>18. Twelve distinct points A, B, C, …, L in order on a circle.</p>
+<p>i) Lines through each pair: 12C2 = <b>66</b>.</p>
+<p>ii) Lines through D: D pairs with each of the other 11 points: <b>11</b>.</p>
+<p>iii) Triangles determined by the points: 12C3 = <b>220</b>.</p>
+<p>iv) Triangles having one vertex C: pick 2 more vertices from 11: 11C2 = <b>55</b>.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 68 prints part iv) as "How many triangles have on vertex C". Read it as "one vertex C".</p></div>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>State the addition and multiplication principles. Which word signals each?</li>
+<li>Write nPr as a factorial and state the repetition-allowed formula. How many 3-digit numbers come from 1, 2, 3, 4, 5 with no repeats?</li>
+<li>How many arrangements does SHANTARAM have? State the identical-objects formula.</li>
+<li>Six people sit at a round table. How many arrangements? What changes if two insist on sitting together?</li>
+<li>Write nCr as a factorial. State Pascal's rule and the mirror property nCr = nC(n−r).</li>
+<li>Find n if nC8 = nC6. Which property does this use?</li>
+<li>How many ways can a committee of 5 form from 8 men and 6 women with exactly 3 men?</li>
+<li>Twelve points sit on a circle. How many chords, and how many triangles?</li>
+<li>Evaluate 15C4 + 15C5 without computing either.</li>
+</ol>
+<div class="soln">
+<p>1. Exclusive cases add: m + n. Stages multiply: m × n. "Or" signals addition, "and then" signals multiplication.</p>
+<p>2. nPr = n!/(n−r)!. Repetition allowed: nʳ. Numbers: 5P3 = 60.</p>
+<p>3. Nine letters, A thrice: 9!/3! = 60480. Formula: n!/n₁! for n₁ identical objects.</p>
+<p>4. (6−1)! = 120. Two together: glue them, 5 units on a circle, times 2! inside: 4! × 2 = 48.</p>
+<p>5. nCr = n!/(r!(n−r)!). Pascal: nCr + nCr−1 = (n+1)Cr. Mirror: choosing r equals leaving n−r.</p>
+<p>6. n = 14. If nCx = nCy with x ≠ y, then x + y = n.</p>
+<p>7. 8C3 × 6C2 = 56 × 15 = 840.</p>
+<p>8. Chords: 12C2 = 66. Triangles: 12C3 = 220.</p>
+<p>9. Pascal's rule fuses them: 16C5 = 4368.</p>
+</div>
+<p>Done. You can now count without listing. That covers the two principles, factorials, permutations of distinct and identical objects, circular tables, combinations and their properties, and every exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write nPr, nCr, the identical-objects formula, the circular formula and Pascal's rule from memory.</li>
+<li><b>In 3 days (15 min):</b> rework the solved CALCULATOR problem, Ex 3.4 Q6 (MAHARASHTRA) and Ex 3.6 Q6 (find n and r from three values) without looking.</li>
+<li><b>In a week (15 min):</b> redo Miscellaneous Exercise II Q3 (the dictionary word), Q10 (the picnic split) and Q18 (points on a circle). Explain to a friend why circular arrangements divide by n.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m3');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch3';
+  var NODES = {'A': 'add and multiply principles', 'B': 'factorial algebra', 'C': 'permutations of distinct objects', 'D': 'together and never together', 'E': 'identical objects n!/n1!', 'F': 'circular permutations', 'G': 'combinations and nCr properties', 'H': 'mixed selection problems'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m3-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m3-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

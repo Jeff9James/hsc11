@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 13: Electromagnetic Waves and Communication System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> waves made of pure field. Maxwell's four laws and the one term he added that makes light possible. How an accelerated charge radiates, and the twelve properties every EM wave shares. The full spectrum from radio to gamma, with sources and uses of each band. How radio waves actually travel: ground, space and sky paths, and the range formula d = √(2Rh). Then communication systems: transmitter, channel, receiver, the twelve working terms, and modulation, AM, FM and PM.</p>
+<p class="progress">Chapter 13 of 14 · Electromagnetic Waves and Communication System</p>
+<h1>Chapter 13 · Electromagnetic Waves and Communication System</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>An accelerated charge radiates. Its oscillating electric field breeds an oscillating magnetic field, which breeds the electric field again, and the pair travels off as an electromagnetic wave. In the wave, E and B vibrate sinusoidally, in phase, each perpendicular to the other and to the direction of travel. The direction of E × B is the direction of propagation. In vacuum the speed is c = 1/√(µ0ε0) = 3×10⁸ m/s. The field amplitudes stay in the ratio E0/B0 = c, and the energy splits equally between the two fields. Ordered by wavelength, the spectrum runs radio, microwave, infrared, visible, ultraviolet, X-ray, gamma. Radio waves reach a receiver three ways. Ground waves work below 2 MHz. Space waves work above 30 MHz. Sky waves run between 3 and 30 MHz, bounced off the ionosphere. A tower of height h sees as far as d = √(2Rh). A communication system is a transmitter, a channel and a receiver. Low-frequency signals ride a high-frequency carrier by modulation of its amplitude, frequency or phase.</p>
+<p><b>Five facts carry the chapter.</b> (1) Accelerated charges radiate EM waves. Steady ones do not. (2) E, B and the direction of travel are mutually perpendicular, with E0 = cB0. (3) c = 1/√(µ0ε0) = 3×10⁸ m/s in vacuum, v = 1/√(µε) in a medium. (4) The spectrum runs radio → gamma as wavelength shrinks, and each band has its own source and uses. (5) Range of a tower: d = √(2Rh), and a signal crosses long distances by ground, space or sky wave, then by modulation onto a carrier.</p>
+</div>
+<p><b>Time:</b> about 180 minutes for the core, plus 80 minutes for the exercises. <b>Next:</b> rate yourself, then meet the four laws.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">13 Electromagnetic Waves and Communication</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Run the four laws into Maxwell's equations</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Name the source and the 12 properties</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use E0 = cB0 and the intensity rules</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Place each band of the spectrum</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Use ground, space, sky waves and d = √(2Rh)</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Map a communication system and its terms</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Explain modulation: AM, FM, PM</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p13"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="50" x2="284" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="82" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="214" x2="160" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="214" x2="284" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="188" x2="310" y2="106" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">four laws</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">sources</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">E0 = cB0</text></g><g class="kg-node" data-skill="D" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">spectrum</text></g><g class="kg-node" data-skill="E" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">propagation</text></g><g class="kg-node" data-skill="F" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">comm system</text></g><g class="kg-node" data-skill="G" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">modulation</text></g></svg><div class="kg-status" id="kg-p13-status">Next: A - four laws</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. A charge sits still, then moves at constant velocity, then oscillates. In which cases does it radiate an EM wave?</b><br>
+Answer: only when it oscillates. At rest it has an electric field alone. At constant velocity it has steady E and B fields, but nothing changes with time, so no wave. Acceleration is what radiates.</p>
+<p><b>2. In an EM wave the electric field amplitude is 300 V/m. What is the magnetic field amplitude?</b><br>
+Answer: B0 = E0/c = 300/(3×10⁸) = 10⁻⁶ T. The two amplitudes always stand in the ratio c.</p>
+<p><b>3. Which travels faster in vacuum, a radio wave or a gamma ray?</b><br>
+Answer: neither. Every EM wave moves at c = 3×10⁸ m/s in vacuum, whatever its wavelength.</p>
+<p><b>4. A TV tower's height is doubled. What happens to the distance its signal reaches?</b><br>
+Answer: it grows by √2, about 1.41 times. The range is d = √(2Rh), so distance follows the square root of the height.</p>
+<p><b>5. Why does nobody broadcast your voice directly as a 10 kHz radio wave?</b><br>
+Answer: low-frequency signals cannot travel far, and every station's signal would mix with every other. So the voice rides a high-frequency carrier, a different one per station. That is modulation.</p>
+</div>
+<h2>13.1 Introduction</h2>
+<div class="unit"><span class="utag">The information age runs on EM waves</span>
+<p>TV, cellphones and the internet all carry their signals on EM waves. The energy that sustains life arrives the same way, travelling nearly 150 million km of empty space from the Sun. Light bulbs, hot engine blocks, X-ray machines, lightning and some radioactive materials all emit EM waves. Stars and galaxies announce themselves through them. So the properties of these waves deserve careful study.</p>
+</div>
+<h2>13.2 The EM wave: four laws, one fix</h2>
+<div class="unit"><span class="utag">The four laws of the fields</span>
+<p>Four laws describe how electric and magnetic fields behave and how charges and currents generate them.</p>
+<p><b>1. Gauss' law for electrostatics.</b> Static charges make electric fields. The flux through a closed surface equals the enclosed charge over ε0.</p>
+<p><b>2. Gauss' law for magnetism.</b> Magnetic monopoles do not exist. Poles always come in pairs, so the magnetic flux through any closed surface is zero.</p>
+<p><b>3. Faraday's law.</b> A changing magnetic flux through a circuit induces an emf in it.</p>
+<p><b>4. Ampere's law.</b> A current through a loop makes a magnetic field around it. Maxwell (1831-1879) spotted a flaw here for time-varying fields. A changing electric field also makes a magnetic field. In 1861 he added a term for it, the displacement current. Without that term, EM waves could not exist.</p>
+<p>The four equations together are Maxwell's equations. In 1888 Hertz produced and detected EM waves and showed their reflection, refraction and interference. In 1895 J. C. Bose produced EM waves in the laboratory. In 1896 Marconi pioneered wireless communication and won the 1909 Nobel prize for wireless telegraphy, telephony and broadcasting.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p229 says Bose's waves ranged "from 5 mm to 25 nm". The unit should be mm: his waves were millimetre waves, 5 mm to 25 mm. A wavelength of 25 nm lies deep in the X-ray band, which Bose's radio-wave apparatus could not produce. Checked on the page image, pdf p239.</p>
+</div>
+<div class="unit"><span class="utag">Maxwell's equations, in words</span>
+<p><b>1. Gauss' law:</b> the electric flux through a closed surface S equals Qin/ε0, the enclosed charge divided by the permittivity of vacuum. Charge is the source of E.</p>
+<p><b>2. Gauss' law for magnetism:</b> the magnetic flux through a closed surface is always zero. Magnetic field lines are continuous closed curves with no beginning and no end.</p>
+<p><b>3. Faraday's law with Lenz's law:</b> a time-varying magnetic flux φm around a loop induces an emf and hence an electric field. The induced emf opposes the change.</p>
+<p><b>4. Ampere-Maxwell law:</b> around a loop, the magnetic field comes from the current I through it and from the changing electric flux φE through it. Moving charges and varying electric fields both generate B.</p>
+</div>
+
+<h2>13.2.1 Sources of EM waves</h2>
+<div class="unit"><span class="utag">Accelerated charges radiate</span>
+<p>Maxwell's theory says it in one line: accelerated charges radiate EM waves. Let a charge oscillate at some frequency. It makes an oscillating electric field in space. That field produces an oscillating magnetic field, which in turn produces an oscillating electric field. The varying fields regenerate each other, and off the wave goes.</p>
+<p>An EM wave, or EM radiation, is born from accelerating charges. In it, electric and magnetic fields vibrate sinusoidally. They sit at right angles to each other and to the direction of propagation. In Fig 13.1 the wave runs along the z-axis, E vibrates along x and B along y.</p>
+</div>
+<div class="unit"><span class="utag">Rest, steady motion, acceleration</span>
+<p>A charge at rest has an electric field around it and no magnetic field. Set it moving at constant velocity and it carries both E and B, but neither changes with time, so no wave forms. Accelerate the charge and both fields change with space and time. Now an EM wave comes out. An oscillating charge emits a wave of exactly its own oscillation frequency.</p>
+<p>Two caveats worth knowing. In quantum theory, an electron in a stable orbit does not radiate even though it accelerates. It radiates only when it drops from a higher energy orbit to a lower one. And X-rays are produced when fast electrons strike a target of high atomic number such as molybdenum or copper.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="EM wave travelling along the z axis, electric field oscillating along x and magnetic field oscillating along y, both sinusoidal and in phase.">
+<defs><marker id="w13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="30" y1="95" x2="345" y2="95" stroke="currentColor" stroke-width="1.5" marker-end="url(#w13a)"/>
+<text x="330" y="88" font-size="12" fill="currentColor">z (propagation)</text>
+<line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2" marker-end="url(#w13a)"/>
+<text x="34" y="26" font-size="12" fill="currentColor">x (E)</text>
+<line x1="30" y1="95" x2="62" y2="140" stroke="currentColor" stroke-width="1.2" marker-end="url(#w13a)"/>
+<text x="64" y="146" font-size="12" fill="currentColor">y (B)</text>
+<path d="M 30 95 Q 48 40 66 95 Q 84 150 102 95 Q 120 40 138 95 Q 156 150 174 95 Q 192 40 210 95 Q 228 150 246 95 Q 264 40 282 95 Q 300 150 318 95" fill="none" stroke="#e07070" stroke-width="2"/>
+<text x="120" y="34" font-size="11" fill="#e07070">E along x</text>
+<path d="M 30 95 Q 51 121 66 95 Q 81 69 102 95 Q 123 121 138 95 Q 153 69 174 95 Q 195 121 210 95 Q 225 69 246 95 Q 267 121 282 95 Q 297 69 318 95" fill="none" stroke="#70a0e0" stroke-width="2"/>
+<text x="212" y="160" font-size="11" fill="#70a0e0">B along y</text>
+<line x1="66" y1="95" x2="66" y2="68" stroke="#e07070" stroke-width="1.5" marker-end="url(#w13a)"/>
+<line x1="138" y1="95" x2="138" y2="68" stroke="#e07070" stroke-width="1.5" marker-end="url(#w13a)"/>
+<line x1="66" y1="95" x2="75" y2="108" stroke="#70a0e0" stroke-width="1.5" marker-end="url(#w13a)"/>
+<line x1="138" y1="95" x2="147" y2="108" stroke="#70a0e0" stroke-width="1.5" marker-end="url(#w13a)"/>
+</svg><p class="cap">An EM wave (book Fig 13.1, redrawn). E vibrates along x and B along y. The wave travels along z, the direction of E × B. The two fields peak together, in phase.</p></div>
+<h2>13.2.2 Characteristics of EM waves</h2>
+<div class="unit"><span class="utag">The twelve properties</span>
+<p><b>1.</b> E and B are always perpendicular to each other and to the direction of propagation. EM waves are transverse waves.</p>
+<p><b>2.</b> The cross product E × B points the way the wave travels. It also gives the energy carried by the wave.</p>
+<p><b>3.</b> E and B vary sinusoidally, and in phase.</p>
+<p><b>4.</b> Accelerated electric charges produce EM waves.</p>
+<p><b>5.</b> EM waves travel through free space and through solids, liquids and gases.</p>
+<p><b>6.</b> In free space they move at the speed of light.</p>
+<p class="f">c = 1/√(µ0ε0) = 3×10⁸ m/s</p>
+<p>with µ0 = 4π×10⁻⁷ T·m/A and ε0 = 8.85×10⁻¹² C²/N·m².</p>
+<p><b>7.</b> In a material medium the speed becomes vm = 1/√(µε), set by the permeability and permittivity of that medium.</p>
+<p><b>8.</b> EM waves obey the principle of superposition.</p>
+<p><b>9.</b> The ratio of the field amplitudes is constant at any point, and equals the wave's speed.</p>
+<p class="f">|E0|/|B0| = c  ···  (13.1)</p>
+<p><b>10.</b> The electric vector dominates the optical effects of the wave. For that reason we call E the light vector.</p>
+<p><b>11.</b> Intensity goes as the square of the amplitude.</p>
+<p class="f">IE = ½ ε0 E0² ,  IB = B0²/2µ0  ···  (13.2)</p>
+<p><b>12.</b> The wave's energy splits equally between the electric and magnetic fields: IE = IB.</p>
+</div>
+<div class="unit"><span class="utag">The wave equations</span>
+<p>For a wave travelling along x with E along y and B along z, the two fields read</p>
+<p class="f">Ey = E0 sin(kx - ωt)  ···  (13.2 wave)</p>
+<p class="f">Bz = B0 sin(kx - ωt)  ···  (13.3)</p>
+<p>Here k = 2π/λ is the propagation constant and ω = 2πυ the angular frequency. Both fields reach their maxima at the same time and at the same point in space. E and B oscillate in phase with the same frequency.</p>
+</div>
+
+<h2 class="ch">Worked examples: the wave arithmetic</h2>
+<div class="ex"><span class="etag">Example 13.1 · Speed in vacuum</span>
+<p>c = 1/√(µ0ε0) = 1/√[(8.85×10⁻¹²)(4π×10⁻⁷)].</p>
+<p class="f">c = 3.00×10⁸ m/s ✓</p>
+</div>
+<div class="ex"><span class="etag">Example 13.2 · B from E, with direction</span>
+<p>A 28 MHz wave travels along x. E has amplitude 9.6 V/m along y. Find the amplitude and direction of B.</p>
+<p class="f">B = E/c = 9.6/(3×10⁸) = 3.2×10⁻⁸ T ✓</p>
+<p>E is along ĵ and the wave runs along î. Since E × B must point along î, and ĵ × k̂ = î, B lies along the z-direction.</p>
+</div>
+<div class="ex"><span class="etag">Example 13.3 · Intensity ratio</span>
+<p>One red beam has 2.5 times the amplitude of another. Intensity goes as amplitude squared.</p>
+<p class="f">I1/I2 = (2.5a)²/a² = 6.25 ✓</p>
+</div>
+<div class="ex"><span class="etag">Example 13.4 · Instantaneous value and direction</span>
+<p>A 50 MHz wave runs along +x. At a point and instant, E = 9.6 ĵ V/m. Find B.</p>
+<p class="f">B = E/c = 9.6/(3×10⁸) = 3.2×10⁻⁸ T</p>
+<p>With E along +y and propagation along +x, B points along +z: B = 3.2×10⁻⁸ k̂ T ✓</p>
+</div>
+<div class="ex"><span class="etag">Example 13.5 · Write the field from B</span>
+<p>A wave runs along x. B oscillates along z at 3×10¹⁰ Hz with amplitude 10⁻⁹ T.</p>
+<p>a) λ = c/υ = 3×10⁸/(3×10¹⁰) = 10⁻² m ✓</p>
+<p>b) E0 = cB0 = 3×10⁸ × 10⁻⁹ = 0.3 V/m. B lies along z, so E lies along y. With k = 2π/λ = 200π,</p>
+<p class="f">Ey = E0 sin(kx - ωt) = 0.3 sin 2π(100x - 3×10¹⁰ t) V/m ✓</p>
+</div>
+<div class="ex"><span class="etag">Example 13.6 · Peak electric force on a charge</span>
+<p>B = k̂ 4×10⁻⁴ sin(ωt - kx) tesla. A charge q = 5 µC moves at 5×10⁵ m/s along y. Find the peak electric force.</p>
+<p class="f">E0 = cB0 = 3×10⁸ × 4×10⁻⁴ = 12×10⁴ N/C</p>
+<p class="f">Fmax = qE0 = 5×10⁻⁶ × 12×10⁴ = 0.6 N ✓</p>
+</div>
+<h2>13.3 The electromagnetic spectrum</h2>
+<div class="unit"><span class="utag">One family, many bands</span>
+<p>Line up all EM waves by wavelength, or equivalently by frequency, and group them by their properties. That ordered arrangement is the electromagnetic spectrum. Table 13.1 gives the bands, and each band has its own source and its own jobs. Useful notation: 1 kHz = 10³ Hz, 1 MHz = 10⁶ Hz, 1 GHz = 10⁹ Hz. For short lengths: 1 µm = 10⁻⁶ m, 1 nm = 10⁻⁹ m, 1 Å = 10⁻¹⁰ m.</p>
+</div>
+<div class="unit"><span class="utag">Table 13.1: the bands at a glance</span>
+<table>
+<tr><th>Name</th><th>Wavelength (m)</th><th>Frequency (Hz)</th><th>Generated by</th></tr>
+<tr><td>Gamma rays</td><td>6×10⁻¹³ to 1×10⁻¹⁰</td><td>5×10²⁰ to 3×10¹⁸</td><td>Nuclear energy-level transitions; radioactive substances</td></tr>
+<tr><td>X-rays</td><td>1×10⁻¹¹ to 3×10⁻⁸</td><td>3×10¹⁹ to 1×10¹⁶</td><td>High-energy electrons striking a high-atomic-number target (Cu, Mg, Co); inner-electron transitions</td></tr>
+<tr><td>Ultraviolet</td><td>3×10⁻⁸ to 4×10⁻⁷</td><td>1×10¹⁶ to 8×10¹⁴</td><td>Orbital-electron rearrangement, as in gas discharge tubes, the Sun, mercury vapour lamps</td></tr>
+<tr><td>Visible light</td><td>4×10⁻⁷ to 8×10⁻⁷</td><td>8×10¹⁴ to 4×10¹⁴</td><td>Outer-electron rearrangement in atoms and molecules, e.g. gas discharge tubes</td></tr>
+<tr><td>Infrared</td><td>8×10⁻⁷ to 3×10⁻⁴</td><td>4×10¹⁴ to 1×10¹²</td><td>Hot objects</td></tr>
+<tr><td>Microwaves</td><td>3×10⁻⁴ to 6×10⁻²</td><td>1×10¹² to 5×10⁹</td><td>Special electronic devices such as the klystron tube</td></tr>
+<tr><td>Radio waves</td><td>6×10⁻⁴ to 1×10⁵</td><td>5×10¹¹ to 3×10³ (see slip)</td><td>Accelerated electrons in circuits</td></tr>
+</table>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p233, Table 13.1: the radio-wave row pairs wavelengths 6×10⁻⁴ to 1×10⁵ m with frequencies "5×10¹¹ to 8×10¹⁰ Hz". The ends must multiply back to c. The short-wave end is consistent: 3×10⁸/6×10⁻⁴ = 5×10¹¹ Hz. The long-wave end is not: 3×10⁸/1×10⁵ = 3×10³ Hz, not 8×10¹⁰. As printed, the lower frequency contradicts the stated wavelength and the AM-band figures in the same section. Checked on the page image, pdf p243.</p>
+</div>
+
+<div class="unit"><span class="utag">Radio waves</span>
+<p>Radio waves come from the accelerated motion of charges in a conducting wire. The circuit's inductance and capacitance set the frequency, so choosing L and C chooses the wave. Their wavelengths run from a few centimetres to hundreds of kilometres. The AM band spans 530 kHz to 1710 kHz, TV transmission 54 MHz to 890 MHz, and the FM band 88 MHz to 108 MHz.</p>
+<p>Uses: wireless communication of every kind, radio broadcasting, TV signal transmission, and cellular phones, which carry voice in the ultra high frequency (UHF) band.</p>
+</div>
+<div class="unit"><span class="utag">Microwaves</span>
+<p>Hertz discovered microwaves in 1888. Oscillator circuits with a capacitor and an inductor produce them, and special vacuum tubes can too. They heat certain substances they fall on, and crystal detectors pick them up.</p>
+<p>Uses: TV signal transmission, long-distance telephone links, microwave ovens, radar that locates ships and aeroplanes, and the study of atomic and molecular structure.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p233: "These waves were discovered of by H. Hertz". The word "of" is a misprint. It should read "discovered by H. Hertz". Checked on the page image, pdf p243.</p>
+</div>
+<div class="unit"><span class="utag">Infrared waves</span>
+<p>William Herschel discovered infrared waves in 1800. Every hot body emits them, and about 60% of the Sun's radiation is infrared. Thermocouples, thermopiles and bolometers detect them. They heat objects they strike, glass absorbs them strongly, and they penetrate fog, mist and cloud.</p>
+<p>Uses: remote sensing, and diagnosis of superficial tumours and varicose veins. They treat infantile paralysis, sprains, dislocations and fractures. Solar water heaters and cookers run on them. Thermograms reveal diseased organs, because those parts radiate less heat than healthy ones. Night-vision binoculars and thermal imaging cameras serve the military. They warm greenhouses, and they drive the remote controls of TV sets and VCRs.</p>
+</div>
+<div class="unit"><span class="utag">Visible light</span>
+<p>The band our eyes detect. Atomic excitations emit it, and each wavelength reads as a colour. Table 13.2 maps them: violet 380-450 nm, blue 450-495 nm, green 495-570 nm, yellow 570-590 nm, orange 590-620 nm, red 620-750 nm. Light emitted or reflected by objects carries our information about the world.</p>
+<p>"Visible" is a human convention. Many animals, insects and birds included, see into the ultraviolet. Many birds, bluebirds, budgies, parrots and peacocks among them, wear UV patterns invisible to us.</p>
+</div>
+<div class="unit"><span class="utag">Ultraviolet rays</span>
+<p>J. Ritter discovered UV in 1801. Mercury vapour lamps, electric sparks and carbon arcs produce it, as do discharges in hydrogen and xenon tubes. The Sun is the main natural source, and the ozone layer absorbs most of it. UV makes phosphors fluoresce, causes the photoelectric effect, passes through quartz, fluorite and rock salt but not glass, and synthesizes vitamin D in skin.</p>
+<p>Uses: killing germs and bacteria to sterilize surgical instruments and purify water. They run burglar alarms and security systems. They tell real gems from fakes, analyse chemical compounds, and detect forgery. A fluorescent tube works exactly this way: the discharge makes UV, and the inner coating turns it into visible light.</p>
+</div>
+<div class="unit"><span class="utag">X-rays</span>
+<p>W. C. Rontgen found X-rays in 1895 while studying cathode rays, the stream of electrons from the cathode in a vacuum tube. X-rays appear when those rays stop suddenly against an obstacle. They are high-energy waves, undeflected by electric and magnetic fields. They ionize gases they pass through and penetrate matter deeply. An overdose kills living tissues, so they demand care.</p>
+<p>Uses: studying crystal structure, photographing bones for fractures, CT scans, detecting flaws and cracks in metals, and detecting explosives and opium. Their photons penetrate several centimetres of matter opaque to ordinary light, which is what lets them image interiors.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p235, X-ray property 5: "Their over dose can kill living plant and animal overdose tissues". The word "overdose" appears twice. The sentence should end "kill living plant and animal tissues". Checked on the page image, pdf p245.</p>
+</div>
+<div class="unit"><span class="utag">Gamma rays</span>
+<p>P. Villard discovered gamma rays in 1900. The nuclei of radioactive elements such as uranium and radium emit them. They carry the highest energy of the spectrum, keV to GeV, penetrate the deepest, ionize weakly, and kill living cells. Uses: disinfection of wheat and flour, food preservation, radiotherapy for cancer and tumours, and producing nuclear reactions.</p>
+<p>One caution box ties the three short bands together. UV, X-rays and gamma rays carry enough energy to strip electrons from atoms along their path. That is ionization. It harms living cells, and it also runs fluorescent lamps and much laboratory equipment.</p>
+</div>
+<div class="unit"><span class="utag">Where the telescopes sit</span>
+<p>Radio waves and visible light cross the atmosphere and reach the ground. So radio and optical telescopes can stay on Earth. Optical ones still prefer high altitudes, to dodge absorption and scattering. Every other band gets absorbed by atmospheric gases and dust, so gamma-ray, X-ray, UV, infrared and microwave telescopes ride satellites. India hosts the Giant Metrewave Radio Telescope (GMRT) near Pune and the 2 m Himalayan Chandra Telescope at Hanle, Ladakh, at 4500 m altitude.</p>
+</div>
+
+<h2>13.4 Propagation of EM waves</h2>
+<div class="unit"><span class="utag">Three roads to the receiver</span>
+<p>A transmitting antenna radiates, the wave crosses space, and the receiving antenna catches it. The wave weakens as it travels, and the Earth's atmosphere shapes its path. Three modes matter.</p>
+<p><b>Ground (surface) wave.</b> The wave hugs the Earth's curved surface from transmitter to receiver. It induces currents in the ground and loses energy by absorption, so it cannot go far. Radio waves below 2 MHz, in the medium frequency band, travel this way. It suits local broadcasting only. TV and FM frequencies cannot use it.</p>
+<p><b>Space wave.</b> The wave reaches the receiver directly along the line of sight, or after reflection from the ground, a satellite, or the troposphere. Waves reflected off the troposphere are tropospheric waves. Above 30 MHz, waves pass through the ionosphere (60 km - 1000 km) with only a small deviation. They cannot come back down by that route unless a satellite relays them. High-frequency TV signals also outrun space-wave reach over long distances.</p>
+<p><b>Sky wave.</b> The wave reaches the receiver after reflection in the ionosphere. Frequencies between 3 MHz and 30 MHz qualify. Multiple hops between ionosphere and Earth carry them over large distances.</p>
+</div>
+<div class="unit"><span class="utag">Two limits of the sky wave</span>
+<p><b>Critical frequency.</b> The highest frequency the ionosphere can reflect back to Earth when the wave strikes it normally.</p>
+<p><b>Skip distance.</b> Measure along the Earth's surface from the transmitter. A sky wave of fixed frequency, above the critical frequency, returns to Earth at some shortest distance. That is the skip distance. Inside it no sky wave can be received.</p>
+</div>
+<div class="unit"><span class="utag">The range formula</span>
+<p>Range is the straight-line distance from the top of the antenna to the point where the wave, travelling straight, meets the Earth. An antenna of height h stands at A on the ground. B is the tangent point on a spherical Earth of radius R, with O the Earth's centre. Triangle OA′B is right-angled at B.</p>
+<p class="f">(R + h)² = d² + R²  ⇒  R² + h² + 2Rh = d² + R²</p>
+<p>Since h ≪ R, drop h².</p>
+<p class="f">d ≅ √(2Rh)</p>
+<p>Raise the receiver to a height h′ as well and the ranges add: d + d′ = √(2Rh) + √(2Rh′). This is why transmitting and receiving antennas sit atop high-rise buildings.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Earth circle with a tall antenna at A prime, tangent line of length d from the antenna top to point B on the surface, radius R to the tangent point, and a second receiver antenna at C prime with its own tangent segment d prime.">
+<defs><marker id="w13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="185" cy="150" r="95" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="185" cy="150" r="2.5" fill="currentColor"/>
+<text x="191" y="168" font-size="11" fill="currentColor">O</text>
+<line x1="185" y1="150" x2="185" y2="52" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="185" y1="52" x2="185" y2="24" stroke="currentColor" stroke-width="2.5"/>
+<text x="191" y="28" font-size="11" fill="currentColor">A′</text>
+<text x="168" y="44" font-size="11" fill="currentColor">h</text>
+<line x1="185" y1="24" x2="296" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#w13b)"/>
+<text x="252" y="52" font-size="11" fill="currentColor">d</text>
+<circle cx="298" cy="97" r="2.5" fill="currentColor"/>
+<text x="304" y="100" font-size="11" fill="currentColor">B</text>
+<line x1="185" y1="150" x2="298" y2="97" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="258" y="118" font-size="11" fill="currentColor">R</text>
+<line x1="185" y1="24" x2="76" y2="100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="104" y="56" font-size="11" fill="currentColor">d′</text>
+<circle cx="74" cy="101" r="2.5" fill="currentColor"/>
+<text x="58" y="104" font-size="11" fill="currentColor">C</text>
+<line x1="74" y1="101" x2="74" y2="80" stroke="currentColor" stroke-width="2.5"/>
+<text x="60" y="78" font-size="11" fill="currentColor">h′</text>
+</svg><p class="cap">The range of a signal (book Fig 13.5, redrawn, not to scale). The tangent from the antenna top to the Earth gives d = √(2Rh). A raised receiver adds d′ = √(2Rh′).</p></div>
+<div class="ex"><span class="etag">Example 13.7 · Radar on a hill</span>
+<p>A 10 kW radar at 20 GHz stands on a 500 m hill. How far can it detect an object on the surface? R = 6.4×10⁶ m.</p>
+<p class="f">d = √(2Rh) = √(2 × 6.4×10⁶ × 500) = √(6.4×10⁹) = 8×10⁴ m = 80 km ✓</p>
+</div>
+<div class="ex"><span class="etag">Example 13.8 · Coverage area of a 128 m TV antenna</span>
+<p>h = 128 m, R = 6400 km, receiver at ground level.</p>
+<p class="f">d = √(2Rh) = √(2 × 6400×10³ × 128) = √(16.384×10⁸) = 4.047×10⁴ m ≈ 40.47 km</p>
+<p>Area = πd² = 3.14 × 1638.4 km² = <b>5144.58 km²</b> ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p237, Example 13.8: the area line prints "3.14×(40)²" which gives 5024, not the printed result 5144.58. The result is right. It comes from πd² with d² = 2Rh = 1638.4 km², or equivalently 3.14×(40.47)². The same line prints the unit as "k4m²" with a stray 4. It should be km². Checked on the page image, pdf p247.</p>
+</div>
+<div class="ex"><span class="etag">Example 13.9 · Two raised antennas</span>
+<p>Transmitting antenna 68 m, receiving antenna 34 m, R = 6.4×10⁶ m. Maximum line-of-sight distance:</p>
+<p class="f">dmax = √(2Rht) + √(2Rhr) = √(2×6.4×10⁶×68) + √(2×6.4×10⁶×34)</p>
+<p class="f">= √(870×10⁶) + √(435×10⁶) = 29.5×10³ + 20.9×10³ = 50.4×10³ m = <b>50.4 km</b> ✓</p>
+</div>
+
+<h2>13.5 The communication system</h2>
+<div class="unit"><span class="utag">From speaking to real time</span>
+<p>Communication is the exchange of information. For most of history it ran on speaking, writing, singing and body language. Electricity changed it in the late 19th century, through the work of J. C. Bose, S. F. B. Morse, G. Marconi and Alexander Graham Bell. The 20th century sent messages over long distances with analogue signals, cables and radio waves. Digitization now lets us talk to the whole world almost in real time. A communication system is the device or setup that transmits and receives information between two places.</p>
+</div>
+<div class="unit"><span class="utag">Three elements, two modes</span>
+<p>Every communication system has three basic elements: a transmitter, a communication channel and a receiver. The channel is the passage between them, wires or cables in some systems, open space in wireless ones.</p>
+<p>Two modes exist. In point-to-point communication a single transmitter links to a single receiver, as in telephony. In broadcast mode one transmitter serves a large number of receivers, as in radio and television.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 110" role="img" aria-label="Block diagram: information source feeds transmitter, transmitter feeds communication channel, channel feeds receiver, receiver feeds user.">
+<defs><marker id="w13c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="8" y="38" width="78" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="15" y="58" font-size="10.5" fill="currentColor">Source</text>
+<line x1="86" y1="54" x2="102" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#w13c)"/>
+<rect x="102" y="38" width="86" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="111" y="58" font-size="10.5" fill="currentColor">Transmitter</text>
+<line x1="188" y1="54" x2="204" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#w13c)"/>
+<rect x="204" y="38" width="86" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="216" y="58" font-size="10.5" fill="currentColor">Channel</text>
+<line x1="290" y1="54" x2="306" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#w13c)"/>
+<rect x="306" y="38" width="58" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="313" y="58" font-size="10.5" fill="currentColor">Receiver</text>
+<text x="118" y="92" font-size="10" fill="currentColor">noise enters the channel along the way</text>
+<line x1="247" y1="70" x2="247" y2="86" stroke="currentColor" stroke-width="1" marker-end="url(#w13c)"/>
+</svg><p class="cap">The basic elements (book Fig 13.6, redrawn). Source → transmitter → channel → receiver, with noise sneaking into the channel.</p></div>
+<h2>13.5.2 Twelve terms you will meet</h2>
+<div class="unit"><span class="utag">The working vocabulary</span>
+<p><b>1. Signal.</b> Information converted into electrical form suitable for transmission. A microphone turns music and speech into the signal. An analog signal varies continuously, like a wave, and TV sound and picture signals are analog. A digital signal takes only two discrete values, like a square wave switching between +5 V and 0 V.</p>
+<p><b>2. Transmitter.</b> Converts the source's signal into a form fit for the channel and for reception at the far end.</p>
+<p><b>3. Transducer.</b> Converts one form of energy into another. A microphone turns sound into electricity. A loudspeaker turns it back.</p>
+<p><b>4. Receiver.</b> Takes the signal at the channel's output and rebuilds it in a form the user recognizes.</p>
+<p><b>5. Noise.</b> A random unwanted signal, arising inside or outside the system. Good design keeps it small.</p>
+<p><b>6. Attenuation.</b> The loss of signal strength as it travels the channel, because the channel distorts, reflects and refracts it.</p>
+<p><b>7. Amplification.</b> Raising the strength of a signal with an electronic circuit, the amplifier.</p>
+<p><b>8. Range.</b> The largest source-to-destination distance over which the signal arrives with sufficient strength.</p>
+<p><b>9. Bandwidth.</b> The range of frequencies over which a circuit operates efficiently.</p>
+<p><b>10. Modulation.</b> Speech and music are low-frequency signals and cannot travel far directly. Superimposing one on a high-frequency carrier wave is modulation. It happens at the transmitter.</p>
+<p><b>11. Demodulation.</b> Regaining the signal from the modulated wave at the receiver. The reverse of modulation.</p>
+<p><b>12. Repeater.</b> A transmitter-receiver pair. It picks up the signal, amplifies it, and passes it on, stretching the range of the system.</p>
+</div>
+<div class="unit"><span class="utag">Why antennas are long</span>
+<p>Efficient transmission and reception need antennas at least λ/4 long, where λ is the signal's wavelength. An audio signal at 15 kHz has λ = c/υ = 3×10⁸/1.5×10⁴ = 20 km, demanding a 5 km antenna. That length is absurd, which is one more reason signals ride carriers. The tallest tower in India is the Rameshwaram TV tower in Tamilnadu, 323 m of pinnacle height, ranked 32nd in the world, broadcasting Doordarshan.</p>
+</div>
+<h2>13.6 Modulation</h2>
+<div class="unit"><span class="utag">Putting the signal on a carrier</span>
+<p>An audio signal sits below 20 kHz and cannot travel far on its own. So a high-frequency carrier wave does the travelling. Some property of the carrier, its amplitude, frequency or phase, is varied in step with the signal's amplitude while the other two stay fixed. Modulation also keeps stations apart. Allot each transmitter its own carrier frequency and their signals no longer mix. Modulate the amplitude and you get AM, the frequency and you get FM, the phase and you get PM.</p>
+<p><b>AM</b> is simple, cheap and long-ranged. It wastes power, picks up noise, and the recovered signal may not match the original exactly. Even so, commercial broadcasting in the long, medium and short wave bands uses it.</p>
+<p><b>FM</b> is more complex and harder to implement. In return it reproduces the original signal closely and resists noise, so high-quality broadcast uses it.</p>
+<p><b>PM</b> is easier than FM. It serves in finding the velocity of a moving target, something FM cannot do.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 220" role="img" aria-label="Five waveforms stacked: a high frequency carrier, a low frequency square signal, the AM wave with amplitude following the signal, the FM wave with frequency following the signal, and the PM wave with phase shifts.">
+<text x="8" y="20" font-size="11" fill="currentColor">a</text>
+<path d="M 30 18 Q 35 6 40 18 Q 45 30 50 18 Q 55 6 60 18 Q 65 30 70 18 Q 75 6 80 18 Q 85 30 90 18 Q 95 6 100 18 Q 105 30 110 18 Q 115 6 120 18 Q 125 30 130 18 Q 135 6 140 18 Q 145 30 150 18 Q 155 6 160 18 Q 165 30 170 18 Q 175 6 180 18 Q 185 30 190 18 Q 195 6 200 18 Q 205 30 210 18 Q 215 6 220 18 Q 225 30 230 18 Q 235 6 240 18 Q 245 30 250 18 Q 255 6 260 18 Q 265 30 270 18 Q 275 6 280 18 Q 285 30 290 18 Q 295 6 300 18 Q 305 30 310 18 Q 315 6 320 18 Q 325 30 330 18 Q 335 6 340 18 Q 345 30 350 18" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="8" y="66" font-size="11" fill="currentColor">b</text>
+<path d="M 30 70 L 90 70 L 90 50 L 150 50 L 150 70 L 230 70 L 230 50 L 290 50 L 290 70 L 350 70" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="8" y="112" font-size="11" fill="currentColor">c</text>
+<path d="M 30 105 Q 35 97 40 105 Q 45 113 50 105 Q 55 97 60 105 Q 65 113 70 105 Q 75 97 80 105 Q 85 113 90 105 Q 95 93 100 105 Q 105 117 110 105 Q 115 93 120 105 Q 125 117 130 105 Q 135 93 140 105 Q 145 117 150 105 Q 155 97 160 105 Q 165 113 170 105 Q 175 97 180 105 Q 185 113 190 105 Q 195 97 200 105 Q 205 113 210 105 Q 215 97 220 105 Q 225 113 230 105 Q 235 93 240 105 Q 245 117 250 105 Q 255 93 260 105 Q 265 117 270 105 Q 275 93 280 105 Q 285 117 290 105 Q 295 97 300 105 Q 305 113 310 105 Q 315 97 320 105 Q 325 113 330 105 Q 335 97 340 105 Q 345 113 350 105" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="8" y="158" font-size="11" fill="currentColor">d</text>
+<path d="M 30 150 Q 34 140 38 150 Q 42 160 46 150 Q 50 140 54 150 Q 58 160 62 150 Q 66 140 70 150 Q 74 160 78 150 Q 82 140 86 150 Q 90 160 94 150 Q 100 140 106 150 Q 112 160 118 150 Q 124 140 130 150 Q 136 160 142 150 Q 148 140 154 150 Q 158 141 162 150 Q 166 159 170 150 Q 174 141 178 150 Q 182 159 186 150 Q 190 141 194 150 Q 198 159 202 150 Q 206 141 210 150 Q 214 159 218 150 Q 222 141 226 150 Q 230 159 234 150 Q 240 140 246 150 Q 252 160 258 150 Q 264 140 270 150 Q 276 160 282 150 Q 288 140 294 150 Q 298 141 302 150 Q 306 159 310 150 Q 314 141 318 150 Q 322 159 326 150 Q 330 141 334 150 Q 338 159 342 150 Q 346 141 350 150" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="8" y="204" font-size="11" fill="currentColor">e</text>
+<path d="M 30 196 Q 35 184 40 196 Q 45 208 50 196 Q 55 184 60 196 Q 65 208 70 196 Q 75 184 80 196 Q 85 208 90 196 L 96 196 Q 103 184 110 196 Q 117 208 124 196 Q 131 184 138 196 L 144 196 Q 149 184 154 196 Q 159 208 164 196 Q 169 184 174 196 Q 179 208 184 196 Q 189 184 194 196 Q 199 208 204 196 Q 209 184 214 196 L 220 196 Q 227 184 234 196 Q 241 208 248 196 Q 255 184 262 196 L 268 196 Q 273 184 278 196 Q 283 208 288 196 Q 293 184 298 196 Q 303 208 308 196 Q 313 184 318 196 Q 323 208 328 196 Q 333 184 338 196 Q 343 208 348 196" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text x="24" y="34" font-size="10" fill="currentColor">carrier</text>
+<text x="240" y="44" font-size="10" fill="currentColor">signal</text>
+<text x="352" y="105" font-size="10" fill="currentColor">AM</text>
+<text x="352" y="150" font-size="10" fill="currentColor">FM</text>
+<text x="352" y="196" font-size="10" fill="currentColor">PM</text>
+</svg><p class="cap">Modulation (book Fig 13.9 a-e, redrawn). (a) carrier, (b) signal, (c) AM: amplitude follows the signal, (d) FM: frequency follows it, (e) PM: phase jumps with it.</p></div>
+
+<h2 class="ch">Exercises</h2>
+<div class="ex"><span class="etag">Q1 · Choose the correct option</span>
+<p><b>i) The EM wave from the Sun responsible for heating the Earth's atmosphere through the greenhouse effect:</b> (A) Infra-red radiation. (B) X ray. (C) Microwave. (D) Visible light.<br>
+Answer: <b>(A)</b>. About 60% of solar radiation is infrared, and the greenhouse gases trap it.</p>
+<p><b>ii) Earth's atmosphere is richest in:</b> (A) UV. (B) IR. (C) X-ray. (D) Microwaves.<br>
+Answer: <b>(B)</b>. Infrared dominates the radiation the Sun sends us.</p>
+<p><b>iii) How does the frequency of a UV beam change going from air into glass?</b> (A) No change. (B) increases. (C) decreases. (D) remains same.<br>
+Answer: <b>(A)</b>. Frequency belongs to the source and never changes across media. Only speed and wavelength change. See the slip below: options (A) and (D) say the same thing.</p>
+<p><b>iv) The direction of an EM wave comes from:</b> (A) E × B. (B) E · B. (C) along E. (D) along B.<br>
+Answer: <b>(A)</b>. The cross product points along the propagation.</p>
+<p><b>v) The maximum distance TV transmission from a tower of height h can be received is proportional to:</b> (A) h^½. (B) h. (C) h^3/2. (D) h².<br>
+Answer: <b>(A)</b>. Range d = √(2Rh), so it grows as the square root of h.</p>
+<p><b>vi) The waves artificial satellites use for communication:</b> (A) Microwave. (B) AM radio waves. (C) FM radio waves. (D) X-rays.<br>
+Answer: <b>(A)</b>. Microwaves cross the ionosphere with little deviation, so they reach the satellite.</p>
+<p><b>vii) To cover a radius of 640 km, the transmitting antenna must stand:</b> (A) 32000 m. (B) 53000 m. (C) 42000 m. (D) 55000 m.<br>
+Answer: <b>(A)</b>. h = d²/2R = (6.4×10⁵)²/(2×6.4×10⁶) = 3.2×10⁴ m = 32000 m.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p240, Q1 iii: options (A) "No change" and (D) "remains same" say the same thing twice. One of them, likely (D), once said something else, perhaps "first increases then decreases". As printed, both are correct answers. Checked on the page image, pdf p250.</p>
+</div>
+<div class="ex"><span class="etag">Q2 · Answer briefly (i-viii)</span>
+<p><b>i) Two characteristics of an EM wave.</b> E and B are perpendicular to each other and to the direction of propagation, so the wave is transverse. And it needs no medium, travelling through vacuum at c = 3×10⁸ m/s. (Any two of the twelve count.)</p>
+<p><b>ii) Why are microwaves used in radar?</b> They travel in straight lines like a beam, reflect off objects such as ships and aeroplanes, and pass the ionosphere with little deviation. Their short wavelength gives sharp echoes that fix a distant object's position.</p>
+<p><b>iii) What are EM waves?</b> Waves produced by accelerated charged particles. In them, electric and magnetic fields vibrate sinusoidally. The fields sit at right angles to each other and to the direction of propagation.</p>
+<p><b>iv) How are EM waves produced?</b> An oscillating charge creates an oscillating electric field, which generates an oscillating magnetic field, which regenerates the electric field. The pair sustains itself and travels off as the wave.</p>
+<p><b>v) Can a pure electric or pure magnetic wave exist in space?</b> No. A changing electric field always creates a magnetic field, and a changing magnetic field always creates an electric field. The two are inseparable in a wave, so neither can travel alone.</p>
+<p><b>vi) Does an ordinary electric lamp emit EM waves?</b> Yes. Its hot filament is a hot body, so it radiates infrared and visible light, both EM waves.</p>
+<p><b>vii) Why do light waves travel in vacuum but sound cannot?</b> Light is an EM wave: self-regenerating electric and magnetic fields, needing no material medium. Sound is a mechanical wave, a vibration of particles, so it needs a medium and dies in vacuum.</p>
+<p><b>viii) What are ultraviolet rays? Two uses.</b> EM waves just beyond violet, with wavelengths 3×10⁻⁸ to 4×10⁻⁷ m, produced by mercury vapour lamps, sparks and the Sun. Uses: sterilizing surgical instruments and purifying water, and detecting forgery.</p>
+</div>
+<div class="ex"><span class="etag">Q2 · Answer briefly (ix-xvi)</span>
+<p><b>ix) What are radio waves? Two uses.</b> The longest-wavelength EM waves, from a few centimetres to hundreds of kilometres, produced by accelerating charges in conducting wires. Uses: radio broadcasting and cellular phone communication.</p>
+<p><b>x) The most harmful radiation entering the atmosphere from outer space?</b> Gamma rays. They carry the highest energy, penetrate deepest, and their ionization kills living cells.</p>
+<p><b>xi) (i) Why does long-distance radio broadcast use short wave bands?</b> Short waves fall in the 3-30 MHz sky-wave band. The ionosphere reflects them back to Earth, and repeated hops carry them across continents. <b>(ii) Why are satellites used for long-distance TV transmission?</b> TV frequencies exceed 30 MHz and pass straight through the ionosphere, so sky-wave reflection fails. A satellite catches the signal and retransmits it, stretching the reach.</p>
+<p><b>xii) The three basic units of any communication system.</b> Transmitter, communication channel and receiver.</p>
+<p><b>xiii) What is a carrier wave?</b> The high-frequency wave that bears the low-frequency signal through space, its amplitude, frequency or phase varied in step with the signal.</p>
+<p><b>xiv) Why are high-frequency carriers used for audio signals?</b> Audio frequencies are too low to radiate efficiently or travel far, and the antenna they demand would be kilometres long. A high-frequency carrier radiates well, travels far, and needs a practical antenna.</p>
+<p><b>xv) What is modulation?</b> Superimposing a low-frequency signal on a high-frequency carrier by varying the carrier's amplitude, frequency or phase in step with the signal.</p>
+<p><b>xvi) What is amplitude modulation?</b> Varying the carrier's amplitude in proportion to the signal's amplitude, while frequency and phase stay fixed.</p>
+</div>
+<div class="ex"><span class="etag">Q2 · Answer briefly (xvii-xxv)</span>
+<p><b>xvii) What is noise?</b> A random unwanted signal, originating inside or outside the system, that corrupts the message.</p>
+<p><b>xviii) What is bandwidth?</b> The range of frequencies over which an electronic circuit operates efficiently.</p>
+<p><b>xix) What is demodulation?</b> Recovering the original signal from the modulated carrier at the receiver, the reverse of modulation.</p>
+<p><b>xx) What type of modulation does television broadcast require?</b> Amplitude modulation for the picture signal and frequency modulation for the sound, which is why TV audio sounds cleaner than AM radio.</p>
+<p><b>xxi) How does the effective power radiated by an antenna vary with wavelength?</b> It falls as the wavelength squared grows: power is proportional to (l/λ)² for an antenna of length l. Long waves radiate poorly from a given antenna, which is why low-frequency transmission is inefficient.</p>
+<p><b>xxii) Why should broadcasting programs use different frequencies?</b> A shared frequency would let the signals mix at the receiver and no program could be separated. Distinct carriers let you tune to one station at a time.</p>
+<p><b>xxiii) Explain the necessity of a carrier wave.</b> The signal's own frequency is too low for efficient radiation or long travel. The carrier, being high-frequency, radiates efficiently and carries the signal far. Different carriers also keep different transmitters from mixing.</p>
+<p><b>xxiv) Why does AM give noisy reception?</b> Noise adds its own amplitude fluctuations on top of the carrier. An AM receiver reads amplitude as the message, so it reads the noise as message too.</p>
+<p><b>xxv) Why is modulation needed?</b> Three reasons. Low-frequency signals radiate poorly and fade quickly. The antenna a low frequency demands would be impossibly long, λ/4 of 20 km for 15 kHz. And unmodulated signals from different stations would all mix. Modulation solves all three.</p>
+</div>
+
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p241 numbers its exercise sections "1. Choose the correct option", "2. Answer briefly", and then again "2. Solve the numerical problem". The last should be 3. We label it Q3 below. Checked on the page image, pdf p251.</p>
+</div>
+<div class="ex"><span class="etag">Q3 · Numerical problems (i-v)</span>
+<p><b>i) Frequency of a 250 m radio wave.</b> υ = c/λ = 3×10⁸/250 = 1.2×10⁶ Hz = <b>1.2 MHz</b> ✓</p>
+<p><b>ii) Wavelength in nm of a 2.0×10¹⁸ Hz X-ray.</b> λ = c/υ = 3×10⁸/(2×10¹⁸) = 1.5×10⁻¹⁰ m = <b>0.15 nm</b> ✓</p>
+<p><b>iii) Frequency of red light, λ = 6.5×10⁻⁷ m.</b> υ = c/λ = 3×10⁸/(6.5×10⁻⁷) = <b>4.6×10¹⁴ Hz</b> ✓</p>
+<p><b>iv) Wavelength of an 8.0 GHz microwave.</b> λ = c/υ = 3×10⁸/(8×10⁹) = 3.75×10⁻² m = <b>3.75 cm</b> ✓</p>
+<p><b>v) Wavelength when E oscillates at 2×10¹⁰ Hz.</b> λ = c/υ = 3×10⁸/(2×10¹⁰) = <b>1.5×10⁻² m</b> ✓</p>
+</div>
+<div class="ex"><span class="etag">Q3 · Numerical problems (vi-ix)</span>
+<p><b>vi) E0 when B0 = 5×10⁻⁷ T.</b> E0 = cB0 = 3×10⁸ × 5×10⁻⁷ = <b>150 V/m</b> ✓</p>
+<p><b>vii) Population covered by a 200 m tower, density 1000/km².</b></p>
+<p class="f">d = √(2Rh) = √(2×6.4×10⁶×200) = √(2.56×10⁹) ≈ 50.6 km</p>
+<p>Area = πd² = π × 2560 km² ≈ 8042 km². Population = 8042 × 1000 ≈ <b>8×10⁶</b> ✓</p>
+<p><b>viii) Coverage of a 600 m tower, and the height for double the area.</b></p>
+<p class="f">d = √(2×6.4×10⁶×600) = √(7.68×10⁹) = <b>87.6 km</b> ✓</p>
+<p>Area goes as d², and d² = 2Rh goes as h. Double the area means double the height: <b>1200 m</b> ✓</p>
+<p><b>ix) Line-of-sight limit between a 32 m transmitting antenna and a 50 m receiving antenna.</b></p>
+<p class="f">dmax = √(2×6.4×10⁶×32) + √(2×6.4×10⁶×50) = 20.24×10³ + 25.30×10³</p>
+<p class="f">= <b>45.537 km</b> ✓</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="fc">
+<li>Name the four laws behind Maxwell's equations. Which term did Maxwell add, and when?</li>
+<li>What produces an EM wave? Why does a charge at constant velocity not radiate?</li>
+<li>State six of the twelve characteristics of EM waves.</li>
+<li>Write c in terms of µ0 and ε0. Write E0 in terms of B0.</li>
+<li>Write the intensity of each field part of the wave. How is the energy shared?</li>
+<li>List the seven bands of the spectrum from longest to shortest wavelength, with one source each.</li>
+<li>Name the three propagation modes and the frequency band each one serves.</li>
+<li>Derive d = √(2Rh) for a transmitting antenna. What changes when the receiver is also raised?</li>
+<li>Define critical frequency and skip distance.</li>
+<li>Name the three elements of a communication system, and define transducer, noise, bandwidth and repeater.</li>
+<li>Why is modulation needed? Distinguish AM, FM and PM, with one strength of each.</li>
+</ol>
+<div class="soln">
+<p>1. Gauss' law for electrostatics, Gauss' law for magnetism, Faraday's law, and the Ampere-Maxwell law. Maxwell added the displacement current in 1861: a changing electric field also makes a magnetic field.</p>
+<p>2. An accelerated charge. At constant velocity the fields are steady in time, and only changing fields regenerate each other into a wave.</p>
+<p>3. Any six: transverse with E ⊥ B ⊥ propagation; direction given by E × B; sinusoidal and in phase; made by accelerated charges; travel through vacuum and media; speed c in vacuum; speed 1/√(µε) in a medium; superposition holds; E0/B0 = c; E is the light vector; I ∝ amplitude²; energy shared equally.</p>
+<p>4. c = 1/√(µ0ε0) = 3×10⁸ m/s. E0 = cB0.</p>
+<p>5. IE = ½ε0E0² and IB = B0²/2µ0. The energy splits equally: IE = IB.</p>
+<p>6. Radio from accelerated charges in wires. Microwave from klystron tubes. Infrared from hot bodies. Visible from outer-electron rearrangement. Ultraviolet from gas discharge and the Sun. X-ray from electrons striking high-Z targets. Gamma from radioactive nuclei.</p>
+<p>7. Ground wave below 2 MHz, sky wave 3-30 MHz by ionospheric reflection, space wave above 30 MHz by line of sight, ground reflection or satellite.</p>
+<p>8. (R+h)² = d² + R² gives d² = 2Rh + h² ≈ 2Rh since h ≪ R. A raised receiver adds d′ = √(2Rh′).</p>
+<p>9. Critical frequency: the highest frequency the ionosphere reflects when struck normally. Skip distance: the shortest surface distance at which a sky wave above the critical frequency returns to Earth, with no sky-wave reception inside it.</p>
+<p>10. Transmitter, channel, receiver. Transducer: converts energy between forms. Noise: random unwanted signal. Bandwidth: the frequency span a circuit handles efficiently. Repeater: a receiver-transmitter pair that amplifies and relays the signal.</p>
+<p>11. Low-frequency signals radiate poorly, need kilometres-long antennas, and would mix between stations. AM varies the carrier's amplitude, is simple, cheap and long-ranged but noisy. FM varies frequency, resists noise and is faithful but complex. PM varies phase, is easier than FM, and measures target velocity.</p>
+</div>
+<p>Done. You can now say what an EM wave is and what makes one. You can run E0 = cB0 and c = 1/√(µ0ε0). You can place any band of the spectrum and compute a tower's range. And you can walk a signal from microphone to listener through modulation.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write c = 1/√(µ0ε0), E0 = cB0, IE = ½ε0E0², IB = B0²/2µ0 and d = √(2Rh) from memory, and recite the seven bands in order.</li>
+<li><b>In 3 days (15 min):</b> rework Examples 13.2, 13.5 and 13.9 without looking. Explain why satellites carry TV but the ionosphere carries short-wave radio.</li>
+<li><b>In a week (15 min):</b> redo Q1 and numericals vii-ix. Explain to a friend why a 5 km antenna for your voice is avoidable, and why AM is noisier than FM.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p13');
+  if (!root) return;
+  var KEY = 'kg-phys-ch13';
+  var NODES = {'A': 'four laws to Maxwell equations', 'B': 'sources + 12 properties', 'C': 'E0 = c B0 + intensity', 'D': 'the EM spectrum', 'E': 'propagation + range', 'F': 'comm system + terms', 'G': 'modulation AM FM PM'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p13-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p13-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

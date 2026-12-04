@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 10: States of Matter: Gaseous and Liquid States</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> why matter is solid, liquid or gas, and the laws that link P, V, T and n for gases. Then real gases and liquid properties.</p>
+<p class="progress">Chapter 10 of 16 · States of Matter: Gaseous and Liquid States</p>
+<h1>Chapter 10 · States of Matter: Gaseous and Liquid States</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>The state of a substance = a balance between intermolecular forces (pull together) and thermal energy (push apart). For gases, one equation does the work: <b>PV = nRT</b>. Real gases drift from it at high P and low T.</p>
+<p><b>Five facts carry the chapter.</b> (1) IMF order of strength: ion-dipole and H-bond (10 to 50 kJ/mol) > dipole-dipole (3 to 4) > London (1 to 10). (2) Boyle: PV constant. Charles: V/T constant. Avogadro: V/n constant. (3) PV = nRT, R = 8.314 J K<sup>-1</sup> mol<sup>-1</sup> = 0.08206 L atm K<sup>-1</sup> mol<sup>-1</sup>. (4) P<sub>i</sub> = X<sub>i</sub> P<sub>total</sub>. (5) Above T<sub>c</sub> no pressure liquefies a gas.</p>
+</div>
+<p><b>Time:</b> about 150 minutes for the core, plus 120 minutes for the exercises. <b>Next:</b> rate yourself, then start with the forces.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">10 States of matter</div><ul class="sm-list">
+<li><span class="sm-key">A</span> intermolecular forces <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> gas properties, units, laws <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> ideal gas equation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> Dalton, aqueous tension <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> kinetic theory, real gases <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> critical constants, liquids <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs B. D needs C. E needs C. F needs E.</p>
+
+<div class="kg" id="kg-ch10"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="78" x2="310" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="157" y1="132" x2="90" y2="132" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">forces</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">gas laws</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">PV=nRT</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">Dalton</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">real gases</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">liquids</text></g></svg><div class="kg-status" id="kg-ch10-status">Next: A - forces</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">What is 25 °C in kelvin?</span><br>Answer: 298.15 K (add 273.15).</li>
+<li><span class="q">How many molecules are in 1 mol?</span><br>Answer: 6.022 × 10<sup>23</sup>.</li>
+<li><span class="q">Is HCl polar? Why?</span><br>Answer: yes. Cl is more electronegative, so the bond has δ<sup>+</sup> on H and δ<sup>-</sup> on Cl.</li>
+<li><span class="q">Which is bigger, 1 atm or 1 bar?</span><br>Answer: 1 atm = 1.01325 bar.</li>
+</ol>
+
+<h2>10.1 Introduction</h2>
+<div class="nb"><h4>Three states, interconvertible</h4>
+<p class="l">Solid ⇌ liquid ⇌ gas. Heat moves it right. Cooling moves it left. Ice, water, vapour = one substance in three forms.</p>
+<p class="l">Table 10.1 as a lookup (S = solid, L = liquid, G = gas):</p>
+<table><tr><th>Point</th><th>Solid</th><th>Liquid</th><th>Gas</th></tr>
+<tr><td>Mean separation</td><td>≈ 3 to 5 Å</td><td>≈ 3 to 10 Å</td><td>> 5 Å</td></tr>
+<tr><td>Arrangement</td><td>tight, regular</td><td>loose</td><td>very loose, highly irregular</td></tr>
+<tr><td>Movement</td><td>fixed positions</td><td>small distances inside the liquid</td><td>continuous, random</td></tr>
+<tr><td>Shape, volume</td><td>both definite</td><td>takes container shape, volume definite</td><td>takes both from container</td></tr>
+<tr><td>Space between particles</td><td>very small</td><td>moderate</td><td>large</td></tr>
+<tr><td>Small T change</td><td>small volume change</td><td>moderate</td><td>large</td></tr>
+<tr><td>Compressibility</td><td>practically none</td><td>small</td><td>compressible</td></tr>
+</table><p class="cap">Table 10.1, rebuilt.</p></div>
+
+<h2>10.2 Intermolecular forces (IMF)</h2>
+<div class="nb"><h4>What IMF are and what they set</h4>
+<p class="l">IMF = attraction and repulsion between neighbouring molecules. Attraction falls as distance grows.</p>
+<p class="l">Strength: solid > liquid > gas ∴ the state follows the IMF.</p>
+<p class="l">IMF set: m.p., b.p., vapour pressure, viscosity, evaporation, surface tension, solubility.</p>
+<p class="l">Melting: IMF partly overcome. Vaporising: IMF overcome completely.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Section 10.2.1 says "four types of intermolecular forces" and then lists five (page 136): dipole-dipole, ion-dipole, dipole-induced dipole, London dispersion, hydrogen bonding. The count is five.</p></div>
+<div class="nb"><h4>i. Dipole-dipole</h4>
+<p class="l">Polar molecule = permanent dipole ∵ unequal sharing of electrons (electronegativity difference). Ex. H<sup>δ+</sup>-Cl<sup>δ-</sup>.</p>
+<p class="l">Dipole moment μ = Q × r (charge × distance between the + and - centres). Unit: debye (D). Vector. Arrow tail on +, head on -.</p>
+<p class="l">+ end of one molecule attracts - end of the next. Energy 3 to 4 kJ mol<sup>-1</sup> → weak, matters only in close contact (solid, liquid).</p>
+<p class="l">Ex. C<sub>4</sub>H<sub>9</sub>Cl, CH<sub>3</sub>OCH<sub>3</sub>, ICl (b.p. 27 °C) are dipolar liquids.</p>
+<p class="l">More polar → stronger force → higher b.p. (similar molar masses, Table 10.2):</p>
+<table><tr><th>Substance</th><th>M (amu)</th><th>μ (D)</th><th>b.p. (K)</th></tr>
+<tr><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></td><td>44.10</td><td>0.1</td><td>231</td></tr>
+<tr><td>CH<sub>3</sub>OCH<sub>3</sub></td><td>46.07</td><td>1.3</td><td>248</td></tr>
+<tr><td>CH<sub>3</sub>Cl</td><td>50.49</td><td>1.9</td><td>249</td></tr>
+<tr><td>CH<sub>3</sub>CN</td><td>41.05</td><td>3.9</td><td>355</td></tr></table>
+<p class="cap">CH<sub>3</sub>CN has the lowest mass and the highest b.p. ∵ the largest μ.</p></div>
+<div class="nb"><h4>ii. Ion-dipole</h4>
+<p class="l">Ion (cation or anion) + partial charges on a polar molecule. Strength depends on ion charge and size, and on μ and size of the molecule.</p>
+<p class="l">Cation is smaller than the isoelectronic anion → charge more concentrated → Na<sup>+</sup>···(δ<sup>-</sup> end of H<sub>2</sub>O) is stronger than Cl<sup>-</sup>···(δ<sup>+</sup> end).</p>
+<p class="l">More charge, smaller radius → stronger. Ex. Mg<sup>2+</sup> (78 pm) binds water harder than Na<sup>+</sup> (98 pm). Order: Na<sup>+</sup> &lt; Mg<sup>2+</sup> &lt; Al<sup>3+</sup>.</p>
+<p class="l">Key case: NaCl in water. Ions separate and water surrounds them = hydration.</p></div>
+<div class="nb"><h4>iii. Dipole-induced dipole</h4>
+<p class="l">Polar (H<sub>2</sub>O, NH<sub>3</sub>) near nonpolar (benzene) → the polar one shifts the electron cloud → temporary dipole → attraction. Ex. NH<sub>3</sub> + C<sub>6</sub>H<sub>6</sub> (μ = 0).</p></div>
+<div class="nb"><h4>iv. London dispersion (van der Waals)</h4>
+<p class="l">Weakest. The only force among nonpolar molecules and noble-gas atoms. Fritz London, 1930. Every atom and molecule has it.</p>
+<p class="l">Cause: at one instant the electron cloud is lopsided → short-lived dipole → it induces a dipole in the neighbour → weak pull.</p>
+<p class="l">Ex. O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>, halogens, CH<sub>4</sub>, He and the noble gases. Benzene has μ = 0 and still is a liquid ∵ of London forces.</p>
+<p class="l">Stronger with: more electrons, larger size, larger mass → more polarizability.</p>
+<p class="l">Polarizability = how easily an electric field can distort an electron cloud (a property of the atom).</p>
+<p class="l">Shape counts. Long chain (less compact) → stronger London force. Ex. same formula C<sub>5</sub>H<sub>12</sub>: n-pentane b.p. 309.4 K > neopentane 282.7 K ∵ neopentane is compact and nearly spherical.</p></div>
+<div class="nb"><h4>v. Hydrogen bond</h4>
+<p class="l">H bonded to a strongly electronegative atom (N, O, F) attracts the lone pair of another such atom. Drawn as a dotted line. Up to about 40 kJ mol<sup>-1</sup>.</p>
+<p class="l">Stronger than dipole-dipole and London. Weaker than covalent or ionic bonds.</p>
+<p class="l">Intermolecular: H<sub>2</sub>O, NH<sub>3</sub>, HF. Intramolecular (inside one molecule): the book's example is ethylene glycol.</p>
+<p class="l">H-bond → more energy to break → higher b.p. and higher viscosity. Water: each H<sub>2</sub>O has 2 H and 2 lone pairs on O → a 3-D network.</p>
+<p class="l">Should have been: b.p. rises with mass. BUT NH<sub>3</sub>, H<sub>2</sub>O and HF boil abnormally high ∵ of H-bonds.</p>
+<p class="l">Ex. H<sub>2</sub>O has the least mass of H<sub>2</sub>O, H<sub>2</sub>S, H<sub>2</sub>Se but boils at 100 °C. H<sub>2</sub>S: -60 °C. H<sub>2</sub>Se: -41.25 °C.</p>
+<p class="l">Proteins and nucleic acids owe their structure to H-bonds.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Boiling points of H2S, H2Se and H2O" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="180.0" y="12" font-size="11">Boiling point of group 16 hydrides</text><rect x="34.0" y="139.0" width="98.7" height="26.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="83.3" y="135.0">-60 C</text><text x="83.3" y="178">H2S</text><rect x="140.7" y="126.8" width="98.7" height="38.2" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="190.0" y="122.8">-41.25 C</text><text x="190.0" y="178">H2Se</text><rect x="247.3" y="35.0" width="98.7" height="130.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="296.7" y="31.0">+100 C</text><text x="296.7" y="178">H2O</text><text x="4" y="95" transform="rotate(-90 8 95)">b.p. above -100 C (bar height)</text></g></svg>
+<p class="cap">Bars start at -100 C so the below-zero values show. H2O boils 140 to 160 degrees above the other two, because of hydrogen bonding.</p></div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The comparison reads "H<sub>2</sub>, H<sub>2</sub>S and H<sub>2</sub>Se, the first one, H<sub>2</sub>O" (page 140). The first compound is H<sub>2</sub>O, so "H<sub>2</sub>" is a misprint for H<sub>2</sub>O.</p></div>
+<div class="nb"><h4>2.2 Thermal energy vs IMF</h4>
+<p class="l">Thermal energy ∝ T (the origin of kinetic energy).</p>
+<p class="l">State = balance of IMF (pull together) and thermal energy (push apart).</p>
+<p class="l">Weak IMF → no liquid or solid unless T drops. Gas → solid: lower the T until IMF beat thermal energy.</p>
+<p class="l">Gas → liquid → solid: IMF ↑, thermal energy ↓.</p>
+<table><tr><th>Force</th><th>Strength (kJ/mol)</th><th>Occurs between</th></tr>
+<tr><td>Ion-dipole</td><td>10 to 50 (moderate)</td><td>ions and polar solvents</td></tr>
+<tr><td>Dipole-dipole</td><td>3 to 4 (weak)</td><td>polar molecules</td></tr>
+<tr><td>London dispersion</td><td>1 to 10 (weak)</td><td>all molecules; grows with size and polarizability</td></tr>
+<tr><td>Hydrogen bond</td><td>10 to 40 (moderate)</td><td>molecules with O-H, N-H, H-F</td></tr></table>
+<p class="cap">Table 10.3. London forces count as weak, yet reach 10 kJ/mol, as much as a weak H-bond.</p></div>
+<div class="point"><span class="tag">Air</span><p>Air by volume: N<sub>2</sub> 78%, O<sub>2</sub> 21%, argon about 0.97%, CO<sub>2</sub> and others about 0.03%. Examples of gaseous elements and compounds are asked in "Can you tell": elements H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub> (also the noble gases). Compounds: CO<sub>2</sub>, CH<sub>4</sub>, NH<sub>3</sub>, HCl, SO<sub>2</sub>. (My addition: the book leaves these two lists for you.)</p></div>
+
+<h2>10.3 Properties of gases</h2>
+<div class="nb"><h4>Characteristic properties</h4>
+<p class="l">Of 118 elements only 11 are gases under normal conditions.</p>
+<p class="l">1. Low density. 2. No fixed volume or shape: fills the container. 3. Molecules far apart and in random motion → equal pressure in all directions. 4. Weakest IMF. 5. Diffusion = spontaneous even mixing of gases. 6. Highly compressible.</p></div>
+<div class="nb"><h4>Measurable properties</h4>
+<p class="l"><b>Mass</b> m (SI kg; 1 kg = 10<sup>3</sup> g). n = m/M. N = n × N<sub>A</sub>, N<sub>A</sub> = 6.022 × 10<sup>23</sup>. n = V(L)/22.414 at old STP.</p>
+<p class="l"><b>Volume</b> V. SI m<sup>3</sup>. 1 L = 1000 mL = 1000 cm<sup>3</sup> = 1 dm<sup>3</sup>. 1 m<sup>3</sup> = 10<sup>3</sup> dm<sup>3</sup> = 10<sup>3</sup> L = 10<sup>6</sup> cm<sup>3</sup> = 10<sup>6</sup> mL.</p>
+<p class="l"><b>Pressure</b> P = force / area. Manometer for gas, barometer for air. SI Pa = N m<sup>-2</sup> = kg m<sup>-1</sup> s<sup>-2</sup>.</p>
+<p class="l">1 bar = 10<sup>5</sup> Pa. 1 atm = 76 cm Hg = 760 mm Hg = 760 torr = 101.325 kPa = 101325 Pa = 1.01325 bar. 1 torr = 1 mm Hg.</p>
+<p class="l"><b>Temperature</b> T (K) = t (°C) + 273.15. No degree sign on K. SI unit is kelvin. Ex. 25 °C → 298.15 K.</p>
+<p class="l"><b>Density</b> d = m/V. SI kg m<sup>-3</sup>. Vapour density = density relative to H<sub>2</sub> = molar mass / 2.</p>
+<p class="l"><b>Diffusion rate</b> = volume diffused / time. Unit dm<sup>3</sup> s<sup>-1</sup> or cm<sup>3</sup> s<sup>-1</sup>.</p>
+<p class="l">Car-tyre pressure is read in psi or bar. (My addition: the book asks and does not answer.)</p></div>
+
+<h2>10.4 Gas laws</h2>
+<p>The four variables are P, V, T and n. Five laws connect them: Boyle, Charles, Gay-Lussac, Avogadro and Dalton.</p>
+<div class="nb"><h4>10.4.1 Boyle (P-V, constant T, n)</h4>
+<p class="l">Statement: for a fixed amount of gas at constant T, P is inversely proportional to V. Robert Boyle, 1662.</p>
+<p class="l">P ∝ 1/V → P = k<sub>1</sub>/V (10.1) → <b>PV = k<sub>1</sub></b> (10.2) → <b>P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></b> (10.3).</p>
+<p class="l">Ex. 1 atm, 200 cm<sup>3</sup> → 2 atm, 100 cm<sup>3</sup>. 1 × 200 = 2 × 100 = 200.</p>
+<p class="l">Ex. Fig 10.6 data: 1 atm × 1 L = 2 atm × 0.50 L = 4 atm × 0.25 L = 1 L atm.</p>
+<p class="l">Why a bicycle pump works: push the piston → same particles in less space → more hits on the wall → P ↑.</p>
+<p class="l">Graphs (the book's Fig 10.8): P vs V = curve (isotherm, one per T). PV vs P = flat line parallel to the P axis. P vs 1/V = straight line through the origin. At high P real gases deviate.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Boyle isotherm: pressure falls as volume rises" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="170" x2="340" y2="170" stroke="currentColor"/><line x1="40" y1="170" x2="40" y2="15" stroke="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="40.0,36.2 46.0,50.0 52.0,61.0 58.0,70.0 64.0,77.5 70.0,83.8 76.0,89.3 82.0,94.0 88.0,98.1 94.0,101.8 100.0,105.0 106.0,107.9 112.0,110.5 118.0,112.9 124.0,115.0 130.0,117.0 136.0,118.8 142.0,120.4 148.0,121.9 154.0,123.3 160.0,124.6 166.0,125.9 172.0,127.0 178.0,128.1 184.0,129.1 190.0,130.0 196.0,130.9 202.0,131.7 208.0,132.5 214.0,133.2 220.0,133.9 226.0,134.6 232.0,135.2 238.0,135.9 244.0,136.4 250.0,137.0 256.0,137.5 262.0,138.0 268.0,138.5 274.0,138.9 280.0,139.4 286.0,139.8 292.0,140.2 298.0,140.6 304.0,141.0"/><text x="190" y="186">Volume V</text><text x="14" y="95" transform="rotate(-90 14 95)">Pressure P</text><text x="260" y="70">PV = constant</text><text x="260" y="84">(one temperature)</text></g></svg><p class="cap">Boyle isotherm: P falls as V rises. P against 1/V is a straight line through the origin.</p></div>
+
+<p class="l">Density form: d = m/V and V = k<sub>1</sub>/P → d = (m/k<sub>1</sub>) P → <b>d ∝ P</b> at constant T (10.5) ∵ squeezing packs the same mass in less volume.</p></div>
+<div class="nb"><h4>Problem 10.1</h4>
+<p class="l">V<sub>1</sub> = 25 mL at P<sub>1</sub> = 1 atm. P<sub>2</sub> = 1.25 atm. Find V<sub>2</sub> (T = 298 K constant).</p>
+<p class="l">V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>/P<sub>2</sub> = (1 × 25)/1.25 = <b>20 mL</b> ∵ P ↑ → V ↓.</p></div>
+<div class="nb"><h4>10.4.2 Charles (V-T, constant P, n)</h4>
+<p class="l">Each 1 °C rise adds 1/273.15 of the volume at 0 °C: V<sub>t</sub> = V<sub>0</sub> + (t/273.15) V<sub>0</sub> = V<sub>0</sub>(1 + t/273.15) (10.6, 10.7).</p>
+<p class="l">Absolute scale: T = t + 273.15 (Lord Kelvin fixed -273.15 °C in 1854). So V<sub>t</sub>/V<sub>0</sub> = T<sub>t</sub>/T<sub>0</sub> (10.8).</p>
+<p class="l"><b>V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub></b> (10.9). V/T = k<sub>2</sub>, V = k<sub>2</sub>T (10.10).</p>
+<p class="l">Statement: at constant P, the volume of a fixed amount of gas is directly proportional to its kelvin temperature.</p>
+<p class="l">Ex. Fig 10.9: 2 L at 300 K → 4 L at 600 K. 2/300 = 4/600.</p>
+<p class="l">Water freezes at about 273 K and boils at about 373 K.</p>
+<p class="l">Gases expand on heating → hot air is less dense. (Answers the "Just think": a tyre bursts in summer ∵ hot gas expands. A hot-air balloon rises ∵ hot air is less dense.)</p>
+<p class="l">Graph V vs t (°C) at constant P = a straight line with positive slope = an <b>isobar</b>. Extend to V = 0: it meets the T axis at -273.15 °C. Other P → other line, same intercept.</p>
+<p class="l">Zero volume is only hypothetical. Real gases liquefy above -273.15 °C. -273.15 °C = 0 K = absolute zero: the lowest imaginable temperature, never reached.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Charles law line reaching zero volume at -273.15 C" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="20" y1="150" x2="340" y2="150" stroke="currentColor"/><line x1="177" y1="165" x2="177" y2="15" stroke="currentColor"/><line x1="40" y1="150" x2="320" y2="35" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="150" r="3"/><text x="177" y="178">0 C</text><text x="50" y="168">-273.15 C (0 K)</text><text x="205" y="22">Volume V</text><text x="300" y="82">isobar</text><text x="270" y="168">Temperature (C)</text></g></svg><p class="cap">Charles isobar: V rises linearly with T. Extended back, it meets V = 0 at -273.15 C.</p></div>
+</div>
+<div class="nb"><h4>Problem 10.2</h4>
+<p class="l">V<sub>1</sub> = 1 × 10<sup>-4</sup> dm<sup>3</sup> at 300 K. Find V<sub>2</sub> at 450 K, same P.</p>
+<p class="l">V<sub>2</sub> = V<sub>1</sub> × T<sub>2</sub>/T<sub>1</sub> = 1 × 10<sup>-4</sup> × 450/300 = <b>1.5 × 10<sup>-4</sup> dm<sup>3</sup></b>.</p></div>
+<div class="nb"><h4>10.4.3 Gay-Lussac (P-T, constant V, n)</h4>
+<p class="l">Statement: at constant V, P of a fixed amount of gas ∝ its absolute T. P ∝ T (10.11) → P = k<sub>3</sub>T → <b>P/T = constant</b>.</p>
+<p class="l">P vs T (K) = a straight line = an <b>isochore</b>.</p>
+<p class="l">Use: tyre pressure rises on a hot summer day ∵ the same air at constant V gets hotter. It falls in winter. (Answers "Use your brain power".)</p></div>
+<div class="nb"><h4>10.4.4 Avogadro (V-n, constant P, T)</h4>
+<p class="l">Amedeo Avogadro, 1811 (Dalton's atoms + Gay-Lussac's combining volumes). Equal volumes of all gases at the same T and P hold equal numbers of molecules.</p>
+<p class="l">V ∝ n → <b>V = k<sub>4</sub>n</b> (10.12) → V/n = constant.</p>
+<p class="l">Ex. Fig 10.12: 1 mol each of Cl<sub>2</sub>, O<sub>2</sub>, Ne, CH<sub>4</sub> at 0 °C and 1 atm = 6.022 × 10<sup>23</sup> particles = 22.414 L each.</p>
+<table><tr><th>STP</th><th>P</th><th>T</th><th>Molar volume</th></tr>
+<tr><td>IUPAC</td><td>1 bar = 10<sup>5</sup> Pa</td><td>273.15 K</td><td>22.71 L mol<sup>-1</sup></td></tr>
+<tr><td>Old</td><td>1 atm = 1.013 bar</td><td>273.15 K</td><td>22.414 L mol<sup>-1</sup></td></tr></table>
+<p class="cap">Lower P → bigger molar volume. Check: 22.414 × 1.01325 = 22.71.</p>
+<p class="l">Molar mass and density: n = m/M → V = k<sub>4</sub>m/M → M = k<sub>4</sub>m/V = <b>k<sub>4</sub>d</b> (10.13, 10.14). So d ∝ M at constant T, P.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>After Eq. (10.14) the book concludes "the density of a gas is directly proportional to its molar volume" (page 147). Eq. (10.14) is M = k<sub>4</sub>d, so density is proportional to <b>molar mass</b>. Molar volume is the same for every gas at one T and P, so it cannot be the proportional quantity.</p></div>
+<h2>10.5 Ideal gas equation</h2>
+<div class="nb"><h4>10.5.1 Derivation</h4>
+<p class="l">Ideal gas = obeys Boyle, Charles and Avogadro strictly. None exists, but real gases act ideal when IMF are negligible.</p>
+<p class="l">Boyle: V ∝ 1/P (T, n fixed). Charles: V ∝ T (P, n fixed). Avogadro: V ∝ n (P, T fixed).</p>
+<p class="l">Combine: V ∝ nT/P → V = R nT/P → <b>PV = nRT</b> (10.15). Called the equation of state.</p>
+<p class="l">R = universal gas constant (same for all gases). Know 3 of P, V, n, T → find the 4th.</p></div>
+<div class="nb"><h4>10.5.2 R in different units</h4>
+<p class="l">SI: R = PV/nT = (10<sup>5</sup> Pa × 22.71 × 10<sup>-3</sup> m<sup>3</sup>)/(1 mol × 273.15 K) = <b>8.314 Pa m<sup>3</sup> K<sup>-1</sup> mol<sup>-1</sup> = 8.314 J K<sup>-1</sup> mol<sup>-1</sup></b>.</p>
+<p class="l">L atm: R = (1 atm × 22.414 L)/(1 mol × 273.15 K) = <b>0.08206 L atm K<sup>-1</sup> mol<sup>-1</sup></b> (= 0.08206 dm<sup>3</sup> atm K<sup>-1</sup> mol<sup>-1</sup>).</p>
+<p class="l">Calories: 1 cal = 4.184 J → R = 8.314/4.184 = 1.987 ≈ 2 cal K<sup>-1</sup> mol<sup>-1</sup>.</p>
+<p class="l">Keep the units consistent (Table 10.4):</p>
+<table><tr><th>P</th><th>V</th><th>n</th><th>T</th><th>R</th></tr>
+<tr><td>Pa</td><td>m<sup>3</sup></td><td>mol</td><td>K</td><td>8.314 J K<sup>-1</sup> mol<sup>-1</sup></td></tr>
+<tr><td>atm</td><td>dm<sup>3</sup></td><td>mol</td><td>K</td><td>0.0821 atm dm<sup>3</sup> K<sup>-1</sup> mol<sup>-1</sup></td></tr>
+<tr><td>atm</td><td>L</td><td>mol</td><td>K</td><td>0.0821 L atm K<sup>-1</sup> mol<sup>-1</sup></td></tr></table>
+<p class="cap">1 atm = 1.013 × 10<sup>5</sup> N m<sup>-2</sup> = 101.3 kPa. The book rounds R to 0.0821 in Table 10.4.</p></div>
+<div class="nb"><h4>10.5.3 Molar mass</h4>
+<p class="l">n = PV/RT (10.16). n = m/M → m/M = PV/RT → <b>M = mRT/PV</b> (10.17).</p></div>
+<div class="nb"><h4>10.5.4 Combined gas law</h4>
+<p class="l">PV/T = nR = constant (n fixed) → <b>P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub></b> (10.18). One gas, two states.</p>
+<p class="l">Boyle = fix T. Charles = fix P. Gay-Lussac = fix V. All three are cases of (10.18).</p></div>
+<div class="nb"><h4>Problem 10.3</h4>
+<p class="l">N<sub>2</sub>: V<sub>1</sub> = 9 L, P<sub>1</sub> = 1.5 atm, T<sub>1</sub> = 300 K → V<sub>2</sub> = 3.0 L, T<sub>2</sub> = 600 K. Find P<sub>2</sub>.</p>
+<p class="l">P<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>T<sub>2</sub>/(T<sub>1</sub>V<sub>2</sub>) = (1.5 × 9 × 600)/(300 × 3) = 8100/900 = <b>9 atm</b>.</p>
+<p class="l">Check by parts: V ÷ 3 → P × 3 = 4.5. T × 2 → P × 2 = 9. ✓.</p></div>
+<div class="nb"><h4>Problem 10.4</h4>
+<p class="l">1 mol N<sub>2</sub>, V = 10 dm<sup>3</sup>, P = 2.46 atm, R = 0.0821. Find t.</p>
+<p class="l">T = PV/nR = (2.46 × 10)/(1 × 0.0821) = 24.6/0.0821 = <b>299.63 K</b>. t = 299.63 - 273.15 = <b>26.48 °C</b>.</p></div>
+<div class="nb"><h4>Density, molar mass and pressure</h4>
+<p class="l">PV = nRT → n/V = P/RT. n = m/M → m/(MV) = P/RT → <b>d/M = P/RT</b> → <b>d = PM/RT</b> (10.19).</p>
+<p class="l">Rearranged: <b>M = dRT/P</b> (10.20). So with d, T and P given, find M.</p>
+<p class="l">Boyle in density terms: at constant T, d ∝ P ∵ d = (M/RT) P.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The book labels the section "10.5.4" twice (Combined gas law, then Relation between density and molar mass). It also labels the ideal gas equation "(10.5)" again in that second section (page 148). Equation (10.5) is d = kP. The ideal gas equation is (10.15). Section 10.5.5 is missing from the printed numbers.</p></div>
+<div class="nb"><h4>10.5.6 Dalton's law of partial pressures</h4>
+<p class="l">John Dalton, 1801. For gases that do not react.</p>
+<p class="l">Partial pressure = the pressure one gas would exert alone in the container.</p>
+<p class="l">Statement: <b>P<sub>total</sub> = P<sub>1</sub> + P<sub>2</sub> + P<sub>3</sub> + …</b> (constant V and T).</p>
+<p class="l">Why: P<sub>i</sub> = n<sub>i</sub>RT/V (10.21) → P ∝ n. Sum: P<sub>total</sub> = (RT/V)(n<sub>1</sub> + n<sub>2</sub> + …) = n<sub>total</sub>RT/V (10.22).</p>
+<p class="l">Mole fraction X<sub>1</sub> = n<sub>1</sub>/n<sub>total</sub> (10.23). n<sub>1</sub> = P<sub>1</sub>V/RT and n<sub>total</sub> = P<sub>total</sub>V/RT (10.24, 10.25) → X<sub>1</sub> = P<sub>1</sub>/P<sub>total</sub> (10.26) → <b>P<sub>1</sub> = X<sub>1</sub> P<sub>total</sub></b> (10.27).</p>
+<p class="l">Gas laws also hold for mixtures. Use: study of air and air pollution.</p>
+<p class="l">Ex. air: P<sub>O<sub>2</sub></sub> = 0.21 × P<sub>total</sub>. (My addition, from the 21% in the book.)</p></div>
+<div class="nb"><h4>Problem 10.5 (first)</h4>
+<p class="l">Mixture: 28 g N<sub>2</sub>, 8 g He, 40 g Ne. P<sub>total</sub> = 20 bar. Find each partial pressure.</p>
+<p class="l">n(N<sub>2</sub>) = 28/28 = 1 mol. n(He) = 8/4 = 2 mol. n(Ne) = 40/20 = <b>2 mol</b>. n<sub>total</sub> = 5 mol.</p>
+<p class="l">X = 1/5, 2/5, 2/5. P = 1/5 × 20 = <b>4 bar</b> (N<sub>2</sub>). 2/5 × 20 = <b>8 bar</b> (He). 2/5 × 20 = <b>8 bar</b> (Ne). Sum 4 + 8 + 8 = 20 ✓.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Page 150 (checked on the page image) prints n(Ne) = 40 g / 28 g mol<sup>-1</sup> = 2 mol. The molar mass of Ne is 20 g mol<sup>-1</sup>. 40/20 = 2 mol. The result 2 mol is right. The divisor is a copy of the N<sub>2</sub> figure. If you used 28, you would get 1.43 mol and wrong answers.</p></div>
+<div class="nb"><h4>Aqueous tension</h4>
+<p class="l">Vapour = gas above a liquid of the same substance. Its pressure = vapour pressure.</p>
+<p class="l">Seal water with the air pumped out → it evaporates → P rises fast, then slowly → a maximum = <b>saturated vapour pressure</b>. For water this is the <b>aqueous tension</b> (P<sub>aq</sub>).</p>
+<p class="l">A gas collected over water is mixed with saturated water vapour → the measured pressure is for the mixture.</p>
+<p class="l"><b>P<sub>dry gas</sub> = P<sub>total</sub> - P<sub>aq</sub></b>.</p>
+<p class="l">Ex. (My addition.) Moist gas at 1.000 bar and 293.15 K: P<sub>dry</sub> = 1.000 - 0.0230 = 0.9770 bar.</p>
+<table><tr><th>T (K)</th><th>P (bar)</th><th>T (K)</th><th>P (bar)</th></tr><tr><td>273.15</td><td>0.0060</td><td>295.15</td><td>0.0260</td></tr><tr><td>283.15</td><td>0.0121</td><td>297.15</td><td>0.0295</td></tr><tr><td>288.15</td><td>0.0168</td><td>299.15</td><td>0.0331</td></tr><tr><td>291.15</td><td>0.0204</td><td>301.15</td><td>0.0372</td></tr><tr><td>293.15</td><td>0.0230</td><td>303.15</td><td>0.0418</td></tr></table><p class="cap">Table 10.5, aqueous tension of water. It rises with temperature.</p>
+</div>
+<div class="nb"><h4>10.6 Kinetic molecular theory: 7 postulates</h4>
+<p class="l">1. Gases = tiny particles (molecules or atoms).</p>
+<p class="l">2. Particles are far apart → their own volume is negligible against the container → so gases compress easily.</p>
+<p class="l">3. Attraction between particles is negligible at ordinary T and P → so gas fills the whole container.</p>
+<p class="l">4. Constant random motion in straight lines in all directions. Collide with each other and with the walls.</p>
+<p class="l">5. Pressure = collisions with the walls.</p>
+<p class="l">6. Collisions are perfectly elastic → total energy stays the same after a collision.</p>
+<p class="l">7. Speeds differ, so energies differ. The <b>average KE ∝ T</b> (absolute).</p></div>
+<div class="nb"><h4>10.7 Deviation from ideal behaviour</h4>
+<p class="l">Ideal gas: obeys PV = nRT. For 1 mol, PV/RT = 1 at every P. Real gas: PV/RT ≠ 1.</p>
+<p class="l">Ideal: obeys all gas laws at all T and P. No IMF. Molecules are points (volume negligible).</p>
+<p class="l">Real gas: deviates from Boyle and Charles at <b>high P and low T</b>. Two causes:</p>
+<p class="l">(1) IMF are not negligible → molecules hit the wall with less force → P is lower than ideal.</p>
+<p class="l">(2) High P → molecules very close → short-range repulsion, they act as small hard spheres → their volume matters → less free volume.</p>
+<p class="l">Very low T → slow molecules attract each other → deviation again.</p>
+<p class="l"><b>Compressibility factor Z = PV/nRT</b> (real) (10.28). Ideal: PV<sub>ideal</sub> = nRT (10.29). So <b>Z = V<sub>real</sub>/V<sub>ideal</sub></b> (10.30).</p>
+<p class="l">Ideal gas: Z = 1 at all T and P (a flat line in the Z vs P graph). Real gases: Z → 1 as P → 0.</p>
+<p class="l">Z &gt; 1: molecular volume cannot be ignored, the gas is hard to compress. Low P: Z = 1 or Z &lt; 1, volume negligible, gas compresses and acts ideal.</p>
+<p class="l">At very high P the measured volume is more than the ideal calculation. At low P the two meet.</p>
+<table><tr><th>Ideal gas</th><th>Real gas</th></tr>
+<tr><td>Strictly obeys Boyle and Charles. PV/nRT = 1</td><td>Deviates at high P and low T. PV/nRT ≠ 1</td></tr>
+<tr><td>Molecules perfectly elastic</td><td>Not perfectly elastic</td></tr>
+<tr><td>No attraction or repulsion. No KE loss in collision</td><td>Attraction exists, so collisions lose KE</td></tr>
+<tr><td>Molecule volume negligible</td><td>Volume significant at high P and low T</td></tr>
+<tr><td>Cannot liquefy. V → 0 at -273 °C</td><td>Liquefies when cooled and compressed</td></tr>
+<tr><td>Does not exist</td><td>H<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>, He …</td></tr></table>
+<p class="cap">Table 10.6, rebuilt and corrected (see the Slip below).</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Table 10.6, real-gas column, row 1 reads "deviation … at high pressure and temperature" (page 152, text order checked). It should be high pressure and <b>low</b> temperature. The book's own text before the table says "high pressure and low temperature". The same row for the ideal gas says "low pressure and high temperature". I used the corrected version above.</p></div>
+<div class="nb"><h4>10.7 (second) Liquefaction and critical constants</h4>
+<p class="l">At high T a gas follows Boyle. Ex. CO<sub>2</sub> at 50 °C. Lower T → the P-V curve departs → at a low T and enough P the gas liquefies.</p>
+<p class="l">Ex. CO<sub>2</sub> liquefies at about 31 °C and 73 atm. That T is the highest at which liquid CO<sub>2</sub> exists.</p>
+<p class="l"><b>Critical temperature T<sub>c</sub></b> = the temperature above which no pressure liquefies the gas. Above T<sub>c</sub> only gas.</p>
+<p class="l"><b>Critical pressure P<sub>c</sub></b> = the pressure at T<sub>c</sub>. <b>Critical volume V<sub>c</sub></b> = the molar volume at T<sub>c</sub>.</p>
+<table><tr><th>Substance</th><th>T<sub>c</sub> (K)</th><th>P<sub>c</sub> (bar)</th><th>V<sub>c</sub> (dm<sup>3</sup> mol<sup>-1</sup>)</th></tr><tr><td>H<sub>2</sub></td><td>33.2</td><td>12.97</td><td>0.0650</td></tr><tr><td>He</td><td>5.3</td><td>2.29</td><td>0.0577</td></tr><tr><td>N<sub>2</sub></td><td>126.0</td><td>33.9</td><td>0.0900</td></tr><tr><td>O<sub>2</sub></td><td>154.3</td><td>50.4</td><td>0.0744</td></tr><tr><td>CO<sub>2</sub></td><td>304.10</td><td>73.9</td><td>0.0956</td></tr><tr><td>H<sub>2</sub>O</td><td>647.1</td><td>220.6</td><td>0.0450</td></tr><tr><td>NH<sub>3</sub></td><td>405.5</td><td>113.0</td><td>0.0723</td></tr></table><p class="cap">Table 10.7, critical constants.</p>
+
+<p class="l">N<sub>2</sub> and O<sub>2</sub>: T<sub>c</sub> far below 0 °C, P<sub>c</sub> high → liquefying them (and air) needs compression and cooling.</p>
+<p class="l">CO<sub>2</sub>: T<sub>c</sub> = 304.10 K (30.95 °C) is near room temperature, but P<sub>c</sub> = 73.9 bar is very high → CO<sub>2</sub> is a gas under ordinary conditions.</p>
+<p class="l">Conversion: 304.10 - 273.15 = 30.95 °C.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The chapter says CO<sub>2</sub> liquefies at "30.98 °C" (page 153). Table 10.7 gives T<sub>c</sub> = 304.10 K, which is 30.95 °C. Problem 10.6 (page 154) then prints T<sub>c</sub> = "38.98 °C". Three values for one constant: 30.98, 38.98 and 30.95. The two answers in the problem still hold with any of these, since 50 °C is above and 20 °C is below all three.</p></div>
+<div class="nb"><h4>Problem 10.6 (CO<sub>2</sub> phases)</h4>
+<p class="l">T<sub>c</sub> ≈ 31 °C, P<sub>c</sub> = 73 atm. Phases at (i) 50 °C, 73 atm; (ii) 20 °C, 50 atm.</p>
+<p class="l">(i) 50 °C &gt; T<sub>c</sub> → <b>one phase</b> (gas). No pressure liquefies it.</p>
+<p class="l">(ii) 20 °C &lt; T<sub>c</sub> → <b>two phases</b>, liquid and gas, can coexist.</p></div>
+<div class="nb"><h4>Problem 10.5 (second, water)</h4>
+<p class="l">Water: T<sub>c</sub> = 647.1 K, P<sub>c</sub> = 220.6 bar. T<sub>c</sub> and P<sub>c</sub> are far above room T and normal P → water is a <b>liquid</b> under ordinary conditions.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Two problems are numbered "Problem 10.5" (pages 150 and 154). The water T<sub>c</sub> one comes after Problem 10.6 and is the second 10.5. Sections are also numbered twice: "10.7 Deviation from ideal behaviour" and "10.7 Liquefaction of gases" (pages 151 and 153), and 10.8.2 Surface tension is printed before 10.8.1 Vapour pressure (page 155). A cross-reference points to "section 10.9.2" for saturated vapour pressure. No section 10.9.2 exists. It is 10.8.1.</p></div>
+<div class="nb"><h4>Problem 10.7 (boiling point)</h4>
+<p class="l">Water boiled (a) open vessel, (b) pressure cooker, (c) evacuated vessel.</p>
+<p class="l">Higher P on the liquid → higher b.p. ∵ vapour P must reach the outside P. Cooker: highest P → <b>highest b.p. = (b)</b>. Evacuated: lowest P → <b>lowest b.p. = (c)</b>. (a) is between.</p></div>
+<div class="nb"><h4>Fluid, boiling point</h4>
+<p class="l">Above T<sub>c</sub> gas and liquid merge. There is no two-state split, so liquid is just a very dense gas. Fluid = the term for either. Liquid and gas differ only below T<sub>c</sub>.</p>
+<p class="l">Boiling point: heat a liquid → vapour P ↑ → at vapour P = outside P, vapour forms in the whole liquid and escapes.</p>
+<p class="l">b.p. depends on the outside P. At 1 atm = <b>normal b.p.</b>. At 1 bar = <b>standard b.p.</b>.</p>
+<p class="l">Ex. water: normal b.p. 100 °C, standard b.p. 99.6 °C ∵ 1 bar &lt; 1 atm → lower b.p.</p></div>
+
+<h2>10.8 Liquid state</h2>
+<div class="nb"><h4>What a liquid is</h4>
+<p class="l">Between solid and gas. Moderately strong IMF. Molecules move inside the liquid's boundary.</p>
+<p class="l">Gives: fluidity, definite volume, takes the shape of the container's bottom.</p>
+<p class="l">Measurable: density, b.p., f.p., vapour pressure, surface tension, viscosity.</p></div>
+<div class="nb"><h4>10.8.1 Vapour pressure</h4>
+<p class="l">Molecules escape the surface = evaporation. In a closed vessel the vapour condenses back. At equilibrium: rate of evaporation = rate of condensation.</p>
+<p class="l">Pressure of the vapour at equilibrium = <b>saturated vapour pressure</b> (vapour pressure). For water = aqueous tension (Table 10.5).</p>
+<p class="l">Factors: (a) <b>nature of the liquid</b>: weak IMF → high vapour pressure = volatile. Ex. petrol evaporates faster than motor oil. (b) <b>temperature</b>: heat → vapour pressure ↑.</p>
+<p class="l">Measured with a manometer. Common unit torr: 1 torr = 1 mm Hg. Water at room T ≈ 20 torr.</p>
+<p class="l">Check against Table 10.5: 0.0230 bar at 293.15 K = 0.0230 × 750.06 = 17.3 torr (about 20 as the book says).</p>
+<p class="l">Oil lamp wick (Just think): the oil rises through the thin wick by capillary action. That is a surface tension effect. (My addition: the book asks and does not answer.)</p></div>
+<div class="nb"><h4>10.8.2 Surface tension</h4>
+<p class="l">Causes: capillary rise, round drops. The surface acts as a stretched membrane.</p>
+<p class="l">Inside the bulk: pulled equally in all directions → net force 0. At the surface: net pull inward (unbalanced) → the liquid shrinks its surface area.</p>
+<p class="l">Definition: force per unit length acting perpendicular to a line drawn on the surface. SI unit N m<sup>-1</sup>. Symbol γ (gamma).</p>
+<p class="l">Large IMF → large γ. T ↑ → KE ↑ → IMF effect ↓ → <b>γ falls as T rises</b>.</p>
+<p class="l">Uses: soap and detergent lower the interfacial tension between water and oil → the solution wets the fibre and carries the oil away. Toothpastes, mouthwashes and nasal drops contain low surface tension substances → better penetration.</p></div>
+<div class="nb"><h4>10.8.3 Viscosity</h4>
+<p class="l">Resistance to flow = internal friction between layers. Laminar flow: layers move at different speeds. The layer on a fixed surface stays still. In a tube the centre moves fastest and the wall layer is still → a velocity gradient.</p>
+<p class="l">Strong IMF → layers resist slipping → high viscosity. Greater viscosity → slower flow.</p>
+<p class="l">Falls as T rises (viscosity ∝ 1/T in the book). Larger molecules → more viscous. Spherical molecules → least resistance.</p>
+<p class="l">Coefficient η (eta) = tangential friction force per unit area per unit velocity gradient. SI unit N s m<sup>-2</sup>. CGS unit poise: 1 poise = 1 g cm<sup>-1</sup> s<sup>-1</sup> = 10<sup>-1</sup> kg m<sup>-1</sup> s<sup>-1</sup>.</p>
+<p class="l">Ex. Makers grade lubricating oils by viscosity. A good one keeps its viscosity as T changes. Higher blood viscosity can signal cardiovascular disease. Old window panes grow thicker at the bottom → glass behaves as a supercooled, very viscous liquid.</p>
+<p class="l">Check: 1 g cm<sup>-1</sup> s<sup>-1</sup> = 10<sup>-3</sup> kg / (10<sup>-2</sup> m × s) = 10<sup>-1</sup> kg m<sup>-1</sup> s<sup>-1</sup> ✓.</p></div>
+<h2 class="ch">Exercises with solutions</h2>
+<p>The book prints answers only for Q5. Every other answer was worked from the chapter. Every Q5 answer was recomputed.</p>
+<h3>Q1. Choose the correct option</h3>
+<p><b>A.</b> <b>d. poise.</b> It is the CGS unit of viscosity (1 poise = 10<sup>-1</sup> kg m<sup>-1</sup> s<sup>-1</sup>).</p>
+<p><b>B.</b> <b>c. PV = 2RT.</b> PV = nRT with n = 2.</p>
+<p><b>C.</b> <b>c. both a and b.</b> IMF in liquids are greater than in gases and less than in solids.</p>
+<p><b>D.</b> <b>a. nil.</b> An ideal gas has no IMF.</p>
+<p><b>E.</b> <b>b. 11.2 dm<sup>3</sup>.</b> Boyle: V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>/P<sub>2</sub> = (105 × 22.4)/210 = 11.2 dm<sup>3</sup>. P doubles → V halves.</p>
+<h3>Q2. Answer in one sentence</h3>
+<p><b>A.</b> <b>Diffusion.</b></p>
+<p><b>B.</b> The <b>partial pressure</b> of that gas.</p>
+<p><b>C.</b> The volume <b>increases</b> (Charles' law: V ∝ T at constant P).</p>
+<p><b>D.</b> The bubble <b>grows</b>. Pressure falls as it rises, so by Boyle's law its volume rises.</p>
+<p><b>E. °C to K</b> (add 273.15). a. -15 °C = <b>258.15 K</b>. b. 25 °C = <b>298.15 K</b>. c. -197 °C = <b>76.15 K</b>. d. 273 °C = <b>546.15 K</b>.</p>
+<p><b>F. To pascals.</b> a. 10 atm = 10 × 101325 = <b>1.01325 × 10<sup>6</sup> Pa</b>. b. 1 kPa = <b>1000 Pa</b>. c. 107000 N m<sup>-2</sup> = <b>107000 Pa</b> (1 Pa = 1 N m<sup>-2</sup>). d. 1 atm = <b>101325 Pa</b>.</p>
+<p><b>G. Convert.</b> a. 1.5 atm = 1.5 × 101325 = <b>151987.5 Pa ≈ 1.52 × 10<sup>5</sup> Pa</b>. b. 89 kPa = <b>89000 N m<sup>-2</sup></b>. c. 101.325 kPa = <b>1.01325 bar</b> (÷100). d. -100 °C = <b>173.15 K</b>. e. 0.124 torr = 0.124/760 = <b>1.63 × 10<sup>-4</sup> atm</b>.</p>
+<p><b>H.</b> <b>d. all the above.</b> At fixed T and P, d ∝ M (a), so a bigger d means a bigger M (b), and M = dRT/P gives M from d, T, P (c).</p>
+<p><b>I. Which obeys stoichiometry?</b> From the diagrams: (a) H<sub>2</sub> + Cl<sub>2</sub> → 2HCl, atoms 2 H and 2 Cl on both sides. (b) 2H<sub>2</sub> + Cl<sub>2</sub> → 2HCl + H<sub>2</sub>: atoms 4 H and 2 Cl on both sides, one H<sub>2</sub> is left over (excess). <b>Both</b> conserve atoms. (a) uses the reactants in the exact 1:1 ratio. In (b) the extra H<sub>2</sub> did not react. (My reading of the two diagrams. The book gives no key.)</p>
+<p><b>J. Hot-air balloon (Charles' law).</b> Heat the air inside at constant P → V ∝ T → V rises → the same mass in a bigger volume → d falls → the balloon weighs less than the cooler air it displaces → it floats.</p>
+<h3>Q3. Answer the following</h3>
+<p><b>A. Name the law.</b> a. 1 atm → 0.5 atm at constant T: <b>Boyle's law</b> (P ↓, V ↑). b. 1 atm, 200 K and 600 K: <b>Charles' law</b> (T ↑, V ↑ at constant P). c. 1 bar, n = 1 mol → 24.8 L and n = 1.5 mol → 37.2 L: <b>Avogadro's law</b>. Check: 24.8/1 = 37.2/1.5 = 24.8 L per mol.</p>
+<p><b>B. Piston.</b> a. P × 2 at constant T → V ÷ 2 → the piston moves down to half the height. b. T ÷ 2 (300 → 150 K) at constant P → V ÷ 2 → half height. c. V<sub>2</sub>/V<sub>1</sub> = (P<sub>1</sub>T<sub>2</sub>)/(P<sub>2</sub>T<sub>1</sub>) = (4 × 300)/(3 × 400) = 1 → <b>the piston does not move</b>.</p>
+<div class="fig"><svg viewBox="0 0 520 200" role="img" aria-label="Three piston diagrams. Cases a and b halve the volume. Case c leaves the volume unchanged." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="5" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="30" width="58" height="100" fill="currentColor" fill-opacity=".18"/><rect x="6" y="24" width="58" height="6" fill="currentColor"/><line x1="35" y1="24" x2="35" y2="8" stroke="currentColor" stroke-width="2"/><text x="35" y="146">1.0 bar</text><text x="35" y="158">V</text><rect x="90" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="91" y="80" width="58" height="50" fill="currentColor" fill-opacity=".18"/><rect x="91" y="74" width="58" height="6" fill="currentColor"/><line x1="120" y1="74" x2="120" y2="8" stroke="currentColor" stroke-width="2"/><text x="120" y="146">2.0 bar</text><text x="120" y="158">V/2</text><text x="77" y="75" font-size="16">→</text><text x="77" y="185">(a) T constant</text><rect x="180" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="181" y="30" width="58" height="100" fill="currentColor" fill-opacity=".18"/><rect x="181" y="24" width="58" height="6" fill="currentColor"/><line x1="210" y1="24" x2="210" y2="8" stroke="currentColor" stroke-width="2"/><text x="210" y="146">300 K</text><text x="210" y="158">V</text><rect x="265" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="266" y="80" width="58" height="50" fill="currentColor" fill-opacity=".18"/><rect x="266" y="74" width="58" height="6" fill="currentColor"/><line x1="295" y1="74" x2="295" y2="8" stroke="currentColor" stroke-width="2"/><text x="295" y="146">150 K</text><text x="295" y="158">V/2</text><text x="252" y="75" font-size="16">→</text><text x="252" y="185">(b) P constant</text><rect x="355" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="356" y="30" width="58" height="100" fill="currentColor" fill-opacity=".18"/><rect x="356" y="24" width="58" height="6" fill="currentColor"/><line x1="385" y1="24" x2="385" y2="8" stroke="currentColor" stroke-width="2"/><text x="385" y="146">400 K, 4 bar</text><text x="385" y="158">V</text><rect x="440" y="20" width="60" height="110" fill="none" stroke="currentColor" stroke-width="2"/><rect x="441" y="30" width="58" height="100" fill="currentColor" fill-opacity=".18"/><rect x="441" y="24" width="58" height="6" fill="currentColor"/><line x1="470" y1="24" x2="470" y2="8" stroke="currentColor" stroke-width="2"/><text x="470" y="146">300 K, 3 bar</text><text x="470" y="158">V</text><text x="427" y="75" font-size="16">→</text><text x="427" y="185">(c) V unchanged</text></g></svg><p class="cap">Q3B in our own drawing. Piston height = gas volume. (a) P × 2 → V ÷ 2. (b) T ÷ 2 → V ÷ 2. (c) V<sub>2</sub> = V<sub>1</sub> × (4 × 300)/(3 × 400) = V<sub>1</sub>, so the piston stays.</p></div>
+
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Question 3 is lettered A, B, D, E, F, G, H, I, J, K. There is no 3C (page 158 image checked). The exercise has 10 parts. Below, the letters follow the book.</p></div>
+<p><b>D. Physical properties of gases.</b> Low density. No fixed volume or shape. Molecules far apart and in random motion → equal pressure in all directions. Weakest IMF. Diffusion. High compressibility.</p>
+<p><b>E. Define.</b> a. <b>Polarizability:</b> how easily an electric field can distort an electron cloud, so that the molecule forms a momentary dipole. More electrons → higher. b. <b>Hydrogen bond:</b> the electrostatic attraction between the δ<sup>+</sup> H of one molecule and a highly electronegative atom (N, O, F) of another. c. <b>Aqueous tension:</b> the pressure of saturated water vapour. d. <b>Dipole moment:</b> μ = Q × r. Charge times the distance between the centres of + and - charge. Unit debye (D). A vector.</p>
+<p><b>F. Straw on Everest.</b> A straw works because the outside air pushes the liquid up after you lower the pressure in your mouth. On Everest the air pressure is far lower. The push is weaker, so sipping is <b>harder at the top</b>. It is easier at the base where the pressure is high. (The book's own Q5A uses 0.3 bar as a high-altitude pressure. Sea-level pressure is about 1 bar.)</p>
+<p><b>G. IMF.</b> a. <b>CH<sub>3</sub>OH:</b> hydrogen bonding (O-H), also dipole-dipole and London. b. <b>"CH<sub>2</sub>=CH<sub>2</sub>"</b> as drawn in the book (ethene): nonpolar → <b>London dispersion only</b>. The question's label is "ethylene". If ethylene glycol (HOCH<sub>2</sub>CH<sub>2</sub>OH) was meant, it has <b>hydrogen bonding</b> plus London. c. <b>CHCl<sub>3</sub>:</b> dipole-dipole + London. d. <b>CH<sub>2</sub>Cl<sub>2</sub>:</b> dipole-dipole + London.</p>
+<p><b>H. IMF.</b> <b>Ar:</b> London. <b>Cl<sub>2</sub>:</b> London (nonpolar). <b>CCl<sub>4</sub>:</b> London (nonpolar, symmetric). <b>HNO<sub>3</sub>:</b> hydrogen bonding (O-H), dipole-dipole, London.</p>
+<p><b>I. Match.</b> a. Boyle's law → <b>ii. at constant temperature.</b> b. Charles' law → <b>iii. at constant pressure.</b> (Option i, "constant pressure and volume", matches neither law.)</p>
+<p><b>J. Statements.</b> (a) <b>Boyle:</b> for a fixed amount of gas at constant T, P is inversely proportional to V. (b) <b>Charles:</b> at constant P, the volume of a fixed amount of gas is directly proportional to its kelvin temperature.</p>
+<p><b>K. Real vs ideal.</b> See Table 10.6 above. Ideal: obeys the gas laws at all T and P, no IMF, no molecular volume, Z = 1, cannot liquefy, does not exist. Real: deviates at high P and low T, has IMF and molecular volume, Z ≠ 1, liquefies on cooling and compression, ex. H<sub>2</sub>, O<sub>2</sub>, N<sub>2</sub>, CO<sub>2</sub>.</p>
+<h3>Q4. Answer the following</h3>
+<p><b>A. Dalton's law.</b> P<sub>total</sub> = P<sub>1</sub> + P<sub>2</sub> + P<sub>3</sub> + … for non-reacting gases at constant V and T. Each P<sub>i</sub> = n<sub>i</sub>RT/V = X<sub>i</sub> P<sub>total</sub>. Ex. (Problem 10.5): 28 g N<sub>2</sub> + 8 g He + 40 g Ne at 20 bar → 4 + 8 + 8 = 20 bar.</p>
+<p><b>B. Derive PV = nRT.</b> Boyle: V ∝ 1/P (T, n fixed). Charles: V ∝ T (P, n fixed). Avogadro: V ∝ n (P, T fixed). Combine: V ∝ nT/P → V = R nT/P → <b>PV = nRT</b>. Terms: P pressure, V volume, n moles, T kelvin, R gas constant (8.314 J K<sup>-1</sup> mol<sup>-1</sup>). <b>Combined law:</b> PV/T = nR. For a fixed n, nR is constant, so P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>.</p>
+<p><b>C. Graph of P against 1/V at constant T.</b> a. A straight line through the origin → P ∝ 1/V → <b>P = k/V</b>, or PV = k. b. <b>Boyle's law.</b> c. For a fixed amount of gas at constant T, P is inversely proportional to V.</p>
+<p><b>D. KMT postulates.</b> The seven in section 10.6. Gas = tiny particles, far apart (own volume negligible). No attraction at ordinary T and P. Constant random straight-line motion. Pressure = wall collisions. Collisions are perfectly elastic. Speeds differ. Average KE ∝ T.</p>
+<p><b>E. Short notes.</b> <b>a. Vapour pressure:</b> pressure of the vapour in equilibrium with its liquid in a closed vessel (rate of evaporation = rate of condensation). Rises with T. Higher for liquids with weak IMF. Unit torr (1 torr = 1 mm Hg). <b>b. Surface tension:</b> force per unit length across a line on the surface, N m<sup>-1</sup> (γ). It comes from the inward pull on surface molecules. Falls as T rises. Soaps lower it. <b>c. Viscosity:</b> resistance to flow, the internal friction between layers. Coefficient η, SI unit N s m<sup>-2</sup>, CGS poise. Strong IMF and large molecules raise it. Falls as T rises.</p>
+<h3>Q5. Numerical problems</h3>
+<p><b>A.</b> T constant (the book's silence implies constant T). V<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>/P<sub>2</sub> = (1 × 2.27)/0.3 = <b>7.567 L</b> ✓ (7.5667). The balloon stays whole up to this volume.</p>
+<p><b>B.</b> V<sub>2</sub> = (1 × 10.0)/3.5 = 2.857 ≈ <b>2.9 cm<sup>3</sup></b> ✓.</p>
+<p><b>C.</b> V<sub>1</sub> = 2 dm<sup>3</sup> at 273.15 K. a. T<sub>2</sub> = 283.15 K → V<sub>2</sub> = 2 × 283.15/273.15 = 2.073 ≈ <b>2.07 dm<sup>3</sup></b> ✓. b. T<sub>2</sub> = 263.15 K → V<sub>2</sub> = 2 × 263.15/273.15 = 1.927 ≈ <b>1.93 dm<sup>3</sup></b> ✓.</p>
+<p><b>D.</b> T<sub>1</sub> = 99 + 273.15 = 372.15 K. T<sub>2</sub> = 80 + 273.15 = 353.15 K. V<sub>2</sub> = 2800 × 353.15/372.15 = <b>2657 m<sup>3</sup></b> ✓ (2657.05).</p>
+<p><b>E.</b> V<sub>1</sub> = 22.4 L at 273.15 K. V<sub>2</sub> = 25.0 L. T<sub>2</sub> = 273.15 × 25.0/22.4 = <b>304.85 K ≈ 304.9 K</b>. In °C: 304.85 - 273.15 = <b>31.7 °C</b> ✓.</p>
+<p><b>F.</b> n<sub>1</sub> = 0.650 mol. n<sub>2</sub> = 0.650 + 1.25 = 1.90 mol. V<sub>1</sub> = 20 L, V<sub>2</sub> = 12 L. T<sub>1</sub> = 310.15 K (37 °C), T<sub>2</sub> = 450.15 K (177 °C). Use P<sub>2</sub> = n<sub>2</sub>RT<sub>2</sub>/V<sub>2</sub> = (1.90 × 0.08314 × 450.15)/12 = <b>5.93 bar</b> = 5.85 atm (using 0.08206) = 4445 mm Hg. Check from the start: P<sub>1</sub> = n<sub>1</sub>RT<sub>1</sub>/V<sub>1</sub> = (0.650 × 0.08314 × 310.15)/20 = 0.838 bar = 628.5 mm Hg. Scale: 0.838 × (1.90/0.650) × (450.15/310.15) × (20/12) = 0.838 × 2.923 × 1.4514 × 1.6667 = 5.93 bar ✓.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Q5F (page 159 image checked) gives P<sub>1</sub> = "628.3 bar" and the answer "4443 bar / 4385 atm". By PV = nRT the starting P of 0.650 mol He in 20 L at 310.15 K is <b>0.838 bar</b>, which equals <b>628.5 mm Hg</b>. So "628.3" is a pressure in <b>mm Hg</b>, not bar. Feeding 628.3 into the combined law gives 4442.6, which is the "4443", so that figure is also in mm Hg (5.93 bar). The "4385 atm" matches neither: 4443 mm Hg ÷ 760 = <b>5.85 atm</b>. (4443/1.013 = 4386, which looks like the mm Hg figure divided by 1.013 instead of 760.) Correct answers: <b>5.93 bar, 5.85 atm, 4443 mm Hg</b>.</p></div>
+<p><b>G.</b> n = PV/RT = (4.7 × 2.32)/(0.08206 × 305.15) = 10.904/25.04 = <b>0.4355 mol</b>. The book's 0.436 is this value (305 K gives 0.4357). Reported ≈ <b>0.436 mol</b> ✓.</p>
+<p><b>H.</b> P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>. T<sub>1</sub> = 298.15 K. T<sub>2</sub> = 283.15 K. P<sub>2</sub> = 760 × 600 × 283.15/(298.15 × 640) = <b>676.65 ≈ 676.7 mm Hg</b>. The book prints 676.6 (it cut the digit rather than rounding). ✓ within 0.1.</p>
+<p><b>I.</b> n(O<sub>2</sub>) = 70.6/32 = 2.206 mol. n(Ne) = 167.5/20.18 = 8.300 mol. n<sub>total</sub> = 10.506 mol. X(O<sub>2</sub>) = 0.2100. <b>p(O<sub>2</sub>) = 0.2100 × 25 = 5.25 bar</b>. <b>p(Ne) = 0.7900 × 25 = 19.75 bar</b>. Sum = 25.00 ✓. (With M(Ne) = 20: 5.21 and 19.79, so use 20.18.)</p>
+<p><b>J.</b> P = nRT/V = (1.0 × 0.08206 × 293.15)/2.0 = <b>12.03 atm</b>. The book prints 12.02 (it used 293 K, which gives 12.02). ✓ within rounding.</p>
+<p><b>K.</b> V = nRT/P = (1 × 8.314 × 293.15)/101.35 = 2437.2/101.35 = <b>24.05 dm<sup>3</sup></b> (kPa with R = 8.314 gives dm<sup>3</sup>). The book prints 24.055. ✓ within rounding.</p>
+<p><b>L.</b> P = 2.0 × 10<sup>5</sup> Pa, V = 0.50 m<sup>3</sup>, T = 300 K. n = PV/RT = (2.0 × 10<sup>5</sup> × 0.50)/(8.314 × 300) = 10<sup>5</sup>/2494.2 = 40.09 mol. N = 40.09 × 6.022 × 10<sup>23</sup> = 2.414 × 10<sup>25</sup> ≈ <b>2.4 × 10<sup>25</sup></b> ✓.</p>
+<p>Activity: the book asks you to do hands-on gas-law experiments. Nothing to answer here.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">Why does H<sub>2</sub>O boil at 100 °C while H<sub>2</sub>S boils at -60 °C?</span><br>Answer: H<sub>2</sub>O forms strong hydrogen bonds. H<sub>2</sub>S does not, although it has more mass.</li>
+<li><span class="q">A gas is 5.0 L at 2.0 atm. It goes to 1.0 atm at constant T. New volume?</span><br>Answer: 10 L (Boyle: 2.0 × 5.0 = 1.0 × V).</li>
+<li><span class="q">What is Z for an ideal gas, and what does Z &gt; 1 mean?</span><br>Answer: Z = 1 always. Z &gt; 1 means molecular volume matters and the gas is hard to compress.</li>
+<li><span class="q">3 mol N<sub>2</sub> and 1 mol He, total pressure 8 bar. P of He?</span><br>Answer: X(He) = 1/4 → 2 bar.</li>
+<li><span class="q">Can 100 bar liquefy CO<sub>2</sub> at 40 °C?</span><br>Answer: no. T<sub>c</sub> = 304.10 K = 30.95 °C, and 40 °C is above it.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the four gas laws from memory with what is held constant.</li>
+<li><b>After 3 days (10 min):</b> derive PV = nRT and the three forms of R. Redo Problems 10.3 and 10.4.</li>
+<li><b>After a week (10 min):</b> rank the five IMF with their kJ/mol ranges. Redo Q5F with units in bar and in mm Hg.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">10 States of matter</div><ul class="sm-list"><li><span class="sm-key">A</span> intermolecular forces <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> gas properties, units, laws <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> ideal gas equation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> Dalton, aqueous tension <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> kinetic theory, real gases <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> critical constants, liquids <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 10, every exercise answered. The book prints answers only for Q5, and those were rechecked.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch3');
+  if (!root) return;
+  var KEY = 'kg-chem-ch3';
+  var NODES = {'A': 'forces', 'B': 'gas laws', 'C': 'PV=nRT', 'D': 'Dalton', 'E': 'real gases', 'F': 'liquids'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['C', 'E'], ['E', 'F']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch3-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch3-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

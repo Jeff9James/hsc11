@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 7: Modern Periodic Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how the modern periodic table is built from electron configurations, and how properties change across a period and down a group.</p>
+<p class="progress">Chapter 7 of 16 · Modern Periodic Table</p>
+<h1>Chapter 7 · Modern Periodic Table</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Atomic number Z orders the table. The period number is the valence shell n. The block is the subshell that receives the last electron. Trends come from two forces: the pull of the nucleus and the push between electrons. The net pull is the effective nuclear charge Z<sub>eff</sub>.</p>
+<p><b>Five facts carry the chapter.</b> (1) Modern law: properties are a periodic function of atomic number. (2) 7 periods, 18 groups, 118 elements, 4 blocks. (3) Across a period Z<sub>eff</sub> rises, so radius falls and ionization enthalpy rises. (4) Down a group a shell is added, so radius rises and ionization enthalpy falls. (5) Valency = valence electrons, or 8 minus them.</p>
+</div>
+<p><b>Time:</b> about 100 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with the law.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">7 Modern Periodic Table</div><ul class="sm-list">
+<li><span class="sm-key">A</span> structure and configuration <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> the four blocks <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> effective nuclear charge <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> atomic and ionic radius <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> ionization enthalpy <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> electron gain enthalpy, EN <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> valency, oxides, reactivity <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs B. D, E and F need C. G needs E and F.</p>
+
+<div class="kg" id="kg-ch7"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="78" x2="310" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="283" y1="59" x2="89" y2="123" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="185" y1="160" x2="185" y2="184" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="147" x2="160" y2="198" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">structure</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">blocks</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">Zeff</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">radius</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">ion. enth.</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">EGE, EN</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">valency</text></g></svg><div class="kg-status" id="kg-ch7-status">Next: A - structure</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">Write the electron configuration of Cl (Z = 17).</span><br>Answer: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>5</sup>.</li>
+<li><span class="q">How many electrons fit in a p subshell?</span><br>Answer: 6. Three orbitals, two electrons each.</li>
+<li><span class="q">What does the principal quantum number n tell you?</span><br>Answer: the shell number, so the size and energy of the shell.</li>
+<li><span class="q">Which fills first, 4s or 3d?</span><br>Answer: 4s. It has lower energy (n + l rule).</li>
+</ol>
+
+<h2>7.1 Introduction: from Mendeleev to Moseley</h2>
+<div class="nb"><h4>Early attempts</h4>
+<p class="l">Early 1800s: about 30 elements. Three types by physical properties: metals, nonmetals, metalloids.</p>
+<p class="l">Next attempts used atomic mass: Dobereiner's triads and Newlands' octaves.</p>
+<p class="l">1869, Dmitri Mendeleev: table of the 63 known elements, by atomic mass and properties.</p>
+<p class="l"><b>Mendeleev's law</b> = properties are a periodic function of atomic <b>masses</b>.</p></div>
+<div class="nb"><h4>What Mendeleev did</h4>
+<p class="l">Vertical <b>groups</b> (similar properties). Horizontal <b>series</b> (now called periods, gradual change left to right).</p>
+<p class="l">He left gaps so the pattern held. New elements fitted the gaps with the predicted properties ∴ the table was accepted.</p>
+<p class="l">Inert gases were not predicted. They fitted by adding one more group.</p>
+<p class="l bt">Atomic number was only a serial number in his table. After atomic structure it became the proton number Z.</p></div>
+<div class="nb"><h4>Moseley, 1913</h4>
+<p class="l">X-ray study of many elements. X-ray frequency depends on <b>Z</b>, not on atomic mass ∴ Z is the more basic property.</p>
+<p class="l"><b>Modern periodic law</b> = the physical and chemical properties of elements are a periodic function of their <b>atomic numbers</b>.</p>
+<p class="l">Periodic events in daily life: a full moon about every 29.5 days, a pendulum swing (my answer to the book's "Just think").</p></div>
+
+<h2>7.2 Structure of the modern periodic table</h2>
+<div class="nb"><h4>The layout</h4>
+<p class="l">Also called the <b>long form</b>. A revised version of Mendeleev's table.</p>
+<p class="l"><b>7 periods</b> (rows, numbered 1 to 7). <b>18 groups</b> (columns, numbered 1 to 18). IUPAC recommends this numbering.</p>
+<p class="l">Two series of 14 elements sit below the main table. Total = <b>118 boxes</b>, all filled. Some elements are man-made. IUPAC has approved names for all 118.</p>
+<p class="l"><b>4 blocks</b>: s = 2 groups on the left. p = 6 groups on the right. d = 10 groups in the centre. f = the two series at the bottom.</p></div>
+<div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Block layout of the periodic table" style="width:100%;height:auto;color:inherit">
+<g fill="none" stroke="currentColor" stroke-width="1.2" font-family="sans-serif" font-size="11" fill-opacity="1">
+<rect x="20" y="10" width="40" height="90" stroke="#4a8"/><rect x="60" y="10" width="40" height="90"/><rect x="100" y="40" width="160" height="60" stroke="#c84"/><rect x="260" y="10" width="80" height="90" stroke="#48c"/><rect x="100" y="125" width="160" height="14" stroke="#c4a"/><rect x="100" y="141" width="160" height="14" stroke="#c4a"/></g>
+<g fill="currentColor" font-family="sans-serif" font-size="11" text-anchor="middle">
+<text x="40" y="58">s</text><text x="80" y="58">s</text><text x="180" y="74">d block</text><text x="300" y="58">p block</text>
+<text x="180" y="134">f block: lanthanoids (14)</text><text x="180" y="150">f block: actinoids (14)</text>
+<text x="40" y="118">1</text><text x="80" y="118">2</text><text x="180" y="118">groups 3 to 12</text><text x="300" y="118">groups 13 to 18</text>
+<text x="180" y="166" font-size="10">Period 1 has only H and He. Rows 1 to 7 run down.</text></g></svg>
+<p class="cap">Block layout. Not to scale. The book prints the full table as Fig. 7.1 (page 94).</p></div>
+
+<h2>7.3 Periodic table and electronic configuration</h2>
+<div class="nb"><h4>Why the table has this shape</h4>
+<p class="l">Order by Z → the electron configuration repeats. That repetition gives the shape.</p>
+<p class="l">The location of an element matches the quantum numbers of its <b>last filled orbital</b>.</p>
+<p class="l">Along a period Z rises by 1. One electron is added to the valence shell. A period ends with a full octet (full duplet for period 1). The next period starts a new, higher shell.</p></div>
+<div class="nb"><h4>7.3.1 Configuration across periods</h4>
+<p class="l"><b>Period number = n</b> of the valence shell.</p>
+<p class="l"><span class="k">Period 1</span>H 1s<sup>1</sup>, He 1s<sup>2</sup>. 2 elements ∴ shell 1 holds only 2 electrons.</p>
+<p class="l"><span class="k">Period 2</span>Li 1s<sup>2</sup>2s<sup>1</sup> to Ne 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>. 8 elements. Ne has a full octet.</p>
+<p class="l"><span class="k">Period 3</span>Na (Z = 11) to Ar (Z = 18). [Ne] 3s<sup>1-2</sup> 3p<sup>1-6</sup>. 8 elements.</p>
+<p class="l"><span class="k">Period 4</span>K [Ar] 4s<sup>1</sup>, Ca [Ar] 4s<sup>2</sup>. Then 3d fills: Sc [Ar] 4s<sup>2</sup>3d<sup>1</sup> to Zn [Ar] 4s<sup>2</sup>3d<sup>10</sup>. Then 4p: Ga to Kr [Ar] 4s<sup>2</sup>3d<sup>10</sup>4p<sup>6</sup>.</p>
+<p class="l"><b>Count</b> = 2 + 10 + 6 = <b>18</b> elements in period 4.</p>
+<p class="l">Period 5: 5s, 4d, 5p fill in turn = 18 elements.</p>
+<p class="l"><b>Pattern:</b> a period starts by putting 1 electron in a new s subshell. It ends with a full octet in the same shell. Between them the inner d and f subshells fill in aufbau order.</p></div>
+<table><tr><th>Period</th><th>Subshells that fill</th><th>Elements</th></tr>
+<tr><td>1</td><td>1s</td><td>2</td></tr><tr><td>2</td><td>2s 2p</td><td>8</td></tr><tr><td>3</td><td>3s 3p</td><td>8</td></tr>
+<tr><td>4</td><td>4s 3d 4p</td><td>18</td></tr><tr><td>5</td><td>5s 4d 5p</td><td>18</td></tr><tr><td>6</td><td>6s 4f 5d 6p</td><td>32</td></tr></table>
+<p class="l">Period 7 follows period 6. The book does not give its count. Total = 118 ∴ period 7 holds 118 - (2 + 8 + 8 + 18 + 18 + 32) = 32. <span class="k">my addition</span></p>
+<div class="nb"><h4>Worked: Problems 7.1 and 7.2</h4>
+<p class="l"><b>7.1</b> Last electron of the first element in period 6? Period 6 starts a shell with n = 6. The lowest subshell of any shell is s → <b>6s</b>.</p>
+<p class="l"><b>7.2</b> Elements in period 6? Subshells in energy order: 6s &lt; 4f &lt; 5d &lt; 6p. Capacities 2, 14, 10, 6. Sum = 2 + 14 + 10 + 6 = <b>32</b>.</p></div>
+<div class="nb"><h4>7.3.2 Configuration down groups</h4>
+<p class="l">A new shell is added down a group. The <b>outer configuration stays the same</b> down groups 1, 2, 3 and 13 to 18. (In 13 to 18 the inner d and f subshells are already full.)</p>
+<p class="l">Groups 4 to 12 differ. The d subshell arrives only in period 4. The f subshell arrives only in period 6 ∴ the outer configuration varies late, lower down the group.</p></div>
+<table><tr><th>Group</th><th>Outer configuration</th><th>Examples</th></tr>
+<tr><td>1</td><td>ns<sup>1</sup></td><td>Li 2s<sup>1</sup>, Na 3s<sup>1</sup></td></tr>
+<tr><td>2</td><td>ns<sup>2</sup></td><td>Be 2s<sup>2</sup>, Mg 3s<sup>2</sup></td></tr>
+<tr><td>3</td><td>ns<sup>2</sup> (n-1)d<sup>1</sup></td><td>Sc 4s<sup>2</sup>3d<sup>1</sup>, Y 5s<sup>2</sup>4d<sup>1</sup></td></tr>
+<tr><td>13</td><td>ns<sup>2</sup> np<sup>1</sup></td><td>B 2s<sup>2</sup>2p<sup>1</sup>, Al 3s<sup>2</sup>3p<sup>1</sup></td></tr>
+<tr><td>14</td><td>ns<sup>2</sup> np<sup>2</sup></td><td>C, Si</td></tr>
+<tr><td>15</td><td>ns<sup>2</sup> np<sup>3</sup></td><td>N, P</td></tr>
+<tr><td>16</td><td>ns<sup>2</sup> np<sup>4</sup></td><td>O, S</td></tr>
+<tr><td>17</td><td>ns<sup>2</sup> np<sup>5</sup></td><td>F, Cl</td></tr>
+<tr><td>18</td><td>ns<sup>2</sup> np<sup>6</sup></td><td>Ne, Ar</td></tr></table>
+<div class="nb"><h4>7.3.3 Configuration in the four blocks</h4>
+<p class="l">The block = the subshell where the <b>last electron</b> enters.</p>
+<p class="l"><b>s-block</b>: general ns<sup>1-2</sup>. Groups 1 and 2. Left edge. One s orbital ∴ at most 2 electrons.</p>
+<p class="l"><b>p-block</b>: general ns<sup>2</sup>np<sup>1-6</sup> (periods 2 to 7). Groups 13 to 18. Right side. Three p orbitals ∴ up to 6 electrons.</p>
+<p class="l">He (1s<sup>2</sup>) has no p subshell. It still sits in group 18, p-block ∴ its valence shell is full (a duplet), like the noble gases (octets).</p>
+<p class="l"><b>d-block</b>: general ns<sup>0-2</sup>(n-1)d<sup>1-10</sup>. Groups 3 to 12. Centre. Needs n ≥ 3. The ns orbital is lower than (n-1)d ∴ the d subshell fills after ns.</p>
+<p class="l">Five d orbitals ∴ 10 electrons ∴ 10 groups.</p>
+<p class="l"><b>f-block</b>: general ns<sup>2</sup>(n-2)f<sup>1-14</sup>(n-1)d<sup>0-1</sup>. Seven f orbitals ∴ 14 elements per series. Two series, lanthanoid and actinoid, at the bottom.</p></div>
+<div class="nb"><h4>Exceptions: half-filled and full subshells are extra stable</h4>
+<p class="l"><span class="k">Ex.</span>Cr (Z = 24) is 4s<sup>1</sup>3d<sup>5</sup>. Should have been 4s<sup>2</sup>3d<sup>4</sup> BUT it is not, because both 4s and 3d are then half-filled.</p>
+<p class="l"><span class="k">Ex.</span>Eu (Z = 63) is 6s<sup>2</sup>4f<sup>7</sup>5d<sup>0</sup> because 4f is half-filled.</p></div>
+<div class="nb"><h4>Worked: Problem 7.3</h4>
+<p class="l"><b>He 1s<sup>2</sup></b>: n = 1 → period 1. 1s holds 2 → full duplet → group 18, p-block.</p>
+<p class="l"><b>Xe 5s<sup>2</sup>5p<sup>6</sup></b>: n = 5 → period 5. Full octet → group 18, p-block.</p>
+<p class="l"><b>S 3s<sup>2</sup>3p<sup>4</sup></b>: n = 3 → period 3. 3p is 2 short of an octet → group (18 - 2) = <b>16</b>, p-block.</p>
+<p class="l"><b>Au 6s<sup>1</sup>5d<sup>10</sup></b>: n = 6 → period 6. Outer electrons = 1 + 10 = 11 → group <b>11</b>. Last electron is in d → d-block.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Section 7.3.1 sends you to "Fig. 7.3" for the period configurations. The chapter has no Fig. 7.3. The configurations appear in Fig. 7.2 (page 96). The table above gives the same facts.</p></div>
+
+<h2>7.4 Blockwise characteristics</h2>
+<div class="nb"><h4>s-block (groups 1 and 2)</h4>
+<p class="l">Group 1 = alkali metals. Group 2 = alkaline earth metals.</p>
+<p class="l">All are <b>reactive metals</b>. Found only combined in nature.</p>
+<p class="l">Compounds are mostly ionic (Li and Be are exceptions) ∴ only 1 or 2 valence electrons, lost easily to give M<sup>+</sup> or M<sup>2+</sup>.</p>
+<p class="l">Low ionization enthalpy, falling down the group → reactivity rises down the group.</p></div>
+<div class="nb"><h4>p-block (groups 13 to 18)</h4>
+<p class="l">s + p blocks together = <b>main group</b> or <b>representative</b> elements.</p>
+<p class="l">Group 18 = noble (inert) gases. Closed valence shell ∴ very low reactivity.</p>
+<p class="l">Group 17 = halogens. Group 16 = chalcogens. Reactive nonmetals. Very negative electron gain enthalpy ∴ they take 1 or 2 electrons easily and form X<sup>-</sup> or X<sup>2-</sup> with a full octet.</p>
+<p class="l">The p-block holds all three types: metals (left), nonmetals (right), metalloids along a zig-zag line between them.</p>
+<p class="l"><b>Nonmetallic character</b> rises left to right and falls down a group.</p></div>
+<div class="nb"><h4>d-block (groups 3 to 12)</h4>
+<p class="l">All metals. Called <b>transition elements</b>. A bridge between reactive s-block metals and the less reactive groups 13 and 14.</p>
+<p class="l">Partly filled inner d orbitals ∴ variable oxidation states, paramagnetism, coloured ions, use as catalysts.</p>
+<p class="l">Zn, Cd, Hg are ns<sup>2</sup>(n-1)d<sup>10</sup>. Both subshells are full ∴ they do <b>not</b> show the typical transition properties.</p></div>
+<div class="nb"><h4>f-block (inner transition)</h4>
+<p class="l">All metals. Two series. <b>Lanthanoids</b> = Ce (58) to Lu (71). <b>Actinoids</b> = Th (90) to Lr (103).</p>
+<p class="l">Named after La (57) and Ac (89), the group 3 members of periods 6 and 7. Lanthanoids are also called rare earth elements.</p>
+<p class="l">The last electron goes into the (n-2)f subshell ∴ <b>inner transition</b> elements.</p>
+<p class="l">Elements within one series have very similar properties. Elements beyond U (92) are <b>transuranium</b>: all man-made and radioactive.</p>
+<p class="l">The radius changes very little across transition and inner transition series ∴ similar chemistry in a series. Their ionization enthalpies lie between s-block and p-block values.</p></div>
+<div class="nb"><h4>Worked: Problem 7.4</h4>
+<p class="l">Two metal chlorides are common, colourless lab chemicals. One metal reacts fast with water. The other reacts slowly.</p>
+<p class="l">f-block and p-block chlorides are not common lab chemicals (AlCl<sub>3</sub> is the exception) ∴ choose between s and d.</p>
+<p class="l"><b>Vigorous with water → s-block.</b> <b>Slow → d-block.</b></p>
+<p class="l">The d-block salt is colourless ∴ its d subshell is completely full (like Zn<sup>2+</sup>).</p></div>
+<h2>7.5 Periodic trends</h2>
+<p>Trends follow from two forces. The nucleus pulls the electrons. The electrons push each other. Both act at the same time. The result is the effective nuclear charge and the screening effect.</p>
+<div class="nb"><h4>7.5.1 Effective nuclear charge and screening</h4>
+<p class="l">Inner electrons push the outer electrons away from the nucleus ∴ the nucleus pulls an outer electron less than its full charge.</p>
+<p class="l"><b>Screening (shielding) effect</b> = inner electrons cancel part of the nuclear pull on the outer electrons.</p>
+<p class="l"><b>Z<sub>eff</sub> = Z - σ</b>. σ = the shielding constant. Its value depends on the orbital. Z<sub>eff</sub> is always smaller than Z.</p>
+<p class="l"><b>Across a period:</b> Z rises by 1 each step. The new electron goes into the same shell. The core does not grow, so σ stays the same ∴ <b>Z<sub>eff</sub> rises</b>.</p>
+<p class="l"><b>Down a group:</b> a new, larger shell adds to the core. The extra shielding beats the extra nuclear charge ∴ <b>Z<sub>eff</sub> falls</b>.</p></div>
+<table><tr><th>Move</th><th>Z</th><th>Shielding</th><th>Z<sub>eff</sub></th></tr>
+<tr><td>Across a period</td><td>+1 per step</td><td>about the same</td><td><b>up</b></td></tr>
+<tr><td>Down a group</td><td>up</td><td>up a lot</td><td><b>down</b></td></tr></table>
+<div class="nb"><h4>7.5.2a Atomic radius</h4>
+<p class="l">An atom has no sharp edge (electron cloud) ∴ radius is <b>estimated</b> from the distance between nuclei.</p>
+<p class="l"><b>Covalent radius</b> (nonmetals) = half the single-bond length.</p>
+<p class="l"><span class="k">Ex.</span>C-C in diamond = 154 pm → C = 77 pm. Cl-Cl in Cl<sub>2</sub> = 198 pm → Cl = 99 pm.</p>
+<p class="l"><b>Metallic radius</b> = half the distance between two adjacent atoms in the metal. <span class="k">Ex.</span>Be-Be = 224 pm → Be = 112 pm.</p>
+<p class="l">So atomic radius = half the internuclear distance between two adjacent metal atoms, or two single-bonded nonmetal atoms.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text says "see Fig. 6.3" and the figure caption reads "Fig 6.3". This is chapter 7, so it should be Fig. 7.3. Later the text says "see section 6.5.1". It should be 7.5.1. Both are leftover chapter numbers from an older edition (printed pages 101 and 102).</p></div>
+<table><tr><th>Group →</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th></tr>
+<tr><td>Period 2</td><td>Li 152</td><td>Be 111</td><td>B 88</td><td>C 77</td><td>N 74</td><td>O 66</td><td>F 64</td></tr>
+<tr><td>Period 3</td><td>Na 186</td><td>Mg 160</td><td>Al 143</td><td>Si 117</td><td>P 110</td><td>S 104</td><td>Cl 99</td></tr>
+<tr><td>Period 4</td><td>K 231</td><td></td><td></td><td></td><td></td><td></td><td>Br 114</td></tr>
+<tr><td>Period 5</td><td>Rb 244</td><td></td><td></td><td></td><td></td><td></td><td>I 133</td></tr>
+<tr><td>Period 6</td><td>Cs 262</td><td></td><td></td><td></td><td></td><td></td><td>At 140</td></tr></table>
+<p class="cap">Table 7.2, atomic radii in pm.</p>
+<div class="nb"><h4>Radius trend</h4>
+<p class="l"><b>Across a period: falls</b> (up to group 17) ∴ Z<sub>eff</sub> rises, the shielding stays, the valence electrons are held tighter.</p>
+<p class="l"><b>Down a group: rises</b> ∴ Z<sub>eff</sub> falls, shielding rises, the valence electrons are held weaker.</p></div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Atomic radius falls across period 3" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="180.0" y="12" font-size="11">Atomic radius, period 3 (pm)</text><rect x="34.0" y="44.1" width="37.7" height="120.9" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="52.9" y="40.1">186</text><text x="52.9" y="178">Na</text><rect x="79.7" y="61.0" width="37.7" height="104.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="98.6" y="57.0">160</text><text x="98.6" y="178">Mg</text><rect x="125.4" y="72.0" width="37.7" height="93.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="144.3" y="68.0">143</text><text x="144.3" y="178">Al</text><rect x="171.1" y="89.0" width="37.7" height="76.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="190.0" y="85.0">117</text><text x="190.0" y="178">Si</text><rect x="216.9" y="93.5" width="37.7" height="71.5" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="235.7" y="89.5">110</text><text x="235.7" y="178">P</text><rect x="262.6" y="97.4" width="37.7" height="67.6" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="281.4" y="93.4">104</text><text x="281.4" y="178">S</text><rect x="308.3" y="100.7" width="37.7" height="64.3" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="327.1" y="96.7">99</text><text x="327.1" y="178">Cl</text><text x="4" y="95" transform="rotate(-90 8 95)">pm</text></g></svg>
+<p class="cap">Radius falls across the period. Values from Table 7.2.</p></div>
+<div class="nb"><h4>7.5.2b Ionic radius</h4>
+<p class="l">Cation = atom loses electrons. Anion = atom gains electrons. Ionic radii come from cation to anion distances in crystals. They follow the same trends as atomic radii.</p>
+<p class="l"><b>Cation &lt; its atom</b> ∴ fewer electrons, the same nuclear charge, less shielding, larger Z<sub>eff</sub>.</p>
+<p class="l"><b>Anion &gt; its atom</b> ∴ more electrons, more repulsion, smaller Z<sub>eff</sub>.</p>
+<p class="l"><b>Isoelectronic species</b> = same number of electrons, different nuclear charge. Larger nuclear charge → smaller radius.</p>
+<p class="l"><span class="k">Ex.</span>F<sup>-</sup> and Na<sup>+</sup> both have 10 electrons. Nuclear charge +9 and +11. Radii 133 pm and 98 pm.</p></div>
+<div class="nb"><h4>Worked: Problem 7.5</h4>
+<p class="l"><b>(i) Na or Na<sup>+</sup>?</b> Same nuclear charge. Na<sup>+</sup> has fewer electrons and 2 shells against 3 → <b>Na is larger</b>.</p>
+<p class="l"><b>(ii) Na<sup>+</sup> or Mg<sup>2+</sup>?</b> Both isoelectronic. Mg<sup>2+</sup> has the larger nuclear charge → <b>Na<sup>+</sup> is larger</b>.</p></div>
+<div class="nb"><h4>7.5.2c Ionization enthalpy (Δ<sub>i</sub>H)</h4>
+<p class="l"><b>Δ<sub>i</sub>H</b> = energy to remove one electron from an isolated gaseous atom in its ground state. Unit kJ mol<sup>-1</sup>.</p>
+<p class="l">X(g) → X<sup>+</sup>(g) + e<sup>-</sup>; Δ<sub>i</sub>H<sub>1</sub>. Then X<sup>+</sup>(g) → X<sup>2+</sup>(g) + e<sup>-</sup>; Δ<sub>i</sub>H<sub>2</sub>.</p>
+<p class="l">Always <b>positive</b> ∴ energy goes in to remove an electron.</p>
+<p class="l"><b>Δ<sub>i</sub>H<sub>2</sub> &gt; Δ<sub>i</sub>H<sub>1</sub></b> ∴ you remove an electron from a positive ion.</p>
+<p class="l">It measures the tendency to <b>lose</b> an electron.</p></div>
+<table><tr><th>Group 1</th><th>Z</th><th>Outer</th><th>Δ<sub>i</sub>H<sub>1</sub> (kJ mol<sup>-1</sup>)</th></tr>
+<tr><td>Li</td><td>3</td><td>2s<sup>1</sup></td><td>520</td></tr><tr><td>Na</td><td>11</td><td>3s<sup>1</sup></td><td>496</td></tr>
+<tr><td>K</td><td>19</td><td>4s<sup>1</sup></td><td>419</td></tr><tr><td>Rb</td><td>37</td><td>5s<sup>1</sup></td><td>403</td></tr>
+<tr><td>Cs</td><td>55</td><td>6s<sup>1</sup></td><td>374</td></tr></table>
+<p class="cap">Table 7.3. Δ<sub>i</sub>H<sub>1</sub> falls down the group.</p>
+<table><tr><th>Period 2</th><th>Li</th><th>Be</th><th>B</th><th>C</th><th>N</th><th>O</th><th>F</th><th>Ne</th></tr>
+<tr><td>Z</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+<tr><td>Outer</td><td>2s<sup>1</sup></td><td>2s<sup>2</sup></td><td>2s<sup>2</sup>2p<sup>1</sup></td><td>2s<sup>2</sup>2p<sup>2</sup></td><td>2s<sup>2</sup>2p<sup>3</sup></td><td>2s<sup>2</sup>2p<sup>4</sup></td><td>2s<sup>2</sup>2p<sup>5</sup></td><td>2s<sup>2</sup>2p<sup>6</sup></td></tr>
+<tr><td>Δ<sub>i</sub>H<sub>1</sub></td><td>520</td><td>899</td><td>801</td><td>1086</td><td>1402</td><td>1314</td><td>1681</td><td>2080</td></tr></table>
+<p class="cap">Table 7.4, kJ mol<sup>-1</sup>. Values match the book and its own text (B &lt; Be, O &lt; N).</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="First ionization enthalpy rises across period 2 with dips at B and O" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="180.0" y="12" font-size="11">First ionization enthalpy, period 2 (kJ/mol)</text><rect x="34.0" y="134.3" width="32.0" height="30.7" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="50.0" y="130.3">520</text><text x="50.0" y="178">Li</text><rect x="74.0" y="111.9" width="32.0" height="53.1" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="90.0" y="107.9">899</text><text x="90.0" y="178">Be</text><rect x="114.0" y="117.7" width="32.0" height="47.3" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="130.0" y="113.7">801</text><text x="130.0" y="178">B</text><rect x="154.0" y="100.8" width="32.0" height="64.2" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="170.0" y="96.8">1086</text><text x="170.0" y="178">C</text><rect x="194.0" y="82.2" width="32.0" height="82.8" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="210.0" y="78.2">1402</text><text x="210.0" y="178">N</text><rect x="234.0" y="87.4" width="32.0" height="77.6" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="250.0" y="83.4">1314</text><text x="250.0" y="178">O</text><rect x="274.0" y="65.7" width="32.0" height="99.3" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="290.0" y="61.7">1681</text><text x="290.0" y="178">F</text><rect x="314.0" y="42.1" width="32.0" height="122.9" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="330.0" y="38.1">2080</text><text x="330.0" y="178">Ne</text><text x="4" y="95" transform="rotate(-90 8 95)">kJ/mol</text></g></svg>
+<p class="cap">Rise across the period, with dips at B and O. Values from Table 7.4.</p></div>
+<div class="nb"><h4>Ionization enthalpy trend</h4>
+<p class="l"><b>Down a group: falls</b> ∴ the electron leaves a larger shell, shielding rises, Z<sub>eff</sub> falls, so it leaves easily.</p>
+<p class="l"><b>Across a period: rises overall</b> ∴ shielding stays, Z<sub>eff</sub> rises, the electron is held tighter.</p>
+<p class="l">Lowest = the alkali metal. Highest = the noble gas.</p>
+<p class="l"><b>Two dips in period 2.</b></p>
+<p class="l">Should have been B &gt; Be BUT it is not (801 &lt; 899) ∴ Be loses a 2s electron. B loses a 2p electron. 2p penetrates less than 2s, so it leaves more easily.</p>
+<p class="l">Should have been O &gt; N BUT it is not (1314 &lt; 1402) ∴ O loses an electron from a doubly filled 2p orbital. Repulsion between the pair helps it leave. N loses from a singly filled 2p orbital (Hund's rule).</p></div>
+<div class="nb"><h4>Worked: Problem 7.6</h4>
+<p class="l">Δ<sub>i</sub>H<sub>1</sub>: Si 780, P 1060, Cl 1255. Is S nearer 1000 or 1200?</p>
+<p class="l">P (3s<sup>2</sup>3p<sup>3</sup>) loses from a singly filled 3p orbital. S (3s<sup>2</sup>3p<sup>4</sup>) loses from a doubly filled 3p orbital → S is below P (1060).</p>
+<p class="l">Answer: <b>closer to 1000</b>.</p></div>
+<div class="nb"><h4>7.5.2d Electron gain enthalpy (Δ<sub>eg</sub>H)</h4>
+<p class="l"><b>Δ<sub>eg</sub>H</b> = enthalpy change when an isolated gaseous atom in its ground state gains an electron. X(g) + e<sup>-</sup> → X<sup>-</sup>(g). Unit kJ mol<sup>-1</sup>.</p>
+<p class="l">Negative if energy is released (exothermic). Positive if energy is needed (endothermic).</p>
+<p class="l"><b>Group 17:</b> very negative ∴ one added electron gives a noble gas configuration.</p>
+<p class="l"><b>Group 18:</b> high positive ∴ the added electron must enter the next shell, with low Z<sub>eff</sub> and high shielding. That is very unstable.</p>
+<p class="l"><b>Alkali metals:</b> very low negative values.</p>
+<p class="l">Large negative values sit at the upper right, except group 18.</p>
+<p class="l"><b>Across a period:</b> more negative up to the second last element ∴ Z<sub>eff</sub> rises and a smaller atom takes an electron more easily.</p>
+<p class="l"><b>Down a group:</b> less negative ∴ the electron joins a farther shell.</p>
+<p class="l">This trend is less regular than that of ionization enthalpy.</p></div>
+<div class="nb"><h4>Worked: Problem 7.7</h4>
+<p class="l"><b>(i) Cl or Br?</b> Same group. Down the group Z<sub>eff</sub> falls and shielding rises. The electron joins a farther shell and releases less energy → <b>Cl is more negative</b>.</p>
+<p class="l"><b>(ii) F or O?</b> Same period. Going right the radius falls and Z<sub>eff</sub> rises. The electron joins more easily and releases more energy → <b>F is more negative</b>.</p></div>
+<div class="nb"><h4>7.5.2e Electronegativity (EN)</h4>
+<p class="l"><b>EN</b> = the ability of a covalently bonded atom to attract the shared electrons to itself.</p>
+<p class="l">Two atoms of different elements share the pair unequally.</p>
+<p class="l">You cannot measure EN in an experiment. It is a number on a scale. <b>Pauling scale</b> (1922): F = 4.0 by choice, the highest.</p>
+<p class="l">EN depends on the Z<sub>eff</sub> that the bonding electron feels.</p>
+<p class="l"><b>Across a period: rises</b> ∴ Z<sub>eff</sub> rises. <b>Down a group: falls</b> ∴ a bigger shell, more shielding, Z<sub>eff</sub> falls.</p>
+<p class="l">EN predicts the nature of a bond (chapter 5).</p></div>
+<table><tr><th>Group →</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th></tr>
+<tr><td>Period 1</td><td>H 2.1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Period 2</td><td>Li 1.0</td><td>Be 1.5</td><td>B 2.0</td><td>C 2.5</td><td>N 3.0</td><td>O 3.5</td><td>F 4.0</td></tr>
+<tr><td>Period 3</td><td>Na 0.9</td><td>Mg 1.2</td><td>Al 1.5</td><td>Si 1.8</td><td>P 2.1</td><td>S 2.5</td><td>Cl 3.0</td></tr>
+<tr><td>Period 4</td><td>K 0.8</td><td></td><td></td><td></td><td></td><td></td><td>Br 2.8</td></tr>
+<tr><td>Period 5</td><td>Rb 0.8</td><td></td><td></td><td></td><td></td><td></td><td>I 2.5</td></tr>
+<tr><td>Period 6</td><td>Cs 0.7</td><td></td><td></td><td></td><td></td><td></td><td>At 2.2</td></tr></table>
+<p class="cap">Table 7.5, Pauling scale.</p>
+<div class="nb"><h4>7.5.3 Chemical trends</h4>
+<p class="l"><b>Valency</b> = the number of bonds an atom can form. It has no sign.</p>
+<p class="l"><b>Oxidation number</b> = has a sign (+ or -). The EN of the bonded atoms decides the sign.</p>
+<p class="l"><b>Chemical reactivity</b> = how easily an element loses or gains electrons. Chemical properties follow the electron configuration.</p></div>
+<div class="nb"><h4>Valency</h4>
+<p class="l">Main group valency = number of valence electrons, or = 8 minus that number.</p>
+<p class="l">Down a group the valency stays the same. Across a period it changes in steps.</p></div>
+<table><tr><th>Group</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>
+<tr><td>Outer</td><td>ns<sup>1</sup></td><td>ns<sup>2</sup></td><td>ns<sup>2</sup>np<sup>1</sup></td><td>ns<sup>2</sup>np<sup>2</sup></td><td>ns<sup>2</sup>np<sup>3</sup></td><td>ns<sup>2</sup>np<sup>4</sup></td><td>ns<sup>2</sup>np<sup>5</sup></td><td>ns<sup>2</sup>np<sup>6</sup></td></tr>
+<tr><td>Valence e<sup>-</sup></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+<tr><td>Valency</td><td>1</td><td>2</td><td>3</td><td>4</td><td>3, 5</td><td>2, 6</td><td>1, 7</td><td>0</td></tr>
+<tr><td>Hydrides</td><td>LiH NaH KH</td><td>BeH<sub>2</sub> MgH<sub>2</sub> CaH<sub>2</sub></td><td>B<sub>2</sub>H<sub>6</sub> AlH<sub>3</sub> GaH<sub>3</sub></td><td>CH<sub>4</sub> SiH<sub>4</sub> GeH<sub>4</sub></td><td>NH<sub>3</sub> PH<sub>3</sub> AsH<sub>3</sub></td><td>H<sub>2</sub>O H<sub>2</sub>S H<sub>2</sub>Se</td><td>HF HCl HBr</td><td></td></tr>
+<tr><td>Oxides</td><td>Li<sub>2</sub>O Na<sub>2</sub>O K<sub>2</sub>O</td><td>BeO MgO CaO</td><td>B<sub>2</sub>O<sub>3</sub> Al<sub>2</sub>O<sub>3</sub> Ga<sub>2</sub>O<sub>3</sub></td><td>CO<sub>2</sub> SiO<sub>2</sub> GeO<sub>2</sub></td><td>N<sub>2</sub>O<sub>3</sub> N<sub>2</sub>O<sub>5</sub> P<sub>4</sub>O<sub>6</sub> P<sub>2</sub>O<sub>5</sub> As<sub>2</sub>O<sub>3</sub> As<sub>2</sub>O<sub>5</sub></td><td>SO<sub>2</sub> SO<sub>3</sub> SeO<sub>2</sub></td><td>OF<sub>2</sub> Cl<sub>2</sub>O<sub>7</sub> Br<sub>2</sub>O</td><td></td></tr></table>
+<p class="cap">Table 7.6, with the Ga oxide and HCl corrected.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Table 7.6 (printed page 106) lists the group 13 oxide of Ga as "Ga<sub>2</sub>O<sub>2</sub>". Group 13 has valency 3, like B<sub>2</sub>O<sub>3</sub> and Al<sub>2</sub>O<sub>3</sub>, so it is Ga<sub>2</sub>O<sub>3</sub>. The table also prints HCl as "HCI" (a capital I).</p></div>
+<div class="nb"><h4>Metallic and nonmetallic character</h4>
+<p class="l">Metals on the left. Nonmetals on the right. Metalloids on a zig-zag line between them.</p>
+<p class="l"><b>Metals</b> = conduct electricity well. They form compounds by <b>losing</b> valence electrons.</p>
+<p class="l"><b>Nonmetals</b> = conduct poorly. They form compounds by <b>gaining</b> valence electrons.</p>
+<p class="l"><b>Down a group:</b> Δ<sub>i</sub>H falls → easier to lose → <b>metallic character rises</b>. Δ<sub>eg</sub>H gets less negative → nonmetallic character falls.</p>
+<p class="l"><b>Across a period:</b> Δ<sub>i</sub>H rises → metallic character falls. Δ<sub>eg</sub>H gets more negative → <b>nonmetallic character rises</b>.</p></div>
+<div class="nb"><h4>Chemical reactivity</h4>
+<p class="l">An element reacts to reach the electron configuration of the nearest noble gas.</p>
+<p class="l">Elements just <b>before</b> a noble gas gain electrons. Elements just <b>after</b> a noble gas lose electrons.</p>
+<p class="l">Reactivity depends on Δ<sub>eg</sub>H and Δ<sub>i</sub>H, so on Z<sub>eff</sub>, so on atomic size.</p>
+<p class="l">Lowest Δ<sub>i</sub>H = the far left element. Most negative Δ<sub>eg</sub>H = the second last element, just before the noble gas.</p>
+<p class="l">∴ the <b>most reactive elements</b> sit at the extreme left and the extreme right (not group 18).</p></div>
+<div class="nb"><h4>Reaction with oxygen: the oxides</h4>
+<p class="l"><b>Far left</b> (alkali metals): burn fast in oxygen. Na<sub>2</sub>O + water → NaOH, a strong base.</p>
+<p class="l"><b>Far right</b> (halogens): Cl<sub>2</sub>O<sub>7</sub> + water → HClO<sub>4</sub>, a strong acid.</p>
+<p class="l"><b>Middle</b> of the main group: oxides are amphoteric (Al<sub>2</sub>O<sub>3</sub>), neutral (CO, NO) or weakly acidic (CO<sub>2</sub>).</p></div>
+<div class="nb"><h4>Worked: Problem 7.8 (empirical formulae)</h4>
+<p class="l">Ge is group 14: 4 valence e<sup>-</sup>, valency 4. S is group 16: valency 8 - 6 = 2. Br is group 17: valency 8 - 7 = 1.</p>
+<p class="l"><b>(i) Ge and S.</b> S has the higher EN. Cross the valencies: Ge<sub>2</sub>S<sub>4</sub> → <b>GeS<sub>2</sub></b>.</p>
+<p class="l"><b>(ii) Ge and Br.</b> Br has the higher EN. Cross the valencies: <b>GeBr<sub>4</sub></b>.</p></div>
+<div class="nb"><h4>Worked: Problem 7.9 (oxides)</h4>
+<p class="l"><b>(i) Na<sub>2</sub>O.</b> Na<sub>2</sub>O + 2HCl → 2NaCl + H<sub>2</sub>O. Na<sub>2</sub>O + NaOH → no reaction.</p>
+<p class="l">It reacts with an acid only → <b>basic oxide</b>. Na is a reactive metal at the far left.</p>
+<p class="l"><b>(ii) Al<sub>2</sub>O<sub>3</sub>.</b> Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O. Al<sub>2</sub>O<sub>3</sub> + 2NaOH → 2NaAlO<sub>2</sub> + H<sub>2</sub>O.</p>
+<p class="l">It reacts with an acid and a base → <b>amphoteric oxide</b>. Al is moderately reactive, in the middle of the main group.</p></div>
+<div class="next"><b>Next:</b> the chapter exercises, every one solved. About 90 minutes.</div>
+<h2>Exercises, all solved</h2>
+<p>The book prints no answers. Each one below was worked from the chapter. Where I used an idea that the chapter does not state, the line says <span class="k">my addition</span>.</p>
+<h3>Q1. Explain the following</h3>
+<p><b>A. Electronegativities.</b> The book lists five elements (Li, B, C, Be, N) but only four values (1.0, 2.0, 1.5, 3.0).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Exercise 1A names five elements and gives four values, so the values cannot pair up in the order written. Table 7.5 gives Li 1.0, Be 1.5, B 2.0, C 2.5, N 3.0. The value 2.5 for C is missing from the list (printed page 108).</p></div>
+<p>Order by Z: Li (3) 1.0, Be (4) 1.5, B (5) 2.0, C (6) 2.5, N (7) 3.0. All are in period 2. Z<sub>eff</sub> rises across the period, so the pull on the shared pair rises, so EN rises.</p>
+<p><b>B. Cl 99, Br 114, I 133 pm.</b> Same group 17. Each step down adds a shell. Z<sub>eff</sub> falls and shielding rises. The valence electrons sit farther out, so the radius rises: Cl &lt; Br &lt; I.</p>
+<p><b>C. F<sup>-</sup> 133 pm, Na<sup>+</sup> 98 pm.</b> Both have 10 electrons (isoelectronic). Na<sup>+</sup> has nuclear charge +11. F<sup>-</sup> has +9. The larger charge pulls the same 10 electrons in more, so Na<sup>+</sup> is smaller.</p>
+<p><b>D. Al metal, Si metalloid, P nonmetal.</b> All in period 3. Across the period Δ<sub>i</sub>H rises and Δ<sub>eg</sub>H becomes more negative. So metallic character falls and nonmetallic character rises. Al (3 valence e<sup>-</sup>) loses electrons readily. P (5 valence e<sup>-</sup>) tends to gain electrons. Si sits between them.</p>
+<p><b>E. Cu coloured, Zn colourless.</b> Cu<sup>2+</sup> is 3d<sup>9</sup>. The d subshell is partly filled, so it forms coloured ions. Zn<sup>2+</sup> is 3d<sup>10</sup>. The d subshell is full, so Zn salts are colourless. Section 7.4.3 says Zn does not show typical transition properties.</p>
+<h3>Q2. Outer configuration in orbital notation</h3>
+<p>Box = orbital. Arrow = electron. Fill each p box once before pairing (Hund's rule).</p>
+<ul>
+<li><b>A. Ge (period 4, group 14).</b> Period 4 → n = 4. Group 14 → ns<sup>2</sup>np<sup>2</sup>. The 3d subshell is full. Outer: 3d<sup>10</sup> 4s<sup>2</sup> 4p<sup>2</sup>.<br>3d: [↑↓][↑↓][↑↓][↑↓][↑↓]. 4s: [↑↓]. 4p: [↑][↑][ ].</li>
+<li><b>B. Po (period 6, group 16).</b> n = 6. ns<sup>2</sup>np<sup>4</sup>. 4f and 5d are full. Outer: 4f<sup>14</sup> 5d<sup>10</sup> 6s<sup>2</sup> 6p<sup>4</sup>.<br>6s: [↑↓]. 6p: [↑↓][↑][↑].</li>
+<li><b>C. Cu (period 4, group 11).</b> Group 11 → 11 outer electrons. A full d subshell is extra stable, so Cu is 3d<sup>10</sup> 4s<sup>1</sup> (not 3d<sup>9</sup>4s<sup>2</sup>). Check: 10 + 1 = 11 ✓.<br>3d: [↑↓][↑↓][↑↓][↑↓][↑↓]. 4s: [↑].</li>
+</ul>
+<h3>Q3. Answer the following</h3>
+<p><b>A. La to Hg (period 6, groups 3 to 12).</b> General outer configuration: 6s<sup>2</sup> 5d<sup>1-10</sup> (4f<sup>14</sup> is full from Lu on). La has 5d<sup>1</sup>, Hg has 5d<sup>10</sup>.<br>6s: [↑↓]. 5d: five boxes holding 1 to 10 electrons. Examples: La 5d [↑][ ][ ][ ][ ]. Hg 5d [↑↓][↑↓][↑↓][↑↓][↑↓]. A few elements in this series, such as Au (6s<sup>1</sup>5d<sup>10</sup>), differ because of the extra stability of half-full and full subshells.</p>
+<p><b>B. Li 520, F 1681 kJ mol<sup>-1</sup>.</b> Both are in period 2. F has the larger Z<sub>eff</sub> and the smaller radius, so it holds its electrons tight. Li has one 2s electron far from the pull. It leaves easily, and Li<sup>+</sup> has the stable He configuration.</p>
+<p><b>C. Screening effect.</b> Inner electrons cancel part of the nuclear pull on outer electrons. Z<sub>eff</sub> = Z - σ. <span class="k">Example</span> Li: Z = 3. The two 1s electrons shield the 2s electron. If they shielded fully, Z<sub>eff</sub> would be 3 - 2 = +1. The real value is a little higher, so the 2s electron feels far less than +3. Down a group the added inner shells shield more, so outer electrons leave more easily.</p>
+<p><b>D. Why Δ<sub>i</sub>H<sub>2</sub> &gt; Δ<sub>i</sub>H<sub>1</sub>.</b> The second electron leaves a positive ion. The ion has fewer electrons and the same nuclear charge, so each electron is held tighter. More energy is needed.</p>
+<p><b>E. Same group, similar chemistry.</b> Elements in one group have the same outer configuration. Chemical properties follow the valence electrons, so they behave alike.</p>
+<p><b>F. EN and Δ<sub>eg</sub>H.</b> <b>Electronegativity</b> = how strongly a bonded atom pulls the shared electrons. <b>Electron gain enthalpy</b> = enthalpy change when an isolated gaseous atom gains one electron. <b>You can measure only Δ<sub>eg</sub>H by experiment.</b> EN is a scale (the Pauling scale), not a measured quantity.</p>
+<h3>Q4. Choose the correct option</h3>
+<table><tr><th>Part</th><th>Answer</th><th>Reason</th></tr>
+<tr><td>A</td><td><b>d</b> K &gt; Mg &gt; Al &gt; B</td><td>Metallic character falls across a period (Mg &gt; Al &gt; B) and rises down a group (K is below Mg in the table's lower period). K has the lowest Δ<sub>i</sub>H of the four.</td></tr>
+<tr><td>B</td><td><b>c</b> principal quantum number</td><td>Period number = n of the valence shell.</td></tr>
+<tr><td>C</td><td><b>d</b> bottom</td><td>The f-block sits in two rows under the main table.</td></tr>
+<tr><td>D</td><td><b>b</b> halogens</td><td>ns<sup>2</sup>np<sup>5</sup> is group 17.</td></tr>
+<tr><td>E</td><td><b>a</b> 17</td><td>Halogens are group 17.</td></tr>
+<tr><td>F</td><td><b>b</b> 3, 12</td><td>Z = 3 is Li (2s<sup>1</sup>). Z = 12 is Mg (3s<sup>2</sup>). Both are s-block. 7, 15 are N, P (p). 6, 14 are C, Si (p). 9, 17 are F, Cl (p).</td></tr>
+<tr><td>G</td><td>see the slip</td><td>Only pair b is isoelectronic: Mg<sup>2+</sup> and Ne both have 10 electrons.</td></tr>
+<tr><td>H</td><td><b>a</b> 13, 31</td><td>Z = 13 is Al, Z = 31 is Ga. Both are group 13 (ns<sup>2</sup>np<sup>1</sup>).</td></tr></table>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Exercise 4G asks which pair is NOT isoelectronic. Three options qualify. (a) Na<sup>+</sup> has 10 electrons and Na has 11. (c) Al<sup>3+</sup> has 10 and B<sup>3+</sup> has 2. (d) P<sup>3-</sup> has 18 and N<sup>3-</sup> has 10. Only (b) is isoelectronic, so a question that expects one answer has three. I cannot tell which one the book intends (printed page 109). A question that asks "which pair IS isoelectronic?" would have the single answer b.</p></div>
+<h3>Q5. Answer the following</h3>
+<p><b>A.</b> (a) 1s<sup>2</sup> is He: period 1, group 18. (b) 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup> is Ne: period 2, group 18. Both have a full valence shell.</p>
+<p><b>B.</b> (a) <b>Fe<sup>2+</sup></b> is larger. Same nuclear charge, but Fe<sup>3+</sup> has one electron less. (b) <b>Ca<sup>2+</sup></b> is larger. Ca is one period below Mg, so it has one more shell.</p>
+<p><b>C.</b> (a) <b>Li<sup>+</sup></b> is smaller. K<sup>+</sup> has more shells. (b) <b>F<sup>-</sup></b> is smaller. N<sup>3-</sup> and F<sup>-</sup> both have 10 electrons. F has nuclear charge +9 and N has +7. The larger charge gives the smaller ion.</p>
+<p><b>D.</b> The diagram marks Li, Be (period 2, groups 1 and 2), and O, S (period 2 and 3, group 16).</p>
+<ul>
+<li>(a) <b>S</b> has the smaller Δ<sub>i</sub>H. S is below O in group 16. S has the larger radius, lower Z<sub>eff</sub> and more shielding, so its outer electron leaves more easily.</li>
+<li>(b) Li: 2s<sup>1</sup>. Losing 1 electron leaves Li<sup>+</sup> with the stable 1s<sup>2</sup> shell. A second electron would come from that full core, which costs far more energy. Be: 2s<sup>2</sup>. It loses both outer electrons and leaves the same stable 1s<sup>2</sup> core as Be<sup>2+</sup>. So Li gives +1 and Be gives +2.</li>
+</ul>
+<p><b>E.</b> <b>Ionic radius</b> = the size of a cation or anion, estimated from the distance between neighbouring cations and anions in an ionic crystal. <b>Electronegativity</b> = the ability of a covalently bonded atom to attract the shared electrons toward itself.</p>
+<p><b>F. Metals and nonmetals.</b></p>
+<table><tr><th></th><th>Metals</th><th>Nonmetals</th></tr>
+<tr><td>Position</td><td>left and centre</td><td>right</td></tr>
+<tr><td>Electrons</td><td>lose valence electrons</td><td>gain valence electrons</td></tr>
+<tr><td>Ions</td><td>cations</td><td>anions</td></tr>
+<tr><td>Conductivity</td><td>good</td><td>poor</td></tr>
+<tr><td>Δ<sub>i</sub>H</td><td>low</td><td>high</td></tr>
+<tr><td>Δ<sub>eg</sub>H</td><td>low negative</td><td>high negative</td></tr>
+<tr><td>Oxides</td><td>basic (amphoteric in the middle)</td><td>acidic</td></tr></table>
+<p><b>G. Valence electrons</b> = the electrons in the outermost shell. They take part in bonding. s-block: group 1 is ns<sup>1</sup> (1 electron, group 1). Group 2 is ns<sup>2</sup> (2 electrons, group 2). p-block: ns<sup>2</sup>np<sup>1-6</sup> gives 3 to 8 electrons for groups 13 to 18.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Exercise 5G asks you to show that valence electrons equal the group number for s-block and p-block. With IUPAC numbering (groups 13 to 18) this holds for the s-block only. For the p-block, valence electrons = group number - 10: group 13 has 3, group 17 has 7, group 18 has 8. The statement fits the older numbering (IIIA to VIIIA). The book's own Table 7.6 shows the counts 3 to 8 under groups 13 to 18 (printed page 109).</p></div>
+<p><b>H.</b> <b>Ionization enthalpy</b> = the energy to remove one electron from an isolated gaseous atom in its ground state. <b>It depends on:</b> Z<sub>eff</sub>, atomic size, shielding by inner electrons and the type of subshell. An s electron leaves less easily than a p electron of the same shell (see Be and B). <b>Down a group:</b> it falls. A bigger shell, more shielding, lower Z<sub>eff</sub>. <b>Across a period:</b> it rises overall. Z<sub>eff</sub> rises, with dips at B and O.</p>
+<p><b>I. Atomic size.</b> <b>Down a group it rises.</b> A shell is added, Z<sub>eff</sub> falls. Li 152, Na 186, K 231, Rb 244, Cs 262 pm. <b>Across a period it falls.</b> Z<sub>eff</sub> rises and the shell stays. Na 186, Mg 160, Al 143, Si 117, P 110, S 104, Cl 99 pm.</p>
+<p><b>J. Give reasons.</b></p>
+<ul>
+<li><b>(a) Alkali metals, low Δ<sub>i</sub>H.</b> One valence electron in a large shell, with strong shielding and low Z<sub>eff</sub>. Losing it gives a noble gas configuration.</li>
+<li><b>(b) Noble gases, very high Δ<sub>i</sub>H.</b> The valence shell is full and very stable. Each noble gas has the highest Z<sub>eff</sub> in its period, so it holds its electrons tightest.</li>
+<li><b>(c) F has a less negative electron gain enthalpy than Cl.</b> <span class="k">my addition</span> The trend "down a group, less negative" predicts the opposite. F is the exception. Its 2p shell is very small. The added electron meets strong repulsion from the 7 electrons already there. Cl has a bigger 3p shell with more room.</li>
+<li><b>(d) Noble gases, large atomic size.</b> <span class="k">my addition</span> Noble gas atoms do not bond, so you cannot use a bond length. Their size is the non-bonded (van der Waals) radius. That radius is larger than a bonded (covalent) radius.</li>
+</ul>
+<p><b>K. Li<sub>2</sub>O, CO<sub>2</sub>, B<sub>2</sub>O<sub>3</sub>.</b> (a) Most basic: <b>Li<sub>2</sub>O</b>. Li is a reactive metal at the far left. (b) Most acidic: <b>CO<sub>2</sub></b>. C is further right and more electronegative than B. (c) Amphoteric oxide: <b>Al<sub>2</sub>O<sub>3</sub></b> (Problem 7.9).</p>
+<p>Activity: making a wall chart of the modern periodic table is a hands-on task. Nothing to answer here.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">To which period, group and block does the element with outer configuration 4s<sup>2</sup>3d<sup>10</sup>4p<sup>3</sup> belong?</span><br>Answer: n = 4 → period 4. Outer count 2 + 10 + 3 = 15 → group 15. Last electron in p → p-block. (It is As.)</li>
+<li><span class="q">How many elements are in period 5, and which subshells fill?</span><br>Answer: 18. 5s (2), 4d (10), 5p (6).</li>
+<li><span class="q">Rank Na, Mg, Al, Cl by atomic radius and give the reason.</span><br>Answer: Na &gt; Mg &gt; Al &gt; Cl. Same period, so Z<sub>eff</sub> rises and the radius falls.</li>
+<li><span class="q">Why is Δ<sub>i</sub>H<sub>1</sub> of O lower than that of N?</span><br>Answer: O loses an electron from a doubly filled 2p orbital. The repulsion in that pair helps it leave. N loses one from a singly filled orbital.</li>
+<li><span class="q">Predict the formula of the compound of Ge (group 14) and Br (group 17).</span><br>Answer: valencies 4 and 1, so GeBr<sub>4</sub>.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check without looking. Name the four blocks and their groups.</li>
+<li><b>After 3 days (10 min):</b> draw the five trends (radius, Δ<sub>i</sub>H, Δ<sub>eg</sub>H, EN, metallic character) with arrows across and down.</li>
+<li><b>After a week (10 min):</b> redo Problems 7.3, 7.7 and 7.8 from a blank page.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">7 Modern Periodic Table</div><ul class="sm-list"><li><span class="sm-key">A</span> structure and configuration <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> four blocks <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> effective nuclear charge <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> radius <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> ionization enthalpy <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> Δ<sub>eg</sub>H and EN <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">G</span> valency and oxides <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 7, every exercise answered. The book prints no answers, so each one was worked from the chapter.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch7');
+  if (!root) return;
+  var KEY = 'kg-chem-ch7';
+  var NODES = {'A': 'structure', 'B': 'blocks', 'C': 'Zeff', 'D': 'radius', 'E': 'ion. enth.', 'F': 'EGE, EN', 'G': 'valency'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['C', 'E'], ['C', 'F'], ['E', 'G'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch7-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch7-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

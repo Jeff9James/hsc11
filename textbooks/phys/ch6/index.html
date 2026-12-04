@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 6: Mechanical Properties of Solids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how a solid answers a force. Stress and strain, the three moduli that measure stiffness, the stress-strain curve that ends in fracture, and the friction between two solid surfaces.</p>
+<p class="progress">Chapter 6 of 14 · Mechanical Properties of Solids</p>
+<h1>Chapter 6 · Mechanical Properties of Solids</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Push or pull a solid and its atoms shift a little. Restoring forces appear inside and push back. The restoring force per unit area is stress, measured in pascal. The fractional change in size or shape is strain, a pure number. Within the elastic limit, stress is proportional to strain. That is Hooke's law, and the constant is a modulus of elasticity. Young's modulus Y handles change of length, bulk modulus K handles change of volume, modulus of rigidity η handles change of shape. The stress-strain curve of a metal wire runs straight to the proportional limit, bends to the yield point, and ends at the fracture point. Beyond the yield point the wire keeps a permanent set. The energy stored in a stretched wire is ½ × load × extension, or ½ × stress × strain per unit volume. Hardness resists plastic deformation, strength resists deformation at all, toughness resists fracture. Between two solid surfaces, friction opposes relative motion. Static friction is self-adjusting up to a limiting value F_L = µ_s·N. Once sliding starts, kinetic friction takes over: F_k = µ_k·N. It is smaller. Rolling friction is smallest of all.</p>
+<p><b>Five facts carry the chapter.</b> (1) Stress = force/area, unit pascal, dimensions [L⁻¹M¹T⁻²]. Strain = change/original, no units. (2) Within the elastic limit, stress ∝ strain. The ratio is the modulus: Y for length, K for volume, η for shape. Bigger modulus, stiffer material. (3) The stress-strain curve: straight to A (proportional limit), elastic to B (yield point), plastic flow B to D (fracture). Unload beyond B and a permanent set remains. (4) Strain energy per unit volume = ½ × stress × strain = ½ × Y × strain² = ½ × stress²/Y. (5) F_L = µ_s·N is the most static friction can give. It matches the applied force until then. That is why we call it self-adjusting. Sliding drops the force to µ_k·N. Rolling is the smallest.</p>
+</div>
+<p><b>Time:</b> about 170 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with stress and strain.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">6 Mechanical Properties of Solids</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Define stress and strain, all three pairs</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>State Hooke's law and the elastic limit</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use Y, K, η and compressibility</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Read the stress-strain curve, A to fracture</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Derive strain energy per unit volume</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Separate hardness, strength, toughness</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Apply the laws of static and kinetic friction</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Solve the chapter numericals</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p6"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="185" y1="78" x2="185" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="162" y1="147" x2="85" y2="198" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="283" y1="141" x2="89" y2="205" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="155" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="280" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">stress + strain</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">Hooke</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">moduli</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">curve</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">strain energy</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">hardness</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">friction</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">numericals</text></g></svg><div class="kg-status" id="kg-p6-status">Next: A - stress + strain</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<div class="q">
+<p><b>1. A steel wire and a rubber band hang under the same load. The rubber stretches far more. Which property decides this?</b><br>
+Answer: elasticity. The restoring forces inside rubber are weaker, so the same load deforms it more. If both regain their shape when unloaded, both are elastic, but to very different degrees.</p>
+<p><b>2. Stress has the same unit as pressure. Why is it not just pressure?</b><br>
+Answer: stress is the internal restoring force per unit area, set up inside the body in answer to a deforming force. Pressure is an external force per unit area applied on a surface. Same unit, different direction of thought.</p>
+<p><b>3. Which is hardest to change: a steel rod's length, its volume, or its shape?</b><br>
+Answer: compare the moduli. Steel: Y = 21×10¹⁰ Pa, K = 16×10¹⁰ Pa, η = 8.3×10¹⁰ Pa. The biggest modulus wins, so length is hardest, shape easiest.</p>
+<p><b>4. You push a cupboard gently and it does not move. Friction is pushing back. How hard?</b><br>
+Answer: exactly as hard as you push. Static friction is self-adjusting: it matches the applied force until the applied force crosses the limiting value µ_s·N. Only then does the cupboard slide.</p>
+</div>
+
+<h2>6.1 Introduction</h2>
+<div class="unit"><span class="utag">How a solid is arranged</span>
+<p>A solid is atoms in a fixed geometric arrangement. Each atom sits where the resultant force on it from all the others is zero. That is the equilibrium state at room temperature.</p>
+<p>The arrangement does not change with time. It changes only when an external stimulus acts, like a compressive force from all sides.</p>
+<p>Atoms vibrate about their fixed positions even at very low temperature, but they cannot leave them. That is why a solid keeps a definite shape and size.</p>
+</div>
+<div class="unit"><span class="utag">Deforming force</span>
+<p>Apply an external force to a solid that is not free to move. The atoms shift a little. Restoring forces develop inside and try to bring them back.</p>
+<p>Remove the deforming force. The interatomic forces pull the atoms back, and the body regains its shape and size. This works only within certain limits.</p>
+<p>We call a force that changes the shape or size of a body a <b>deforming force</b>. The change itself: <b>deformation</b>.</p>
+<p>Deformation can be a change in length (a wire), a change in volume (a squeezed ball), or a change in shape (a sheared block).</p>
+<p>The larger the deforming force, the larger the deformation. Stretch a rubber band and it lengthens. Release it and it comes back. Do the same to dough or clay and it stays deformed. Rubber and clay differ in <b>elasticity</b>, the property this chapter studies.</p>
+</div>
+<h2>6.2 Elastic behavior of solids</h2>
+<div class="unit"><span class="utag">Elastic and plastic</span>
+<p>A body that regains its original shape and size after the deforming force is removed is an <b>elastic body</b>. The property is <b>elasticity</b>. The restoring forces are strong enough to put the molecules back. Examples: metals, rubber, quartz.</p>
+<p>Regain complete and instantaneous → <b>perfectly elastic</b>.</p>
+<p>A body that does not regain its shape and keeps the altered shape is a <b>plastic body</b>. The property is <b>plasticity</b>. The restoring forces are too weak. Examples: clay, putty, plasticine, thick mud.</p>
+<p>No solid is perfectly elastic or perfectly plastic. The nearest to ideal elastic: quartz fibre. The nearest to ideal plastic: putty.</p>
+</div>
+<h2>6.3 Stress and strain</h2>
+<div class="unit"><span class="utag">The two definitions</span>
+<p>A deformed body sets up internal restoring forces. They oppose the change in shape or size. In equilibrium in the altered shape, deforming force and restoring force are equal and opposite.</p>
+<p class="eq">stress = deforming force / area = |F| / A — Eq (6.1)</p>
+<p><b>Stress</b> is the internal restoring force per unit area. F is the internal restoring force, equal to the external deforming force. SI unit N/m² or pascal (Pa). Dimensions [L⁻¹M¹T⁻²].</p>
+<p class="eq">strain = change in dimensions / original dimensions — Eq (6.2)</p>
+<p><b>Strain</b> measures the deformation. It is a ratio of like quantities, so it is dimensionless and has no units.</p>
+<p>Three types of stress, each with its own strain. Length, volume, shape.</p>
+</div>
+<div class="unit"><span class="utag">1 · Tensile and compressive: change of length</span>
+<p>Force along the length of a wire, or perpendicular to its cross section A → the wire elongates (Fig 6.1 a).</p>
+<p class="eq">tensile stress = |F| / A — Eq (6.3)</p>
+<p>Push a rod at both ends with equal and opposite forces → its length decreases (Fig 6.1 b). The restoring force per unit area is <b>compressive stress</b>.</p>
+<p class="eq">compressive stress = |F| / A — Eq (6.4)</p>
+<p>Original length L, change in length Δl →</p>
+<p class="eq">tensile strain = Δl / L — Eq (6.5)</p>
+<p>Tensile strain is also called longitudinal or linear strain.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Tensile stress: rod pulled at both ends, elongation delta l. Compressive stress: rod pushed at both ends, length decreases" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="70" y="18" width="150" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="2"/><line x1="220" y1="29" x2="252" y2="29" stroke="currentColor" stroke-width="2"/><path d="M 252 29 l -8 -4 l 0 8 z" fill="currentColor"/><line x1="70" y1="29" x2="38" y2="29" stroke="currentColor" stroke-width="2"/><path d="M 38 29 l 8 -4 l 0 8 z" fill="currentColor"/><text x="262" y="32" text-anchor="start">F</text><text x="28" y="32" text-anchor="end">F</text><text x="145" y="12">tensile: wire elongates, Δl &gt; 0</text><text x="145" y="58" font-size="9">strain = Δl / L</text><rect x="70" y="92" width="150" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="2"/><line x1="236" y1="103" x2="220" y2="103" stroke="currentColor" stroke-width="2"/><path d="M 220 103 l 8 -4 l 0 8 z" fill="currentColor"/><line x1="54" y1="103" x2="70" y2="103" stroke="currentColor" stroke-width="2"/><path d="M 70 103 l -8 -4 l 0 8 z" fill="currentColor"/><text x="246" y="106" text-anchor="start">F</text><text x="44" y="106" text-anchor="end">F</text><text x="145" y="86">compressive: pushed inward, length drops</text><text x="145" y="132" font-size="9">stress = |F| / A in both cases</text></g></svg><p class="cap">Fig 6.1 (a) and (b), own drawing. Pull: tensile stress, wire elongates. Push: compressive stress, length decreases. Strain = Δl/L in both.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p101: Eq (6.4) prints "Compressive stress |F|/A" with no equals sign. Eq (6.3) right above has its "=". Read it as compressive stress = |F|/A. Checked on the page image, pdf p111.</p>
+</div>
+<div class="unit"><span class="utag">2 · Volume stress and strain: change of size</span>
+<p>Force F acts perpendicular to the ENTIRE surface. It acts normally and uniformly over the whole area A. It changes the size, not the shape.</p>
+<p class="eq">volume stress = |F| / A — Eq (6.6)</p>
+<p>Also called hydraulic or hydrostatic volume stress (Fig 6.2).</p>
+<p>Original volume V, change ΔV →</p>
+<p class="eq">volume strain = ΔV / V — Eq (6.7)</p>
+<div class="book"><span class="tag">Do you know</span>
+<p>A balloon filled at high pressure feels volume stress from within. Past the bulk elasticity limit, it explodes. Same for a gas cylinder. A submerged submarine is under volume stress.</p>
+</div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p101: Eq (6.7) is labelled "Volume stain" for "volume strain". Checked on the page image, pdf p111.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Volume stress on a sphere: arrows push inward uniformly from all sides; volume shrinks from V to V prime" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="180" cy="72" r="42" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="72" r="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><text x="180" y="76">V&apos;</text><text x="180" y="30">V</text><line x1="180" y1="6" x2="180" y2="24" stroke="currentColor" stroke-width="2"/><path d="M 180 24 l -4 -7 l 8 0 z" fill="currentColor"/><line x1="180" y1="138" x2="180" y2="120" stroke="currentColor" stroke-width="2"/><path d="M 180 120 l -4 7 l 8 0 z" fill="currentColor"/><line x1="114" y1="72" x2="132" y2="72" stroke="currentColor" stroke-width="2"/><path d="M 132 72 l -7 -4 l 0 8 z" fill="currentColor"/><line x1="246" y1="72" x2="228" y2="72" stroke="currentColor" stroke-width="2"/><path d="M 228 72 l -7 4 l 8 0 z" fill="currentColor"/><line x1="133" y1="25" x2="146" y2="38" stroke="currentColor" stroke-width="2"/><path d="M 146 38 l -7 -2 l 5 6 z" fill="currentColor"/><line x1="227" y1="25" x2="214" y2="38" stroke="currentColor" stroke-width="2"/><path d="M 214 38 l -5 6 l 7 -2 z" fill="currentColor"/><line x1="133" y1="119" x2="146" y2="106" stroke="currentColor" stroke-width="2"/><path d="M 146 106 l -5 -6 l 7 2 z" fill="currentColor"/><line x1="227" y1="119" x2="214" y2="106" stroke="currentColor" stroke-width="2"/><path d="M 214 106 l -7 2 l 5 -6 z" fill="currentColor"/><text x="120" y="18" text-anchor="end">P</text><text x="240" y="18" text-anchor="start">P</text></g></svg><p class="cap">Fig 6.2, own drawing. Volume stress: the same pressure P pushes inward everywhere on the surface. Size shrinks (V to V'), shape stays a sphere.</p></div>
+<div class="unit"><span class="utag">3 · Shearing stress and strain: change of shape</span>
+<p>Force F tangential to a surface of area A. The shape changes, the size does not (Fig 6.3).</p>
+<p>The tangential force is parallel to the top and bottom surfaces of the block. The restoring force per unit area it sets up is the <b>shearing stress</b> or tangential stress.</p>
+<p class="eq">shearing stress = tangential force / area — Eq (6.8)</p>
+<p>The bottom and top faces of the cube get a relative displacement Δl. That relative displacement of the two surfaces is the <b>shear strain</b>.</p>
+<p class="eq">shearing strain = Δl / l = tan θ = θ — Eq (6.9), for very small Δl</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p102: Eq (6.9) prints "Shearing strain Δl/l = tan θ = θ" with no equals sign after "strain". Read it as shearing strain = Δl/l = tan θ ≈ θ. Checked on the page image, pdf p112.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Cube ABCD fixed at the bottom, top face displaced by delta l under tangential force F, corner angle changes by theta" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="60" y1="130" x2="180" y2="130" stroke="currentColor" stroke-width="2"/><line x1="60" y1="130" x2="60" y2="40" stroke="currentColor" stroke-width="2"/><line x1="60" y1="40" x2="180" y2="40" stroke="currentColor" stroke-width="2"/><line x1="180" y1="40" x2="180" y2="130" stroke="currentColor" stroke-width="2"/><line x1="60" y1="130" x2="86" y2="40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><line x1="180" y1="130" x2="206" y2="40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><line x1="86" y1="40" x2="206" y2="40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><text x="52" y="135" text-anchor="end">A</text><text x="188" y="140">B</text><text x="52" y="44" text-anchor="end">D</text><text x="188" y="34">C</text><text x="212" y="34">C&apos;</text><line x1="206" y1="30" x2="246" y2="30" stroke="currentColor" stroke-width="2"/><path d="M 246 30 l -8 -4 l 0 8 z" fill="currentColor"/><text x="256" y="33" text-anchor="start">F</text><line x1="180" y1="18" x2="206" y2="18" stroke="currentColor" stroke-width="1.5"/><path d="M 206 18 l -7 -3 l 0 6 z" fill="currentColor"/><text x="193" y="12">Δl</text><path d="M 60 58 A 18 18 0 0 0 68 59" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="76" y="66">θ</text><line x1="30" y1="40" x2="30" y2="130" stroke="currentColor" stroke-width="1.5"/><path d="M 30 40 l -3 7 l 6 0 z" fill="currentColor"/><path d="M 30 130 l -3 -7 l 6 0 z" fill="currentColor"/><text x="22" y="88" text-anchor="end">l</text><text x="133" y="158" font-size="9">tan θ = Δl / l = θ for small Δl</text></g></svg><p class="cap">Fig 6.3, own drawing. Bottom face fixed, tangential force F slides the top face by Δl. The square ABCD shears: the corner angle drops by θ = Δl/l.</p></div>
+
+<h2>6.4 Hooke's law</h2>
+<div class="unit"><span class="utag">The law</span>
+<p>Robert Hooke (1635-1703), English physicist, studied the tension in a wire and the strain it produced.</p>
+<p><b>Statement: within elastic limit, stress is directly proportional to strain.</b></p>
+<p class="eq">stress / strain = constant</p>
+<p>The constant is the <b>modulus of elasticity</b>: the ratio of stress to the corresponding strain. It is the slope of the stress-strain curve in the elastic region, and it depends on the material.</p>
+<p>The maximum stress up to which stress stays proportional to strain is the <b>elastic limit</b> (Fig 6.4: the straight-line graph).</p>
+</div>
+<h2>6.5 Elastic modulus</h2>
+<p>Three kinds of deformation → three moduli. Length: Young's modulus. Volume: bulk modulus. Shape: modulus of rigidity.</p>
+<h3>6.5.1 Young's modulus (Y)</h3>
+<div class="unit"><span class="utag">Elasticity of length</span>
+<p>The modulus tied to change in length of a wire, rod or beam. Named after Thomas Young (1773-1829).</p>
+<p>Wire of length L and radius r hangs from a rigid support. Load Mg on the free end pulls it down. In equilibrium,</p>
+<p class="eq">longitudinal stress = applied force / area = F/A = Mg/πr² — Eq (6.10)</p>
+<p>New length (L + l), so l is the extension.</p>
+<p class="eq">longitudinal strain = change in length / original length = l / L — Eq (6.11)</p>
+<p class="eq">Y = longitudinal stress / longitudinal strain — Eq (6.12)</p>
+<p class="eq">Y = MgL / πr²l — Eq (6.13)</p>
+<p>SI unit N/m². Dimensions [L⁻¹M¹T⁻²]. Y measures the resistance of an elastic solid to elongation or compression. It is a property of solids only.</p>
+</div>
+<table><tr><th>Material</th><th>Y ×10¹⁰ Pa</th></tr><tr><td>Lead</td><td>1.5</td></tr><tr><td>Glass (crown)</td><td>6.0</td></tr><tr><td>Aluminium</td><td>7.0</td></tr><tr><td>Silver</td><td>7.6</td></tr><tr><td>Gold</td><td>8.1</td></tr><tr><td>Brass</td><td>9.0</td></tr><tr><td>Copper</td><td>11.0</td></tr><tr><td>Steel</td><td>21.0</td></tr></table>
+<p class="cap">Table 6.1: Young's modulus of some familiar materials. Steel tops the list: hardest to stretch.</p>
+<div class="unit"><span class="utag">Ex. 6.1 worked · same elongation, two wires</span>
+<p>Brass wire: L = 4.5 m, A = 3×10⁻⁵ m². Copper wire: L = 5.0 m, A = 4×10⁻⁵ m². Same load F, same elongation l. Find Y_brass / Y_copper.</p>
+<p>Y = FL/(Al) for each. F and l cancel in the ratio.</p>
+<p>Y_B/Y_C = (L_B/A_B) / (L_C/A_C) = (4.5/3×10⁻⁵) / (5.0/4×10⁻⁵) = (4.5 × 4×10⁻⁵)/(3×10⁻⁵ × 5.0)</p>
+<p>= 18×10⁻⁵ / 15×10⁻⁵ = <b>1.2</b></p>
+</div>
+<div class="unit"><span class="utag">Ex. 6.2 worked · Y of a loaded wire</span>
+<p>L = 20 m, A = 1.25×10⁻⁴ m², load 2.5 kg → F = mg = 2.5 × 9.8 N. Elongation l = 1×10⁻⁴ m.</p>
+<p>Y = FL/(Al) = (2.5 × 9.8 × 20)/(1.25×10⁻⁴ × 10⁻⁴)</p>
+<p>= 490 / 1.25×10⁻⁸ = <b>3.92 × 10¹⁰ N/m²</b></p>
+</div>
+<h3>6.5.2 Bulk modulus (K)</h3>
+<div class="unit"><span class="utag">Elasticity of volume</span>
+<p>The modulus tied to change in volume. Unlike Y, K belongs to solids, liquids AND gases: everything resists a volume change.</p>
+<p>A rubber sphere fully immersed in a liquid is compressed uniformly from all sides. Pressure change dP, volume change dV, original volume V.</p>
+<p class="eq">volume strain = -dV / V — Eq (6.14)</p>
+<p>The minus sign says the volume decreases. Its magnitude is dV/V.</p>
+<p class="eq">K = volume stress / volume strain = dP / (-dV/V) = V dP/dV in magnitude — Eq (6.17)</p>
+<p>SI unit N/m². Dimensions [L⁻¹M¹T⁻²]. K measures the resistance of a gas, liquid or solid to a change in volume.</p>
+<p class="eq">compressibility = 1 / bulk modulus — Eq (6.18)</p>
+<p>Compressibility is the fractional decrease in volume, -ΔV/V, per unit increase in pressure. SI unit m²/N or Pa⁻¹. Dimensions [L¹M⁻¹T²].</p>
+<div class="book"><span class="tag">Do you know</span>
+<p>Water: bulk modulus about 2.18×10⁹ Pa, compressibility about 4.58×10⁻¹⁰ Pa⁻¹. Small bulk modulus with large compressibility → easier to compress. (The book prints a different pair: see the Slip box.)</p>
+</div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p104: "The bulk modules of water is 2.18×10⁸ Pa and its compressibility is 45.8×10⁻¹⁰ Pa⁻¹." Two problems. (1) "modules" should be "modulus". (2) The value is 10 times too small: water's bulk modulus is about 2.18×10⁹ Pa, so the compressibility is about 4.58×10⁻¹⁰ Pa⁻¹. The printed pair is self-consistent (45.8×10⁻¹⁰ = 1/2.18×10⁸) but physically off. Checked on the page image, pdf p114.</p>
+</div>
+<table><tr><th>Material</th><th>K ×10¹⁰ Pa</th></tr><tr><td>Lead</td><td>4.1</td></tr><tr><td>Brass</td><td>6.0</td></tr><tr><td>Glass (crown)</td><td>6.0</td></tr><tr><td>Aluminium</td><td>7.5</td></tr><tr><td>Silver</td><td>10.0</td></tr><tr><td>Copper</td><td>14.0</td></tr><tr><td>Steel</td><td>16.0</td></tr><tr><td>Gold</td><td>18.0</td></tr></table>
+<p class="cap">Table 6.2: bulk modulus of some familiar materials. Gold resists volume change the most here.</p>
+<div class="unit"><span class="utag">Ex. 6.3 worked · pressure change on a cube</span>
+<p>Metal cube, side 1 m → V = 1 m³. Volume changes by dV = 1.5×10⁻⁵ m³. K = 6.6×10¹⁰ N/m². Find dP.</p>
+<p>dP = K · dV/V = 6.6×10¹⁰ × 1.5×10⁻⁵ / 1</p>
+<p>= <b>9.9 × 10⁵ N/m²</b></p>
+</div>
+<h3>6.5.3 Modulus of rigidity (η)</h3>
+<div class="unit"><span class="utag">Elasticity of shape</span>
+<p>The modulus tied to change in shape. Solids only: only a solid has a definite shape to lose.</p>
+<p>Block of uniform isotropic material, cross section A, height l. Two forces of magnitude F along the top and bottom faces form a couple (Fig 6.5). The top face slides by Δl relative to the bottom, and the corner angle changes by θ = Δl/l.</p>
+<p>The forces F and -F are PARALLEL to the cross section. Compare tensile stress, where the force is NORMAL to the cross section.</p>
+<p>shear stress = F/A, unit N/m² or Pa. shear strain θ = Δl/l, in radian.</p>
+<p class="eq">η = shear stress / shear strain = (F/A) / θ = F / (Aθ) — Eq (6.17)</p>
+<p>η measures the resistance of a solid to a change in shape.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p105: the Fig 6.5 caption reads "tangential force F and shear strin θ" — "strin" for "strain". Same page: the rigidity ratio carries the number Eq (6.17). But (6.17) is already the bulk modulus on p104. Compressibility is (6.18) on p104, and Poisson's ratio is (6.18) again on p106. Numbers (6.15) and (6.16) are never assigned. Checked on the page images, pdf p114-p116.</p>
+</div>
+<table><tr><th>Material</th><th>η ×10¹⁰ Pa</th></tr><tr><td>Lead</td><td>0.6</td></tr><tr><td>Aluminium</td><td>2.5</td></tr><tr><td>Glass (crown)</td><td>2.5</td></tr><tr><td>Silver</td><td>2.7</td></tr><tr><td>Gold</td><td>2.9</td></tr><tr><td>Brass</td><td>3.5</td></tr><tr><td>Copper</td><td>4.4</td></tr><tr><td>Steel</td><td>8.3</td></tr></table>
+<p class="cap">Table 6.3: rigidity modulus of some familiar materials. Note η &lt; Y for every material here: shape shifts easier than length.</p>
+<div class="unit"><span class="utag">Ex. 6.4 worked · rigidity of a metal cube</span>
+<p>Side l = 40 cm = 0.40 m, so A = l² = 0.16 m². Shearing force F = 2000 N = 2×10³ N. Top face displaced Δl = 0.5 cm = 0.005 m.</p>
+<p>θ = Δl / l = 0.005 / 0.40 = 0.0125</p>
+<p>η = F / (Aθ) = 2.0×10³ / (0.16 × 0.0125)</p>
+<p>= 2.0×10³ / 2.0×10⁻³ = <b>1.0 × 10⁶ N/m²</b></p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p105: Example 6.4 opens with "Calculate the modulus of rigidity of a metal" and closes with "Calculate the modulus of rigidity of the metal". The ask is printed twice. Checked on the page image, pdf p115.</p>
+</div>
+<h3>6.5.4 Poisson's ratio</h3>
+<div class="unit"><span class="utag">Long and thin, short and fat</span>
+<p>Stretch a wire: length increases, diameter decreases. It gets longer and thinner (Fig 6.6 a).</p>
+<p>Compress it along its length: length decreases, diameter increases (Fig 6.6 b).</p>
+<p><b>Linear strain</b>: change/original dimension along the force. <b>Lateral strain</b>: change/original dimension perpendicular to the force.</p>
+<p>Within elastic limit, <b>Poisson's ratio</b> σ = lateral strain / linear strain.</p>
+<p>The book uses l for the original length here, Δl for its change, D for the original diameter, d for its change.</p>
+<p class="eq">σ = (d/D) / (Δl/l) = d·l / (D·Δl) — Eq (6.18)</p>
+<p>No unit. Dimensionless.</p>
+<div class="book"><span class="tag">Do you know</span>
+<p>For most common metals σ sits between 0.25 and 0.35. If the volume stayed constant while stretching, σ_max ≈ 0.5. Real values are less, so the volume does increase a little when you stretch a wire.</p>
+</div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p106: the Fig 6.6 (b) caption says a COMPRESSED wire's "length increases and its diameter increases". Under compression the length DECREASES. The paragraph below the figure says so itself. Checked on the page image, pdf p116.</p>
+</div>
+<table><tr><th>Material</th><th>Poisson ratio σ</th></tr><tr><td>Glass (crown)</td><td>0.2</td></tr><tr><td>Steel</td><td>0.28</td></tr><tr><td>Aluminium</td><td>0.36</td></tr><tr><td>Brass</td><td>0.37</td></tr><tr><td>Copper</td><td>0.37</td></tr><tr><td>Silver</td><td>0.38</td></tr><tr><td>Gold</td><td>0.42</td></tr></table>
+<p class="cap">Table 6.4: Poisson ratio of some familiar materials. (The friction table on book p110 is ALSO labelled Table 6.4: see the Slip box in 6.9.)</p>
+<div class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="Poisson effect: wire stretched gets longer and thinner; wire compressed gets shorter and thicker" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="30" y1="26" x2="150" y2="26" stroke="currentColor" stroke-width="4"/><line x1="150" y1="26" x2="158" y2="26" stroke="currentColor" stroke-width="2"/><path d="M 158 26 l -7 -3 l 0 6 z" fill="currentColor"/><line x1="30" y1="26" x2="22" y2="26" stroke="currentColor" stroke-width="2"/><path d="M 22 26 l 7 -3 l 0 6 z" fill="currentColor"/><text x="90" y="14">stretched: longer, thinner</text><line x1="200" y1="24" x2="320" y2="24" stroke="currentColor" stroke-width="8"/><line x1="336" y1="24" x2="324" y2="24" stroke="currentColor" stroke-width="2"/><path d="M 324 24 l 7 -3 l 0 6 z" fill="currentColor"/><line x1="184" y1="24" x2="196" y2="24" stroke="currentColor" stroke-width="2"/><path d="M 196 24 l -7 -3 l 0 6 z" fill="currentColor"/><text x="260" y="14">compressed: shorter, thicker</text><text x="90" y="44" font-size="9">d &lt; 0: lateral strain opposite sign to linear</text><text x="260" y="44" font-size="9">d &gt; 0 while Δl &lt; 0</text><text x="180" y="112" font-size="10">σ = lateral strain / linear strain = (d/D) / (Δl/l)</text></g></svg><p class="cap">Fig for 6.5.4, own drawing. Stretch and the wire thins. Compress and it fattens. σ keeps the two strains in proportion, within the elastic limit.</p></div>
+
+<h2>6.6 Stress-strain curve</h2>
+<div class="unit"><span class="utag">The experiment</span>
+<p>Hang a metal wire from a rigid support. Add load in small steps until the wire breaks. Note stress and strain at each step. Plot stress (y) against strain (x). That is the stress-strain curve, Fig 6.7.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 220" role="img" aria-label="Stress strain curve: straight line O to A proportional limit, B yield point, C beyond yield, CE unloading to permanent set, D fracture point" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="40" y1="190" x2="340" y2="190" stroke="currentColor" stroke-width="2"/><path d="M 340 190 l -8 -3 l 0 6 z" fill="currentColor"/><line x1="40" y1="190" x2="40" y2="15" stroke="currentColor" stroke-width="2"/><path d="M 40 15 l -3 8 l 6 0 z" fill="currentColor"/><text x="336" y="204" text-anchor="end">strain</text><text x="30" y="18">stress</text><text x="34" y="196" text-anchor="end">O</text><path d="M 40 190 L 110 122 Q 128 106 150 100 Q 190 88 230 84 Q 262 82 278 60 Q 290 44 296 34" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="110" cy="122" r="2.5" fill="currentColor"/><circle cx="150" cy="100" r="2.5" fill="currentColor"/><circle cx="230" cy="84" r="2.5" fill="currentColor"/><circle cx="296" cy="34" r="2.5" fill="currentColor"/><text x="104" y="114">A</text><text x="144" y="92">B</text><text x="224" y="76">C</text><text x="300" y="32">D</text><line x1="230" y1="84" x2="180" y2="190" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><circle cx="180" cy="190" r="2.5" fill="currentColor"/><text x="172" y="204">E</text><line x1="110" y1="122" x2="110" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/><text x="70" y="52" font-size="9">proportional limit</text><text x="152" y="66" font-size="9">elastic limit / yield point</text><text x="254" y="120" font-size="9">plastic behaviour</text><text x="120" y="160" font-size="9">elastic behaviour</text><text x="150" y="216" font-size="9">permanent set OE · D = fracture point</text></g></svg><p class="cap">Fig 6.7 redrawn. O to A straight: Hooke holds. A: proportional limit. To B: still elastic, unload and the curve retraces. B: yield point = elastic limit. Beyond B: plastic flow to D, fracture. Unload at C: the wire follows CE and keeps the permanent set OE.</p></div>
+<div class="unit"><span class="utag">Region by region</span>
+<p>O to A: straight line. Hooke's law obeyed, stress ∝ strain. A is the <b>proportional limit</b>.</p>
+<p>A to B: no longer proportional, Hooke fails. But unload anywhere between O and B and the curve retraces to O: the wire recovers fully. Region OB is <b>elastic behaviour</b>. B is the <b>yield point</b>, the <b>elastic limit</b>.</p>
+<p>Beyond B, say at C: unload and the wire follows CE, not the old curve. At zero stress some length remains: the <b>permanent set</b> OE. The deformation is irreversible.</p>
+<p>More load: strain grows fast for small stress growth, until D, where the wire breaks. D is the <b>fracture point</b>. B to D is <b>plastic flow</b> or plastic deformation.</p>
+</div>
+<div class="unit"><span class="utag">Four material types</span>
+<p><b>Brittle</b>: break within the elastic limit. Glass, ceramics.</p>
+<p><b>Ductile</b>: large plastic range, lengthen a lot before breaking. Copper, aluminium, wrought iron.</p>
+<p><b>Malleable</b>: can be hammered into thin sheets. Gold, silver.</p>
+<p><b>Elastomer</b>: elastic stretching to many times the original length. The curve is not straight, but the piece returns to its original state. Rubber.</p>
+</div>
+<div class="unit"><span class="utag">Elastic hysteresis</span>
+<p>Vulcanized rubber: bring the stress back to zero and the strain does not follow at once. The strain lags behind the stress. The lag is <b>elastic hysteresis</b>.</p>
+<p>The load-up and load-down curves enclose a loop (Fig 6.8). The loop's area is the energy dissipated in one deformation cycle.</p>
+<div class="think"><span class="tag">Can you tell</span>
+<p>Why does a rubber band become loose after repeated use? Each cycle dissipates energy and the material fatigues: the hysteresis loop at work.</p>
+</div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p107: the Fig 6.8 caption reads "Stress-stain curve for increasing and decreasing load" — "stain" for "strain". Checked on the page image, pdf p117.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Hysteresis loop: stress strain curve for increasing load bows above the curve for decreasing load, enclosing a loop" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="40" y1="160" x2="330" y2="160" stroke="currentColor" stroke-width="2"/><path d="M 330 160 l -8 -3 l 0 6 z" fill="currentColor"/><line x1="40" y1="160" x2="40" y2="12" stroke="currentColor" stroke-width="2"/><path d="M 40 12 l -3 8 l 6 0 z" fill="currentColor"/><text x="326" y="174" text-anchor="end">strain</text><text x="30" y="14">stress</text><text x="34" y="166" text-anchor="end">O</text><path d="M 40 160 Q 120 150 200 96 Q 250 62 268 30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M 40 160 Q 150 132 220 80 Q 254 52 268 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/><circle cx="268" cy="30" r="2.5" fill="currentColor"/><text x="274" y="28">B</text><circle cx="200" cy="96" r="2.5" fill="currentColor"/><text x="190" y="90">A</text><circle cx="220" cy="80" r="2.5" fill="currentColor"/><text x="230" y="88">C</text><text x="286" y="60" font-size="9">increasing load</text><text x="120" y="120" font-size="9">decreasing load</text><text x="150" y="185" font-size="9">loop area = energy dissipated per cycle</text></g></svg><p class="cap">Fig 6.8 redrawn. Same material, two paths. The load-down path sits below the load-up path. The gap between them is hysteresis, and the loop area is heat.</p></div>
+<h2>6.7 Strain energy</h2>
+<div class="unit"><span class="utag">Energy stored in a stretch</span>
+<p>The elastic potential energy a wire gains while being stretched is <b>strain energy</b>.</p>
+<p>Wire of length L, area A, stretched by force F, elongation l. Stress and strain grow in proportion.</p>
+<p>stress = F/A, strain = l/L, Y = (F/A)/(l/L) = FL/(Al)</p>
+<p class="eq">F = YAl / L — Eq (6.19)</p>
+<p>The force grows from 0 to F during the stretch. At extension x the force is f = YAx/L. Work for a further dx:</p>
+<p>dW = f dx = (YAx/L) dx</p>
+<p>Integrate from x = 0 to x = l:</p>
+<p>W = (YA/L) ∫x dx = (YA/L)(l²/2) = ½ · (YAl/L) · l = <b>½ · F · l</b></p>
+<p class="eq">work done = ½ × load × extension — Eq (6.20)</p>
+<p class="eq">strain energy = ½ (load)(extension) — Eq (6.21)</p>
+</div>
+<div class="unit"><span class="utag">Per unit volume, three forms</span>
+<p>Divide by the wire's volume A·L:</p>
+<p>W/V = ½ · (F/A) · (l/L)</p>
+<p class="eq">strain energy per unit volume = ½ × stress × strain — Eq (6.22)</p>
+<p>Use stress = Y × strain and strain = stress / Y:</p>
+<p class="eq">= ½ × Y × strain² — Eq (6.23)</p>
+<p class="eq">= ½ × stress² / Y — Eq (6.24)</p>
+<p>Pick the form that matches the data in the problem.</p>
+</div>
+<h2>6.8 Hardness</h2>
+<div class="unit"><span class="utag">Resisting plastic deformation</span>
+<p><b>Hardness</b> is the property that lets a material resist plastic deformation: the ability to resist permanent deformation under load. Greater hardness, greater resistance. Hard materials have little ductility and are somewhat brittle. The word also covers resistance to bending, scratching, abrasion or cutting.</p>
+<p>The hardest known example: diamond, incredibly difficult to scratch. A metal of very low hardness: aluminium.</p>
+<p>Hardness is different from strength and from toughness.</p>
+<p><b>Strength</b>: more force needed to deform → stronger material. Steel has high strength. Plasticine clay is not strong: a small force deforms it.</p>
+<p><b>Toughness</b>: the ability to resist FRACTURE under force. Plasticine is relatively tough: it stretches and deforms without breaking.</p>
+</div>
+<table><tr><th>Material</th><th>Hard</th><th>Strong</th><th>Tough</th></tr><tr><td>Bulletproof glass</td><td>yes</td><td>no</td><td>yes</td></tr><tr><td>Drill bits</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Anvils</td><td>no</td><td>yes</td><td>yes</td></tr></table>
+<p class="cap">The book's trio: one material can be hard, strong and tough at once. Drill bits need all three.</p>
+
+<h2>6.9 Friction in solids</h2>
+<div class="unit"><span class="utag">The opposing force</span>
+<p>One body slides over another: each exerts a tangential force on the other, opposite to the relative motion. It prevents or opposes that motion.</p>
+<p>An object on a surface does not move under a small force: an opposing force acts between the two surfaces. A rolling ball stops after a finite distance for the same reason.</p>
+<p>Footwear soles carry designs to produce this force of opposition and avoid slipping. Walk fast on polished flooring with soapy water and you learn what its absence means.</p>
+<p>To start any motion between two surfaces you need a minimum force. Once started, the motion is still opposed.</p>
+<p><b>The property that resists the relative motion between two surfaces in contact is friction.</b> The mechanical force between them is the frictional force.</p>
+<p>Sometimes friction must go: it dissipates energy in machines and cuts efficiency. Polished surfaces and lubricants reduce it. Fluids oppose motion too: a boat on water feels it. This chapter studies solids only.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p109: "Our foot ware is provided with designs at the bottom of its sole" — "foot ware" for "footwear". Checked on the page image, pdf p119.</p>
+</div>
+<h3>6.9.1 Origin of friction</h3>
+<div class="unit"><span class="utag">Interlocking is not enough</span>
+<p>Under a high-magnification microscope, even smooth surfaces show irregularities and projections. The old idea: friction comes from interlocking of these between the two surfaces.</p>
+<p>Polish the surfaces extremely smooth and friction does NOT fall. It may even increase. So interlocking is not the real cause.</p>
+<p>Modern theory: friction comes from the force of attraction between molecules of the two surfaces at the points of actual contact, PLUS interlocking. The real microscopic contact area is tiny (Fig 6.9), so pressure at the contact points is very high, and the attraction is strong.</p>
+<p>Same material on both sides → <b>cohesive force</b>. Different materials → <b>adhesive force</b>.</p>
+<p>Smoother surfaces → more actual contact area → more molecular attraction → MORE friction. That is why polishing can backfire. Grease or another lubricant between the surfaces keeps them apart and cuts friction.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="Microscopic view of two polished surfaces in contact: two wavy lines touching at a few high points" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><path d="M 40 52 Q 70 44 100 52 Q 130 60 160 52 Q 190 44 220 52 Q 250 60 280 52 Q 300 47 320 52" fill="none" stroke="currentColor" stroke-width="2"/><path d="M 40 68 Q 70 76 100 68 Q 130 60 160 68 Q 190 76 220 68 Q 250 60 280 68 Q 300 73 320 68" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="130" cy="60" r="3" fill="currentColor"/><circle cx="250" cy="60" r="3" fill="currentColor"/><line x1="130" y1="60" x2="130" y2="30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><text x="136" y="28">real contact: a few high spots only</text><text x="180" y="100">apparent contact area: the whole width</text></g></svg><p class="cap">Fig 6.9, own drawing. Polished surfaces touch at a handful of high spots. Tiny area, huge pressure, strong molecular attraction.</p></div>
+<h3>6.9.2 Types of friction</h3>
+<div class="unit"><span class="utag">1 · Static friction</span>
+<p>A wooden block on a horizontal surface (Fig 6.10). Push with a small force F: the block stays put. Static friction equals F and balances it.</p>
+<p><b>The frictional force which balances the applied force while the body is static is the force of static friction, F_s.</b> Static friction prevents sliding. It opposes impending motion: the motion that WOULD happen without it.</p>
+<p>Keep increasing F. At F = F_max the block starts to move. Below F_max, static friction equals F. At and above F_max, kinetic friction takes over.</p>
+<p>Static friction is a <b>self-adjusting force</b>. Small push, small friction. Bigger push, bigger friction, up to the maximum. Just before sliding, friction peaks: the <b>limiting force of friction, F_L</b>. Reverse the push and it reverses too: it adjusts direction as well.</p>
+</div>
+<div class="unit"><span class="utag">Laws of static friction</span>
+<p>1] The limiting force of static friction is directly proportional to the normal reaction N between the surfaces.</p>
+<p class="eq">F_L ∝ N → F_L = µ_s · N — Eq (6.25)</p>
+<p>µ_s is the <b>coefficient of static friction</b>.</p>
+<p class="eq">µ_s = F_L / N — Eq (6.26)</p>
+<p>2] F_L is independent of the apparent contact area, so long as N stays the same.</p>
+<p>3] F_L depends on the materials in contact and the nature of their surfaces.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p110: "Table 6.4 gives the coefficient of static fiction for some materials" — "fiction" for "friction". And this static-friction table is the SECOND table numbered 6.4. The Poisson ratio table on p106 already used that number. The kinetic table that follows is 6.5. Checked on the page images, pdf p116 and p120.</p>
+</div>
+<table><tr><th>Material</th><th>µ_s</th></tr><tr><td>Teflon on Teflon</td><td>0.4</td></tr><tr><td>Brass on steel</td><td>0.51</td></tr><tr><td>Copper on steel</td><td>0.53</td></tr><tr><td>Aluminium on steel</td><td>0.61</td></tr><tr><td>Steel on steel</td><td>0.74</td></tr><tr><td>Glass on glass</td><td>0.94</td></tr><tr><td>Rubber on concrete (dry)</td><td>1.0</td></tr></table>
+<p class="cap">Table 6.4 (book's second "6.4"): coefficient of static friction. Rubber on concrete grips hardest.</p>
+<div class="unit"><span class="utag">Ex. 6.5 worked · force to start the slide</span>
+<p>µ_s = 0.4, block mass m = 0.25 kg on a horizontal surface. Find the horizontal force needed.</p>
+<p>F = µ_s · N = µ_s · (mg) = 0.4 × 0.25 × 9.8</p>
+<p>= <b>0.98 N</b></p>
+</div>
+<div class="unit"><span class="utag">2 · Kinetic friction</span>
+<p>Once sliding starts, the frictional force DROPS. Keeping the body sliding steadily takes less force than starting the slide.</p>
+<p><b>Friction between two surfaces in contact when one body is actually sliding over the other is kinetic friction</b> (or dynamic friction).</p>
+</div>
+<div class="unit"><span class="utag">Laws of kinetic friction</span>
+<p>1. The force of kinetic friction F_k is directly proportional to the normal reaction.</p>
+<p class="eq">F_k ∝ N → F_k = µ_k · N — Eq (6.27)</p>
+<p class="eq">µ_k = F_k / N — Eq (6.28)</p>
+<p>µ_k is the <b>coefficient of kinetic friction</b>.</p>
+<p>2. F_k is independent of the shape and apparent area of the surfaces.</p>
+<p>3. F_k depends on the nature and material of the surfaces.</p>
+<p>4. F_k does not depend on the relative velocity, provided it is neither too large nor too small.</p>
+</div>
+<table><tr><th>Material</th><th>µ_k</th></tr><tr><td>Rubber on concrete (dry)</td><td>0.25</td></tr><tr><td>Glass on glass</td><td>0.40</td></tr><tr><td>Brass on steel</td><td>0.40</td></tr><tr><td>Copper on steel</td><td>0.44</td></tr><tr><td>Aluminium on steel</td><td>0.47</td></tr><tr><td>Steel on steel</td><td>0.57</td></tr><tr><td>Teflon on Teflon</td><td>0.80</td></tr></table>
+<p class="cap">Table 6.5: coefficient of kinetic friction, as printed. One entry contradicts the chapter's own rule: see the Slip box.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p111: Table 6.5 gives Teflon-on-Teflon kinetic friction 0.80, but Table 6.4 gives the same pair static friction 0.4. The chapter itself says the force of friction decreases once sliding starts. A kinetic value double the static one cannot stand with that. Checked on the page images, pdf p120 and p121.</p>
+</div>
+<div class="unit"><span class="utag">3 · Rolling friction</span>
+<p>Rolling motion: the point of contact with the surface keeps changing continuously.</p>
+<p><b>Friction between two bodies in contact when one body is rolling over the other is rolling friction.</b></p>
+<p>Same pair of surfaces: static &gt; kinetic &gt; rolling. Rolling friction is the minimum. That is why ball bearings sit inside machines: they convert kinetic friction into rolling friction and raise efficiency.</p>
+</div>
+<div class="unit"><span class="utag">Good and bad</span>
+<p>Advantages. Walking needs friction between ground and feet. Holding an object needs static friction. Vehicle brakes work by friction. Climbing a tree is possible because of friction.</p>
+<p>Disadvantages. Friction opposes motion. It heats machine parts and makes noise. Engines burn more fuel against it.</p>
+<p>Reducing it. Lubricants: oil and grease in machine parts. Ball bearings: kinetic friction converted to rolling friction.</p>
+<div class="think"><span class="tag">Can you tell</span>
+<p>1) Running fast on sand is hard: the surface yields, so the grip that pushes you forward is weak.</p>
+<p>2) Rolling a barrel beats pulling it: rolling friction &lt; kinetic friction.</p>
+<p>3) An inflated tyre keeps its round shape, so it rolls. A flat one drags.</p>
+<p>4) Friction is a necessary evil: you cannot walk without it, and machines waste energy against it.</p>
+</div>
+<div class="book"><span class="tag">Internet my friend</span>
+<p>The book lists five links: opentextbc.ca (friction chapter), livescience.com, khanacademy.org physics, courses.lumenlearning.com (elasticity chapter), and a physics-guides site. Three of the five carry printing slips: see the Slip box.</p>
+</div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p111, the link list: "khanacdemy.org.physics" should be khanacademy.org. "elastiscitychapter" should be "elasticity". And "toper.com" is a coffee-roaster company. The physics-guides site is toppr.com (checked on the web). Checked on the page image, pdf p121.</p>
+</div>
+
+<h2>Exercises</h2>
+<h3>Q1 · Choose the correct answer</h3>
+<div class="unit"><span class="utag">i) A change in dimensions goes by the name…</span>
+<p>(A) deformation (B) formation (C) contraction (D) strain.</p>
+<p><b>Answer: (A) deformation.</b> Strain is the RATIO of the change to the original. The change itself is deformation.</p>
+</div>
+<div class="unit"><span class="utag">ii) The point where strain begins to increase even without increase in stress</span>
+<p>(A) elastic point (B) yield point (C) breaking point (D) neck point.</p>
+<p><b>Answer: (B) yield point.</b> Past B the wire flows plastically: strain runs ahead of stress.</p>
+</div>
+<div class="unit"><span class="utag">iii) Strain energy 18×10⁻³ J, strain energy per unit volume 6×10⁻³ J/m³, same wire. Its volume?</span>
+<p>(A) 3 cm³ (B) 3 m³ (C) 6 m³ (D) 6 cm³.</p>
+<p>V = energy / energy-per-volume = 18×10⁻³ / 6×10⁻³.</p>
+<p><b>Answer: (B) 3 m³.</b></p>
+</div>
+<div class="unit"><span class="utag">iv) ---- is the property which enables a material to resist plastic deformation</span>
+<p>(A) elasticity (B) plasticity (C) hardness (D) ductility.</p>
+<p><b>Answer: (C) hardness.</b> By definition in 6.8.</p>
+</div>
+<div class="unit"><span class="utag">v) The ability to resist fracturing under a force</span>
+<p>(A) toughness (B) hardness (C) elasticity (D) plasticity.</p>
+<p><b>Answer: (A) toughness.</b> Fracture resistance, not deformation resistance.</p>
+</div>
+<h3>Q2 · Answer in one sentence</h3>
+<div class="unit"><span class="utag">i-v</span>
+<p><b>i) Elasticity:</b> the property by which a body regains its original shape and size after the deforming force is removed.</p>
+<p><b>ii) Deformation:</b> the change in shape or size or both of a body due to an external force.</p>
+<p><b>iii) SI unit and dimensions of stress:</b> N/m² (pascal); [L⁻¹M¹T⁻²].</p>
+<p><b>iv) Strain:</b> the ratio of change in dimensions of a body to its original dimensions.</p>
+<p><b>v) Young's modulus of a rigid body:</b> infinite. A rigid body does not deform, so strain = 0 and Y = stress/0 → ∞.</p>
+</div>
+<div class="unit"><span class="utag">vi-x</span>
+<p><b>vi) Why bridges are unsafe after very long use:</b> repeated loading cycles fatigue the material. That is elastic hysteresis at work. The bridge loses strength.</p>
+<p><b>vii) Force for shearing stress:</b> apply it tangential to the surface, parallel to the face, not normal to it.</p>
+<p><b>viii) When Hooke's law holds:</b> only within the elastic limit, where stress is directly proportional to strain.</p>
+<p><b>ix) Poisson's ratio:</b> within elastic limit, the ratio of lateral strain to linear strain.</p>
+<p><b>x) Elastomer:</b> a material that can be elastically stretched to a large value of strain, like rubber.</p>
+</div>
+<div class="unit"><span class="utag">xi-xv</span>
+<p><b>xi) Elastic hysteresis:</b> the lagging of strain behind stress when the applied stress decreases to zero, as in vulcanized rubber.</p>
+<p><b>xii) Hardest and softest:</b> diamond is the hardest. Among the metals here, aluminium has very low hardness.</p>
+<p><b>xiii) Friction:</b> the property which resists the relative motion between two surfaces in contact.</p>
+<p><b>xiv) Why static friction is "self-adjusting":</b> it grows to match the applied force, and even reverses direction with it, up to the limiting value F_L.</p>
+<p><b>xv) Two factors for the coefficient of friction:</b> the materials of the two surfaces in contact, and the nature (roughness) of those surfaces.</p>
+</div>
+<h3>Q3 · Answer in short</h3>
+<div class="unit"><span class="utag">i-iii</span>
+<p><b>i) Elasticity vs plasticity:</b> elasticity regains the original shape and size after unloading (strong restoring forces: metals, quartz). Plasticity keeps the altered shape (weak restoring forces: clay, putty).</p>
+<p><b>ii) Four ways to reduce friction:</b> lubricants (oil, grease), ball bearings (kinetic → rolling), polished surfaces, and streamlining/separating the surfaces with a different material film.</p>
+<p><b>iii) Rolling friction:</b> friction between two bodies when one rolls over the other, the contact point changing continuously. It arises because the surfaces deform slightly at the contact. It is the smallest of the three.</p>
+</div>
+<div class="unit"><span class="utag">iv-ix</span>
+<p><b>iv) How lubricants help:</b> they sit between the surfaces, keep the molecular attraction zones apart, and replace solid-solid contact with a fluid film.</p>
+<p><b>v) Laws of static friction:</b></p>
+<p>F_L ∝ N, the normal reaction.</p>
+<p>F_L does not depend on the apparent contact area, so long as the normal reaction stays the same.</p>
+<p>F_L depends on the materials in contact and the nature of their surfaces.</p>
+<p><b>vi) Laws of kinetic friction:</b> F_k ∝ N. It is independent of shape and apparent area. It depends on the nature and material of the surfaces. It is independent of relative velocity, provided the velocity is neither too large nor too small.</p>
+<p><b>vii) Advantages:</b> walking, holding objects, brakes, climbing trees.</p>
+<p><b>viii) Disadvantages:</b> opposes motion, heats parts, makes noise, wastes fuel.</p>
+<p><b>ix) Brittle substance:</b> one that breaks within the elastic limit, like glass and ceramics.</p>
+</div>
+<h3>Q4 · Long answer</h3>
+<div class="unit"><span class="utag">i-ii</span>
+<p><b>i) Y vs K vs η:</b> Y = longitudinal stress/strain, change of LENGTH, solids only. K = volume stress/strain, change of VOLUME, solids + liquids + gases. η = shear stress/strain, change of SHAPE, solids only (only solids have shape). All three are slopes of stress-strain curves in the elastic region, all in N/m².</p>
+<p><b>ii) Stress and strain:</b> stress = internal restoring force per unit area, Pa, [L⁻¹M¹T⁻²]. Strain = change/original dimension, dimensionless. Types: tensile/compressive (length), volume (size), shearing (shape), each pair with its own formulas (6.3-6.9).</p>
+</div>
+<div class="unit"><span class="utag">iii-iv</span>
+<p><b>iii) Young's modulus experiment:</b> a long straight wire of length L and radius r hangs from a rigid support. Add load Mg in steps and measure the extension l each time. Stress = Mg/πr², strain = l/L. The slope of the stress-strain line is Y = MgL/πr²l. Long wire, thin wire: both make l measurable.</p>
+<p><b>iv) Strain energy per unit volume:</b> force at extension x is f = YAx/L, so dW = f dx. Integrate 0 to l: W = YAl²/2L = ½·F·l. Divide by volume AL: ½ × stress × strain = ½ × Y × strain² = ½ × stress²/Y.</p>
+</div>
+<div class="unit"><span class="utag">v-vi</span>
+<p><b>v) Friction and the coefficients:</b></p>
+<p>Friction resists relative motion between surfaces in contact.</p>
+<p>µ_s = F_L/N: the limiting static force over the normal reaction.</p>
+<p>µ_k = F_k/N: the kinetic force over the normal reaction.</p>
+<p>F_L = µ_s·N (6.25). F_k = µ_k·N (6.27).</p>
+<p><b>vi) Hooke's law + graph:</b> within elastic limit, stress ∝ strain. Draw stress vs strain. Straight line O-A: the Hooke region, A the proportional limit. Curve to B: yield point, elastic limit. Plastic flow to D: fracture. Unloading from C lands at E and leaves the permanent set OE. The Hooke region is the straight part OA.</p>
+</div>
+<h3>Q5 · Numericals, all worked</h3>
+<div class="unit"><span class="utag">i) µ_s of a 50 kg object</span>
+<p>m = 50 kg on a horizontal table. It just moves at F = 50 N.</p>
+<p>F_L = µ_s·N = µ_s·mg → µ_s = 50 / (50 × 9.8) = 50/490</p>
+<p><b>µ_s = 0.102</b></p>
+</div>
+<div class="unit"><span class="utag">ii) Least force for a 37 kg block</span>
+<p>m = 37 kg, µ_s = 0.3.</p>
+<p>F_s = µ_s·mg = 0.3 × 37 × 9.8 = 108.78</p>
+<p><b>F_s ≈ 108.8 N</b></p>
+</div>
+<div class="unit"><span class="utag">iii) Two coefficients from two forces</span>
+<p>m = 37 kg → N = 37 × 9.8 = 362.6 N. Start force 68.5 N, steady-slide force 43 N.</p>
+<p>a) µ_s = 68.5/362.6 = 0.1889 ≈ <b>0.188</b></p>
+<p>b) µ_k = 43/362.6 = 0.1186 ≈ <b>0.118</b></p>
+<p>(Book prints 0.188 and 0.118. Recomputed values match to that rounding.)</p>
+</div>
+<div class="unit"><span class="utag">iv) Half length, double diameter</span>
+<p>l = FL/(AY). Same F, same Y. New wire: L/2 and 2×diameter → 4× area.</p>
+<p>l_new = l × (1/2) / 4 = 4 mm / 8</p>
+<p><b>l_new = 0.5 mm</b></p>
+</div>
+<div class="unit"><span class="utag">v) Work to stretch a steel wire</span>
+<p>L = 2 m, A = 0.0225 mm² = 2.25×10⁻⁸ m², F = 100 N, Y = 2×10¹¹ N/m².</p>
+<p>W = F²L / (2AY) = (10⁴ × 2) / (2 × 2.25×10⁻⁸ × 2×10¹¹)</p>
+<p>= 20000 / 9000 = <b>2.222 J</b></p>
+</div>
+<div class="unit"><span class="utag">vi) Sphere in the deep ocean</span>
+<p>V = 0.31 m³, dP = 2×10⁷ N/m², K = 6.1×10¹⁰ N/m².</p>
+<p>dV = V·dP/K = 0.31 × 2×10⁷ / 6.1×10¹⁰ = 6.2×10⁶ / 6.1×10¹⁰</p>
+<p>= 1.02×10⁻⁴ ≈ <b>10⁻⁴ m³</b></p>
+</div>
+<div class="unit"><span class="utag">vii) Force on a mild steel wire</span>
+<p>L = 1.5 m, d = 0.60 mm → r = 0.30×10⁻³ m, A = πr² = 2.83×10⁻⁷ m². l = 6.3 mm, Y = 2.1×10¹¹ N/m².</p>
+<p>F = YAl/L = 2.1×10¹¹ × 2.83×10⁻⁷ × 6.3×10⁻³ / 1.5</p>
+<p>= 5.94×10⁴ × 6.3×10⁻³ / 1.5 = 374/1.5 ≈ <b>250 N</b></p>
+</div>
+<div class="unit"><span class="utag">viii) Composite wire, tungsten + steel</span>
+<p>Same F, same A, same L each. Extension splits as ΔL = FL/(AY), so Δt/Δs = Y_s/Y_t = 2×10¹¹/3.40×10⁸ = 588.2 (using the book's given values).</p>
+<p>Total 3.25 mm = Δt + Δs = Δs(588.2 + 1)</p>
+<p>Δs = 3.25/589.2 = 0.00552 ≈ <b>0.0052 mm</b></p>
+<p>Δt = 3.25 - 0.0052 ≈ <b>3.244 mm</b></p>
+<p>Nearly all the stretch lands in the tungsten wire, because the given Y for tungsten is tiny.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p113, Q5 viii: the given Y_Tungsten = 3.40×10⁸ N/m². Real tungsten is one of the stiffest metals, Y ≈ 3.4×10¹¹ N/m². The printed given is about 1000 times too small. The printed answers (3.244 mm, 0.0052 mm) follow from the printed value, so they are self-consistent. Use the given value in the exam. Just know it is unrealistic. Checked on the page image, pdf p123.</p>
+</div>
+<div class="unit"><span class="utag">ix) Poisson's ratio of a steel wire</span>
+<p>A = 1.2 mm² = 1.2×10⁻⁶ m², F = 120 N, Y = 2×10¹¹ N/m².</p>
+<p>longitudinal strain = stress/Y = (120/1.2×10⁻⁶)/2×10¹¹ = 10⁸/2×10¹¹ = 5×10⁻⁴</p>
+<p>σ = lateral strain / linear strain = 1.455×10⁻⁴ / 5×10⁻⁴</p>
+<p><b>σ = 0.291</b></p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p113, Q5 ix: the problem prints "a lateral strain of 1.455 mm". Strain is dimensionless. A strain cannot carry millimetres. The value that produces the printed answer 0.291 is 1.455×10⁻⁴ with no units. Checked on the page image, pdf p123.</p>
+</div>
+<div class="unit"><span class="utag">x) Y of a telephone wire</span>
+<p>L = 125 m, r = 1 mm → A = π×10⁻⁶ m². Stretched by l = 0.25 m under F = 800 N.</p>
+<p>Y = FL/(Al) = 800 × 125 / (π×10⁻⁶ × 0.25) = 10⁵ / 7.85×10⁻⁷</p>
+<p>= <b>1.27 × 10¹¹ N/m²</b></p>
+</div>
+<div class="unit"><span class="utag">xi) Strain in a rubber band</span>
+<p>30 cm → 32 cm: Δl = 2 cm.</p>
+<p>strain = 2/30 = <b>6.667 × 10⁻²</b></p>
+</div>
+<div class="unit"><span class="utag">xii) Stress under a 100 kg load</span>
+<p>A = 0.01 cm² = 10⁻⁶ m², F = mg = 100 × 9.8 = 980 N.</p>
+<p>stress = 980/10⁻⁶ = <b>9.8 × 10⁸ N/m²</b></p>
+<p>(The 50 m length does not enter: stress needs force and area only.)</p>
+</div>
+<div class="unit"><span class="utag">xiii) Strain in a cable</span>
+<p>L = 50 m, Δl = 2.5 cm = 0.025 m.</p>
+<p>strain = 0.025/50 = <b>5 × 10⁻⁴</b></p>
+</div>
+<h2 class="ch">Final check</h2>
+<div class="check"><span class="tag">Final check</span>
+<p class="q">1. Define stress and strain. Give the SI unit and dimensions of each.</p>
+<p class="q">2. State Hooke's law. What is the elastic limit?</p>
+<p class="q">3. Which modulus belongs to change of shape, and why is it a property of solids only?</p>
+<p class="q">4. Sketch the stress-strain curve and mark the proportional limit, yield point, permanent set and fracture point.</p>
+<p class="q">5. Write strain energy per unit volume in three forms.</p>
+<p class="q">6. Why is static friction called self-adjusting?</p>
+<p class="q">7. Order static, kinetic and rolling friction for the same pair of surfaces.</p>
+<div class="soln">
+<p>1. Stress: internal restoring force per unit area, N/m² or Pa, [L⁻¹M¹T⁻²]. Strain: change/original dimensions, no unit, no dimensions.</p>
+<p>2. Within elastic limit, stress is directly proportional to strain. The elastic limit is the maximum stress up to which this holds.</p>
+<p>3. Modulus of rigidity η. Only solids have a definite shape to change.</p>
+<p>4. Straight OA, bend to B, plastic flow to D, unload line C to E. A: proportional limit, B: yield/elastic limit, OE: permanent set, D: fracture.</p>
+<p>5. ½ × stress × strain = ½ × Y × strain² = ½ × stress²/Y.</p>
+<p>6. It matches the applied force in size and direction, growing with it, up to F_L = µ_s·N.</p>
+<p>7. static &gt; kinetic &gt; rolling.</p>
+</div>
+</div>
+<p><b>Done.</b> You can now describe any solid's answer to a force. The stress it sets up. The strain it suffers. The modulus that links them. The curve that ends in fracture. The friction at its surface.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the three moduli, the strain-energy trio, and F_L = µ_s·N from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Q5 i, v, vii and x without looking. Sketch the stress-strain curve with all five labels.</li>
+<li><b>In a week (15 min):</b> redo Q1 and Q2. Explain to a friend why polishing two surfaces can increase friction.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p6');
+  if (!root) return;
+  var KEY = 'kg-phys-ch6';
+  var NODES = {'A': 'stress + strain', 'B': 'Hooke', 'C': 'moduli', 'D': 'curve', 'E': 'strain energy', 'F': 'hardness', 'G': 'friction', 'H': 'numericals'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p6-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p6-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

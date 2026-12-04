@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 8: Sound</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> what a wave is, and why sound is one. The quantities that describe any wave: amplitude, wavelength, period, frequency, phase. The two wave families, transverse and longitudinal, and the equation that writes a wave down. How fast sound travels, and why Newton got that speed wrong until Laplace fixed it. Echoes, reverberation and the design of halls. Pitch, timbre and loudness. And the Doppler effect: why a passing siren drops its pitch.</p>
+<p class="progress">Chapter 8 of 14 · Sound</p>
+<h1>Chapter 8 · Sound</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A wave is a periodic disturbance that carries energy and momentum from point to point without carrying matter. Sound is a mechanical, longitudinal, progressive wave. It needs a material medium. Its particles vibrate parallel to the direction of travel. It cannot cross a vacuum. Every wave carries five descriptors: amplitude A, wavelength λ, period T, frequency n = 1/T, and speed v = nλ. The source fixes the frequency, and it never changes when the wave changes medium. Speed and wavelength do. A sinusoidal wave is written y(x,t) = a sin(kx - ωt + φ). The speed of a mechanical wave is set by the medium's elasticity and inertia: √(T/m) on a string, √(E/ρ) for a longitudinal wave. Newton used the isothermal bulk modulus and got 279.9 m/s for air, 16% below the measured 332 m/s. Laplace saw that compressions are adiabatic, not isothermal, so E = γP and v = √(γP/ρ) = 332.3 m/s. Pressure alone does not change the speed at fixed temperature. Temperature does: v ≈ v₀ + 0.61t. Moist air carries sound faster than dry air, because it is less dense. Sound reflects like light: an echo needs the reflector at least 17.2 m away, because the brain holds a sound for 0.1 s. Closer reflections merge into reverberation. Three qualities describe what we hear. Pitch tracks frequency. Timbre is the mixture of tones and overtones. Loudness is a logarithmic measure of intensity: L_db = 10 log₁₀(I/I₀), with I₀ = 10⁻¹² W/m². When source and listener move relative to each other, the recorded frequency shifts: n = n₀(v ± v_L)/(v ∓ v_S), upper signs for approach. That is the Doppler effect.</p>
+<p><b>Five facts carry the chapter.</b> (1) A wave moves energy, not matter. Sound is longitudinal and mechanical, so it needs a medium and cannot cross a vacuum. (2) v = nλ. The frequency belongs to the source and survives every change of medium. The speed and wavelength do not. (3) Sound in air is an adiabatic process, so v = √(γP/ρ) = 332 m/s at 0 °C, not Newton's isothermal 279.9 m/s. Pressure at constant temperature changes nothing. And v rises about 0.61 m/s per °C, while moist air is faster than dry air. (4) Loudness is logarithmic: L_db = 10 log₁₀(I/I₀). Every +10 db is ×10 in intensity but only about ×2 in perceived loudness. (5) Doppler: n = n₀(v ± v_L)/(v ∓ v_S). Relative approach raises the recorded frequency, relative recede lowers it.</p>
+</div>
+<p><b>Time:</b> about 180 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with what a wave is.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">8 Sound</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Use amplitude, λ, T, n, phase</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Run v = nλ across media</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Tell transverse from longitudinal</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Read y = a sin(kx - ωt + φ)</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Use Newton-Laplace and the factors</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Work echo, reverberation, acoustics</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Use pitch, timbre and the db scale</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Solve Doppler numericals</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p8"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="185" y1="78" x2="185" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="162" y1="147" x2="85" y2="198" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="283" y1="141" x2="89" y2="205" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="155" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="280" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">wave properties</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">v = nλ</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">wave types</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">wave equation</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">speed of sound</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">echo</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">loudness</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">Doppler</text></g></svg><div class="kg-status" id="kg-p8-status">Next: A - wave properties</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<div class="q">
+<p><b>1. Two astronauts stand on the Moon, a metre apart. One shouts. Does the other hear it?</b><br>
+Answer: no. Sound is a mechanical wave: it needs a material medium to carry its compressions and rarefactions. The Moon has no atmosphere, so there is nothing to compress. The astronauts use radios instead, because radio waves are EM waves and need no medium.</p>
+<p><b>2. Lightning and thunder are born in the same instant. You see the flash first and hear the crack seconds later. Why?</b><br>
+Answer: light covers the distance at 3×10⁸ m/s, sound at about 340 m/s, nearly a million times slower. The gap between flash and thunder is the sound's travel time. Count the seconds, divide by 3, and you have the storm's distance in kilometres.</p>
+<p><b>3. A mosquito's whine and a tabla's beat. Which has the higher pitch, and which is louder?</b><br>
+Answer: the mosquito has the higher pitch, because pitch tracks frequency and its whine is hundreds of hertz. The tabla can easily be louder, because loudness tracks intensity. Pitch and loudness are different qualities: one is frequency, the other is energy per second per square metre.</p>
+<p><b>4. A train's whistle drops in pitch as the train rushes past you. The driver hears no drop at all. Why?</b><br>
+Answer: the Doppler effect. You and the source are in relative motion. The frequency you record is not the emitted frequency. Higher while the train approaches, lower once it recedes. The driver moves with the source, the relative velocity is zero, and the whistle never changes for him.</p>
+</div>
+<h2>8.1 Introduction</h2>
+<div class="unit"><span class="utag">A disturbance that travels</span>
+<p>Drop a stone in water. Ripples spread outwards. The water molecules oscillate up and down about their equilibrium positions, but they do not travel with the ripple.</p>
+<p>The disturbance does travel. That is the whole idea of a wave.</p>
+<p><b>A wave is a periodic and regular disturbance in a medium. It causes no flow of material, but it causes the flow of energy and momentum from one point to another.</b></p>
+<p>Not every wave needs a material medium. Light is a wave, and it crosses the vacuum between the Sun and the Earth.</p>
+</div>
+<div class="unit"><span class="utag">Three types of waves</span>
+<p><b>(i) Mechanical waves:</b> a material medium is essential. Water waves, waves on a stretched string, seismic waves, sound waves.</p>
+<p><b>(ii) EM waves:</b> periodic vibrations of electric and magnetic fields. They can travel through material media, but no medium is needed. Chapter 13 studies them.</p>
+<p><b>(iii) Matter waves:</b> every moving object has a wave associated with it. Quantum mechanics studies these.</p>
+<p>This chapter is about the mechanical wave you know best: sound.</p>
+</div>
+<div class="unit"><span class="utag">Travelling waves</span>
+<p><b>Travelling or progressive waves:</b> a disturbance created at one place travels to distant points and keeps travelling unless some external agency stops it. Energy gets transferred from point to point.</p>
+<p>The water ripples are travelling waves. They run outward from where the stone fell until the walls of the container stop them.</p>
+<p>The other type, stationary waves, waits for XIIth standard.</p>
+</div>
+<div class="unit"><span class="utag">Can you recall? (the book's opener questions)</span>
+<p><b>1. What type of wave is a sound wave?</b> A longitudinal, mechanical, progressive wave (8.3).</p>
+<p><b>2. Can sound travel in vacuum?</b> No. It needs a material medium (8.1, 8.3).</p>
+<p><b>3. What are reverberation and echo?</b> An echo is one distinct repetition from a distant reflector. Reverberation is the persistence of sound from many close reflections (8.7).</p>
+<p><b>4. What is meant by pitch of sound?</b> The perceived sharpness of a sound, set by its frequency (8.8).</p>
+</div>
+
+<h2>8.2 Common Properties of all Waves</h2>
+<p class="sec">These properties hold for every type of wave. The book states them for mechanical waves.</p>
+<div class="unit"><span class="utag">The six quantities</span>
+<p><b>1) Amplitude (A):</b> the largest displacement of a particle of the medium from its rest position. SI unit: metre.</p>
+<p><b>2) Wavelength (λ):</b> the distance between two successive particles in the same state of vibration. Unit: metre. More below under phase.</p>
+<p><b>3) Period (T):</b> the time a particle of the medium needs to complete one vibration. Unit: second.</p>
+<p><b>4) Double periodicity:</b> at every location the motion repeats at equal intervals of time → periodic in time. At any instant the form of the wave repeats at equal distances → periodic in space. Wave motion is doubly periodic.</p>
+<p><b>5) Frequency (n):</b> the number of vibrations a particle performs each second. SI unit: hertz (Hz). Frequency is the reciprocal of the period: n = 1/T.</p>
+<p><b>6) Velocity (v):</b> the distance the wave covers per unit time.</p>
+</div>
+<div class="unit"><span class="utag">v = nλ</span>
+<p>In one period T the wave covers one wavelength λ.</p>
+<p class="f">v = distance/time = wavelength/period = λ/T — Eq (8.1)</p>
+<p class="f">1/T = n (frequency) — Eq (8.2)</p>
+<p class="f">∴ v = nλ — Eq (8.3)</p>
+<p>The magnitude of the velocity of a wave in a medium is constant. Raise the frequency and the wavelength falls in the same ratio.</p>
+<p><b>Crossing into another medium, the frequency does not change.</b> The source decides the frequency. The speed and the wavelength change.</p>
+</div>
+<div class="unit"><span class="utag">What a medium must have</span>
+<p>For mechanical waves to propagate, the medium must be:</p>
+<p><b>i) Continuous and elastic,</b> so that it regains its original state after the deforming force is removed.</p>
+<p><b>ii) In possession of inertia,</b> so that it can store energy and hand it on as the wave.</p>
+<p><b>iii) Of negligible frictional resistance,</b> so that the oscillations are not damped.</p>
+</div>
+<div class="unit"><span class="utag">Phase and phase difference</span>
+<p>Fig 8.1 (a) plots the displacements of particles along a sinusoidal wave travelling along +x, against their distances from the source O, at one instant. The plot works for transverse and longitudinal waves alike.</p>
+<p>The <b>state of oscillation</b> of a particle has a name: its <b>phase</b>. To state the phase at a place you need three things: (a) the displacement, (b) the direction of the velocity, (c) the oscillation number.</p>
+<p>Particles P and Q (or E and C, or B and D) have the same displacement, but their velocities point opposite ways. Same displacement is not same phase.</p>
+<p>Particles B and F have the same displacement and the same direction of velocity. Such particles are <b>in phase</b>. They are also successive: if B is in its nth oscillation, F is in its (n + 1)th, because the wave travels along +x.</p>
+<p>The separation between two successive in-phase particles is the <b>wavelength λ</b>.</p>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Displacement versus distance from the source at one instant. Points F, E, D, C, B, A marked along one and a quarter wavelengths, with phase angles 5pi/2 down to 0. The span from B to F is one wavelength." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="30" y1="95" x2="352" y2="95" stroke="currentColor" stroke-width="1.2"/><text x="235" y="110" font-size="8.5">distance from source O →</text><line x1="30" y1="95" x2="30" y2="20" stroke="currentColor" stroke-width="1.2"/><text x="10" y="26" font-size="8.5">y</text><path d="M30 54.5 C 40 45 45 45 50 45 C 72 45 78 95 100 95 C 122 95 128 145 150 145 C 172 145 178 95 200 95 C 222 95 228 45 250 45 C 272 45 278 95 300 95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="45" r="3" fill="currentColor"/><circle cx="100" cy="95" r="3" fill="currentColor"/><circle cx="150" cy="145" r="3" fill="currentColor"/><circle cx="200" cy="95" r="3" fill="currentColor"/><circle cx="250" cy="45" r="3" fill="currentColor"/><circle cx="300" cy="95" r="3" fill="currentColor"/><text x="46" y="36" font-size="9">F</text><text x="96" y="86" font-size="9">E</text><text x="146" y="160" font-size="9">D</text><text x="196" y="86" font-size="9">C</text><text x="246" y="36" font-size="9">B</text><text x="296" y="86" font-size="9">A</text><text x="42" y="122" font-size="8">5π/2</text><text x="94" y="122" font-size="8">2π</text><text x="140" y="122" font-size="8">3π/2</text><text x="196" y="122" font-size="8">π</text><text x="243" y="122" font-size="8">π/2</text><text x="297" y="122" font-size="8">0</text><line x1="250" y1="45" x2="250" y2="95" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><text x="254" y="72" font-size="8.5">a</text><line x1="50" y1="180" x2="250" y2="180" stroke="currentColor" stroke-width="1"/><line x1="50" y1="176" x2="50" y2="184" stroke="currentColor" stroke-width="1"/><line x1="250" y1="176" x2="250" y2="184" stroke="currentColor" stroke-width="1"/><text x="146" y="176" font-size="9">λ</text><text x="308" y="93" font-size="8">wavefront</text></g></svg><p class="cap">Fig 8.1 (a), own drawing. Displacement versus distance from the source at one instant. A is the wavefront: the disturbance has just reached it, phase 0. B is at positive maximum, phase π/2. C is at π, D at 3π/2, E at 2π. F has finished a full oscillation and is at the positive maximum of its second, phase 2π + π/2 = 5π/2. B and F are successive in-phase particles, one wavelength apart.</p></div>
+<p>The cleanest way to read phase is as an angle. Displacement varies as a sine of distance (and of time), so every displacement maps to an angle.</p>
+<p>At the instant drawn: A has just been reached → phase 0°. B has completed a quarter oscillation and sits at positive maximum (sin θ = +1) → phase π/2 = 90°. C → π (180°). E → 2π (360°). F → 2π + π/2 = 5π/2.</p>
+<p>B and F are successive particles in the same state. Their phase angles differ by 2π. <b>Wavelength is the separation between two successive particles whose phase difference is 2π.</b></p>
+<p>Double periodicity again: displacements are periodic in space (Fig 8.1 a) and periodic in time. Fig 8.1 (b) follows one particle through time.</p>
+<div class="fig"><svg viewBox="0 0 360 160" role="img" aria-label="Displacement of one particle versus time: a sine curve starting at zero, crest at T/4, zero at T/2, trough at 3T/4, back to zero at T." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="35" y1="80" x2="352" y2="80" stroke="currentColor" stroke-width="1.2"/><text x="300" y="95" font-size="8.5">time t →</text><line x1="35" y1="80" x2="35" y2="15" stroke="currentColor" stroke-width="1.2"/><text x="15" y="21" font-size="8.5">y</text><path d="M35 80 C 60 80 67 30 92 30 C 117 30 124 80 149 80 C 174 80 181 130 206 130 C 231 130 238 80 263 80 C 288 80 295 30 320 30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="35" y1="118" x2="263" y2="118" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="263" y1="80" x2="263" y2="118" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><text x="145" y="132" font-size="9">T</text><text x="86" y="24" font-size="8">T/4</text><text x="143" y="72" font-size="8">T/2</text><text x="200" y="145" font-size="8">3T/4</text><line x1="92" y1="30" x2="92" y2="80" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><text x="96" y="58" font-size="8.5">a</text></g></svg><p class="cap">Fig 8.1 (b), own drawing. One particle's displacement against time. Same period T, same amplitude a as every other particle. Only the starting phase differs from particle to particle.</p></div>
+</div>
+<div class="unit"><span class="utag">Activity (from the book)</span>
+<p><b>(1)</b> On axes of displacement against distance, sketch two waves A and B. Give A twice the wavelength and half the amplitude of B.</p>
+<p><b>(2)</b> Read the wavelength and the amplitude of each of the two waves P and Q in the figure printed in the book (p144). The method: crest-to-crest distance is λ, crest-to-axis distance is the amplitude.</p>
+</div>
+<div class="unit"><span class="utag">Characteristics of a progressive wave</span>
+<p><b>1)</b> All vibrating particles of the medium have the same amplitude, period and frequency.</p>
+<p><b>2)</b> The state of oscillation, the phase, changes from particle to particle.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.1 · Sound in air versus glass</span>
+<p>Speed of sound in air = 330 m/s, in glass = 4500 m/s. Ratio of the wavelengths of sound of a given frequency in the two media?</p>
+<p class="f">v_air = n λ_air and v_glass = n λ_glass (same source → same n)</p>
+<p class="f">λ_air/λ_glass = v_air/v_glass = 330/4500 = 7.33×10⁻²</p>
+<p class="f">= <b>0.0733</b></p>
+<p>The wavelength in air is about 7% of the wavelength in glass. The frequency never noticed the border. The wavelength did.</p>
+</div>
+
+<h2>8.3 Transverse Waves and Longitudinal Waves</h2>
+<p class="sec">Progressive waves come in two types, sorted by how the particles vibrate relative to the direction of travel.</p>
+<div class="unit"><span class="utag">Transverse waves</span>
+<p><b>A wave in which particles of the medium vibrate perpendicular to the direction of propagation is a transverse wave.</b></p>
+<p>Water waves are transverse: the molecules vibrate perpendicular to the surface while the wave runs along it.</p>
+<div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="A transverse wave: sine curve with crest and trough marked, a particle at the crest with an up-down double arrow showing it vibrates perpendicular to the rightward direction of propagation." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="20" y1="85" x2="345" y2="85" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/><path d="M20 85 C 45 85 52 35 77 35 C 102 35 109 85 134 85 C 159 85 166 135 191 135 C 216 135 223 85 248 85 C 273 85 280 35 305 35 C 330 35 337 85 345 85" fill="none" stroke="currentColor" stroke-width="2"/><text x="70" y="26" font-size="9">crest</text><text x="182" y="152" font-size="9">trough</text><line x1="77" y1="14" x2="77" y2="56" stroke="currentColor" stroke-width="1.2"/><path d="M74 18 L77 13 L80 18z" fill="currentColor"/><path d="M74 52 L77 57 L80 52z" fill="currentColor"/><text x="86" y="16" font-size="8">particle vibrates up-down</text><line x1="290" y1="70" x2="330" y2="70" stroke="currentColor" stroke-width="1.2"/><path d="M325 67 L331 70 L325 73z" fill="currentColor"/><text x="272" y="62" font-size="8">wave runs →</text><line x1="77" y1="35" x2="77" y2="85" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6"/><line x1="191" y1="85" x2="191" y2="135" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.6"/><line x1="77" y1="158" x2="305" y2="158" stroke="currentColor" stroke-width="1"/><line x1="77" y1="154" x2="77" y2="162" stroke="currentColor" stroke-width="1"/><line x1="305" y1="154" x2="305" y2="162" stroke="currentColor" stroke-width="1"/><text x="185" y="168" font-size="9">λ (crest to crest)</text></g></svg><p class="cap">Transverse wave, own drawing. Crests and troughs advance to the right. Every particle only shuttles up and down.</p></div>
+<p><b>Characteristics of transverse waves:</b></p>
+<p><b>1)</b> All particles in the path vibrate perpendicular to the direction of propagation, with the same period and amplitude.</p>
+<p><b>2)</b> The medium divides into alternate <b>crests</b> (positive displacement) and <b>troughs</b> (negative displacement).</p>
+<p><b>3)</b> A crest and its adjacent trough form one cycle. The distance between any two consecutive points in the same phase (crest to crest, trough to trough) is the wavelength.</p>
+<p><b>4)</b> Crests and troughs advance through the medium and carry the energy.</p>
+<p><b>5)</b> They travel through solids and on liquid surfaces only. They cannot travel through the bulk of liquids and gases. EM waves are transverse but need no material medium.</p>
+<p><b>6)</b> No change in pressure or density anywhere. Only the shape changes periodically.</p>
+<p><b>7)</b> Constrain all vibrations to a single plane and the wave is <b>polarised</b>. Transverse waves can be polarised.</p>
+<p><b>8)</b> The medium must possess <b>elasticity of shape</b>.</p>
+</div>
+<div class="unit"><span class="utag">Longitudinal waves</span>
+<p><b>A wave in which particles of the medium vibrate parallel to the direction of propagation is a longitudinal wave.</b></p>
+<p>Sound waves are longitudinal waves.</p>
+<div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="A longitudinal wave drawn as rows of dots: crowded dots at compressions, sparse dots at rarefactions, alternating along the direction of propagation." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><g fill="currentColor"><circle cx="30" cy="30" r="2"/><circle cx="38" cy="30" r="2"/><circle cx="46" cy="30" r="2"/><circle cx="54" cy="30" r="2"/><circle cx="62" cy="30" r="2"/><circle cx="74" cy="30" r="2"/><circle cx="88" cy="30" r="2"/><circle cx="104" cy="30" r="2"/><circle cx="120" cy="30" r="2"/><circle cx="134" cy="30" r="2"/><circle cx="146" cy="30" r="2"/><circle cx="156" cy="30" r="2"/><circle cx="164" cy="30" r="2"/><circle cx="172" cy="30" r="2"/><circle cx="180" cy="30" r="2"/><circle cx="192" cy="30" r="2"/><circle cx="206" cy="30" r="2"/><circle cx="222" cy="30" r="2"/><circle cx="238" cy="30" r="2"/><circle cx="252" cy="30" r="2"/><circle cx="264" cy="30" r="2"/><circle cx="274" cy="30" r="2"/><circle cx="282" cy="30" r="2"/><circle cx="290" cy="30" r="2"/><circle cx="298" cy="30" r="2"/><circle cx="310" cy="30" r="2"/><circle cx="324" cy="30" r="2"/><circle cx="338" cy="30" r="2"/></g><g fill="currentColor"><circle cx="30" cy="48" r="2"/><circle cx="38" cy="48" r="2"/><circle cx="46" cy="48" r="2"/><circle cx="54" cy="48" r="2"/><circle cx="62" cy="48" r="2"/><circle cx="74" cy="48" r="2"/><circle cx="88" cy="48" r="2"/><circle cx="104" cy="48" r="2"/><circle cx="120" cy="48" r="2"/><circle cx="134" cy="48" r="2"/><circle cx="146" cy="48" r="2"/><circle cx="156" cy="48" r="2"/><circle cx="164" cy="48" r="2"/><circle cx="172" cy="48" r="2"/><circle cx="180" cy="48" r="2"/><circle cx="192" cy="48" r="2"/><circle cx="206" cy="48" r="2"/><circle cx="222" cy="48" r="2"/><circle cx="238" cy="48" r="2"/><circle cx="252" cy="48" r="2"/><circle cx="264" cy="48" r="2"/><circle cx="274" cy="48" r="2"/><circle cx="282" cy="48" r="2"/><circle cx="290" cy="48" r="2"/><circle cx="298" cy="48" r="2"/><circle cx="310" cy="48" r="2"/><circle cx="324" cy="48" r="2"/><circle cx="338" cy="48" r="2"/></g><text x="38" y="72" font-size="9">compression</text><text x="104" y="72" font-size="9">rarefaction</text><text x="158" y="72" font-size="9">compression</text><text x="224" y="72" font-size="9">rarefaction</text><line x1="46" y1="98" x2="270" y2="98" stroke="currentColor" stroke-width="1"/><line x1="46" y1="94" x2="46" y2="102" stroke="currentColor" stroke-width="1"/><line x1="270" y1="94" x2="270" y2="102" stroke="currentColor" stroke-width="1"/><text x="118" y="114" font-size="9">λ (compression to compression)</text><line x1="290" y1="86" x2="335" y2="86" stroke="currentColor" stroke-width="1.2"/><path d="M330 83 L336 86 L330 89z" fill="currentColor"/><text x="180" y="132" font-size="8" text-anchor="middle">particles shuttle left-right, wave runs →</text></g></svg><p class="cap">Longitudinal wave, own drawing. Compressions (crowded, high pressure) and rarefactions (spread out, low pressure) alternate and advance. Each particle only shuttles back and forth.</p></div>
+<p><b>Characteristics of longitudinal waves:</b></p>
+<p><b>1)</b> All particles along the path vibrate parallel to the direction of propagation, with the same period and amplitude.</p>
+<p><b>2)</b> The medium divides into alternate <b>compressions</b> (particles crowded, high pressure) and <b>rarefactions</b> (particles separated, low pressure).</p>
+<p><b>3)</b> A compression and its adjacent rarefaction form one cycle. The distance between consecutive points in the same phase is the wavelength.</p>
+<p><b>4)</b> The medium must possess <b>elasticity of volume</b>. So longitudinal waves travel through solids, liquids and gases. They cannot travel through vacuum or free space.</p>
+<p><b>5)</b> Compressions and rarefactions advance and carry the energy.</p>
+<p><b>6)</b> Pressure and density vary periodically along the path, and with time.</p>
+<p><b>7)</b> They cannot be polarised: the vibration and the propagation point the same way.</p>
+</div>
+<h2>8.4 Mathematical Expression of a Wave</h2>
+<div class="unit"><span class="utag">Writing a wave down</span>
+<p>A progressive wave needs a function of both position x and time t. One job: the shape at any instant. The other: the motion of the particle at any point.</p>
+<p>A sinusoidal progressive wave carries a sinusoidal function:</p>
+<p class="f">y(x, t) = a sin(kx - ωt + φ) — Eq (8.4)</p>
+<p>a, k, ω and φ are constants.</p>
+</div>
+<div class="unit"><span class="utag">Why this form works</span>
+<p>Freeze time at t = t₀: y(x, t₀) = a sin(kx + constant) → the shape at that instant is a sine wave in x. ✓</p>
+<p>Freeze position at x = x₀: y(x₀, t) = a sin(constant - ωt) → the displacement there varies as a sine of t. ✓</p>
+<p>So every particle of the medium executes simple harmonic motion about its equilibrium position.</p>
+<p>And to keep the phase (kx - ωt + φ) constant as t increases, x must increase: the pattern marches along +x. Eq (8.4) is a wave travelling along the positive x axis.</p>
+<p class="f">y(x, t) = a sin(kx + ωt + φ) — Eq (8.5)</p>
+<p>Same wave, travelling along the negative x axis.</p>
+</div>
+<div class="unit"><span class="utag">The symbols</span>
+<p><b>y(x, t):</b> displacement as a function of position and time.</p>
+<p><b>a:</b> the amplitude.</p>
+<p><b>ω:</b> the angular frequency.</p>
+<p><b>k:</b> the angular wave number.</p>
+<p><b>(kx - ωt + φ):</b> the argument of the sine, the phase of the particle at x at time t.</p>
+</div>
+
+<h2>8.5 The Speed of Travelling Waves</h2>
+<div class="unit"><span class="utag">What sets the speed</span>
+<p>The speed of a mechanical wave depends on the <b>elastic properties</b> and the <b>density</b> of the medium.</p>
+<p>The same medium can support both transverse and longitudinal waves, at different speeds.</p>
+</div>
+<div class="unit"><span class="utag">8.5.1 The speed of transverse waves</span>
+<p>The restoring force decides the speed, and the inertia resists it. On a stretched string the restoring force is the tension T. The inertia is the linear mass density: m = M/L, mass over length.</p>
+<p class="f">v = √(T/m) — Eq (8.6)</p>
+<p>The derivation is beyond this book.</p>
+<p><b>The speed of a transverse wave depends only on the properties of the string, T and m.</b> Not on the wavelength, not on the frequency.</p>
+</div>
+<div class="unit"><span class="utag">8.5.2 The speed of longitudinal waves</span>
+<p>The particles oscillate forward and backward along the propagation. That makes compressions and rarefactions, and the medium's elasticity passes them on.</p>
+<p>Speed of sound in liquids and solids is higher than in gases. For an ideal gas the speed comes from Newton's formula, below.</p>
+<div class="key"><span class="ktag">Always remember</span>
+<p>When a sound wave goes from one medium to another, its velocity changes along with its wavelength. Its frequency, set by the source, remains constant.</p>
+</div>
+<p class="tabtitle">Table 8.1 · Speed of sound in gases, liquids and solids</p>
+<table><tr><th>Medium</th><th>Speed (m/s)</th></tr>
+<tr><td colspan="2"><b>Gases</b></td></tr>
+<tr><td>Air [0 °C]</td><td>331</td></tr>
+<tr><td>Air [20 °C]</td><td>343</td></tr>
+<tr><td>Helium</td><td>965</td></tr>
+<tr><td>Hydrogen</td><td>1284</td></tr>
+<tr><td colspan="2"><b>Liquids</b></td></tr>
+<tr><td>Water (0 °C)</td><td>1402</td></tr>
+<tr><td>Water (20 °C)</td><td>1482</td></tr>
+<tr><td>Seawater</td><td>1522</td></tr>
+<tr><td colspan="2"><b>Solids</b></td></tr>
+<tr><td>Vulcanised rubber</td><td>54</td></tr>
+<tr><td>Copper</td><td>3560</td></tr>
+<tr><td>Steel</td><td>5941</td></tr>
+<tr><td>Granite</td><td>6000</td></tr>
+<tr><td>Aluminium</td><td>6420</td></tr></table>
+<p>Gases ~10², liquids ~10³, solids ~10³ to 10⁴. The stiffer the medium, the faster the wave. Rubber is the odd solid out: soft, so slow.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p146, Table 8.1 caption: "Speed of Sound in <b>Gas</b>, Liquids, and Solids". Should be "Gases" to match the other two plurals (and the table's own row label). Checked on the page image, pdf p156.</p>
+</div>
+</div>
+<div class="unit"><span class="utag">8.5.3 Newton's formula for velocity of sound</span>
+<p>Sound travels as compressions and rarefactions. The density is greater at a compression, smaller at a rarefaction. So the velocity of sound depends on the elasticity and the density of the medium.</p>
+<p class="f">v = √(E/ρ) — Eq (8.7)</p>
+<p>E is the proper modulus of elasticity of the medium, ρ its density.</p>
+<p>Newton assumed the propagation is <b>isothermal</b>: no change in the average temperature of the medium. So the isothermal elasticity applies.</p>
+<p>The isothermal bulk modulus of air equals the atmospheric pressure P. Hence:</p>
+<p class="f">v = √(P/ρ) — Eq (8.8)</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p146: "Hence <b>Newtons</b> formula…". Missing apostrophe: Newton's. Checked on the page image, pdf p156.</p>
+</div>
+<p>At NTP, P = hdg with h = 0.76 m of Hg, d = 13600 kg/m³ (mercury), g = 9.8 m/s², and ρ = 1.293 kg/m³ (air):</p>
+<p class="f">v = √(0.76 × 13600 × 9.8 / 1.293) = <b>279.9 m/s</b> at NTP</p>
+<p>But the experimental value at 0 °C, measured by a number of scientists, is <b>332 m/s</b>. The experimental value is 16% greater than the formula's value. The gap is large and it is not experimental error.</p>
+<p>Newton could not explain the discrepancy. Pierre Simon Laplace (1749-1827) resolved it.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.2 · Live concert, 150 m away versus radio broadcast</span>
+<p>You sit 150 m from the speakers. Your friend hears the radio broadcast 3000 km away. Who hears the music first? (light 3×10⁸ m/s, sound 330 m/s)</p>
+<p class="f">You: t = 150/330 = 0.4546 s</p>
+<p class="f">Friend: t = 3000 km/(3×10⁵ km/s) = 10⁻² s = 0.01 s</p>
+<p class="f">Friend first, by 0.4546 - 0.01 = <b>0.4446 s</b></p>
+<p>Sound crawls, light flies. The broadcast crosses a country faster than sound crosses a field.</p>
+</div>
+<div class="unit"><span class="utag">8.5.4 Laplace's correction</span>
+<p>The generation of a compression and a rarefaction is not a slow process. It is rapid. At 256 Hz the air is compressed and rarefied 256 times a second.</p>
+<p>Heat produced in a compression has no time to dissipate before the rarefaction. The total heat content stays the same. That is an <b>adiabatic</b> process, so the adiabatic elasticity must be used, not the isothermal one Newton assumed.</p>
+<div class="key"><span class="ktag">Always remember</span>
+<p>In an isothermal process the temperature remains constant. In an adiabatic process there is neither transfer of heat nor of mass.</p>
+</div>
+<p class="f">E = γP — Eq (8.9)</p>
+<p class="f">γ = C_p/C_v — Eq (8.10)</p>
+<p>γ is the ratio of the specific heat at constant pressure to that at constant volume, the adiabatic ratio. For air, γ = 1.41.</p>
+<p class="f">v = √(γP/ρ) — Eq (8.11)</p>
+<p class="f">v = √(1.41 × 0.76 × 13600 × 9.8 / 1.293) = <b>332.3 m/s</b></p>
+<p>In close agreement with the experimental value. The velocity of sound depends on the properties of the medium.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p147: "<b>Accoriding</b> to this formula velocity of sound at NTP is". Should be "According". Checked on the page image, pdf p157.</p>
+</div>
+<div class="key"><span class="ktag">Do you know?</span>
+<p>C_p is the specific heat of a gas at constant pressure. It is the heat needed to raise unit mass of the gas through 1 K. C_v is the same quantity at constant volume.</p>
+<p>At constant pressure the gas expands on heating and works against the external pressure. That costs extra heat for the same 1 K rise. ∴ C_p &gt; C_v. (The book prints the interval in the old style, "1°K". That is 1 K.)</p>
+</div>
+</div>
+<div class="unit"><span class="utag">8.5.5 (a) Effect of pressure on the velocity of sound</span>
+<p>Start from Laplace: v = √(γP/ρ). With ρ = M/V:</p>
+<p class="f">v = √(γPV/M) — Eq (8.12)</p>
+<p>At constant temperature, PV = constant (Boyle's law). M and γ are also constant. ∴ v = constant.</p>
+<p>Same conclusion from PV = nRT:</p>
+<p class="f">v = √(γnRT/M) — Eq (8.13)</p>
+<p><b>At constant temperature, a change in pressure has no effect on the velocity of sound in air.</b> For an ideal gas, pressure changes the speed only through a change in temperature.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.3 · Rigid box, heated: sound 1.5 times faster</span>
+<p>A closed box has rigid walls, so the density of the enclosed air is constant. On heating, the pressure rises from P₀ to P. Sound now travels 1.5 times faster. Find P/P₀.</p>
+<p class="f">v_P = √(γP/ρ), v_P₀ = √(γP₀/ρ), v_P = 1.5 v_P₀</p>
+<p class="f">√(γP/ρ) = 1.5 √(γP₀/ρ) → P/ρ = 2.25 P₀/ρ</p>
+<p class="f">P = <b>2.25 P₀</b></p>
+<p>Density fixed by the rigid walls, so the pressure rise is really a temperature rise, and the speed follows √T.</p>
+</div>
+<div class="unit"><span class="utag">8.5.5 (b) Effect of temperature on the speed of sound</span>
+<p>Let v₀ and v be the speeds at T₀ and T (kelvin), ρ₀ and ρ the densities. From Eq (8.13) with n = 1, M the molar mass:</p>
+<p class="f">v₀ = √(γRT₀/M), v = √(γRT/M)</p>
+<p class="f">v/v₀ = √(RT/RT₀) = √(T/T₀) — Eq (8.14)</p>
+<p><b>The speed of sound in air is directly proportional to the square root of the absolute temperature.</b></p>
+<p>Now T₀ = 273 K and T = (273 + t) K, with t in °C:</p>
+<p class="f">v/v₀ = √((273 + t)/273) = √(1 + t/273)</p>
+<p class="f">v = v₀(1 + αt)^½ with α = 1/273. Since α is small, v ≈ v₀(1 + ½αt)</p>
+<p class="f">v ≈ v₀(1 + t/546) = v₀ + (v₀/546) t</p>
+<p class="f">v₀ = 332 m/s at 0 °C → v ≈ v₀ + (332/546) t ≈ <b>v₀ + 0.61 t</b> — Eq (8.15)</p>
+<p>For a 1 °C rise, the velocity increases by 0.61 m/s. For small temperature variations (&lt; 50 °C) the speed changes linearly with temperature.</p>
+</div>
+<div class="unit"><span class="utag">8.5.5 (c) Effect of humidity on the speed of sound</span>
+<p>Humidity is the water vapour present in the air. Let ρ_m, ρ_d be the densities of moist and dry air, v_m, v_d the speeds. Using Eq (8.11):</p>
+<p class="f">v_m = √(γP/ρ_m), v_d = √(γP/ρ_d)</p>
+<p class="f">v_m/v_d = √(ρ_d/ρ_m) — Eq (8.16)</p>
+<p>Moist air is always less dense than dry air: ρ_m &lt; ρ_d. ∴ v_m &gt; v_d.</p>
+<p><b>The speed of sound in moist air is greater than in dry air.</b> Speed increases with the moistness of air.</p>
+<p>Why moist air is lighter: a water molecule (M = 18) weighs less than the nitrogen and oxygen molecules (M ≈ 29) it displaces.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p149 prints the densities as "ρ_m = <b>0.81 kg/m³</b> (at 0 °C) and ρ_d = 1.29 kg/m³ (at 0 °C)". The dry value is right. The moist value cannot be. Even fully saturated air at 0 °C holds only a trace of water vapour. So moist air is only marginally lighter than dry air: about 1.28 kg/m³, not 0.81. At 0.81 the speed would jump 26% on a humid day (√(1.29/0.81) ≈ 1.26); the real effect is a fraction of a percent. The conclusion (moist air is lighter, sound is faster) is correct. The printed number is not. Checked on the page image, pdf p159.</p>
+</div>
+</div>
+
+<h2>8.6 Principle of Superposition of Waves</h2>
+<div class="unit"><span class="utag">Waves cross without colliding</span>
+<p>Waves display no repulsion towards each other. Two wave patterns can overlap in the same region of space without affecting each other.</p>
+<p><b>When two waves overlap, their displacements add vectorially. This additive rule is the principle of superposition of waves.</b></p>
+<p>When two or more waves arrive at a point simultaneously, each produces its own displacement there, independent of the others. The resultant displacement is the vector sum of the individual displacements.</p>
+<p>More on superposition in XIIth standard.</p>
+</div>
+<h2>8.7 Echo, reverberation and acoustics</h2>
+<p class="sec">Sound waves obey the same laws of reflection as light.</p>
+<div class="unit"><span class="utag">8.7.1 Echo</span>
+<p><b>An echo is the repetition of the original sound because of reflection from some rigid surface at a distance from the source.</b> Shout in a hilly region and you are likely to hear one.</p>
+<p>Why can't we hear an echo at every place?</p>
+<p>At 22 °C the velocity of sound in air is 344 m/s. Our brain retains a sound for 0.1 s. For a distinct echo, the sound must take more than 0.1 s to go to the reflector and come back.</p>
+<p class="f">distance = speed × time = 344 × 0.1 = 34.4 m (round trip)</p>
+<p>The reflecting surface should be at a minimum distance of half of that: <b>17.2 m</b>. The velocity depends on temperature, so this distance changes with temperature.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.4 · Shout at a wall 40 m away</span>
+<p>A man shouts close to a high wall 40 m away. When is the echo heard? (v = 330 m/s)</p>
+<p class="f">distance travelled = 2 × 40 = 80 m</p>
+<p class="f">t = 80/330 = <b>0.24 s</b> after the shout</p>
+<p>0.24 s &gt; 0.1 s, so the echo arrives as a separate sound, exactly as the 17.2 m rule predicts.</p>
+</div>
+<div class="unit"><span class="utag">8.7.2 Reverberation</span>
+<p>If the reflecting surface is nearer than 15 m, the echo joins up with the original sound, which then seems prolonged.</p>
+<p>In a closed room the waves reflect many times from walls and roof that are nearer than 15 m. A single sound is then heard not once but continuously. <b>This persistence of sound after the source has switched off, as a result of repeated reflection from walls, ceilings and other surfaces, is reverberation.</b></p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p150: "It is <b>this the</b> persistence of sound after the source has switched off". A word is missing: should read "It is the persistence". Checked on the page image, pdf p160.</p>
+</div>
+<p>If the time between successive reflections is small, the reflected sound mixes into a continuous sound of increased loudness, which can't be heard clearly. Reverberation characteristics matter in the design of concert halls and theatres.</p>
+<p><b>Reducing reverberation:</b> make walls and roofs rough, hang curtains. Cover chairs and walls with sound-absorbing materials: porous cardboard sheets, perforated acoustic tiles, gypsum boards, thick curtains.</p>
+<p>(The 15 m here and the 17.2 m of 8.7.1 are the same idea with different round numbers: 17.2 m came from 0.1 s at 344 m/s; 15 m is the book's rule-of-thumb boundary for rooms.)</p>
+</div>
+<div class="unit"><span class="utag">8.7.3 Acoustics</span>
+<p><b>Acoustics is the branch of physics that deals with the production, transmission and reception of sound.</b> It drives the construction of theatres and auditoriums. Without care for absorption and reflection, the audience will not hear clearly.</p>
+<p><b>Conditions for proper acoustics in an auditorium:</b></p>
+<p><b>1)</b> Sound should be heard sufficiently loudly at all points. The surface behind the speaker should be parabolic with the speaker at its focus, so sound distributes uniformly. Reflection helps maintain loudness.</p>
+<p><b>2)</b> Echoes and reverberation must be eliminated or reduced: make reflecting surfaces more absorptive. Echoes are less when the auditorium is full.</p>
+<p><b>3)</b> Avoid unnecessary focusing: no zones of poor audibility or silence. Avoid curved walls or ceilings.</p>
+<p><b>4) Echelon effect:</b> the mixing of the sound produced in the hall with echoes from a regular structure like stairs. Avoid stair-type construction in the hall.</p>
+<p><b>5)</b> The auditorium should be sound-proof when closed, so stray sound cannot enter.</p>
+<p><b>6)</b> No sound from inside fittings and seats. Use air conditioners instead of fans. Use soft-action door closers.</p>
+</div>
+<div class="unit"><span class="utag">Acoustics observed in nature</span>
+<p><b>(a) Bats</b> depend on sound rather than light to locate objects, so they can fly in the total darkness of caves. They emit short ultrasonic pulses, 30 kHz to 150 kHz, and the echoes tell them where the obstacles are.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p151: "Bats <b>depends</b> on sound rather than light". Should be "depend". Checked on the page image, pdf p161.</p>
+</div>
+<p><b>(b) Dolphins</b> use an analogous system for underwater navigation and can sense an object about the size of a wavelength or larger.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p151 says the frequencies are "subsonic about 100 Hz". It also says the objects sensed are "the size of a wavelength i.e., 1.4 m or larger". The two numbers do not match: in water (v ≈ 1400 m/s), 100 Hz gives λ = v/n = 14 m, not 1.4 m. A 1.4 m wavelength means about 1 kHz. One of the printed numbers is off by a factor of 10. ("Subsonic" is also the wrong word for 100 Hz. Below 20 Hz is infrasonic. 100 Hz is ordinary audible sound.) Checked on the page image, pdf p161.</p>
+</div>
+</div>
+<div class="unit"><span class="utag">Medical applications of acoustics</span>
+<p><b>(a)</b> Shock waves (high pressure, high amplitude) split kidney stones without invasive surgery. The wave is produced outside the body. A reflector or acoustic lens focuses it, so that as much energy as possible converges on the stone. When the stress exceeds the stone's tensile strength, it breaks into removable pieces.</p>
+<p><b>(b)</b> Reflection of ultrasonic waves from inside the body gives ultrasonic imaging. Uses: prenatal examination, detection of anomalous conditions like tumours, the study of heart valve action.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p151: "detection of <b>anamolous</b> conditions like tumour". Should be "anomalous". Checked on the page image, pdf p161.</p>
+</div>
+<p><b>(c)</b> At very high power, ultrasound selectively destroys pathological tissues, in the treatment of arthritis and certain types of cancer.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p151: "selective destroyer of <b>pathalogical</b> tissues". Should be "pathological". Checked on the page image, pdf p161.</p>
+</div>
+</div>
+<div class="unit"><span class="utag">Other applications of acoustics</span>
+<p><b>(a) SONAR:</b> Sound Navigational Ranging. Locate objects underwater by transmitting an ultrasonic pulse and detecting the reflected pulse. The delay between transmission and reception gives the depth. Used to measure the motion and position of submerged objects like submarines.</p>
+<p><b>(b) Noise control:</b> acoustic principles apply to environmental problems. Designing a quiet mass-transit vehicle involves studying the generation and propagation of sound in the motor's wheels and supporting structures.</p>
+<p><b>(c) Studying the Earth:</b> measuring the reflected and refracted elastic waves passing through the interior reveals the Earth's properties. Useful for geological studies, for detecting local anomalies like oil deposits.</p>
+</div>
+
+<h2>8.8 Qualities of Sound</h2>
+<div class="unit"><span class="utag">Audible sound is perception</span>
+<p>For audible sound, what matters is how we <b>perceive</b> it. That is a purely subjective attribute of sound waves.</p>
+<p>The three qualities of interest: <b>(i) Pitch, (ii) Timbre or quality, (iii) Loudness.</b></p>
+</div>
+<div class="unit"><span class="utag">(i) Pitch</span>
+<p>Pitch is the sharpness or shrillness of the sound. Increase the frequency and we perceive an increase in pitch: the sound feels sharper.</p>
+<p>A <b>tone</b> is a single frequency. A <b>note</b> may contain one or more tones. We say high pitch or high tones when the frequency is higher.</p>
+<p>Sharpness is subjective, so "sound of double frequency is doubly sharp" makes no sense. A high-pitch sound need not be louder.</p>
+<p>Guitar tones are sharper than those of a bass guitar. The tabla is sharper than the dagga. A female voice is (in general) sharper than a male voice.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p151: "Tones of guitar are sharper than that of a <b>base</b> guitar". Should be "bass guitar". Checked on the page image, pdf p161.</p>
+</div>
+<p>On an amplifier (equaliser): raise the <b>treble</b> knob and high frequencies are boosted. Raise the <b>bass</b> knob and low frequencies are boosted.</p>
+</div>
+<div class="unit"><span class="utag">(ii) Timbre (sound quality)</span>
+<p>On the phone you know who is speaking before being told. That recognition works through <b>timbre</b>.</p>
+<p>The same song on a guitar, a violin, a harmonium or a piano feels significantly different, and we can identify the instrument at once.</p>
+<p>The quality of any instrument (including our vocal organ) depends on the <b>mixture of tones and overtones</b> in the sound it generates. Our own sound quality differs between morning and evening, and a cold or a cough changes it drastically. Overtones come in XIIth standard.</p>
+</div>
+<div class="unit"><span class="utag">(iii) Loudness and the decibel scale</span>
+<p><b>Intensity</b> of a wave is measurable: proportional to the square of the amplitude (I ∝ A²), SI unit W/m². The human perception of intensity is <b>loudness</b>.</p>
+<p>The response is not linear: a sound of double intensity is louder, but not doubly loud. The same holds for the brightness of light. In both cases the response is approximately <b>logarithmic</b>. That property lets us measure loudness (and brightness).</p>
+<p>For a perfectly healthy human ear, the least audible intensity is I₀ = 10⁻¹² W/m². Loudness in <b>bel</b>:</p>
+<p class="f">L_bel = log₁₀(I/I₀) — Eq (8.17)</p>
+<p>The popular unit is the decibel. 1 db = 0.1 bel, so 1 bel = 10 db:</p>
+<p class="f">L_db = 10 log₁₀(I/I₀)</p>
+<p class="f">For I = I₀: L_db = 10 log₁₀(1) = 0 — Eq (8.18). The threshold of hearing is 0 db.</p>
+<p class="f">10 db → I = 10 I₀. 20 db → I = 100 I₀. And so on.</p>
+<p>Feel versus intensity: 20 db <i>feels</i> double 10 db, but its intensity is 10 times. 40 db feels twice 20 db. Its intensity is 100 times that of 20 db, and 10000 times that of 10 db. That is the power of a logarithmic scale.</p>
+<p>Away from a (practically) point source, intensity falls as the inverse square: I ∝ 1/r².</p>
+<p><b>Earphone warning:</b> with earphones, or a mobile jammed at your ear, the distance from the source is tiny. A long habit of that can damage normal hearing.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.5 · 60 db and 55 db sounded together, perfectly in phase</span>
+<p>Two waves independently give sensations of 60 db and 55 db. What is the sensation when they sound together, perfectly in phase?</p>
+<p class="f">L₁ = 60 db = 10 log₁₀(I₁/I₀) → I₁ = 10⁶ I₀. Similarly I₂ = 10^5.5 I₀</p>
+<p class="f">Perfectly in phase: amplitudes add. A² = (A₁ + A₂)² = A₁² + A₂² + 2A₁A₂</p>
+<p class="f">I ∝ A² → I = I₁ + I₂ + 2√(I₁I₂)</p>
+<p class="f">= 10⁵ I₀ (10 + 10^0.5 + 2×10^0.75) = 10⁵ I₀ (10 + 3.1623 + 2×5.6234)</p>
+<p class="f">= 24.41×10⁵ I₀ = 2.441×10⁶ I₀</p>
+<p class="f">L = 10 log₁₀(2.441×10⁶) = 10(0.3876 + 6) = <b>63.876 db ≈ 64 db</b></p>
+<p>Adding a 55 db source to a 60 db source buys only about 4 db. Marginal, because the scale is logarithmic.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p152, in the last step of this example, prints "10(0.3876 <b>=</b> 6)" where the sign should be a plus: 10(0.3876 + 6) = 63.876. The printed final answer (63.876 db ≈ 64 db) is correct. Checked on the page image, pdf p162.</p>
+</div>
+</div>
+<p class="tabtitle">Table 8.2 · Approximate decibel ratings of some audible sounds</p>
+<table><tr><th>Source or description of noise</th><th>Loudness, L_db</th><th>Effect</th></tr>
+<tr><td>Extremely loud</td><td>160</td><td>Immediate ear damage</td></tr>
+<tr><td>Jet aeroplane, near 25 m</td><td>150</td><td>Rupture of eardrum</td></tr>
+<tr><td>Auto horn, one metre; aircraft take off, 60 m</td><td>110</td><td>Strongly painful</td></tr>
+<tr><td>Diesel train, 30 m; average factory</td><td>80</td><td></td></tr>
+<tr><td>Highway traffic, 8 m</td><td>70</td><td>Uncomfortable</td></tr>
+<tr><td>Conversation at a restaurant</td><td>60</td><td></td></tr>
+<tr><td>Conversation at home</td><td>50</td><td></td></tr>
+<tr><td>Quiet urban background sound</td><td>40</td><td></td></tr>
+<tr><td>Quiet rural area</td><td>30</td><td>Virtual silence</td></tr>
+<tr><td>Whispering of leaves, 5 m</td><td>20</td><td></td></tr>
+<tr><td>Normal breathing</td><td>10</td><td></td></tr>
+<tr><td>Threshold of hearing</td><td>0</td><td></td></tr></table>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p153, Table 8.2: the third column header is printed "<b>Effcet</b>" — should be "Effect". And the 60 db row reads "<b>Conversion</b> at a restaurant" — should be "Conversation" (the 50 db row prints "Conversation at home" correctly). Checked on the page image, pdf p163.</p>
+</div>
+
+<h2>8.9 Doppler Effect</h2>
+<div class="unit"><span class="utag">The passing train</span>
+<p>An approaching train's whistle changes pitch distinctly as it passes and goes away. The same thing happens when a listener moves towards or away from a stationary source.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p153: "<b>Same thing similar happens</b> when a listener moves towards or away". Garbled: should be "The same thing happens" or "Something similar happens". Checked on the page image, pdf p163.</p>
+</div>
+<p>Identified in 1842 by the Austrian physicist <b>Christian Doppler</b> (1803-1853).</p>
+<p>Let a source of sound and a listener be in relative motion. Then the frequency the listener hears is not the frequency the source emits.</p>
+<p><b>Doppler effect is the apparent change in the frequency of sound due to relative motion between the source and the listener.</b> It is a wave phenomenon: it holds for sound and for EM waves. Here, sound only.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p153: "The <b>changes is</b> frequency can be studied under 3 different conditions". Should be "changes in frequency". Checked on the page image, pdf p163.</p>
+</div>
+<p>Three conditions: <b>1)</b> listener stationary, source moving. <b>2)</b> listener moving, source stationary. <b>3)</b> both moving.</p>
+<div class="key"><span class="ktag">Do you know?</span>
+<p>According to the World Health Organisation, a billion young people could be at risk of hearing loss from unsafe listening. Among teenagers and young adults aged 12-35: (i) about 50% are exposed to unsafe sound levels from personal audio devices, (ii) about 40% to potentially damaging levels at clubs, discotheques and bars.</p>
+</div>
+</div>
+<div class="unit"><span class="utag">8.9.1 Source moving, listener stationary</span>
+<p>Source S moves away from stationary listener L (relative recede) with velocity v_S. The speed of sound with respect to the medium is v, always positive. The listener's detector counts each crest that arrives.</p>
+<p>At t = 0 the source is at S₁, distance d from the listener, and emits a crest. It arrives at t₁ = d/v.</p>
+<p>T₀ is the period of emission. At t = T₀ the source has moved v_S T₀ to S₂, now at distance (d + v_S T₀), and emits the second crest. It arrives at</p>
+<p class="f">t₂ = T₀ + (d + v_S T₀)/v — Eq (8.19)</p>
+<p>At t = pT₀ the source emits its (p+1)th crest, arriving at t_p₊₁ = pT₀ + (d + p v_S T₀)/v.</p>
+<p>The detector counts p crests in the interval t_p₊₁ - t₁ = pT₀ + (d + p v_S T₀)/v - d/v. The recorded period:</p>
+<p class="f">T = (t_p₊₁ - t₁)/p = T₀ + v_S T₀/v = T₀(v + v_S)/v</p>
+<p class="f">1/T = (1/T₀)(v/(v + v_S)) → n = n₀(v/(v + v_S)) — Eq (8.20)</p>
+<p>n is the frequency recorded by the listener, n₀ the frequency emitted. Source receding → recorded frequency lower than emitted.</p>
+<p>If the source moves <b>towards</b> the listener (relative approach), the second term in Eq (8.19) is subtracted instead:</p>
+<p class="f">n = n₀(v/(v - v_S)) — Eq (8.21)</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p154: "the second term from <b>Eq. (8.18)</b> onwards, will be negative". The equation with the second term is Eq. (8.19) on the same page. Eq. (8.18) is the decibel formula two sections back. Checked on the page image, pdf p164.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Source moving right, emitting crests at successive positions S1 and S2. Wavefront arcs bunch together ahead of the moving source, toward the listener L on the right, and spread apart behind it." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><circle cx="120" cy="95" r="70" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/><circle cx="150" cy="95" r="52" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"/><circle cx="180" cy="95" r="33" fill="none" stroke="currentColor" stroke-width="1" opacity="0.85"/><circle cx="210" cy="95" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="120" cy="95" r="2.5" fill="currentColor"/><circle cx="210" cy="95" r="2.5" fill="currentColor"/><text x="112" y="86" font-size="9">S₁</text><text x="206" y="86" font-size="9">S₂</text><line x1="120" y1="110" x2="210" y2="110" stroke="currentColor" stroke-width="1"/><path d="M205 107 L211 110 L205 113z" fill="currentColor"/><text x="152" y="124" font-size="8">source moves →</text><circle cx="330" cy="95" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="322" y="82" font-size="9">L</text><text x="222" y="40" font-size="8">crests crowd: shorter λ, higher n</text><text x="18" y="170" font-size="8">crests spread: longer λ, lower n</text></g></svg><p class="cap">Fig 8.2 (a), own drawing. Doppler effect with the source moving and the listener at rest. Each crest is born where the source was, so the wavefronts pile up ahead of the motion and stretch out behind it.</p></div>
+</div>
+<div class="unit"><span class="utag">8.9.2 Listener approaching a stationary source with velocity v_L</span>
+<p>The listener approaches a stationary source S with velocity v_L. First wave emitted at t = 0, listener then at L₁, initial distance d. The listener receives it at t₁, position L₂, having covered v_L t₁ while the wave covered (d - v_L t₁):</p>
+<p class="f">t₁ = (d - v_L t₁)/v → t₁ = d/(v + v_L)</p>
+<p>The second wave is emitted at t = T₀. During t₂ the listener covers v_L t₂, so the wave covers (d - v_L t₂):</p>
+<p class="f">t₂ = T₀ + (d - v_L t₂)/v → t₂ = (vT₀ + d)/(v + v_L)</p>
+<p class="f">t₃ = (2vT₀ + d)/(v + v_L), and in general t_p₊₁ = (pvT₀ + d)/(v + v_L)</p>
+<p>The gap between successive receptions is the recorded period T:</p>
+<p class="f">T = T₀(v/(v + v_L)) — Eq (8.22)</p>
+<p class="f">n = n₀((v + v_L)/v) — Eq (8.23)</p>
+<p>Listener approaching → recorded frequency higher than emitted. Receding, the sign of v_L flips.</p>
+<div class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Stationary source S on the left emitting concentric circular wavefronts. Listener on the right moves left toward the source, from L1 to L2, covering the distance d minus v-L-t." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><circle cx="70" cy="85" r="60" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/><circle cx="70" cy="85" r="42" fill="none" stroke="currentColor" stroke-width="1" opacity="0.75"/><circle cx="70" cy="85" r="24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.9"/><circle cx="70" cy="85" r="3" fill="currentColor"/><text x="64" y="74" font-size="9">S</text><circle cx="300" cy="85" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="294" y="72" font-size="9">L₁</text><circle cx="215" cy="85" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="209" y="72" font-size="9">L₂</text><line x1="296" y1="85" x2="221" y2="85" stroke="currentColor" stroke-width="1.2"/><path d="M226 82 L220 85 L226 88z" fill="currentColor"/><text x="238" y="104" font-size="8">v_L t₁</text><line x1="70" y1="120" x2="300" y2="120" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 3"/><text x="176" y="133" font-size="8">d (at t = 0)</text></g></svg><p class="cap">Fig 8.2 (b), own drawing. Doppler effect with the listener moving and the source at rest. The wavefronts stay concentric about S. The listener simply runs into them sooner.</p></div>
+</div>
+<div class="unit"><span class="utag">8.9.3 Both source and listener moving</span>
+<p class="f">n = n₀((v ± v_L)/(v ∓ v_S)) — Eq (8.24)</p>
+<p><b>Upper signs (in both numerator and denominator) during relative approach. Lower signs during relative recede.</b> When you decide the sign for one of them, consider the other at rest.</p>
+<p><b>Illustration:</b> listener approaches the source with v_L, source recedes from the listener with v_S, same direction. The numerator takes the upper (positive) sign for v_L. The source moves away irrespective of the listener. So the denominator takes the lower sign, which is positive for v_S:</p>
+<p class="f">n = n₀((v + v_L)/(v + v_S)) — Eq (8.25)</p>
+<p><b>Case (I)</b> |v_L| = |v_S|: n = n₀. No Doppler shift: no relative motion even though both move.</p>
+<p><b>Case (II)</b> |v_L| &gt; |v_S|: numerator grows, n &gt; n₀. Relative approach: the listener closes in faster than the source recedes.</p>
+<p><b>Case (III)</b> |v_L| &lt; |v_S|: n &lt; n₀. Relative recede: the source recedes faster than the listener approaches.</p>
+</div>
+<div class="unit"><span class="utag">8.9.4 Common properties, sound and light</span>
+<p><b>A)</b> Whenever source and listener (observer) are in relative motion, the recorded frequency differs from the emitted frequency.</p>
+<p><b>B)</b> Recorded frequency is higher during relative approach.</p>
+<p><b>C)</b> Recorded frequency is lower during relative recede.</p>
+<p><b>D)</b> If v_L or v_S are much smaller than the wave speed, use the relative velocity v_r. From Eq (8.24):</p>
+<p class="f">Δn/n ≈ Δλ/λ ≈ v_r/v — Eq (8.26)</p>
+<p>Δn is the Doppler shift, |n - n₀|, and Δλ the recorded change in wavelength.</p>
+<p class="f">n ≈ n₀(1 ± v_r/v) — Eq (8.27)</p>
+<p>Upper sign for relative approach, lower for recede.</p>
+<p><b>E)</b> If the velocities are not along the same line, take their components along the line joining source and listener. The same mathematics applies to the longitudinal Doppler effect.</p>
+</div>
+<div class="unit"><span class="utag">8.9.5 Major differences: sound versus light</span>
+<p><b>A)</b> The speed of light is absolute: only the relative velocity between observer and source matters. Who moves is irrelevant.</p>
+<p><b>B)</b> Light has both classical and relativistic Doppler effects. Sound has only the classical one.</p>
+<p><b>C)</b> For the exact Doppler shift of sound, it is essential to know who is in motion.</p>
+<p><b>D)</b> Wind alters the speed of sound and hence the shift. Take the wind's component v_w along the line joining source and observer and add it algebraically to v: replace v by (v ± v_w). Positive when v and v_w are along the same direction (v always positive, always source to listener). Negative when opposed.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8.6 · Rocket and its echo</span>
+<p>A rocket moves at 220 m/s towards a stationary target, emitting 1200 Hz. Find (1) the frequency detected by the target, (2) the frequency of the echo detected by the rocket. (v = 330 m/s)</p>
+<p class="f">(1) Source approaches, listener stationary — Eq (8.21):</p>
+<p class="f">n = 1200 × 330/(330 - 220) = 1200 × 3 = <b>3600 Hz</b></p>
+<p class="f">(2) For the echo, the target is the source: v_S = 0, n₀ = 3600 Hz. The rocket is a listener approaching at 220 m/s:</p>
+<p class="f">n' = 3600 × (330 + 220)/330 = 3600 × 550/330 = <b>6000 Hz</b></p>
+<p>Two shifts, one on the way out, one on the way back. That double shift is why radar guns are so sensitive.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p156, in this example: "we have to <b>used</b> Eq. (8.25)". Should be "we have to use". (The formula applied is the source-approaching case, Eq. (8.21).) Checked on the page image, pdf p166.</p>
+</div>
+</div>
+<div class="ex"><span class="etag">Ex. 8.7 · Bat chasing a car, off-axis velocities</span>
+<p>A bat flies at V_B = 12.5 m/s, followed by a car at V_C = 50 m/s, directions as shown. The bat radiates 36 kHz ultrasound. Speed of sound = 350 m/s. (sin 37° = cos 53° ≈ 0.6, sin 53° = cos 37° ≈ 0.8)</p>
+<div class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="The car's velocity vector points up-left at 53 degrees above the horizontal line joining car and bat; the bat's velocity points along 37 degrees below that line. Components along the joining line: V-C cos 53 = 30 m/s and V-B cos 37 = 10 m/s." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor"><line x1="30" y1="110" x2="340" y2="110" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 3"/><text x="150" y="124" font-size="8">line joining car and bat</text><line x1="70" y1="110" x2="130" y2="30" stroke="currentColor" stroke-width="1.6"/><path d="M124 33 L131 27 L129 36z" fill="currentColor"/><text x="118" y="22" font-size="9">V_C = 50 m/s</text><path d="M70 110 A 34 34 0 0 0 96 88" fill="none" stroke="currentColor" stroke-width="0.9"/><text x="100" y="106" font-size="8">53°</text><line x1="70" y1="110" x2="118" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><text x="52" y="138" font-size="8">V_C cos 53° = 30 m/s</text><circle cx="70" cy="110" r="3" fill="currentColor"/><text x="52" y="99" font-size="8">car</text><line x1="250" y1="110" x2="316" y2="86" stroke="currentColor" stroke-width="1.6"/><path d="M311 85 L318 84 L313 90z" fill="currentColor"/><text x="290" y="78" font-size="9">V_B = 12.5 m/s</text><path d="M250 110 A 30 30 0 0 1 276 92" fill="none" stroke="currentColor" stroke-width="0.9"/><text x="268" y="105" font-size="8">37°</text><line x1="250" y1="110" x2="304" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/><text x="240" y="138" font-size="8">V_B cos 37° = 10 m/s</text><circle cx="250" cy="110" r="3" fill="currentColor"/><text x="236" y="99" font-size="8">bat</text></g></svg><p class="cap">Ex. 8.7 geometry, own drawing after the book's figure. Only the components along the line joining them enter the Doppler formula: V_C cos 53° = 50 × 0.6 = 30 m/s and V_B cos 37° = 12.5 × 0.8 = 10 m/s.</p></div>
+<p><b>(a) Frequency recorded by the detector in the car.</b> The bat is the source, receding: v_S = V_B cos 37° = 10 m/s. The car is the listener, approaching: v_L = V_C cos 53° = 30 m/s.</p>
+<p class="f">n = n₀((v + v_L)/(v + v_S)) = 36×10³ × (350 + 30)/(350 + 10)</p>
+<p class="f">= 36×10³ × 380/360 = <b>38 kHz</b></p>
+<p><b>(b) Frequency of the reflected waves detected by the bat.</b> Now the car is the source, emitting the frequency it detected: n₀ = 38×10³ Hz. The car approaches: v_S = 30 m/s. The bat (listener) recedes: v_L = 10 m/s.</p>
+<p class="f">n = n₀((v - v_L)/(v - v_S)) = 38×10³ × (350 - 10)/(350 - 30)</p>
+<p class="f">= 38×10³ × 340/320 = <b>40.375 kHz</b></p>
+<p>Same trick as the rocket: the reflection doubles the Doppler shift, and the bat reads the car's speed from it.</p>
+</div>
+
+<h2 class="ch">Exercises</h2>
+<h3>Q1 · Choose the correct alternatives</h3>
+<div class="q">
+<p><b>i) A sound carried by air from a sitar to a listener is a wave of the following type.</b><br>
+(A) Longitudinal stationary (B) Transverse progressive (C) Transverse stationary (D) Longitudinal progressive.</p>
+<p>Sound in air is longitudinal, and it travels from sitar to listener, so progressive.</p>
+<p><b>Answer: (D) Longitudinal progressive.</b></p>
+<p><b>ii) When sound waves travel from air to water, which of these remains constant?</b><br>
+(A) Velocity (B) Frequency (C) Wavelength (D) All of above.</p>
+<p>The frequency belongs to the source and survives the border. Velocity and wavelength change.</p>
+<p><b>Answer: (B) Frequency.</b></p>
+<p><b>iii) Laplace's correction in the expression for velocity of sound given by Newton is needed because sound waves</b><br>
+(A) are longitudinal (B) propagate isothermally (C) propagate adiabatically (D) are of long wavelength.</p>
+<p>The compressions are too fast for heat to escape, so the process is adiabatic, not isothermal.</p>
+<p><b>Answer: (C) propagate adiabatically.</b></p>
+<p><b>iv) Speed of sound is maximum in</b><br>
+(A) air (B) water (C) vacuum (D) solid.</p>
+<p>Solids are stiffest, so fastest (Table 8.1: thousands of m/s). Vacuum carries no sound at all.</p>
+<p><b>Answer: (D) solid.</b></p>
+<p><b>v) The walls of the hall built for music concerts should</b><br>
+(A) amplify sound (B) reflect sound (C) transmit sound (D) absorb sound.</p>
+<p>Absorbing walls kill echoes and reverberation (8.7.3).</p>
+<p><b>Answer: (D) absorb sound.</b></p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p157, Q1 v: "The walls of the hall built for music <b>concerns</b> should". Should be "music concerts". Checked on the page image (zoomed), pdf p167.</p>
+</div>
+</div>
+<h3>Q2 · Answer briefly</h3>
+<div class="q">
+<p><b>i) Wave motion is doubly periodic. Explain.</b> At every location the motion repeats at equal intervals of time: periodic in time. At any instant the form of the wave repeats at equal distances: periodic in space. Both, so doubly periodic.</p>
+<p><b>ii) What is the Doppler effect?</b> The apparent change in the frequency of sound due to relative motion between the source and the listener. Approach raises the recorded frequency, recede lowers it.</p>
+<p><b>iii) Describe a transverse wave.</b> Particles of the medium vibrate perpendicular to the direction of propagation, with the same period and amplitude. The medium divides into alternate crests and troughs, which advance and carry energy. Needs elasticity of shape. Travels in solids and on liquid surfaces. Can be polarised. Example: water waves.</p>
+<p><b>iv) Define a longitudinal wave.</b> A wave in which the particles of the medium vibrate parallel to the direction of propagation. It advances as alternate compressions and rarefactions. Needs elasticity of volume, so it runs through solids, liquids and gases but never through vacuum. Example: sound.</p>
+<p><b>v) State Newton's formula for velocity of sound.</b> v = √(P/ρ), where P is the atmospheric pressure and ρ the density of air. Newton took the isothermal bulk modulus, which equals P.</p>
+<p><b>vi) Effect of pressure on the velocity of sound?</b> None at constant temperature. v = √(γPV/M) and PV is constant by Boyle's law, so v is constant. Pressure matters only through a change in temperature.</p>
+<p><b>vii) Effect of humidity on the velocity of sound?</b> Moist air is less dense than dry air (water molecules are lighter than the N₂/O₂ they displace), and v_m/v_d = √(ρ_d/ρ_m). So sound travels faster in moist air. Speed increases with moistness.</p>
+<p><b>viii) What do you mean by an echo?</b> The repetition of the original sound because of reflection from a rigid surface at a distance. To hear it distinctly, the round trip must exceed 0.1 s (the brain's retention time). So the surface must be at least about 17.2 m away at 22 °C.</p>
+<p><b>ix) Two applications of acoustics.</b> Designing auditoriums so sound is loud and echo-free everywhere (parabolic reflector behind the speaker, absorbing surfaces). SONAR: locating underwater objects from the delay of a reflected ultrasonic pulse. (Also: ultrasonic imaging, breaking kidney stones, studying the Earth's interior.)</p>
+<p><b>x) Define amplitude and wavelength.</b> Amplitude: the largest displacement of a particle of the medium from its rest position. Wavelength: the distance between two successive particles in the same state of vibration (phase difference 2π).</p>
+<p><b>xi) Points on a wave: (i) in phase, (ii) out of phase, (iii) differing by π/2.</b> On a sine wave: (i) two successive crests (or B and F in Fig 8.1a) — same displacement and same direction of velocity, separation λ. (ii) A crest and the next trough — opposite displacement and opposite velocity, separation λ/2, phase difference π. (iii) A crest and the next zero-crossing (A and B in Fig 8.1a) — separation λ/4, phase difference π/2.</p>
+<p><b>xii) Relation between velocity, wavelength and frequency.</b> In one period T the wave covers one wavelength λ, so v = λ/T = nλ.</p>
+<p><b>xiii) State and explain the principle of superposition of waves.</b> When two or more waves arrive at a point simultaneously, each produces its own displacement, independent of the others. The resultant displacement is the vector sum of the individual displacements. Waves overlap without affecting each other.</p>
+<p><b>xiv) Apparent frequency, source and listener:</b> i) moving towards each other: n = n₀(v + v_L)/(v - v_S). ii) moving away from each other: n = n₀(v - v_L)/(v + v_S).</p>
+<p><b>xv) Source stationary, listener:</b> 1) moving towards the source: n = n₀(v + v_L)/v. 2) moving away: n = n₀(v - v_L)/v.</p>
+<p><b>xvi) Listener stationary, source:</b> i) moving towards the listener: n = n₀ v/(v - v_S). ii) moving away: n = n₀ v/(v + v_S).</p>
+<p><b>xvii) What is meant by the phase of a wave?</b> The state of oscillation of a particle: its displacement, the direction of its velocity, and its oscillation number. For a sinusoidal wave it is expressed as an angle, the argument (kx - ωt + φ).</p>
+<p><b>xviii) Define a progressive wave. State four properties.</b> A progressive wave is a disturbance created at one place that travels to distant points, transferring energy and momentum without transferring matter. Properties: all particles have the same amplitude, period and frequency. The phase changes from particle to particle. Doubly periodic, in time and in space. Speed constant in a medium: v = nλ, frequency fixed by the source across media.</p>
+<p><b>xix) Distinguish transverse and longitudinal waves.</b> Vibration: perpendicular vs parallel to propagation. Pattern: crests-troughs vs compressions-rarefactions. Elasticity: of shape vs of volume. Media: solids and liquid surfaces vs solids, liquids and gases. Polarisation: possible vs impossible. Pressure/density: unchanged vs periodically varying.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, Q2 xix: "Distinguish between <b>traverse</b> waves and longitudinal waves". Should be "transverse". Checked on the page image, pdf p168.</p>
+</div>
+<p><b>xx) Explain Newton's formula for velocity of sound. What is its limitation?</b> Newton assumed sound propagation is isothermal, so the isothermal bulk modulus (= atmospheric pressure P) applies: v = √(P/ρ). Limitation: it predicts 279.9 m/s at NTP against the experimental 332 m/s, a 16% gap. The process is really adiabatic, which is Laplace's correction: v = √(γP/ρ) = 332.3 m/s.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, Q2 xx: "Explain <b>Newtons</b> formula for velocity of sound". Missing apostrophe: Newton's. Checked on the page image, pdf p168.</p>
+</div>
+</div>
+<h3>Q3 · Solve the following problems</h3>
+<div class="q">
+<p><b>i) Speed 340 m/s, wavelength 1.7 m. a) frequency, b) period.</b></p>
+<p class="f">n = v/λ = 340/1.7 = <b>200 Hz</b>. T = 1/n = 1/200 = <b>0.005 s</b> ✓ (printed answers)</p>
+<p><b>ii) Tuning fork 170 Hz, wavelength 2 m. Speed of sound?</b></p>
+<p class="f">v = nλ = 170 × 2 = <b>340 m/s</b> ✓</p>
+<p><b>iii) Echo-sounder receives the echo 0.45 s after sending; speed in water 1500 m/s. Depth of the shoal?</b></p>
+<p class="f">2d = vt → d = 1500 × 0.45/2 = <b>337.5 m</b> ✓</p>
+<p><b>iv) A girl claps 170 m from a high wall, each clap coinciding with the echo of the one before.</b></p>
+<p class="f">a) 60 claps in 1 minute → 1 clap per second → the echo takes 1 s for the round trip: 2 × 170/v = 1 → v = <b>340 m/s</b> ✓</p>
+<p class="f">b) 45 claps in 1 minute → one clap every 60/45 = 1.333 s → d = 340 × 1.333/2 = <b>226.7 m</b></p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, Q3 iv b): with 45 claps per minute the interval is 4/3 s, so the distance is 340 × (4/3)/2 = 226.7 m. The printed answer is <b>255 m</b>, which is what 40 claps per minute (1.5 s interval) would give. The printed problem and the printed answer do not match. Checked on the page image, pdf p168.</p>
+</div>
+<p><b>v) Wave A has period 0.015 s, wave B has period 0.025 s. Greater frequency?</b></p>
+<p class="f">n_A = 1/0.015 = 66.7 Hz; n_B = 1/0.025 = 40 Hz. <b>A</b> ✓</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, Q3 v: "sound wave B has period <b>0.025</b>" — the unit is missing; should be "0.025 s" (as wave A is printed). Checked on the page image, pdf p168.</p>
+</div>
+<p><b>vii) At what temperature is the speed of sound 1.75 times its speed at N.T.P.?</b></p>
+<p class="f">v ∝ √T → T = 1.75² × 273 = 3.0625 × 273 = <b>836.06 K = 563.06 °C</b> ✓ (book's convention, T₀ = 273 K)</p>
+<p><b>viii) A man between two parallel cliffs fires a gun. Two echoes, after 3 s and after 5 s. The cliffs are 1360 m apart. Speed of sound?</b></p>
+<p class="f">2d₁ = 3v and 2d₂ = 5v. Add: 2(d₁ + d₂) = 8v = 2 × 1360</p>
+<p class="f">v = 2 × 1360/8 = <b>340 m/s</b> ✓</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, Q3 viii prints "between 2 parallel <b>eliffs</b>", "He <b>hearns</b> two <b>echos</b>". Should be cliffs, hears, echoes. Three misprints in one problem. Checked on the page image, pdf p168.</p>
+</div>
+<p><b>ix) Velocities of sound at a place on two days are in the ratio 1:1.1, temperatures equal. What can you conclude?</b></p>
+<p class="f">Same T → the difference is humidity. v_m/v_d = √(ρ_d/ρ_m) = 1.1</p>
+<p class="f">ρ_d/ρ_m = 1.1² = 1.21 → <b>ρ_dry = 1.21 ρ_moist</b>. The air is moist on one of the two days (the day with the higher speed). ✓</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p158, the printed answer reads "ρ_dry = 1.1² <b>ρ_dry</b> = 1.21 ρ_moist". The density after 1.1² should be ρ_moist: ρ_dry = 1.1² ρ_moist = 1.21 ρ_moist. As printed, dry air equals 1.21 times itself. Checked on the page image, pdf p168.</p>
+</div>
+<p><b>x) Police car towards a stationary observer at 15 m/s; siren 250 Hz; v = 340 m/s. Recorded frequency?</b></p>
+<p class="f">n = n₀ v/(v - v_S) = 250 × 340/(340 - 15) = 250 × 340/325 = <b>261.54 Hz</b> ✓</p>
+<p><b>xi) Ambulance siren 1500 Hz, v = 340 m/s. Difference in the frequencies heard by a stationary observer as it travels towards, then away, at 30 m/s.</b></p>
+<p class="f">Towards: n₁ = 1500 × 340/(340 - 30) = 1500 × 340/310 = 1645.16 Hz</p>
+<p class="f">Away: n₂ = 1500 × 340/(340 + 30) = 1500 × 340/370 = 1378.38 Hz</p>
+<p class="f">Difference: 1645.16 - 1378.38 = <b>266.79 Hz</b> ✓</p>
+<div class="key"><span class="ktag">Internet my friend (the book's own pointer)</span>
+<p>The book closes the chapter with hyperphysics.phy-astr.gsu.edu/hbase/hframe.html for more on waves and sound.</p>
+</div>
+</div>
+<h2 class="ch">Final check</h2>
+<div class="check"><span class="tag">Final check</span>
+<p class="q">1. Define amplitude, wavelength, period, frequency and phase. How are v, n and λ related?</p>
+<p class="q">2. Sound goes from air into water. What happens to its frequency, speed and wavelength?</p>
+<p class="q">3. Newton's formula gave 279.9 m/s, experiment says 332 m/s. Where did Newton go wrong, and how did Laplace fix it?</p>
+<p class="q">4. Why does pressure at constant temperature not change the speed of sound, while humidity does?</p>
+<p class="q">5. How far must a wall be for you to hear a distinct echo, and why that distance?</p>
+<p class="q">6. 40 db is how many times as intense as 20 db? Why does it only feel twice as loud?</p>
+<p class="q">7. Write the general Doppler formula and state the sign convention.</p>
+<div class="soln">
+<p>1. Amplitude: largest displacement from rest. Wavelength: separation of successive in-phase particles (Δφ = 2π). Period: time of one vibration. Frequency: vibrations per second, n = 1/T. Phase: the state of oscillation, displacement + direction of velocity + oscillation number, written as the angle (kx - ωt + φ). v = nλ.</p>
+<p>2. Frequency unchanged (set by the source). Speed rises (343 → 1482 m/s), and λ = v/n rises with it.</p>
+<p>3. He assumed an isothermal process. Compressions and rarefactions are too fast for heat to flow, so the process is adiabatic and E = γP: v = √(γP/ρ) = 332.3 m/s.</p>
+<p>4. v = √(γPV/M): Boyle's law keeps PV constant at constant temperature, so v is constant. Humidity changes the density itself: moist air is lighter, and v_m/v_d = √(ρ_d/ρ_m) &gt; 1.</p>
+<p>5. About 17.2 m at 22 °C. The brain holds a sound for 0.1 s, so the round trip 2d = 344 × 0.1 = 34.4 m must fit inside that window for the echo to arrive as a separate sound.</p>
+<p>6. 100 times: each +10 db is ×10 in intensity. It feels only about double because human response is logarithmic, not linear.</p>
+<p>7. n = n₀(v ± v_L)/(v ∓ v_S). Upper signs for relative approach, lower for relative recede. Decide the sign for one while treating the other at rest.</p>
+</div>
+</div>
+<p><b>Done.</b> You can now describe any wave with five quantities. Tell transverse from longitudinal. Explain why Laplace beats Newton by 52 m/s. Design a hall that doesn't echo. Read a decibel table. And track a siren's pitch as it passes.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write v = nλ, Newton √(P/ρ) versus Laplace √(γP/ρ), L_db = 10 log₁₀(I/I₀) and the general Doppler formula from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Q3 iv, vii, x and xi without looking. Sketch Fig 8.2 (a) and explain why the wavefronts bunch.</li>
+<li><b>In a week (15 min):</b> redo Q1 and the Doppler formulas of Q2 xiv-xvi. Explain to a friend why a siren drops in pitch and why a humid evening carries sound better.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p8');
+  if (!root) return;
+  var KEY = 'kg-phys-ch8';
+  var NODES = {'A': 'wave properties', 'B': 'v = n*lambda + phase', 'C': 'transverse vs longitudinal', 'D': 'wave equation', 'E': 'speed: Newton + Laplace', 'F': 'echo + acoustics', 'G': 'pitch timbre loudness', 'H': 'Doppler + numericals'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p8-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p8-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

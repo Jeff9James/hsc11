@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 4: Laws of Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> why motion changes. Force, momentum, work, energy, torque, and the point where all the mass seems to sit.</p>
+<p class="progress">Chapter 4 of 14 · Laws of Motion</p>
+<h1>Chapter 4 · Laws of Motion</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Force is what changes momentum. That is Newton's second law, F = dp/dt, and it turns into F = ma only when the mass is constant. If no unbalanced force acts, momentum stays put. That is the first law, and it picks out the frames where the laws work, the inertial frames. Every force in nature is one of four: gravitational, electromagnetic, strong nuclear, weak nuclear. Almost all of daily life runs on the electromagnetic one. Work transfers energy. Conservative forces store it as potential energy, friction burns it. In every collision momentum is conserved. Kinetic energy survives only when the collision is elastic, coefficient of restitution e = 1. Impulse is force times time, the momentum handed over. The rotational twin of force is torque, τ = r × F. Two equal opposite forces on different lines make a couple. A couple gives pure rotation, with the same torque about every axis. Centre of mass is the mass-weighted average position. Newton's laws apply to the whole body as if all its mass sat there.</p>
+<p><b>Five facts carry the chapter.</b> (1) F = dp/dt. The ma form needs constant mass. A rocket needs both terms, because it ejects mass. (2) Momentum of an isolated system is conserved in every interaction. KE is conserved only in elastic collisions, where e = 1. (3) ΔKE = work done by the net force. Work against a conservative force is recoverable, against friction it is not. (4) τ = rF sinθ. Maximum at θ = 90°, zero when the force points along r. A couple's torque is rF about any axis. (5) The centre of mass of two particles divides their gap in the inverse ratio of the masses. It need not lie inside the body.</p>
+</div>
+<p><b>Time:</b> about 200 minutes for the core, plus 80 minutes for the exercises. <b>Next:</b> rate yourself, then start with Newton's laws and frames.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">4 Laws of motion</div><ul class="sm-list">
+<li><span class="sm-key">A</span> Newton's laws, inertial frames <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> types of forces, real and pseudo <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> work and energy, conservative forces <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> momentum conservation, collisions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> impulse <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> torque, moment of a couple <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> mechanical equilibrium <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">H</span> centre of mass <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B, C, D and F need A. E needs D. G needs F. H needs G for its worked examples.</p>
+
+<div class="kg" id="kg-p4"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="87" y1="123" x2="281" y2="59" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="132" x2="155" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="160" x2="60" y2="184" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="132" x2="280" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="155" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="214" x2="280" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">laws + frames</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">force types</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">work-energy</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">collisions</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">impulse</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">torque + couple</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">equilibrium</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">centre of mass</text></g></svg><div class="kg-status" id="kg-p4-status">Next: A - laws + frames</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">A book lies still on a table. Is any force acting on it?</span><br>Answer: yes, two. Weight pulls it down, the table's normal reaction pushes it up. They cancel. Net force is zero, so no acceleration.</li>
+<li><span class="q">A bus brakes hard. Which way do the standing passengers lurch?</span><br>Answer: forward. Their bodies keep the old velocity while the bus slows under them. No new force pushes them forward.</li>
+<li><span class="q">You push a wall and it does not move. Does Newton's third law still hold?</span><br>Answer: yes. The wall pushes back on you with an equal and opposite force, through your hands. The pair acts on two different objects.</li>
+<li><span class="q">Two skaters, one light and one heavy, push off each other on ice. Who gains more speed?</span><br>Answer: the lighter one. Each gets the same momentum, opposite ways. v = p/m, so the smaller mass moves faster.</li>
+</ol>
+
+<h3>Can you recall? (the book's opener, with answers)</h3>
+<ol>
+<li><span class="q">What are the different types of motions?</span><br>Answer: linear, circular, rotational, oscillatory, and combinations of these.</li>
+<li><span class="q">What are kinematical equations?</span><br>Answer: v = u + at, s = ut + ½at², v² = u² + 2as. They hold for constant acceleration along a line.</li>
+<li><span class="q">Do Newton's laws apply to daily-life bodies?</span><br>Answer: yes, to most bodies we come across. They fail near light speed and at atomic sizes.</li>
+<li><span class="q">What gives objects their weight?</span><br>Answer: Newton's law of gravitation. The Earth's pull on a body is its weight.</li>
+<li><span class="q">How does acceleration depend on force?</span><br>Answer: directly proportional, for a fixed mass.</li>
+<li><span class="q">What energies do bodies have, and what happens to their total?</span><br>Answer: potential energy from position, kinetic energy from motion. Their total is conserved when no external force acts.</li>
+</ol>
+
+<h2>4.1 Introduction</h2>
+<p>Mechanics is the branch of physics that deals with motion. It splits in two:</p>
+<ul class="nb">
+<li>Statics: objects at rest or in equilibrium under balanced forces.</li>
+<li>Kinetics: objects actually moving.</li>
+</ul>
+<p>Kinetics splits again:</p>
+<ul class="nb">
+<li>Kinematics: describe the motion, no causes. Quantities: distance, displacement, speed, velocity, acceleration. That was Chapter 3.</li>
+<li>Dynamics: the motion together with its cause, force or torque. New quantities: momentum, force, energy, power. That is this chapter.</li>
+</ul>
+<p>Motion is strictly a relative concept. Always name the reference frame. In a running bus you are at rest for your co-passengers and in motion for a person on the ground.</p>
+<p>Two vectors decide the trajectory of any motion: initial velocity <b>u</b> and acceleration <b>a</b>.</p>
+<ul class="nb">
+<li><b>u</b> = 0, any <b>a</b> → linear motion. The object starts from rest and follows the push.</li>
+<li><b>u</b> ≠ 0, <b>a</b> along <b>u</b> or against it → still linear.</li>
+<li><b>u</b> ≠ 0, <b>a</b> always perpendicular to <b>u</b> → circular motion.</li>
+<li><b>a</b> constant, <b>u</b> not in line with <b>a</b> → parabola. The projectile of Chapter 3.</li>
+<li>other combinations of <b>u</b> and <b>a</b> → more complicated paths.</li>
+</ul>
+
+<h2>4.2 Aristotle's fallacy</h2>
+<div class="unit"><span class="utag">The claim, and what is wrong with it</span>
+<p>Aristotle (384-322 BC): "an external force is required to keep a body in uniform motion."</p>
+<p>His evidence: a rolling ball stops after some distance. So you keep pushing to keep it moving. Same story for a paper plane or a paper boat.</p>
+<p>Should have been: the ball stops BECAUSE a force acts on it, the friction. It does not stop for want of a push.</p>
+<p>Galileo (1564-1642) gave the correction. Newton (1643-1727) built his laws on it.</p>
+<p>∴ In reality an external force is needed only to overcome the opposing forces. Friction for the ball, air drag for the plane, water drag for the boat. Remove the opposition and no force is needed at all.</p>
+</div>
+<div class="unit"><span class="utag">Can you tell? (book's box, with answers)</span>
+<p>1. Was Aristotle correct? → No.</p>
+<p>2. His statement, illustrated → a ball rolling on the ground stops without a push. He read that as "motion needs a force".</p>
+<p>3. The corrected version → "an external unbalanced force is required to CHANGE the state of rest or of uniform motion." Uniform motion is free. Only change costs force.</p>
+</div>
+
+<h2>4.3 Newton's laws of motion</h2>
+<div class="unit"><span class="utag">The three laws</span>
+<p><b>First law.</b> Every inanimate object continues in its state of rest or of uniform unaccelerated motion unless and until an external, unbalanced force acts on it.</p>
+<p><b>Second law.</b> The rate of change of linear momentum of a rigid body is proportional to the applied force. The change takes place in the direction of that force. With suitable units, <b>F</b> = d<b>p</b>/dt, where <b>p</b> = m<b>v</b> is the linear momentum.</p>
+<p><b>Third law.</b> To every action (force) there is an equal and opposite reaction (force).</p>
+</div>
+<div class="unit"><span class="utag">Discussion: how the second law swallows the first</span>
+<p>For a given body, m is constant → <b>F</b> = d(m<b>v</b>)/dt = m d<b>v</b>/dt = m<b>a</b>.</p>
+<p>Set <b>F</b> = 0 → <b>v</b> is constant → rest stays rest, uniform motion stays uniform.</p>
+<p>∴ The zero-force case of the second law IS the first law.</p>
+</div>
+<div class="unit"><span class="utag">Can you tell? What is special about the first law then?</span>
+<p>Answer: the second law gives numbers only inside a frame where the first law holds. The first law is what defines those frames, the inertial frames. It also states the equivalence of rest and uniform motion. The second law cannot prove its own frame exists. So the first law stands on its own.</p>
+</div>
+<div class="unit"><span class="utag">4.3.1 Importance of the first law</span>
+<p>(i) It shows an equivalence between "state of rest" and "state of uniform motion along a straight line". Both need a net unbalanced force to change. The book calls both the "state of motion". The only distinction between them is the frame of reference.</p>
+<p>(ii) It defines force qualitatively: the thing that changes the state of motion. The second law then makes it quantitative.</p>
+<p>(iii) It defines inertia: the property by which a body resists any change in its state of motion. Inertia is measured as mass, more precisely inertial mass = |<b>F</b>| / |<b>a</b>|.</p>
+</div>
+<div class="unit"><span class="utag">Do you know? F = dp/dt, not always ma</span>
+<p>The full form is <b>F</b> = d<b>p</b>/dt = d(m<b>v</b>)/dt = (dm/dt)<b>v</b> + m(d<b>v</b>/dt).</p>
+<p>For a given body dm/dt = 0, and only then does <b>F</b> = m<b>a</b>.</p>
+<p>A rocket ejects exhaust → its mass falls as it speeds up → both terms matter. Remember the law as <b>F</b> = d<b>p</b>/dt, never only as <b>F</b> = m<b>a</b>.</p>
+</div>
+<div class="unit"><span class="utag">4.3.2 Importance of the second law</span>
+<p>(i) It gives the mathematical form: force = rate of change of linear momentum.</p>
+<p>(ii) It defines momentum <b>p</b> = m<b>v</b> as the fundamental quantity of motion, not velocity. What a force changes is the momentum, not necessarily the velocity.</p>
+<p>(iii) It fixes Aristotle's fallacy: what matters is the RESULTANT unbalanced force, not any single force.</p>
+</div>
+<div class="unit"><span class="utag">4.3.3 Importance of the third law</span>
+<p>(i) It defines action and reaction as a pair of equal and opposite forces along the same line.</p>
+<p>(ii) The two forces always act on DIFFERENT objects.</p>
+<p>Consequence: they can never cancel each other. Cancellation needs both forces on the same object.</p>
+<p>Notation: <b>F</b>yx = force exerted BY x ON y, experienced by y. Then y pushes back with <b>F</b>xy on x. x feels only <b>F</b>xy, y feels only <b>F</b>yx.</p>
+<p>The pair need not be a contact force. Two magnets repel without touching. The Earth pulls the moon and the moon pulls the Earth, across empty space.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.1 · The gardener's hose pipe (worked)</span>
+<p>Water ejected horizontally at 0.5 m/s. Bore area 10 cm². Find the force to hold the pipe stationary.</p>
+<p>Action: pipe pushes water forward. Reaction: water pushes the pipe backward. That recoil is what the gardener balances.</p>
+<p><b>F</b> = (dm/dt)<b>v</b> because the water's speed is constant and new mass keeps getting the speed.</p>
+<p>dm/dt = d(ρ·A·l)/dt = ρA·(dl/dt) = ρAv.</p>
+<p>∴ F = ρAv² = 1 × 10 × 50² dyne (ρ = 1 g/cc, A = 10 cm², v = 50 cm/s).</p>
+<p>= 25000 dyne = <b>0.25 N</b>. ✓ matches the book.</p>
+<p>1 N = 10⁵ dyne is the unit bridge here.</p>
+</div>
+<h2>4.4 Inertial and non-inertial frames of reference</h2>
+<div class="unit"><span class="utag">Frames, and which ones the laws like</span>
+<p>Motion is relative, so every description needs a reference. A set of coordinates with a suitable origin is enough. That is a frame of reference.</p>
+<p>An object whose position coordinates keep changing with time in a frame is in motion in that frame.</p>
+<p><b>Inertial frame:</b> a frame in which Newton's first law holds. No net force → no acceleration. The simplest test there is.</p>
+<p><b>Non-inertial frame:</b> a frame where a body accelerates with no net force on it. An accelerating car, lift or bus is one.</p>
+<p>Measurements in one inertial frame convert to another by adding the relative velocity of the frames.</p>
+</div>
+<div class="unit"><span class="utag">Illustration: the opaque car (book's)</span>
+<p>You sit in a car with opaque windows. A pendulum hangs inside, not oscillating.</p>
+<p>Car starts → you feel a jerk with no visible force. The pendulum string tilts off vertical. The car, right now, is a non-inertial frame.</p>
+<p>Car later runs at constant velocity → no jerk, string vertical → the car is an inertial frame again.</p>
+</div>
+<div class="unit"><span class="utag">Do you know? Where Newton's laws stop working (book's five limits)</span>
+<p>(i) The laws hold only in inertial frames. In a frame with acceleration <b>a</b>, add a pseudo force -m<b>a</b> to every body, then the laws work again.</p>
+<p>(ii) They apply to point objects.</p>
+<p>(iii) They apply to rigid bodies: distances between the particles stay fixed under any deforming force.</p>
+<p>(iv) Near the speed of light they fail. Use Einstein's special relativity.</p>
+<p>(v) At atomic and molecular sizes they fail. Use quantum mechanics.</p>
+<p>Closest thing to an ideal inertial frame: a rocket coasting engine-off in intergalactic space. For daily life and labs, any frame fixed to the Earth works, because the Earth's acceleration toward the Sun is tiny.</p>
+</div>
+
+<h2>4.5 Types of forces</h2>
+<div class="unit"><span class="utag">4.5.1 The four fundamental forces</span>
+<p>Every force in nature is one of these four interactions.</p>
+<p><b>(i) Gravitational.</b> Attractive, between any two point masses. F = Gm1m2/r², G = 6.67×10⁻¹¹ SI units. Weakest of the four, infinite range, always attractive. Runs the structure of the universe. Our weight W = GMm/R² = m(GM/R²) = mg, with M and R the Earth's mass and radius. GM/R² = 6.67×10⁻¹¹ × 6×10²⁴ / (6.4×10⁶)² ≅ 9.8 m/s² = g. We feel gravity only through the normal reaction of the surface we stand on.</p>
+<p><b>(ii) Electromagnetic (EM).</b> Attractive or repulsive, between charges. Faraday and Maxwell unified the electric and the magnetic into one theory. Stronger than gravity. Daily life runs on it: friction, normal reaction, tension, collision forces, elastic forces, viscosity are all EM. They act through deformation of objects, which shifts intermolecular distances and produces reaction forces.</p>
+<p><b>(iii) Strong nuclear.</b> Strongest of the four. Binds nucleons inside the nucleus. Short range, under 10⁻¹⁴ m. Very strong, attractive, charge independent.</p>
+<p><b>(iv) Weak nuclear.</b> Runs radioactive decay, in particular beta emission. Not as weak as gravity, much weaker than strong and EM. Range about 10⁻¹⁶ m.</p>
+</div>
+<div class="unit"><span class="utag">Ex. · Two SUMO wrestlers (book's)</span>
+<p>Each 300 kg, centres 0.5 m apart. F = 6.67×10⁻¹¹ × 300 × 300 / 0.5².</p>
+<p>= 6.67×10⁻¹¹ × 90000 / 0.25 = 2.4×10⁻⁵ N = 24 μN.</p>
+<p>Weight of each wrestler ≅ 3000 N → the mutual pull is about 10⁸ times smaller. Negligible.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p51 prints this force as "24×10⁻⁵ N = 24 μN". The μN value is right, but the first form is off by ten.</p><p>24 μN = 2.4×10⁻⁵ N, not 24×10⁻⁵ N. Checked on the page image, pdf p61.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p51, weak-force box: "The radioactive isotope C¹³ is converted into N¹⁴... This property is used in carbon dating." C¹³ is a stable isotope. Carbon dating uses C¹⁴, which is radioactive and decays to N¹⁴. Checked on the page image, pdf p61.</p>
+</div>
+<div class="unit"><span class="utag">The weak force box (restated correctly)</span>
+<p>In radioactive beta decay the nucleus emits an electron (or positron) and an uncharged neutrino. Two types, β⁺ and β⁻. β⁺ turns a proton into a neutron (positron out). β⁻ turns a neutron into a proton (electron out).</p>
+<p>Carbon dating uses β⁻ decay of C¹⁴ into N¹⁴: a neutron becomes a proton.</p>
+<p>Second illustration: fusion in the Sun's core. Protons convert to neutrons and a neutrino carries the energy balance. A neutrino in the products always signals a proton-neutron conversion, which only the weak force can do.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.2 · Masses on a circle (worked)</span>
+<p>Three identical point masses m sit symmetrically on a circle of radius r. Find the resultant gravitational force on a mass M at the centre.</p>
+<p>Each pull has the same size, FMA = FMB = FMC = GMm/r².</p>
+<p>Resolve FMB and FMC along and across FMA. The across parts cancel. The along parts are FMB cos60° = FMC cos60° = ½FMA each, pointing opposite to FMA.</p>
+<p>∴ Resultant = FMA - ½FMA - ½FMA = <b>zero</b>.</p>
+<p>Extend: any even number of equal symmetric masses → the diametrically opposite mass balances each one. Any odd number → the perpendicular components cancel as above. So zero for ANY number of identical masses spaced evenly.</p>
+<p>Extend to infinity: the masses merge into a ring → the force on a mass at the centre of a uniform ring is zero. Stack rings into a hollow sphere → the force at the centre of a uniform hollow sphere is zero.</p>
+</div>
+<div class="unit"><span class="utag">Do you know? Unification of forces (book's)</span>
+<p>Newton unified terrestrial and celestial gravity. Oersted and Faraday tied electricity to magnetism. Maxwell folded in optics: light is an EM wave. Einstein tried gravity + EM under general relativity and did not succeed. EM + weak nuclear are now one "electro-weak" force.</p>
+</div>
+<div class="unit"><span class="utag">4.5.2 Contact and non-contact forces</span>
+<p>Non-contact: work at a distance. Gravitation, electrostatic, magnetostatic.</p>
+<p>Contact: need touching. All EM in nature, arising from deformation. Normal reaction, collision forces, friction.</p>
+<p>Two categories of contact forces:</p>
+<p>1. Normal reaction: the two surfaces push each other away along the common normal. You push the table down, the table pushes you up. Equal, opposite, same normal line.</p>
+<p>2. Friction: the tangential part of the reaction, appears with relative motion or its tendency. The two surfaces' molecules settled into an equilibrium must be prised apart.</p>
+</div>
+<div class="unit"><span class="utag">4.5.3 Real and pseudo forces</span>
+<p>Inside a lift starting up → you feel heavier, the scale reads more. Stopping at the top → you feel lighter. Same in a bus that starts, stops or turns.</p>
+<p>These extra forces are (i) measurable with instruments, so not imaginary. (ii) Newton's second law cannot account for them in the inertial frame. (iii) They are none of the four fundamental forces.</p>
+<p>Measured value, every time: -m<b>a</b>, where <b>a</b> is the acceleration of YOUR frame. Opposite to the frame's acceleration.</p>
+<p>They fail the definition of real forces (obey Newton's laws, one of the four fundamentals) → called pseudo forces. Pseudo means non-real here, not imaginary.</p>
+<p>Lift accelerating down with <b>a</b>: experienced weight <b>W</b> = m<b>g</b> + (-m<b>a</b>) → W = mg - ma → loss in weight. ✓ the feeling.</p>
+<p>Lift accelerating up with <b>a</b>1: <b>g</b> and <b>a</b>1 opposite → W1 = mg + ma1 → gain in weight.</p>
+<p>Maths parallel: a number is real if its square is zero or positive. x² - 6x + 10 = 0 fails that → its roots are complex, with i = √-1 plus a real part. Every non-real is not "imaginary" in the verbal sense. Same word care for pseudo forces.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.3 · Braking force (worked)</span>
+<p>Car 1.5 ton at 72 kmph on a straight horizontal road. Engine off → stops in 20 s. Same speed, driver sees an accident 50 m ahead, brakes, just stops at the spot. Find the braking force.</p>
+<p>Engine off: u = 20 m/s, v = 0, t = 20 s → a = (v - u)/t = -1 m/s². That retardation is friction alone.</p>
+<p>Braking run: u = 20 m/s, v = 0, s = 50 m → a1 = (v² - u²)/2s = -400/100 = -4 m/s². This is braking + friction together.</p>
+<p>∴ braking retardation = 4 - 1 = 3 m/s².</p>
+<p>Braking force = mass × braking retardation = 1500 × 3 = <b>4500 N</b>. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">4.5.4 Conservative and non-conservative forces, and potential energy</span>
+<p>Lift an object from the ground to a table, no air resistance. The work done against gravity is the same whatever path you take. Put it back and gravity returns the same amount of work.</p>
+<p>Work by <b>F</b> over a small displacement: dW = <b>F</b>·d<b>x</b> = -dU → dU = -<b>F</b>·d<b>x</b>, U = -∫<b>F</b>·d<b>x</b>.</p>
+<p><b>Conservative force:</b> work by or against it does not depend on the path. Mechanical energy (KE + PE) is conserved under it. Potential energy exists only for such forces: the work spent is stored and recoverable.</p>
+<p><b>Non-conservative force:</b> friction, air drag. Work against them is strictly path dependent and NOT recoverable, even on the exact reverse path. It shows up as heat, sound, light.</p>
+<p>The PE concept here is developed fully in Chapter 5 (Gravitation), as gravitational potential energy and potential.</p>
+</div>
+<div class="unit"><span class="utag">4.5.5 Work done by a variable force</span>
+<p>The popular formula W = <b>F</b>·<b>s</b> = Fs cosθ needs a constant force and a finite straight displacement.</p>
+<p>Real forces vary: gravity over thousands of km, viscous drag with speed. For those, integrate.</p>
+<p>Split the displacement into infinitesimal pieces ds, each so small the force is practically constant over it. Strip work: dW = F.ds. Total: W = ∫ F.ds from s1 to s2.</p>
+<p>Integration works when we know how F varies with s, and the function is integrable.</p>
+<p>The area under the F-s curve between s1 and s2 is the work, if the force axis starts at zero. For a linear force the area is a trapezium.</p>
+<div class="fig"><svg viewBox="0 0 360 198" role="img" aria-label="Force-displacement graph, force falling linearly, trapezium area under it is the work done" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="50" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="50" y1="160" x2="50" y2="20" stroke="currentColor"/><text x="346" y="164" font-size="9">s</text><text x="40" y="16" font-size="9">F</text><text x="38" y="166" font-size="9">O</text><line x1="90" y1="60" x2="290" y2="105" stroke="currentColor" stroke-width="2.5"/><line x1="90" y1="60" x2="90" y2="160" stroke="currentColor"/><line x1="290" y1="105" x2="290" y2="160" stroke="currentColor"/><path d="M 90 60 L 290 105 L 290 160 L 90 160 Z" fill="currentColor" fill-opacity="0.12"/><text x="84" y="52" font-size="9">A</text><text x="296" y="100" font-size="9">B</text><text x="90" y="174" font-size="9">s1</text><text x="290" y="174" font-size="9">s2</text><text x="190" y="140" font-size="9">area AS1S2B = W</text><text x="180" y="190" font-size="9">W = ∫ F·ds from s1 to s2  ·  force axis must start at zero</text></g></svg><p class="cap">Fig 4.1(b) redrawn. The force varies, so W = F × s does not apply directly. The trapezium area under the F-s line is the work.</p></div>
+
+</div>
+<div class="unit"><span class="utag">Ex. 4.4 · Variable force integration (worked)</span>
+<p>F = 3x² - 2x + 1 (newton), object displaced from x1 = 20 cm to x2 = 40 cm.</p>
+<p>W = ∫₀.₂⁰·⁴ (3x² - 2x + 1)dx = [x³ - x² + x]₀.₂⁰·⁴.</p>
+<p>= (0.4³ - 0.4² + 0.4) - (0.2³ - 0.2² + 0.2)</p>
+<p>= (0.064 - 0.16 + 0.4) - (0.008 - 0.04 + 0.2) = 0.304 - 0.168 = <b>0.136 J</b>. ✓ matches the book.</p>
+</div>
+
+<h2>4.6 Work energy theorem</h2>
+<div class="unit"><span class="utag">The theorem, two cases</span>
+<p>A conservative force lowers a body's PE → the work appears as kinetic energy. Move against the force → KE drops by the work done. This swap is the work-energy theorem for conservative forces.</p>
+<p><b>Case I: constant opposing force.</b> Mass m at velocity <b>u</b>, constant force <b>F</b> against it, slows to <b>v</b> over displacement <b>s</b>. One line, so signs do the vector work.</p>
+<p>a = F/m, and v² - u² = 2(-a)s (negative, opposing).</p>
+<p>Multiply through by m/2: ½mu² - ½mv² = ma.s = F.s.</p>
+<p>Left = fall in KE. Right = work done by the force. ∴ change in KE = work done. ∎</p>
+<p><b>Case II: conservative pull plus non-conservative drag.</b> An object falls through air from height h. PE drops. The full work is done, but part goes into beating air resistance, coming out as heat and sound.</p>
+<p>ΔPE = ΔKE + W(air resistance). Fall in PE = gain in KE + work against the non-conservative forces.</p>
+<p>Air resistance varies with speed → its work is ∫<b>F</b>.d<b>s</b>, the variable-force form.</p>
+</div>
+
+<h2>4.7 Principle of conservation of linear momentum</h2>
+<div class="unit"><span class="utag">The principle</span>
+<p>Second law: resultant force = rate of change of momentum, <b>F</b> = d<b>p</b>/dt.</p>
+<p>No resultant force → <b>p</b> does not change → conserved.</p>
+<p><b>The total momentum of an isolated system is conserved during any interaction.</b></p>
+</div>
+<div class="unit"><span class="utag">Always remember (book's box)</span>
+<p>Isolated system = absence of any external force. A system is a set of particles, colliding objects, exploding objects. Interaction = collision, explosion.</p>
+<p>During the interaction the total linear momentum of the whole system is constant.</p>
+<p>Two colliding particles exert forces on each other. Discussed separately, those are external forces. For the two-particle system, they are internal.</p>
+</div>
+<div class="unit"><span class="utag">Systems and free body diagrams (book's Fig 4.2 discussion)</span>
+<p>The setup: pulleys P1, P3, P4 fixed, P2 movable. F = 100 N at 60° to the horizontal drives the motion. The 5 kg block's surface offers a constant 10 N opposing force. Nothing else resists.</p>
+<p>Until the 1 kg mass reaches pulley P1, the 1 kg and 2 kg masses move identically. Treat them as ONE system of 3 kg, except when you need the tension T3 between them. That tension is internal to the 3 kg system.</p>
+<p>All masses except the 3 kg one cover the same distance in the same time → same acceleration magnitudes. String S joins the 1 kg and 4 kg masses. When S moves x, the lower string S1 holding the 3 kg mass moves x/2 (movable pulley).</p>
+<p><b>Free body diagram (FBD):</b> forces on ONE body at a time, plus its acceleration.</p>
+<p>Practical tip for tension directions: put an X-mark on the string. The two halves of the cross point along the forces the string exerts on the bodies at its two ends.</p>
+<p>FBD of the 2 kg mass: agencies are the Earth (2g down) and the lower half of string T3 (up). Upper half of T3 belongs to the 1 kg mass, not here. Force equation: T3 - 2g = 2a.</p>
+<p>FBD of the 5 kg mass: Earth (5g down), surface (N up, 10 N left), strings (T and T1). Vertical cancels: N + F sin60° = 5g. Horizontal: T1 - 10 = F cos60° → T1 = 10 + F cos60°.</p>
+<p>Write such equations for every mass and the movable pulley, solve simultaneously, get everything.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.5 · Atwood machine, two ways (worked)</span>
+<p>Fixed pulley, massless inextensible string, masses m1 and m2 &gt; m1 on the two ends, frictionless axle. Find the acceleration and the tension.</p>
+<p><b>Method I, direct.</b> m2 falls, m1 rises. Net driving force = m2g - m1g = (m2 - m1)g. Total mass in motion = m1 + m2.</p>
+<p>a = (m2 - m1)g / (m2 + m1).</p>
+<p>For m1: T - m1g = m1a → T = m1(g + a) = <b>2m1m2 g / (m1 + m2)</b>.</p>
+<p><b>Method II, free body equations.</b> For m1: T - m1g = m1a (I). For m2: m2g - T = m2a (II).</p>
+<p>Add (I) and (II): a = (m2 - m1)g / (m2 + m1) (III). Same as before.</p>
+<p>Back into (II): T = m2(g - a) = 2m1m2 g / (m1 + m2). Same tension. ✓ both routes agree.</p>
+</div>
+<h2>4.8 Collisions</h2>
+<div class="unit"><span class="utag">4.8.1 Elastic and inelastic</span>
+<p>In a collision objects come together, exert forces on each other, and scatter.</p>
+<p>Momentum of the whole system is ALWAYS conserved in a collision or explosion. The mutual forces are internal, so Σ<b>p</b>initial = Σ<b>p</b>final. This is always the first equation to write.</p>
+<p>Kinetic energy may or may not survive.</p>
+<p><b>Elastic collision:</b> KE of the system is conserved too. ΣK.E.initial = ΣK.E.final. Impossible in daily life. Interatomic and intermolecular collisions count as elastic (kinetic theory of gases, next standard).</p>
+<p><b>Inelastic collision:</b> KE is lost, momentum conserved. ΣK.E.initial &gt; ΣK.E.final. The loss goes to internal friction or atomic vibration, i.e. heating.</p>
+<p><b>Explosion:</b> energy supplied internally → ΣK.E.final &gt; ΣK.E.initial. Momentum still conserved.</p>
+</div>
+<div class="unit"><span class="utag">4.8.2 Perfectly inelastic collision</span>
+<p>The colliding bodies join and move with a common final velocity. KE loss is maximum in this case.</p>
+<p>Illustrations (book's):</p>
+<p>(i) Bullet toward a block on a smooth surface. Bullet rebounds with its exact initial speed and the block stays stationary → elastic. Bullet embedded, both move jointly → perfectly inelastic. Bullet rebounds slower, or passes through with reduced speed → inelastic (partially).</p>
+<p>Nothing is "partially elastic". Elastic collisions are always perfectly elastic. Inelastic ones may be partially or perfectly inelastic.</p>
+<p>(ii) Ball dropped on a hard surface in an evacuated space. Rebounds to the same height → elastic (never happens). Smaller height → inelastic. Mud or clay sticks → perfectly inelastic.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p59 prints "the block remains stationory". Should be "stationary". Checked on the page image, pdf p69.</p>
+</div>
+<div class="unit"><span class="utag">4.8.3 Coefficient of restitution e</span>
+<p>e = - (relative velocity of separation) / (relative velocity of approach).</p>
+<p><b>Head-on collision:</b> both bodies move along one straight line, before and after. No vector treatment needed, but substitute velocities WITH signs.</p>
+<p>Approach velocity ua = u2 - u1, separation velocity vs = v2 - v1 (book's convention).</p>
+<p>e = -vs/ua = (v1 - v2)/(u2 - u1) = (relative speed of separation)/(relative speed of approach) --- (4.1)</p>
+<p>Perfectly inelastic: v2 = v1 → e = 0.</p>
+<p>Elastic: momentum gives m1u1 + m2u2 = m1v1 + m2v2 (4.2), rearranged m1(u1 - v1) = m2(v2 - u2) (4.3).</p>
+<p>KE conservation: ½m1u1² + ½m2u2² = ½m1v1² + ½m2v2² (4.4), rearranged m1(u1 - v1)(u1 + v1) = m2(v2 - u2)(v2 + u2) (4.5).</p>
+<p>Divide (4.5) by (4.3): u1 + v1 = u2 + v2 (4.6) → u2 - u1 = v1 - v2.</p>
+<p>∴ for elastic, e = (v1 - v2)/(u2 - u1) = 1 (4.7).</p>
+<p>So 0 ≤ e ≤ 1 for any collision: 1 elastic, 0 perfectly inelastic, between for the rest.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Head-on collision: m1 with u1 catches m2 with u2, after collision they move at v1 and v2" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="60" y="30" font-size="9" text-anchor="start">BEFORE</text><circle cx="80" cy="55" r="12" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="59" font-size="9">m1</text><line x1="96" y1="55" x2="146" y2="55" stroke="currentColor" stroke-width="2"/><path d="M 146 55 l -8 -4 l 0 8 z" fill="currentColor"/><text x="122" y="46" font-size="9">u1</text><circle cx="230" cy="55" r="12" fill="none" stroke="currentColor" stroke-width="2"/><text x="230" y="59" font-size="9">m2</text><line x1="246" y1="55" x2="286" y2="55" stroke="currentColor" stroke-width="2"/><path d="M 286 55 l -8 -4 l 0 8 z" fill="currentColor"/><text x="266" y="46" font-size="9">u2</text><text x="60" y="110" font-size="9" text-anchor="start">AFTER</text><circle cx="80" cy="135" r="12" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="139" font-size="9">m1</text><line x1="96" y1="135" x2="136" y2="135" stroke="currentColor" stroke-width="2"/><path d="M 136 135 l -8 -4 l 0 8 z" fill="currentColor"/><text x="116" y="126" font-size="9">v1</text><circle cx="230" cy="135" r="12" fill="none" stroke="currentColor" stroke-width="2"/><text x="230" y="139" font-size="9">m2</text><line x1="246" y1="135" x2="296" y2="135" stroke="currentColor" stroke-width="2"/><path d="M 296 135 l -8 -4 l 0 8 z" fill="currentColor"/><text x="272" y="126" font-size="9">v2</text><text x="180" y="180" font-size="9">m1u1 + m2u2 = m1v1 + m2v2  ·  e = (v2 - v1)/(u1 - u2)</text></g></svg><p class="cap">Fig 4.3 redrawn. One line before and after, so signs carry the directions. Momentum is always conserved; kinetic energy only when e = 1.</p></div>
+
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Sign flip between pages. Book p59 defines the approach velocity as ua = u2 - u1. Book p60 works the example with ua = u1 - u2 ("since u1 &gt; u2"). Both reach e = 1, but the silent flip can confuse. Checked on the page images, pdf p69 and p70.</p>
+</div>
+<div class="unit"><span class="utag">4.8.4 Final velocities after a head-on elastic collision</span>
+<p>From (4.6), v2 = u1 + v1 - u2. Put in (4.2):</p>
+<p>v1 = [(m1 - m2)/(m1 + m2)] u1 + [2m2/(m1 + m2)] u2 --- (4.8)</p>
+<p>Swap subscripts 1 and 2:</p>
+<p>v2 = [(m2 - m1)/(m1 + m2)] u2 + [2m1/(m1 + m2)] u1 --- (4.9)</p>
+<p>Particular cases:</p>
+<p>(i) Equal masses, m1 = m2 → v1 = u2 and v2 = u1. The bodies just EXCHANGE velocities.</p>
+<p>(ii) Heavy striker, light target at rest: m1 ≫ m2, u2 = 0 → v1 ≅ u1, v2 ≅ 2u1. The massive body is unaffected. The tiny one flies off at double the striker's speed.</p>
+<p>(iii) Light striker, heavy target at rest: m1 ≪ m2, u2 = 0 → v1 ≅ -u1, v2 ≅ 0. The tiny body rebounds with its own speed. The massive one does not notice. Same as bouncing an elastic ball off the Earth.</p>
+</div>
+<div class="unit"><span class="utag">Do you know? (book's)</span>
+<p>Are you aware of elasticity of materials? Is there any connection between elasticity of materials and elastic collisions?</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.6 · Two identical marbles, partially inelastic (worked)</span>
+<p>m1 = m2, u2 = 0. Find v2/v1 in terms of e.</p>
+<p>Momentum: u1 + u2 = v1 + v2 → with u2 = 0, v1 + v2 = u1 (I).</p>
+<p>Restitution: e = (v2 - v1)/(u1 - u2) → v2 - v1 = eu1 (II).</p>
+<p>Divide (I) by (II): (v1 + v2)/(v2 - v1) = 1/e.</p>
+<p>Componendo and dividendo: <b>v2/v1 = (1 + e)/(1 - e)</b>. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">4.8.5 KE loss in a perfectly inelastic head-on collision</span>
+<p>Common final velocity: v = (m1u1 + m2u2)/(m1 + m2) --- (4.10)</p>
+<p>Δ(K.E.) = ½m1u1² + ½m2u2² - ½(m1 + m2)v²</p>
+<p>= ½m1u1² + ½m2u2² - ½ (m1u1 + m2u2)²/(m1 + m2)</p>
+<p>Simplifies to:</p>
+<p>Δ(K.E.) = ½ [m1m2/(m1 + m2)] (u1 - u2)² --- (4.11)</p>
+<p>Masses are positive and (u1 - u2)² is positive → there is ALWAYS a loss in a perfectly inelastic collision.</p>
+</div>
+<div class="unit"><span class="utag">General inelastic formulas (book's summary box)</span>
+<p>Final velocities with restitution e, from Eq. (4.2):</p>
+<p>v1 = [(m1 - em2)/(m1 + m2)] u1 + [(1 + e)m2/(m1 + m2)] u2 = [em2(u2 - u1) + m1u1 + m2u2]/(m1 + m2)</p>
+<p>v2 = [(m2 - em1)/(m1 + m2)] u2 + [(1 + e)m1/(m1 + m2)] u1 = [em1(u1 - u2) + m1u1 + m2u2]/(m1 + m2)</p>
+<p>KE loss: Δ(K.E.) = ½ [m1m2/(m1 + m2)] (u1 - u2)² (1 - e²).</p>
+<p>e &lt; 1 → (1 - e²) &gt; 0 → loss always. e = 0 → maximum loss, the perfectly inelastic case. e = 1 → the elastic equations. Verify the two limits agree with 4.8.4 and 4.8.5.</p>
+<p>μ = m1m2/(m1 + m2) is the reduced mass of the system.</p>
+<p>Impulse handed over in the collision: |J| = |Δp1| = |Δp2| = |m1v1 - m1u1| = |m2v2 - m2u2|.</p>
+<p>Substituting v1 and v2: |J| = μ(1 + e)|u1 - u2| = μ(1 + e)·u(relative, approach).</p>
+</div>
+<div class="unit"><span class="utag">4.8.6 Collisions in two dimensions (non-head-on)</span>
+<p>At least one initial velocity is NOT along the line of impact.</p>
+<p>Use two perpendicular directions. The common tangent at the point of impact: no force along it, no momentum change along it. The line of impact: perpendicular to that tangent, in the plane of the velocities. All mutual forces act along it.</p>
+<p>u1, u2 make angles α1, α2 with the line of impact. v1, v2 make β1, β2.</p>
+<p>Momentum along the line of impact: m1u1 cosα1 + m2u2 cosα2 = m1v1 cosβ1 + m2v2 cosβ2 --- (4.12)</p>
+<p>No force along the common tangent: m1u1 sinα1 = m1v1 sinβ1 (4.13), and m2u2 sinα2 = m2v2 sinβ2 (4.14).</p>
+<p>Restitution along the line of impact: e = (v2 cosβ2 - v1 cosβ1)/(u1 cosα1 - u2 cosα2) --- (4.15)</p>
+<p>Four equations, four unknowns: v1, v2, β1, β2.</p>
+<p>Impulse along the line of impact: J = μ(1 + e)(u1 cosα1 - u2 cosα2) = μ(1 + e)·u(relative).</p>
+<p>KE loss = ½ μ (u1 cosα1 - u2 cosα2)² (1 - e²) = ½ μ u²(relative) (1 - e²).</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.7 · Exploding shell (worked)</span>
+<p>Shell 3 kg dropped from some height. After 2 s of free fall it explodes into 2 kg and 1 kg fragments. Explosion adds 300 J of KE. g = 10 m/s². Find the fragment velocities.</p>
+<p>After 2 s: v = u + at = 0 + 10×2 = 20 m/s, for both pieces = u1 = u2.</p>
+<p>Momentum: 3×20 = 2v1 + 1v2 → v2 = 60 - 2v1 (I).</p>
+<p>KE added: ½(2)v1² + ½(1)v2² - ½(3)(20)² = 300 → 2v1² + v2² - 1200 = 600 → 2v1² + v2² = 1800.</p>
+<p>Sub (I): 2v1² + (60 - 2v1)² = 1800 → 6v1² - 240v1 + 3600 = 1800 → v1² - 40v1 + 300 = 0.</p>
+<p>v1 = 30 or 10. Two physical answers, both moving downward:</p>
+<p>→ v1 = 30 m/s, v2 = 0: the lighter fragment ends up ABOVE.</p>
+<p>→ v1 = 10 m/s, v2 = 40 m/s: the lighter fragment ends up BELOW. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.8 · Machine gun on a wall (worked)</span>
+<p>Bullets 40 g each, 5 per second, surface area 10 cm², hit normally at 400 m/s, e = 0.75. Find the average force and pressure on the surface.</p>
+<p>u1 = 400 m/s, e = 0.75, surface fixed: u2 = v2 = 0.</p>
+<p>e = (v2 - v1)/(u1 - u2) → 0.75 = -v1/400 → v1 = -300 m/s. The minus sign: the bullet rebounds the way it came.</p>
+<p>Momentum change per bullet = m(v1 - u1). Equal and opposite momentum goes to the surface per collision:</p>
+<p>Δp = m(u1 - v1) = 0.04 × (400 - (-300)) = 0.04 × 700 = 28 N s.</p>
+<p>Rate = 5 collisions/s → average force = 28 × 5 = <b>140 N</b>.</p>
+<p>A = 10 cm² = 10⁻³ m² → average pressure = 140/10⁻³ = <b>1.4×10⁵ N/m²</b> ≈ 1.4 times atmospheric pressure. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">Always remember (book's five points on impacts)</span>
+<p>1. Colliding objects feel forces along the line of impact, internal to their system, an action-reaction pair on two different objects.</p>
+<p>2. No force along the common tangent.</p>
+<p>3. Real impacts emit sound and heat, sometimes light. Part of the KE is lost to non-recoverable forms. Total energy is still conserved.</p>
+<p>4. In reality separation speed &lt; approach speed along the line of impact → e &lt; 1.</p>
+<p>5. Only in elastic collisions (atomic and molecular level, never daily life) is KE conserved, and separation speed = approach speed.</p>
+</div>
+<h2>4.9 Impulse of a force</h2>
+<div class="unit"><span class="utag">Why impulse exists</span>
+<p>First law: an unbalanced force changes momentum. Second law: <b>F</b> = d<b>p</b>/dt → d<b>p</b> = <b>F</b>.dt.</p>
+<p>A bat hits a ball, a foot kicks a football, a hammer hits a nail, a ball bounces off a wall. The force is large, the contact time too small to measure, but the momentum change is recordable.</p>
+<p>So we name the change in momentum itself: the <b>impulse</b> <b>J</b> of the force.</p>
+<p>Constant force over a measurable time: <b>J</b> = Δ<b>p</b> = <b>p</b>2 - <b>p</b>1 = <b>F</b>.t --- (4.16)</p>
+<p>For a mass m: <b>J</b> = m(<b>v</b>2 - <b>v</b>1) = <b>F</b>.t --- (4.17)</p>
+<p>Force varying in a known way: <b>J</b> = ∫d<b>p</b> = ∫<b>F</b>.dt --- (4.18)</p>
+<p>Fig 4.5: the force axis MUST start at zero, then the area under the F-t graph is the impulse. Constant force → rectangle. Real impact → zero before, a peak, zero after. A softer tennis ball stretches the time and lowers the peak, same area. A wicket keeper eases off for the same reason.</p>
+<p>Chapter 3 analogues: displacement = area under the v-t graph (time axis from zero). Work = area under the F-s graph (force axis from zero).</p>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Force-time graph for a bat-ball impact, shaded area is the impulse" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="50" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="50" y1="160" x2="50" y2="20" stroke="currentColor"/><text x="346" y="164" font-size="9">t</text><text x="40" y="16" font-size="9">F</text><text x="36" y="172" font-size="9">(0,0)</text><path d="M 50 160 L 120 150 L 160 40 L 210 120 L 290 155 L 340 160" fill="none" stroke="currentColor" stroke-width="2"/><path d="M 120 150 L 160 40 L 210 120 L 210 160 L 120 160 Z" fill="currentColor" fill-opacity="0.15"/><line x1="120" y1="150" x2="120" y2="160" stroke="currentColor"/><line x1="210" y1="120" x2="210" y2="160" stroke="currentColor"/><text x="165" y="110" font-size="9">J = F × Δt</text><text x="165" y="176" font-size="9">Δt</text><text x="180" y="196" font-size="9">area under the F-t graph = impulse = change in momentum</text></g></svg><p class="cap">Fig 4.5 redrawn. The force spikes for a tiny time. The shaded area is the impulse J. The force axis must start at zero.</p></div>
+
+</div>
+<div class="unit"><span class="utag">Ex. 4.9 · Oxygen hits nitrogen (worked)</span>
+<p>mO = 5.35×10⁻²⁶ kg, mN = 4.65×10⁻²⁶ kg. Oxygen at 400 m/s collides elastically with nitrogen at 500 m/s exactly opposite. Collision lasts 1 ms. Find the impulse on each and the average force.</p>
+<p>Take oxygen's direction as positive: u1 = 400 m/s, u2 = -500 m/s.</p>
+<p>Elastic formulas (4.8) and (4.9):</p>
+<p>v1 = [(m1 - m2)/(m1 + m2)]u1 + [2m2/(m1 + m2)]u2 = (0.07)(400) + (0.93)(-500) = 28 - 465 = <b>-437 m/s</b></p>
+<p>v2 = [(m2 - m1)/(m1 + m2)]u2 + [2m1/(m1 + m2)]u1 = (-0.07)(-500) + (1.07)(400) = 35 + 428 = <b>463 m/s</b></p>
+<p>J(O) = mO(v1 - u1) = 5.35×10⁻²⁶ × (-837) = <b>-4.478×10⁻²³ N s</b></p>
+<p>J(N) = mN(v2 - u2) = 4.65×10⁻²⁶ × (963) = <b>+4.478×10⁻²³ N s</b></p>
+<p>Net impulse zero, as expected for internal forces.</p>
+<p>F(ON) = J(O)/Δt = -4.478×10⁻²³/10⁻³ = -4.478×10⁻²⁰ N. F(NO) = +4.478×10⁻²⁰ N. ✓ matches the book.</p>
+</div>
+
+<h2>4.10 Rotational analogue of a force: moment of a force, or torque</h2>
+<div class="unit"><span class="utag">The definition</span>
+<p>Open a door: push far from the hinges, perpendicular to the door. Push near the hinges or nearly parallel to the door → very hard. Heavier door → proportionally more force for the same angular displacement.</p>
+<p>Rotational ability of a force depends on three things. The mass: more mass needs more force. The point of application: as far from the axis as possible. The angle between <b>F</b> and the line from the axis to that point: best at 90°.</p>
+<p>The quantity that carries all three is the moment of a force, or <b>torque</b>, the rotational analogue of force. Rotation has a sense → torque is a vector.</p>
+<p><b>τ</b> = <b>r</b> × <b>F</b>, where <b>r</b> is the position vector of the point of application from the axis of rotation.</p>
+<p>Direction: perpendicular to the plane of <b>r</b> and <b>F</b>, by the cross-product rule or the right-hand thumb rule. Anticlockwise rotation → out of the paper. Clockwise → into the paper.</p>
+<p>Convention: ⊙ out of the paper (the arrow's tip). ⊗ into the paper (the feathers, a cross). A circle with both cross and dot marks a line lying perpendicular to the paper.</p>
+<p>Magnitude: τ = rF sinθ, θ the smaller angle between <b>r</b> and <b>F</b>.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Top view: force F applied at point with position vector r from axis O, angle theta between them" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="120" cy="95" r="6" fill="currentColor"/><circle cx="120" cy="95" r="2.2" fill="#fff"/><text x="118" y="78" font-size="9">O (axis, ⊙ out)</text><path d="M 60 150 Q 60 60 120 60 Q 210 60 210 100 Q 210 150 130 150 Q 60 152 60 150" fill="none" stroke="currentColor" stroke-width="2"/><line x1="120" y1="95" x2="185" y2="78" stroke="currentColor" stroke-width="2"/><text x="152" y="98" font-size="9">r</text><circle cx="185" cy="78" r="3.5" fill="currentColor"/><line x1="185" y1="78" x2="245" y2="30" stroke="currentColor" stroke-width="2.5"/><path d="M 245 30 l -10 2 l 6 8 z" fill="currentColor"/><text x="252" y="44" font-size="9">F</text><line x1="185" y1="78" x2="238" y2="63" stroke="currentColor" stroke-dasharray="3 2"/><path d="M 208 74 A 22 22 0 0 1 210 66" fill="none" stroke="currentColor"/><text x="222" y="80" font-size="9">θ</text><path d="M 90 130 A 40 40 0 0 1 75 105" fill="none" stroke="currentColor"/><text x="52" y="122" font-size="9">turns</text><text x="180" y="182" font-size="9">τ = r × F  ·  τ = rF sinθ  ·  τ points out of the paper</text></g></svg><p class="cap">Fig 4.6(b) redrawn. Anticlockwise rotation: torque out of the paper (⊙). Maximum effect at θ = 90°, zero at 0° or 180°.</p></div>
+
+</div>
+<div class="unit"><span class="utag">Consequences (book's four)</span>
+<p>(i) Bigger r or F → bigger torque. Apply the force away from the hinges.</p>
+<p>(ii) θ = 90° → τ = τmax = rF. Push along the normal.</p>
+<p>(iii) θ = 0° or 180° → τ = 0. Push along r and nothing rotates.</p>
+<p>(iv) The same force gives different torques at different points. The point of application matters, not just the force.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Equation numbers repeat. The impulse section already used (4.17) for J = m(v2 - v1) = F.t and (4.18) for J = ∫F.dt. The book then numbers τ = r × F as (4.17) again and τ = rF sinθ as (4.18) again, and the couple equations continue at (4.19). Checked on the page images, pdf p73 to p76.</p>
+</div>
+
+<h2>4.11 Couple and its torque</h2>
+<div class="unit"><span class="utag">What a couple is</span>
+<p>Two forces of equal magnitude, opposite directions, different lines of action → a couple. Pure rotation, no translation.</p>
+<p>Everyday couples: bicycle handle, steering wheel, water tap, bottle lid.</p>
+<p>A single force rotating a body about a fixed axis always comes with a reaction at the axis. A couple avoids that: net force zero.</p>
+<p>Moment of the couple: <b>τ</b> = <b>r</b>12 × <b>F</b>1 + <b>r</b>21 × <b>F</b>2 --- (4.19)</p>
+<p>From the geometry, r12 sinα = r21 sinβ = r, the separation of the lines of action. With F1 = F2 = F:</p>
+<p>τ = r12 F1 sinα = r21 F2 sinβ = <b>rF</b> --- (4.20)</p>
+<p>∴ The torque of a given couple is constant. It does not depend on the points of application or the position of the axis. Only on one force's magnitude and the separation.</p>
+<p>Direction from the cross-product rule. For the usual drawing, into the paper. People often say "a couple is acting" instead of "the torque due to a couple".</p>
+<div class="fig"><svg viewBox="0 0 360 194" role="img" aria-label="A couple: two equal opposite forces F1 and F2 on parallel lines of action separated by r" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="110" y1="30" x2="110" y2="160" stroke="currentColor" stroke-dasharray="4 3"/><line x1="250" y1="30" x2="250" y2="160" stroke="currentColor" stroke-dasharray="4 3"/><line x1="110" y1="95" x2="250" y2="95" stroke="currentColor" stroke-dasharray="2 2"/><text x="180" y="88" font-size="9">r (separation)</text><circle cx="110" cy="95" r="3.5" fill="currentColor"/><circle cx="250" cy="95" r="3.5" fill="currentColor"/><line x1="110" y1="95" x2="110" y2="40" stroke="currentColor" stroke-width="2.5"/><path d="M 110 40 l -4 8 l 8 0 z" fill="currentColor"/><text x="94" y="60" font-size="9">F1</text><line x1="250" y1="95" x2="250" y2="150" stroke="currentColor" stroke-width="2.5"/><path d="M 250 150 l -4 -8 l 8 0 z" fill="currentColor"/><text x="266" y="130" font-size="9">F2</text><text x="180" y="186" font-size="9">F1 = F2 = F, opposite, different lines  ·  τ = rF, into the paper (⊗)</text></g></svg><p class="cap">Fig 4.8 redrawn. Net force is zero, so a couple only rotates. Its torque rF is the same about every axis.</p></div>
+
+</div>
+<div class="unit"><span class="utag">Moment of a force vs moment of a couple (book's table)</span>
+<p>Single force: <b>τ</b> = <b>r</b> × <b>F</b>. Couple: <b>τ</b> = <b>r</b>12 × <b>F</b>1 + <b>r</b>21 × <b>F</b>2.</p>
+<p>Single force: τ depends on the axis of rotation and the point of application. Couple: τ depends only on the two forces, independent of the axis and the points.</p>
+<p>Single force: can also produce translational acceleration if the axis is not fixed or friction is insufficient. Couple: no translation, only rotational (angular) acceleration.</p>
+<p>Single force: one proper force OR one proper couple can balance its rotational effect. Couple: only by another couple of equal and opposite torque.</p>
+</div>
+<div class="unit"><span class="utag">4.11.1 Proof: moment of a couple is independent of the axis</span>
+<p>A rectangular sheet, free to rotate only about a fixed axis perpendicular to it. Forces <b>F</b> and -<b>F</b> act at different spots.</p>
+<p><b>Axis BETWEEN the lines of action:</b> distances x and y. Both torques anticlockwise → τ = xF + yF = (x + y)F = rF --- (4.21)</p>
+<p><b>Axis OUTSIDE both lines:</b> distances q and p, with q &gt; p. Torque of <b>F</b> anticlockwise, of -<b>F</b> clockwise → τ = qF - pF = (q - p)F = rF --- (4.22)</p>
+<p>Same rF either way → the torque of a couple does not depend on the axis. ∎</p>
+</div>
+
+<h2>4.12 Mechanical equilibrium</h2>
+<div class="unit"><span class="utag">The definition, plus the three kinds</span>
+<p>No external unbalanced force → momentum constant → that state is mechanical equilibrium.</p>
+<p>A particle is in equilibrium when no net force acts on it. A system is in equilibrium when the net force on every part is zero, so every velocity and momentum stays constant, no acceleration anywhere. Mathematically, Σ<b>F</b> = 0 for any part.</p>
+<p><b>4.12.1 Stable, unstable, neutral.</b> A ball at rest in three spots, all balanced, all equilibrium. They differ by potential energy.</p>
+<p><b>Stable:</b> ball in a dip. Disturb it slightly and it returns. PE at a local minimum.</p>
+<p><b>Unstable:</b> ball on a hilltop. Disturb it slightly and it rolls away, seeking lower PE. PE at a local maximum.</p>
+<p><b>Neutral:</b> ball on a flat plane. PE constant everywhere. Disturb it and it stays wherever it lands, in equilibrium at any position.</p>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Three balls at rest: in a dip, on a hilltop, on a flat surface" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><path d="M 20 60 L 55 60 Q 70 60 72 75 Q 74 90 88 90 Q 102 90 104 75 Q 106 60 120 60 L 155 60" fill="none" stroke="currentColor" stroke-width="2" transform="translate(-8,20)"/><path d="M 12 80 L 47 80 Q 62 80 64 95 Q 66 110 80 110 Q 94 110 96 95 Q 98 80 112 80 L 147 80" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="80" cy="106" r="6" fill="currentColor"/><text x="80" y="132" font-size="9">(a) stable: PE minimum</text><path d="M 192 110 L 227 110 Q 242 110 244 92 Q 246 74 260 74 Q 274 74 276 92 Q 278 110 292 110 L 327 110" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="260" cy="68" r="6" fill="currentColor"/><text x="260" y="132" font-size="9">(b) unstable: PE maximum</text><line x1="30" y1="168" x2="150" y2="168" stroke="currentColor" stroke-width="2"/><circle cx="90" cy="162" r="6" fill="currentColor"/><text x="90" y="192" font-size="9">(c) neutral: PE constant</text><text x="230" y="186" font-size="9">dU/dx = 0 at all three  ·  d²U/dx² decides which</text></g></svg><p class="cap">Fig 4.10 redrawn. All three are in equilibrium (net force zero). They differ by potential energy: minimum, maximum, constant.</p></div>
+
+<p>With a known PE function: at any equilibrium dU/dx = 0. The second derivative decides the type: positive → stable (and vice versa), negative → unstable, zero or nonexistent → neutral.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.10 · Boy on a suspended plank (worked)</span>
+<p>Uniform plank 30 kg on two vertical cables 2 m apart, each holds up to 500 N. Boy 50 kg starts at the centre. How far can he walk? g = 10 m/s².</p>
+<p>T1 + T2 = 300 + 500 = 800 N. Plank's 300 N acts at the centre, 1 m from each cable.</p>
+<p>Walk x m toward the right cable → T2 grows. Limit: T2 = 500 N.</p>
+<p>Moments about the left end A (300 N and 500 N clockwise, T2 anticlockwise):</p>
+<p>300×1 + 500×(1 + x) = 500×2 → 800 + 500x = 1000 → x = <b>0.4 m</b>.</p>
+<p>∴ He can walk up to 40 cm on either side of the centre. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.11 · Ladder with a cross bar (worked)</span>
+<p>Ladder of negligible mass, cross bar between the legs, frictionless floor, 40° between the legs, each leg 1 m. A 50 kg person stands on it. Find the force in the cross bar. g = 10 m/s².</p>
+<p>No friction → the floor's reaction N is purely vertical. Two legs share the load: N = mg/2 = 250 N each.</p>
+<p>About the upper end of the left leg: torque of N is clockwise, torque of the bar tension T is anticlockwise. Equilibrium → equal magnitudes.</p>
+<p>N·L sin20° = T·(L/2) cos20° (the bar is at half the leg, half-angle 20°).</p>
+<p>T = 2N tan20° = 2 × 250 × 0.364 = <b>182 N</b>. ✓ matches the book.</p>
+</div>
+<h2>4.13 Centre of mass</h2>
+<div class="unit"><span class="utag">Why we need it</span>
+<p>Newton's laws apply to point masses. Real objects have size. The centre of mass (c.m.) lets us treat a finite object as one point object at one location and apply the laws anyway.</p>
+</div>
+<div class="unit"><span class="utag">4.13.1 The mathematics</span>
+<p><b>n particles:</b> masses m1 ... mn, total M = Σmi, position vectors <b>r</b>1 ... <b>r</b>n from an origin O.</p>
+<p><b>r</b> = Σmi<b>r</b>i / Σmi = Σmi<b>r</b>i / M.</p>
+<p>Put the origin at the c.m. itself → <b>r</b> = 0 → Σmi<b>r</b>i = 0. The sum Σmi<b>r</b>i is the "moment of masses", like the moment of a force. The c.m. is the point about which the moments of mass add to zero.</p>
+<p>Components: x = Σmixi/M, y = Σmiyi/M, z = Σmizi/M.</p>
+<p><b>Continuous body, uniform density:</b> replace sums with integrals. <b>r</b> = ∫<b>r</b>dm/∫dm = ∫<b>r</b>dm/M. Same for x, y, z.</p>
+</div>
+<div class="unit"><span class="utag">Table 4.1 · c.m. of symmetric objects (book's)</span>
+<p>System of two point masses → c.m. divides the distance in the inverse ratio of the masses.</p>
+<p>Any geometrically symmetric object of uniform density → c.m. at the geometrical centre.</p>
+<p>Isosceles triangular plate → xc = 0, yc = H/3.</p>
+<p>Right-angled triangular plate, sides p and q → xc = p/3, yc = q/3.</p>
+<p>Thin semicircular ring of radius R → xc = 0, yc = 2R/π.</p>
+<p>Thin semicircular disc of radius R → xc = 0, yc = 4R/3π.</p>
+<p>Hemispherical shell of radius R → xc = 0, yc = R/2.</p>
+<p>Solid hemisphere of radius R → xc = 0, yc = 3R/8.</p>
+<p>Hollow right circular cone of height h → xc = 0, yc = h/3.</p>
+<p>Solid right circular cone of height h → xc = 0, yc = h/4.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.12 · Cardboard letter E (worked)</span>
+<p>Uniform cardboard E made of 10 equal squares. Each square = mass m at its own centre. Origin at the left central mass m5, coordinates in cm.</p>
+<p>By symmetry: m1, m2, m3 → 3m at m2 = (1, 2). m8, m9, m10 → 3m at m9 = (1, -2). Those two combine → 6m at (1, 0). Add m6 also at (1, 0) → 7m at (1, 0).</p>
+<p>Also m4, m5, m7 → 3m at the origin (0, 0).</p>
+<p>Two point masses now: 3m at x = 0 and 7m at x = 1.</p>
+<p>xc = (3×0 + 7×1)/(3 + 7) = <b>0.7 cm</b>. yc needs no work, everything sits at y = 0.</p>
+<p>Shortcut: two point masses split their gap in the inverse ratio, so 1 cm splits 7:3, i.e. 7/10 cm from 3m at the origin. Same answer. ✓ matches the book.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.13 · Three hollow spheres on a triangle (worked)</span>
+<p>Thin-walled uniform hollow spheres of radii 1, 2, 3 cm, centres on the vertices of an equilateral triangle ABC of side 10 cm. Find the c.m.</p>
+<p>Mass ∝ surface area ∝ r² → mA = m, mB = 4m, mC = 9m. Each sphere's c.m. is its own centre.</p>
+<p>Origin at C (the largest mass, 9m). B at (10, 0). A in the first quadrant at (5, 10√3/2).</p>
+<p>xc = (m×5 + 4m×10 + 9m×0)/(14m) = <b>45/14 cm</b>.</p>
+<p>yc = (m×10√3/2 + 4m×0 + 9m×0)/(14m) = <b>10√3/28 cm</b>. ✓ matches the book.</p>
+<p>Tip: putting the origin at the largest mass kills the biggest products.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4.14 · Disc with a hole, two ways (worked)</span>
+<p>Uniform disc of radius 2r. A hole of radius r is cut, the hole's centre at distance r from the disc's centre. Locate the c.m. of the remainder.</p>
+<p><b>Method I, whole disc.</b> Origin O at the full disc's centre. Cut piece's c.m. at D, x1 = r. Remainder's c.m. at C on the extension of DO, x2 = x. Mass ∝ area → cut = m, full = 4m, remainder = 3m.</p>
+<p>0 = (m×r + 3m×x)/(m + 3m) → x = <b>-r/3</b>. The minus sign: opposite side of O from the hole.</p>
+<p><b>Method II, negative mass.</b> <b>r</b>c = (M<b>R</b> - m<b>r</b>)/(M - m), treating the hole as negative mass. M = 4m, R = 0 → <b>r</b>c = -m<b>r</b>/3m → x = -r/3. Same. ✓ both match the book.</p>
+</div>
+<div class="unit"><span class="utag">4.13.2 and 4.13.3 · Velocity and acceleration of the c.m.</span>
+<p><b>v</b>cm = Σmi<b>v</b>i / M. For a continuous body, <b>v</b>cm = ∫<b>v</b>dm/M.</p>
+<p><b>a</b>cm = Σmi<b>a</b>i / M. For a continuous body, <b>a</b>cm = ∫<b>a</b>dm/M.</p>
+<p>x, y, z components work the same way.</p>
+</div>
+<div class="unit"><span class="utag">4.13.4 Characteristics of the c.m. (book's sixteen)</span>
+<p>1. A hypothetical point where the entire mass can be assumed concentrated.</p>
+<p>2. A location, not a physical quantity.</p>
+<p>3. The particle-equivalent of the object for the laws of motion.</p>
+<p>4. A force applied at the c.m. gives only linear acceleration, no angular acceleration.</p>
+<p>5. For a rigid body of uniform density, it sits at the centroid.</p>
+<p>6. For a symmetric rigid body of uniform density, at the geometrical centre.</p>
+<p>7. Only an external unbalanced force can change its location's motion.</p>
+<p>8. Internal forces (collisions, explosions) never change its location's motion.</p>
+<p>9. It depends only on the mass distribution. The coordinate system is ours to choose. Statistically it is the weighted average of positions, weighted by mass.</p>
+<p>10. For a system of particles it need not coincide with any particle.</p>
+<p>11. Balancing an object on a pivot: the line of action of the weight must pass through the c.m. and the pivot. Usually an unstable equilibrium.</p>
+<p>12. For two particles it divides their gap in the inverse ratio of the masses, closer to the heavier one.</p>
+<p>13. Moments of mass about it sum to zero.</p>
+<p>14. One axis of symmetry → the c.m. lies on it.</p>
+<p>15. Several axes of symmetry → the c.m. is their intersection.</p>
+<p>16. It need not lie inside the body. A ring, a horse shoe, or the high jumper in Picture 4.1. In a Fosbury flop the c.m. passes BELOW the bar while the body arches over it. Head and legs are much heavier than the mid-flesh. The jumper's PE gain is set by that point.</p>
+</div>
+
+<h2>4.14 Centre of gravity</h2>
+<div class="unit"><span class="utag">c.g. vs c.m.</span>
+<p>The centre of gravity (c.g.) is the point about which the resultant torque of all the gravitational forces on the body is zero. It is the weighted average of the individual weights.</p>
+<p>Uniform gravitational field (constant g) → c.g. coincides with the c.m. True for every daily-life object on Earth. So the words get used interchangeably.</p>
+<p>Finding it for a laminar (2D) object: hang the object from a rigid support in two orientations, draw the plumb line on it each time. The plumb line is vertical, along the weight's line of action. The two drawn lines intersect at the c.g.</p>
+<p>The c.m. is fixed for a given rigid body, whatever the orientation. The c.g. can shift if the gravitational field is non-uniform, which needs an object comparable in size to the Earth, thousands of km. Then the lower side feels a stronger field and the c.g. sits slightly below the c.m. We will never meet such an object.</p>
+</div>
+<h2 class="ch">Exercises: every question worked</h2>
+
+<h3>Q1. Choose the correct answer</h3>
+<p><b>i. (A) Only P.</b> The pair P (two point masses pulling each other) acts on two DIFFERENT bodies, so nothing cancels and each body accelerates. Q is a couple: the two forces add to zero, so their translational effect DOES cancel. R acts on the same object: weight and normal reaction cancel. (The book prints "do NOT cancel each other's translational effect".)</p>
+<p><b>ii. (D) All four.</b> Tension, normal force, air resistance (viscosity) and buoyant force (fluid pressure) are all contact-type forces. Every contact force is electromagnetic in nature.</p>
+<p><b>iii. (C) Mass 3m experiences maximum force.</b> Equilateral layout, side d, 60° between the two pulls on each mass. On m: (Gm²/d²)√(2² + 3² + 2·2·3·cos60°) = √19 Gm²/d². On 2m: √(2² + 6² + 2·2·6·cos60°) = √52 Gm²/d². On 3m: √(3² + 6² + 2·3·6·cos60°) = √63 Gm²/d². √63 &gt; √52 &gt; √19.</p>
+<p><b>iv. (A).</b> F2 pushes down into the table → its vertical component adds to the weight → normal reaction rises → the limiting friction rises. So a bigger F2 is needed. F1 pulls up and relieves the normal reaction.</p>
+<p><b>v. (D) ½.</b> Read "directly approaching" as head-on: 2m at u, m at -2u. Total momentum = 2mu - 2mu = 0. With e = 0.5: v1 = [(2m - 0.5m)u + 1.5m(-2u)]/3m = -u/2, and v2 = [(m - m)(-2u) + 1.5·2m·u]/3m = u. Speeds ratio |v1| : |v2| = ½.</p>
+<p><b>vi. (B) 1.5.</b> Rod 2m, boy 3m at L/3 from one end. Moments about the far end: T(near)×L = 2mg×L/2 + 3mg×2L/3 → T(near) = mg + 2mg = 3mg. Then T(far) = 5mg - 3mg = 2mg. Ratio 3/2 = 1.5.</p>
+<p><b>vii. (A) is the WRONG statement.</b> The claim "c.m. of a C-shaped uniform rod can NEVER be a point on that rod" is false. A shallow C (barely bent rod) keeps its c.m. on the rod. Only a deep C pulls it off. (B) true, τ = rF sinθ with r = 0. (C) true, the Earth's density is not symmetric. (D) true, that is the balance condition.</p>
+<p><b>viii. (D) All three.</b> An egg is asymmetric inside and out. A rice box settles denser at the bottom. Assorted sweets sit unevenly. In each the c.m. shifts off the geometrical centre.</p>
+
+<h3>Q2. Answer the following</h3>
+<p><b>i.</b> A (tension in a string) → P, Q. B (normal force) → P, Q. C (friction) → P, Q, S. D (air or water resistance) → P, S. Reason: all four are EM in nature. Tension, normal and friction are reaction forces (friction is the tangential part of the contact reaction). Friction and fluid drag are non-conservative, their work is lost as heat.</p>
+<p><b>ii.</b> Because opposing forces always act: friction from the surface, drag from the air. They make the net force nonzero, so the object slows. To hold a uniform velocity, apply a driving force that exactly balances the opposition, making the NET force zero. Uniform motion needs zero net force, not zero force.</p>
+<p><b>iii.</b> The first law is never used for numbers, but it certifies the frames in which the second law's numbers work, the inertial frames. It also defines force qualitatively and defines inertia. Without it the second law has no ground to stand on.</p>
+<p><b>iv.</b> Yes: speeds near light (use special relativity) and atomic or molecular sizes (use quantum mechanics). Also non-inertial frames, unless a pseudo force -m<b>a</b> is added for every body.</p>
+<p><b>v.</b> The push to your right is real and measurable, but it is not a real force. Your capsule accelerated leftward: it started moving left, or sped up leftward, or braked while moving right. The pseudo force -m<b>a</b> points opposite the frame's acceleration, so you feel pushed right. It is a reality as a measurement, a pseudo force as a classification. Another one: lurching forward when a bus brakes.</p>
+<p><b>vi.</b> The electromagnetic force. Friction, normal reaction, tension, collision forces, elastic forces, viscosity, all the forces we handle daily, are EM. Gravity supplies weight, but everything we push, pull, hold or break is EM at work.</p>
+<p><b>vii.</b> (ii) weight. It is gravitational and acts without contact. (i) string tension and (iii) the grip force are EM contact forces.</p>
+<p><b>viii.</b> Yes, there is a gravitational pull between you two. You do not drift together because it is tiny (micro-newtons, see the SUMO example) against the friction from the ground. The Earth's own gravity is in the picture: it presses each of you down, which sets that friction.</p>
+<p><b>ix.</b> (A) Real forces are among the four fundamentals and obey Newton's laws in inertial frames. Pseudo forces appear only in accelerated frames, equal -m<b>a</b>, measurable but not real. (B) Conservative: work independent of path and recoverable, PE definable. Non-conservative: path dependent, lost as heat or sound. (C) Contact forces need touching (normal, friction, tension). Non-contact act at a distance (gravity, electrostatic, magnetostatic). (D) Inertial frames: Newton's first law holds. Non-inertial: bodies accelerate without a net force, and pseudo forces must be added.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p75 prints the four pairs as (A), (B), (C), (C). The fourth should be (D). Checked on the page image, pdf p85.</p>
+</div>
+<p><b>x.</b> W = <b>F</b>·<b>s</b> = Fs cosθ. Limitations: the force must be constant and the displacement finite and straight. The way out for a variable force is integration, W = ∫<b>F</b>·d<b>s</b>. That integral equals the area under the F-s graph when the force axis starts at zero.</p>
+<p><b>xi.</b> Work is energy in transit. Work done by a conservative force shows up as a fall in potential energy (dU = -<b>F</b>·d<b>x</b>). Work done by the net force shows up as a change in kinetic energy (work-energy theorem). Every joule of work appears as a joule of energy change somewhere, hence the two sides of one coin.</p>
+<p><b>xii.</b> Not exactly. Air resistance does negative work on the way down → mgH = ½mv² + W(air), so v is a shade under √(2gH). The bounce does not reach H either: the collision with the ground is inelastic (e &lt; 1) and drag acts again on the way up.</p>
+<p><b>xiii.</b> The total linear momentum of an isolated system stays constant through any interaction. It follows from Newton's second law: no resultant external force → d<b>p</b>/dt = 0. Daily example: a gun's recoil, or two skaters pushing apart. A cracker burst: yes, it holds. The explosion's forces are internal, so the fragments' momenta still add up to the cracker's momentum just before the burst.</p>
+<p><b>xiv.</b> e = - (relative velocity of separation)/(relative velocity of approach), taken along the line of impact. Elastic collision: e = 1. Perfectly inelastic: e = 0.</p>
+<p><b>xv.</b> (i) Identical masses: v1 = u2 and v2 = u1, they exchange velocities exactly. (ii) Heavy striker, light resting target: v1 ≅ u1 and v2 ≅ 2u1. The heavy one keeps its velocity. The light one leaves at double speed. (iii) Light striker, massive resting target: v1 ≅ -u1 and v2 ≅ 0. The light one rebounds with its own speed. The massive one stays put.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p75 prints case (ii) as "A veru heavy object collides on a lighter object". Should be "very". Checked on the page image, pdf p85.</p>
+</div>
+<p><b>xvi.</b> Momentum: v = m1u/(m1 + m2). KE loss = ½m1u² - ½(m1 + m2)v² = ½[m1m2/(m1 + m2)]u², the perfectly inelastic formula with u2 = 0. No violation of energy conservation: the lost KE becomes heat, sound and the permanent deformation of the wood. Only the MECHANICAL energy dropped.</p>
+<p><b>xvii.</b> The quantity is impulse: <b>J</b> = Δ<b>p</b> = <b>p</b>2 - <b>p</b>1. For a variable force, <b>J</b> = ∫<b>F</b>.dt. We define it instead of the force when the contact time is too short to measure. That covers hits, kicks and bounces. Only the momentum change is recordable there.</p>
+<p><b>xviii.</b> Easy when the force is applied far from the axis and perpendicular to the line from the axis to the point of application. Then θ = 90° and τ = rF, the maximum. The vector quantity is torque, <b>τ</b> = <b>r</b> × <b>F</b>, magnitude rF sinθ. A single force's torque depends on the axis and the point of application, and the force can also translate the body. A couple (two opposite forces on different lines) has torque rF about every axis and produces pure rotation.</p>
+<p><b>xix.</b> Take the axis between the lines of action: the two torques add, (x + y)F = rF. Take it outside: they subtract, (q - p)F = rF. Either way the axis position drops out of the sum and only the separation r survives. So the moment of a couple is rF about any axis, fixed or not.</p>
+<p><b>xx.</b> Mechanical equilibrium: net force on every part of the system is zero, so every part keeps its momentum, and no part accelerates. The fan: its centre of mass is fixed at the axle, and its total linear momentum stays zero. The support force balances the weight → net external force zero → yes, it is in mechanical equilibrium as a whole. The blades' centripetal acceleration is internal rotation about the fixed c.m.</p>
+<p><b>xxi.</b> We need the c.m. to treat a finite object as a point mass and apply Newton's laws to it, and to predict balance. The c.g. differs from the c.m. only in a non-uniform gravitational field. That needs an object comparable in size to the Earth, at least a few thousand km. Then the c.g. sits slightly lower than the c.m.</p>
+<h3>Q3. Solve the following problems (g = 10 m/s²)</h3>
+<p><b>i. 1/200, both.</b> 36 km/hr = 10 m/s, stops over 1 km: v² = u² + 2as → a = 100/(2×1000) = 0.05 m/s². Friction = ma. Fraction of weight = ma/mg = a/g = 0.05/10 = <b>1/200</b>. The car repeats the story: same speed, same distance → same a → same fraction 1/200. Mass cancels. ✓ book.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p76 prints "can moving with same speed stops in similar distance same how much". Two faults: "can" should be "car", and "distance same how much" should read "same distance, how much". Checked on the page image, pdf p86.</p>
+</div>
+<p><b>ii. A.</b> Same momentum p for both. KE = p²/2m → the lighter mass carries the larger KE. ✓ book.</p>
+<p><b>iii. Coming down at 1 m/s².</b> Apparent weight m(g - a) reads as mass m(1 - a/g). 45 = 50(1 - a/10) → a/10 = 0.1 → a = g/10 = <b>1 m/s²</b>, downward. A downward acceleration (or upward retardation) lightens the reading. ✓ book.</p>
+<p><b>iv. Min 15, max 21.</b> Friction self-adjusts up to 10% of 35 kg wt = 35 N. Left hangs 200 N, right hangs (20 + 10n) N. No slide: |200 - (20 + 10n)| ≤ 35 → 145 ≤ 10n ≤ 215 → 14.5 ≤ n ≤ 21.5 → <b>n = 15 to 21</b>. ✓ book.</p>
+<div class="fig"><svg viewBox="0 0 360 198" role="img" aria-label="Block of 35 kg on a rough table, 20 kg load hanging left over a pulley, pan with weights hanging right" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="130" y="95" width="120" height="14" fill="none" stroke="currentColor" stroke-width="2"/><rect x="165" y="63" width="50" height="32" fill="none" stroke="currentColor" stroke-width="2"/><text x="190" y="83" font-size="9">35 kg</text><circle cx="130" cy="88" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="250" cy="88" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="165" y1="79" x2="137" y2="79" stroke="currentColor"/><line x1="130" y1="95" x2="130" y2="135" stroke="currentColor"/><rect x="112" y="135" width="36" height="24" fill="none" stroke="currentColor" stroke-width="2"/><text x="130" y="151" font-size="9">20 kg</text><line x1="215" y1="79" x2="243" y2="79" stroke="currentColor"/><line x1="250" y1="95" x2="250" y2="120" stroke="currentColor"/><path d="M 236 120 L 264 120 L 258 140 L 242 140 Z" fill="none" stroke="currentColor" stroke-width="2"/><text x="250" y="134" font-size="9">2 kg</text><text x="130" y="172" font-size="9">20 kg wt load</text><text x="250" y="156" font-size="9">pan + 1 kg wt each</text><text x="192" y="122" font-size="9">friction ≤ 35 N</text><text x="192" y="136" font-size="9">10% of 35 kg wt</text><text x="180" y="190" font-size="9">no slide while |200 - (20 + 10n)| ≤ 35  →  n = 15 to 21</text></g></svg><p class="cap">Q3 iv setup redrawn. Self-adjusting friction up to 35 N. The block holds while the two hanging weights differ by at most 35 N.</p></div>
+
+<p><b>v. (a) t, and P = F²t/m.</b> Constant F on m → a = F/m, v = at = Ft/m. P = F·v = F²t/m → P ∝ t. ✓ book.</p>
+<p><b>vi. 2 kW.</b> 40000 litre = 40 m³, density 900 kg/m³ → mass 36000 kg. Lifted 10 m in 1800 s. P = mgh/t = 36000×10×10/1800 = 2000 W = <b>2 kW</b>. ✓ book.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p76 prints the density as "0.9 g cc". The unit should be g/cc (grams per cubic centimetre). Checked on the page image, pdf p86.</p>
+</div>
+<p><b>vii. Printed 6 mg, recomputed 7.5 mg.</b> Natural layout: hand - string1 - m1 - string2 - m2 - ... - string10 - m10, each string carrying every mass below it. String 6 carries m6 to m10, five masses. T6 = 5m(g + g/2) = 5m × 1.5g = <b>7.5 mg</b>. The printed 6 mg matches FOUR masses, i.e. the 7th string under this counting.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p76 prints "[Ans: 6 mg]" for the tension in the 6th string. With the topmost string as string 1, the 6th string carries 5 masses. Its tension is 7.5 mg. 6 mg would be the 7th string. Checked on the page image, pdf p86.</p>
+</div>
+<p><b>viii. 3 million light years from the 9-billion galaxy.</b> Pulls balance: 9/x² = 4/(5 - x)² → 3(5 - x) = 2x → 15 - 3x = 2x → x = <b>3 million ly</b>. ✓ book.</p>
+<p><b>ix. 8 J.</b> Force falls linearly 5 N → 3 N over 3 m → 5 m. Average 4 N over 2 m → W = <b>8 J</b>. The trapezium area gives the same. ✓ number matches the book.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p76 prints this answer as "[Ans: 8 N]". Work done is measured in joules, not newtons: 8 J. The number 8 is right. Checked on the page image, pdf p86.</p>
+</div>
+<p><b>x. Zero.</b> W = ∫₁²(6x² - 4x - 8)dx = [2x³ - 2x² - 8x]₁² = (16 - 8 - 16) - (2 - 2 - 8) = -8 - (-8) = <b>0</b>. The force turns negative midway, so the two areas cancel. ✓ book.</p>
+<p><b>xi. 0.8, 5.12 m/s, 1.152 N s, 4.608 N, 9.216×10⁴ N/m².</b> Fall speed u = √(2×10×5) = 10 m/s. (a) Each bounce converts 64% of PE to KE → v²/u² = 0.64 → e = 0.8. (b) After the third bounce: v3 = e³u = 0.512×10 = 5.12 m/s. (c) The ball lands for the third bounce at e²u = 6.4 m/s and leaves at 5.12 m/s → J = m(v + u) = 0.1×(5.12 + 6.4) = 1.152 N s. (d) F = J/t = 1.152/0.25 = 4.608 N. (e) P = F/A = 4.608/(0.5×10⁻⁴) = 9.216×10⁴ N/m². ✓ book.</p>
+<p><b>xii. 200 J.</b> After 10 s of falling: v = 100 m/s. Masses 1:2 → 1/6 kg and 1/3 kg. Lighter continues down at 60 m/s. Momentum: 0.5×100 = (1/6)(60) + (1/3)v2 → 50 - 10 = v2/3 → v2 = 120 m/s. KE supplied = [½(1/6)(60²) + ½(1/3)(120²)] - ½(0.5)(100²) = (300 + 2400) - 2500 = <b>200 J</b>. ✓ book.</p>
+<p><b>xiii. 0.5.</b> 2m at 6 cm/s, m at 12 cm/s from behind. Average initial speed = 9 cm/s = heavier one's final speed. Momentum: 2m×6 + m×12 = 2m×9 + m×v2 → 24 = 18 + v2 → v2 = 6 cm/s. e = (9 - 6)/(12 - 6) = <b>0.5</b>. ✓ book.</p>
+<p><b>xiv. 1.25 m.</b> Plank 2 m, 20 kg, pivots at 0.5 m and 1.5 m. Person 40 kg walks from the first pivot toward the far end. Toppling is about the second pivot: 400×d = 200×0.5 (plank's weight acts at the centre, 0.5 m left of the pivot) → d = 0.25 m past it. Total walk = 1 + 0.25 = <b>1.25 m</b>. ✓ book.</p>
+<p><b>xv. 1.5 m, and 150 N (book prints 15 N).</b> Top of the ladder at √(2² - 1.2²) = 1.6 m. Ground normal N = 100 + 200 = 300 N, so friction caps at N/2 = 150 N. Moments about the base: Nw×1.6 = 100×0.6 + 200×0.6x. The monkey stops when Nw = 150: 60 + 120x = 240 → x = <b>1.5 m</b> ✓. The wall reaction there is Nw = 240/1.6 = <b>150 N</b>.</p>
+<div class="fig"><svg viewBox="0 0 360 206" role="img" aria-label="Ladder of 2 m against a smooth wall, base 1.2 m out, monkey climbing" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="60" y1="170" x2="320" y2="170" stroke="currentColor" stroke-width="2"/><line x1="280" y1="170" x2="280" y2="30" stroke="currentColor" stroke-width="2"/><text x="300" y="100" font-size="9">smooth wall</text><line x1="166" y1="170" x2="280" y2="60" stroke="currentColor" stroke-width="3"/><text x="212" y="100" font-size="9" text-anchor="end">2 m, 10 kg</text><line x1="166" y1="170" x2="280" y2="170" stroke="currentColor" stroke-dasharray="3 2"/><text x="223" y="184" font-size="9">1.2 m</text><line x1="280" y1="60" x2="280" y2="170" stroke="currentColor" stroke-dasharray="3 2"/><text x="262" y="140" font-size="9">1.6 m</text><circle cx="223" cy="115" r="6" fill="currentColor"/><text x="190" y="140" font-size="9" text-anchor="end">monkey 20 kg</text><line x1="280" y1="60" x2="316" y2="60" stroke="currentColor" stroke-width="2"/><path d="M 316 60 l -8 -4 l 0 8 z" fill="currentColor"/><text x="322" y="52" font-size="9">Nw</text><line x1="166" y1="170" x2="166" y2="140" stroke="currentColor" stroke-width="2"/><path d="M 166 140 l -4 8 l 8 0 z" fill="currentColor"/><text x="140" y="152" font-size="9">N</text><line x1="166" y1="170" x2="136" y2="170" stroke="currentColor" stroke-width="2"/><path d="M 136 170 l 8 -4 l 0 8 z" fill="currentColor"/><text x="128" y="184" font-size="9">f ≤ N/2</text><text x="180" y="198" font-size="9">moments about the base: Nw × 1.6 = 100×0.6 + 200×0.9</text></g></svg><p class="cap">Q3 xv setup redrawn. The wall pushes only horizontally. Friction at the ground caps at half the total normal reaction.</p></div>
+
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p77 prints "[Ans: 1.5 m, 15 N]". The 1.5 m is right, but the wall reaction is 150 N, ten times the printed value: Nw×1.6 = 100×0.6 + 200×0.9 = 240 → Nw = 150 N, which is exactly the friction limit N/2. Checked on the page image, pdf p87.</p>
+</div>
+<p><b>xvi. 65 cm, 17.7 cm.</b> Masses ∝ edge³: 1, 8, 27, 64 units. Centres x: 5, 20, 45, 80. xc = (1×5 + 8×20 + 27×45 + 64×80)/100 = 6500/100 = <b>65 cm</b>. Centres y: 5, 10, 15, 20. yc = (5 + 80 + 405 + 1280)/100 = 1770/100 = <b>17.7 cm</b>. ✓ book.</p>
+<p><b>xvii. -R/14.</b> Hole radius R/2 → mass 1/8 of the sphere. Sphere 8m at 0, hole m at R/2 (one end at the centre, the other at the boundary). xc = (8m×0 - m×R/2)/(8m - m) = <b>-R/14</b>. ✓ book.</p>
+<p><b>xviii. Matching.</b> (i) ball hit by a bat → (b), (d): inelastic, normally head-on. (ii) molecular collisions behind gas pressure → (a): elastic. (iii) marble B stops dead after hitting resting identical marble A → (a), (d): elastic, head-on, velocities exchanged. (iv) clay sticks to the ground → (c), (d): perfectly inelastic. (v) kicking a wall → (b): inelastic. (vi) carrom striker rebounds off the boundary perpendicularly → (b), (d): inelastic head-on, e &lt; 1.</p>
+
+<h2 class="ch">Final check</h2>
+<p>1. The same force acts for the same time on a 2 kg ball and a 4 kg ball, both at rest. Which gains more momentum?<br>Answer: equal. J = F·t is the same for both. The 2 kg ball gains twice the velocity.</p>
+<p>2. Give e for: a superball rebounding to nearly its drop height, and mud sticking to a wall.<br>Answer: nearly 1, and 0.</p>
+<p>3. Why does a fielder pull the hands back while catching a fast ball?<br>Answer: the impulse is fixed. Stretching Δt lowers the average force. J = F×Δt.</p>
+<p>4. A force on a door points straight along the line to the hinges. Torque?<br>Answer: zero. θ = 0 → sinθ = 0.</p>
+<p>5. Where is the centre of mass of a uniform ring?<br>Answer: at its geometrical centre, a point with no material at all.</p>
+
+<h2 class="ch">Spaced review plan</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write F = dp/dt, the elastic-collision velocity formulas, τ = rF sinθ and the c.m. formula from memory.</li>
+<li><b>After 3 days (10 min):</b> redo Q3 vii (the strings) and Q3 xv (the ladder). Recite: e = 1 elastic, e = 0 perfectly inelastic, J = μ(1 + e)·u(relative).</li>
+<li><b>After a week (10 min):</b> re-derive the Atwood tension and redo Q3 xiv (the toppling plank). Check the slips list still reads true to you.</li>
+</ol>
+
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">4 Laws of motion</div><ul class="sm-list">
+<li><span class="sm-key">A</span> Newton's laws, inertial frames <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> types of forces, real and pseudo <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> work and energy, conservative forces <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> momentum conservation, collisions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> impulse <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> torque, moment of a couple <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> mechanical equilibrium <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">H</span> centre of mass <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+
+<div class="done"><p><b>Done</b></p>
+<p>You finished Chapter 4, every exercise checked against the printed answers. Every printed numerical answer was right except four faults, all flagged: 6 mg for 7.5 mg (Q3 vii), 8 N for 8 J (Q3 ix), 15 N for 150 N (Q3 xv), and the SUMO force's 24×10⁻⁵ N for 2.4×10⁻⁵ N. Next: Chapter 5, Gravitation.</p></div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p4');
+  if (!root) return;
+  var KEY = 'kg-phys-ch4';
+  var NODES = {'A': 'laws + frames', 'B': 'force types', 'C': 'work-energy', 'D': 'collisions', 'E': 'impulse', 'F': 'torque + couple', 'G': 'equilibrium', 'H': 'centre of mass'};
+  var EDGES = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['A', 'F'], ['D', 'E'], ['F', 'G'], ['G', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p4-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p4-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

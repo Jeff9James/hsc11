@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAW course</title><style>:root{--bg:#fbfaf7;--fg:#1c1c1e;--mut:#6b6b70;--card:#fff;--line:#e3e1db;--acc:#2f5bea;--ok:#1f8a4c;--bad:#c23b3b;--warn:#c98a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--mut:#9a9aa3;--card:#1c1c20;--line:#2e2e35;--acc:#7b9bff;--ok:#4cc27e;--bad:#ff7b7b;--warn:#f0b73a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,Segoe UI,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:26px;margin:.4em 0 .1em}h2{font-size:21px;margin:.6em 0 .3em}.sub{color:var(--mut);font-size:15px;margin:.2em 0 .8em}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.top a{color:var(--acc);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.card.g{border-color:var(--ok)}.card.b{border-color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;width:100%;margin-top:8px}
+@media(prefers-color-scheme:dark){.btn{color:#101018}}
+.task{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-size:16px;position:relative}
+.task span{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:700;margin-right:6px}.task em{float:right;font-style:normal;color:var(--mut);font-size:13px}
+.tag{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.ex{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.q{font-size:20px;margin:12px 0;padding:8px 0}.opts{display:grid;gap:8px}
+.opt{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:18px;text-align:left}
+.opt.dk{color:var(--mut);font-size:15px}.opt.right{border-color:var(--ok);background:rgba(31,138,76,.12)}.opt.wrong{border-color:var(--bad);background:rgba(194,59,59,.12)}
+.why{margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.why.g{border-color:var(--ok)}.why.b{border-color:var(--bad)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog div{height:100%;background:var(--ok)}
+.graph{width:100%;height:auto;margin:10px 0}.edge{stroke:var(--line);stroke-width:2}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:2}.node text{font-size:10.5px;fill:var(--fg);font-weight:600}
+.node.locked{opacity:.45}.node.ready rect{stroke:var(--acc);stroke-width:3}.node.ready{cursor:pointer}
+.node.ok1 rect,.node.ok2 rect,.node.ok3 rect{fill:rgba(31,138,76,.25);stroke:var(--ok)}.node.ok2 rect{fill:rgba(31,138,76,.4)}.node.ok3 rect{fill:rgba(31,138,76,.6)}.node.due rect{fill:rgba(201,138,0,.28);stroke:var(--warn)}
+.legend{font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;border:2px solid var(--line);vertical-align:-1px}
+.legend .ok2{background:rgba(31,138,76,.4);border-color:var(--ok)}.legend .due{background:rgba(201,138,0,.3);border-color:var(--warn)}.legend .ready{border-color:var(--acc)}.legend .locked{opacity:.45}
+sup{font-size:.7em}
+</style></head><body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a><div id="app"></div><script>(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const M=s=>String(s).replace(/-/g,'\u2212');
+function mk(ans,wr,fill){const o=[ans];wr.forEach(w=>{if(!o.includes(w))o.push(w)});let k=1;while(o.length<4){const w=fill(k++);if(!o.includes(w))o.push(w)}return o.slice(0,4)}
+const box=t=>`<div class="ex">${t}</div>`;
+const nz=()=>{let x=0;while(!x)x=R(-5,5);return x};
+const P=x=>x<0?`(${x})`:x;
+function lin(a,b){return `${a===1?'':a===-1?'\u2212':M(a)}x${b?(b<0?' \u2212 ':' + ')+Math.abs(b):''}`}
+function quad(a,b,c){let s=`${a===1?'':a===-1?'\u2212':M(a)}x<sup>2</sup>`;if(b)s+=(b<0?' \u2212 ':' + ')+(Math.abs(b)===1?'':Math.abs(b))+'x';if(c)s+=(c<0?' \u2212 ':' + ')+Math.abs(c);return s}
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+function opts(c,pool){const o=[c];sh(pool).forEach(x=>{if(!o.includes(x)&&o.length<4)o.push(x)});return o}
+window.COURSE={id:'chem-ch9',title:'Elements of Group 13, 14 and 15',sub:'Chemistry, Std XI, Chapter 9. Math Academy Way build: small topics, worked examples, mastery, spaced review.',
+goal:20,xpLesson:10,xpReview:6,xpQuiz:12,quizN:8,
+kps:[
+{id:'cf',short:'Valence shell',name:'Outer configuration by group',pre:[],
+ explain:`<p>The group tells the number of outer (valence) electrons.</p>${box(`Group 13: ns<sup>2</sup>np<sup>1</sup> (B, Al, Ga)<br>Group 14: ns<sup>2</sup>np<sup>2</sup> (C, Si, Ge)<br>Group 15: ns<sup>2</sup>np<sup>3</sup> (N, P, As)`)}`,
+ example:`<p><b>Outer configuration of group 15?</b></p>${box(`<b>Goal:</b> 5 valence electrons = 2 in s + 3 in p.<br><b>ns<sup>2</sup>np<sup>3</sup></b>`)}`,
+ gen(){const G=[[13,1],[14,2],[15,3]];const g=pick(G);const f=p=>`ns<sup>2</sup>np<sup>${p}</sup>`;const c=f(g[1]);const o=opts(c,[f(1),f(2),f(3),f(4),f(5)]);
+  if(R(0,1))return{q:`Outer electronic configuration of group ${g[0]} elements?`,o,a:c,w:`Group ${g[0]} has ${g[0]-10} valence electrons: ${c}.`};
+  const E={13:['B','Al','Ga'],14:['C','Si','Ge'],15:['N','P','As']};const e=pick(E[g[0]]);return{q:`Outer configuration of ${e}?`,o,a:c,w:`${e} is in group ${g[0]}: ${c}.`}}},
+{id:'fm',short:'First members',name:'Which group does the element belong to',pre:['cf'],
+ explain:`<p>Count valence electrons to place an element.</p>${box(`B, Al: group 13<br>C, Si: group 14<br>N, P: group 15<br>Group number (p-block) = 10 + valence electrons`)}`,
+ example:`<p><b>Group of silicon?</b></p>${box(`<b>Goal:</b> Si is 3s<sup>2</sup>3p<sup>2</sup>, 4 valence electrons.<br><b>Group 14</b>`)}`,
+ gen(){const E=[['B',13],['Al',13],['C',14],['Si',14],['N',15],['P',15]];const e=pick(E);return{q:`Which group is ${e[0]} in?`,o:['Group 13','Group 14','Group 15','Group 16'].map(x=>x),a:'Group '+e[1],w:`${e[0]} is in group ${e[1]}.`}}},
+{id:'cmp',short:'Common names',name:'Compounds and their formulae',pre:[],
+ explain:`<p>Learn the names and formulae.</p>${box(`Borax: Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub>&middot;10H<sub>2</sub>O<br>Diborane: B<sub>2</sub>H<sub>6</sub><br>Boric acid: H<sub>3</sub>BO<sub>3</sub><br>Ammonia: NH<sub>3</sub><br>Silica: SiO<sub>2</sub><br>Carbon monoxide: CO<br>Nitrogen dioxide: NO<sub>2</sub>`)}`,
+ example:`<p><b>Formula of boric acid?</b></p>${box(`<b>Goal:</b> recall the table.<br><b>H<sub>3</sub>BO<sub>3</sub></b>`)}`,
+ gen(){const C=[['borax','Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub>&middot;10H<sub>2</sub>O'],['diborane','B<sub>2</sub>H<sub>6</sub>'],['boric acid','H<sub>3</sub>BO<sub>3</sub>'],['ammonia','NH<sub>3</sub>'],['silica','SiO<sub>2</sub>'],['carbon monoxide','CO'],['nitrogen dioxide','NO<sub>2</sub>']];const c=pick(C);return{q:`What is the formula of ${c[0]}?`,o:opts(c[1],C.map(x=>x[1])),a:c[1],w:`${c[0][0].toUpperCase()+c[0].slice(1)} is ${c[1]}.`}}},
+{id:'al',short:'Allotropes',name:'Allotropes of carbon',pre:[],
+ explain:`<p>Same element, different structure and properties.</p>${box(`Diamond: sp<sup>3</sup>, hardest, insulator<br>Graphite: sp<sup>2</sup>, layers, soft, conducts electricity<br>Fullerene: C<sub>60</sub>, football shape`)}`,
+ example:`<p><b>Which carbon form conducts electricity?</b></p>${box(`<b>Goal:</b> free electrons in layers.<br><b>Graphite</b>`)}`,
+ gen(){const Q=[['Which allotrope of carbon is the hardest?','Diamond'],['Which allotrope of carbon conducts electricity?','Graphite'],['Which allotrope of carbon has the formula C<sub>60</sub>?','Fullerene'],['Which allotrope has sp<sup>3</sup> carbon atoms?','Diamond'],['Which allotrope has sp<sup>2</sup> carbon atoms in layers?','Graphite']];const q=pick(Q);return{q:q[0],o:['Diamond','Graphite','Fullerene','Charcoal'],a:q[1],w:`Answer: ${q[1]}.`}}},
+{id:'tr',short:'Trends',name:'Trends down a group',pre:['cf'],
+ explain:`<p>Down the group size grows and metallic character grows.</p>${box(`Atomic size: increases<br>Ionisation enthalpy: decreases<br>Metallic character: increases<br>Group 13: B is a metalloid, Al is a metal<br>Group 14: C non-metal, Si metalloid, Sn and Pb metals`)}`,
+ example:`<p><b>Which is more metallic, Si or Pb?</b></p>${box(`<b>Goal:</b> metallic character rises down the group.<br><b>Pb</b>`)}`,
+ gen(){const G=pick([['B','Al','Ga'],['C','Si','Ge','Sn','Pb'],['N','P','As','Sb','Bi']]);let i=R(0,G.length-1),j=R(0,G.length-1);while(i===j)j=R(0,G.length-1);const P=[['is more metallic',1],['has the larger atomic size',1],['has the higher ionisation enthalpy',0]];const p=pick(P);const a=p[1]?G[Math.max(i,j)]:G[Math.min(i,j)];const b=a===G[i]?G[j]:G[i];
+  const O=[a,b];sh(['Both are equal','Cannot be said']).forEach(x=>O.push(x));return{q:`Which of ${G[i]} and ${G[j]} ${p[0]}?`,o:O,a,w:`${a} is further ${p[1]?'down':'up'} the group.`}}}
+]};
+})();
+</script><script>(function(){
+const C=window.COURSE, KEY='maw-'+C.id;
+const $=s=>document.querySelector(s), app=$('#app');
+const DAY=864e5, GAP=[1,3,7,16,35];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{kp:{},xp:{},diag:false,q:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>new Date().toISOString().slice(0,10);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const kp=id=>C.kps.find(k=>k.id===id);
+const st=id=>S.kp[id]||(S.kp[id]={s:'new',lvl:0,due:0,fails:0,lock:''});
+const learned=id=>st(id).s==='learned';
+const ready=id=>st(id).s==='new'&&kp(id).pre.every(learned)&&st(id).lock!==today();
+const addXp=n=>{S.xp[today()]=(S.xp[today()]||0)+n;save()};
+const xpToday=()=>S.xp[today()]||0;
+const dueList=()=>C.kps.filter(k=>learned(k.id)&&st(k.id).due<=Date.now()).map(k=>k.id);
+function esc(s){return String(s)}
+function head(t){return `<div class="top"><a href="#" id="home">&larr; Map</a><span class="xp">XP today: ${xpToday()} / ${C.goal}</span></div>${t?`<h2>${t}</h2>`:''}`}
+function wire(){const h=$('#home');if(h)h.onclick=e=>{e.preventDefault();home()}}
+/* ---------- map ---------- */
+function layers(){const L={};C.kps.forEach(k=>{L[k.id]=k.pre.length?1+Math.max(...k.pre.map(p=>L[p])):0});return L}
+function graphSVG(){
+ const L=layers(),cols={};C.kps.forEach(k=>{(cols[L[k.id]]=cols[L[k.id]]||[]).push(k.id)});
+ const W=340,rowH=78,pos={};let svg='',vr=0;
+ Object.keys(cols).sort((a,b)=>a-b).forEach(l=>{const a=cols[l];for(let i=0;i<a.length;i+=3){const ch=a.slice(i,i+3);ch.forEach((id,j)=>{pos[id]=[W*(j+.5)/ch.length,40+vr*rowH];cols[id]=ch.length});vr++}});
+ const nL=vr;
+ C.kps.forEach(k=>k.pre.forEach(p=>{svg+=`<line x1="${pos[p][0]}" y1="${pos[p][1]+16}" x2="${pos[k.id][0]}" y2="${pos[k.id][1]-16}" class="edge"/>`}));
+ C.kps.forEach(k=>{const s=st(k.id),[x,y]=pos[k.id];
+  const cls=learned(k.id)?(s.due<=Date.now()?'due':'ok'+Math.min(s.lvl,3)):ready(k.id)?'ready':'locked';
+  const nw=Math.min(108,Math.floor(W/cols[k.id])-6);svg+=`<g class="node ${cls}" data-id="${k.id}"><rect x="${x-nw/2}" y="${y-16}" width="${nw}" height="32" rx="10"/><text x="${x}" y="${y+4}" text-anchor="middle">${k.short}</text></g>`});
+ return `<svg viewBox="0 0 ${W} ${40+nL*rowH-20}" class="graph">${svg}</svg>
+ <div class="legend"><i class="ok2"></i>learned <i class="due"></i>review due <i class="ready"></i>ready (on your frontier) <i class="locked"></i>locked</div>`}
+function home(){
+ const d=dueList(),rdy=C.kps.filter(k=>ready(k.id)),nl=C.kps.filter(k=>learned(k.id)).length;
+ let h=head('')+`<h1>${C.title}</h1><p class="sub">${C.sub}</p>`;
+ if(!S.diag){h+=`<div class="card"><b>Start here: diagnostic (about 3 minutes)</b><p>${C.kps.length} short questions. It finds what you already know, so you skip it. It also finds the first gap. Do not guess: say "I don't know" if you do not know.</p><button class="btn" id="dg">Start diagnostic</button></div>`}
+ else{
+  h+=`<div class="prog"><div style="width:${100*nl/C.kps.length}%"></div></div><p class="sub">${nl} of ${C.kps.length} topics learned.</p>`;
+  h+=graphSVG();
+  h+=`<div class="card"><b>Your tasks</b>`;
+  if(rdy.length)rdy.forEach(k=>h+=`<button class="task" data-l="${k.id}"><span>Lesson</span> ${k.name}<em>+${C.xpLesson} XP</em></button>`);
+  else if(nl<C.kps.length)h+=`<p>Locked lessons open after you pass the lesson before them. A failed lesson reopens tomorrow. Do a review now to move on.</p>`;
+  if(d.length)h+=`<button class="task" id="rv"><span>Review</span> ${Math.min(d.length,6)} question${d.length>1?'s':''} on ${d.length} due topic${d.length>1?'s':''}<em>+${C.xpReview} XP</em></button>`;
+  if(nl>=2)h+=`<button class="task" id="qz"><span>Quiz</span> ${C.quizN} mixed questions, timed, no help<em>+${C.xpQuiz} XP</em></button>`;
+  if(nl===C.kps.length&&!d.length)h+=`<p><b>All topics learned.</b> Reviews return on a spaced schedule. Come back tomorrow.</p>`;
+  h+=`</div><p class="sub"><a href="#" id="rs">Reset all progress</a></p>`}
+ app.innerHTML=h;wire();
+ const g=$('#dg');if(g)g.onclick=diag;
+ document.querySelectorAll('.task[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+ document.querySelectorAll('.node.ready').forEach(n=>n.onclick=()=>lesson(n.dataset.id));
+ const r=$('#rv');if(r)r.onclick=review;const q=$('#qz');if(q)q.onclick=quiz;
+ const rs=$('#rs');if(rs)rs.onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){S={kp:{},xp:{},diag:false,q:[]};save();home()}};
+}
+/* ---------- question runner ---------- */
+function ask(box,q,opts,done){ // opts.dk = show don't-know
+ window.__q=q;const o=shuf(q.o);
+ box.innerHTML=`<div class="q">${q.q}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}${opts.dk?`<button class="opt dk" data-i="-1">I don't know</button>`:''}</div><div class="fb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i>=0&&o[i]===q.a;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const j=+x.dataset.i;if(j>=0&&o[j]===q.a)x.classList.add('right')});
+  if(i>=0&&!ok)b.classList.add('wrong');
+  const fb=box.querySelector('.fb');
+  if(opts.hide){done(ok,i<0);return}
+  fb.innerHTML=`<div class="why ${ok?'g':'b'}"><b>${ok?'Correct.':(i<0?'No problem. Here is the answer.':'Not quite.')}</b> ${q.w}</div><button class="btn" id="nx">Next</button>`;
+  box.querySelector('#nx').onclick=()=>done(ok,i<0);
+ });
+}
+/* ---------- diagnostic ---------- */
+function diag(){
+ const order=C.kps.slice(),unknown=new Set(),known=new Set();let idx=0;
+ const step=()=>{
+  while(idx<order.length&&(unknown.has(order[idx].id)||known.has(order[idx].id)))idx++;
+  if(idx>=order.length)return finish();
+  const k=order[idx];const qn=idx+1;
+  app.innerHTML=head('Diagnostic')+`<p class="sub">Topic: ${k.name}</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{dk:true,hide:true},(ok,dk)=>{
+   if(ok)known.add(k.id);else{unknown.add(k.id);C.kps.forEach(x=>{if(desc(x.id,k.id))unknown.add(x.id)})}
+   idx++;step()});
+ };
+ const desc=(x,anc)=>{const a=kp(x);return a.pre.some(p=>p===anc||desc(p,anc))};
+ const finish=()=>{
+  known.forEach(id=>{const s=st(id);s.s='learned';s.lvl=1;s.due=Date.now()+DAY});
+  S.diag=true;save();
+  app.innerHTML=head('Diagnostic result')+`<div class="card"><p>You already know <b>${known.size}</b> of ${C.kps.length} topics: ${[...known].map(i=>kp(i).short).join(', ')||'none yet'}.</p><p>These start with a review tomorrow. Your frontier is the next lesson.</p><button class="btn" id="go">Go to my map</button></div>`;wire();$('#go').onclick=home};
+ app.innerHTML=head('Diagnostic')+`<div class="card"><p>One question per topic. No hints. A wrong answer skips topics that depend on it.</p><button class="btn" id="go">Begin</button></div>`;wire();$('#go').onclick=step;
+}
+/* ---------- lesson ---------- */
+function lesson(id){
+ const k=kp(id),s=st(id);
+ let h=head(k.name)+`<div class="tag">Step 1 of 3: Learn</div>`+k.explain+`<div class="tag">Step 2 of 3: Worked example</div>`+k.example+`<div class="tag">Step 3 of 3: Practice</div><div class="card"><p>Get <b>2 correct in a row</b>. You get up to <b>5</b> questions.</p><button class="btn" id="go">Start practice</button></div>`;
+ app.innerHTML=h;wire();
+ $('#go').onclick=()=>{
+  let n=0,streak=0,right=0;
+  const next=()=>{
+   if(streak>=2)return pass();if(n>=5)return fail();
+   n++;app.innerHTML=head(k.name)+`<div class="tag">Practice ${n} of 5 &middot; streak ${streak}/2</div><div id="qb"></div>`;wire();
+   ask($('#qb'),k.gen(),{},ok=>{if(ok){streak++;right++}else streak=0;next()})};
+  const pass=()=>{s.s='learned';s.lvl=1;s.due=Date.now()+GAP[0]*DAY;s.fails=0;const x=C.xpLesson+(n===2?3:0);addXp(x);save();
+   app.innerHTML=head('')+`<div class="card g"><h2>Lesson passed</h2><p>${k.name}: learned in ${n} questions. +${x} XP${n===2?' (bonus: perfect)':''}.</p><p>First review is due tomorrow. Spaced review is how this stays in memory.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const fail=()=>{s.fails++;s.lock=today();save();
+   let m=`<p>Rest, then try again tomorrow. Meanwhile, learn or review something else.</p>`;
+   if(s.fails>=2&&k.pre.length)m=`<p>You got stuck twice. The fix is not more of this lesson. First, strengthen the topic before it: <b>${kp(k.pre[k.pre.length-1]).name}</b>. A remedial review is queued.</p>`,k.pre.forEach(p=>{st(p).due=0});
+   app.innerHTML=head('')+`<div class="card b"><h2>Not passed yet</h2>${m}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  next()};
+}
+/* ---------- review (interleaved, spaced) ---------- */
+function review(){
+ const d=shuf(dueList()).slice(0,6);let i=0,right=0;
+ const nxt=()=>{
+  if(i>=d.length){const x=C.xpReview;addXp(x);
+   app.innerHTML=head('')+`<div class="card g"><h2>Review done</h2><p>${right} of ${d.length} correct. +${x} XP.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home;return}
+  const k=kp(d[i]);app.innerHTML=head('Review '+(i+1)+' of '+d.length)+`<p class="sub">Mixed topics. Try without looking at the lesson.</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{},ok=>{const s=st(k.id);
+   if(ok){right++;s.lvl=Math.min(s.lvl+1,GAP.length);s.due=Date.now()+GAP[Math.min(s.lvl-1,GAP.length-1)]*DAY}
+   else{s.lvl=Math.max(1,s.lvl-1);s.due=Date.now()+DAY}
+   save();i++;nxt()})};
+ nxt();
+}
+/* ---------- quiz ---------- */
+function quiz(){
+ const pool=C.kps.filter(k=>learned(k.id)),qs=[];
+ for(let i=0;i<C.quizN;i++)qs.push(pool[i%pool.length]);
+ shuf(qs);let i=0,t=C.quizN*40,miss=[],tm;
+ app.innerHTML=head('Timed quiz')+`<div class="card"><p>${C.quizN} questions, ${Math.round(t/60*10)/10} minutes total. No explanations until the end. A miss queues a remedial review on that topic.</p><button class="btn" id="go">Start</button></div>`;wire();
+ $('#go').onclick=()=>{
+  const end=()=>{clearInterval(tm);const sc=C.quizN-miss.length;const x=Math.round(C.xpQuiz*sc/C.quizN);addXp(x);
+   miss.forEach(id=>{const s=st(id);s.due=0;s.lvl=Math.max(1,s.lvl-1)});save();
+   app.innerHTML=head('')+`<div class="card ${miss.length?'':'g'}"><h2>Quiz: ${sc} / ${C.quizN}</h2><p>+${x} XP.</p>${miss.length?`<p>Remedial review queued on: ${[...new Set(miss)].map(id=>kp(id).name).join('; ')}.</p>`:'<p>Clean sheet.</p>'}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const nxt=()=>{if(i>=qs.length)return end();
+   app.innerHTML=head('')+`<div class="tag">Question ${i+1} of ${qs.length} &middot; <span id="tm"></span></div><div id="qb"></div>`;wire();
+   const tick=()=>{const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};tick();
+   ask($('#qb'),qs[i].gen(),{hide:true},ok=>{if(!ok)miss.push(qs[i].id);i++;nxt()})};
+  tm=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){while(i<qs.length){miss.push(qs[i].id);i++}end()}},1000);
+  nxt()};
+}
+home();
+})();
+</script></body></html>

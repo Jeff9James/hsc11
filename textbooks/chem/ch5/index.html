@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 5: Chemical Bonding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> why atoms stick together, and how the way they stick sets the shape and behaviour of a molecule.</p>
+<p class="progress">Chapter 5 of 16 · Chemical Bonding</p>
+<h1>Chapter 5 · Chemical Bonding</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Atoms bond to reach a noble gas shell. They do it by giving electrons (ionic bond) or sharing electrons (covalent bond). Three tools then explain shape and strength. VSEPR gives the shape from electron pair repulsion. Valence bond theory with hybridisation gives the orbitals. Molecular orbital theory gives bond order and magnetism.</p>
+<p><b>Five facts carry the chapter.</b> (1) Octet rule: 8 outer electrons, duplet for H and Li. (2) VSEPR order: LP-LP &gt; LP-BP &gt; BP-BP. (3) Hybrid orbitals = number of orbitals mixed: sp 180°, sp<sup>2</sup> 120°, sp<sup>3</sup> 109.5°. (4) Bond order = (N<sub>b</sub> - N<sub>a</sub>) ÷ 2. (5) Dipole moment μ = Q × r is a vector sum.</p>
+</div>
+<p><b>Time:</b> about 110 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with the octet rule.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">5 Chemical Bonding</div><ul class="sm-list">
+<li><span class="sm-key">A</span> octet rule and ionic bonds <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> Lewis structures, formal charge <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> VSEPR shapes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> valence bond theory, σ and π <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> hybridisation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> molecular orbital theory <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> bond parameters, dipole, Fajans, resonance <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs B. D then E (E needs C and D). F needs D. G needs B and C.</p>
+
+<div class="kg" id="kg-ch5"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="132" x2="155" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="132" x2="280" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="293" y1="72" x2="203" y2="190" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">octet, ionic</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">Lewis, FC</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">VSEPR</text></g><g class="kg-node" data-skill="D" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">VBT</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">hybrid</text></g><g class="kg-node" data-skill="F" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">MO theory</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">dipole etc.</text></g></svg><div class="kg-status" id="kg-ch5-status">Next: A - octet, ionic</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">Cl has 7 outer electrons. How many does Cl<sup>-</sup> have?</span><br>Answer: 8, the same as Ar.</li>
+<li><span class="q">Which is more electronegative, H or F?</span><br>Answer: F.</li>
+<li><span class="q">How many unpaired electrons does N (2s<sup>2</sup> 2p<sup>3</sup>) have?</span><br>Answer: 3.</li>
+<li><span class="q">What is the shape of CH<sub>4</sub>?</span><br>Answer: tetrahedral, 109.5°.</li>
+</ol>
+
+<h2>5.1 and 5.2 Octet rule and the ionic bond</h2>
+<div class="nb"><h4>Why atoms bond</h4>
+<p class="l">Two ways to bond: lose or gain electrons (ionic), or share a pair (covalent). Each atom ends with a noble gas shell.</p>
+<p class="l">Only the outermost (valence) electrons take part ∴ they decide the bond.</p>
+<p class="l"><span class="k">Kossel and Lewis, 1916</span>atom = positive kernel (nucleus + inner electrons) + an outer shell holding up to 8.</p>
+<p class="l"><b>Octet rule</b>: atoms lose, gain or share until the valence shell has 8 (ns<sup>2</sup> np<sup>6</sup>). They copy the nearest noble gas.</p>
+<p class="l bt">H and Li do NOT follow it. They stop at 2, like He (1s<sup>2</sup>). This is a <b>duplet</b>.</p></div>
+<div class="nb"><h4>Ionic bond: NaCl and CaCl<sub>2</sub></h4>
+<p class="l">Na (11) = 2,8,1. Cl (17) = 2,8,7.</p>
+<p class="l">Na gives 1 electron → Na<sup>+</sup> = 2,8 (like Ne). Cl takes 1 → Cl<sup>-</sup> = 2,8,8 (like Ar). Strong electrostatic pull holds the ions.</p>
+<p class="l"><span class="k">Ex.</span>Ca (2,8,8,2) gives 2 → Ca<sup>2+</sup> = 2,8,8. Two Cl each take 1 → CaCl<sub>2</sub>. Charges: +2 + 2(-1) = 0.</p>
+<p class="l">Needs: low ionisation enthalpy (the metal) + high negative electron gain enthalpy (the non-metal). Both steps happen in the gas phase.</p>
+<p class="l">Ionisation is always endothermic. Electron gain can be exothermic or endothermic.</p></div>
+<div class="nb"><h4>Lattice enthalpy: why NaCl is stable</h4>
+<p class="l">Na(g) → Na<sup>+</sup>(g) + e<sup>-</sup>: Δ<sub>i</sub>H = +495.8 kJ/mol. Cl(g) + e<sup>-</sup> → Cl<sup>-</sup>(g): Δ<sub>eg</sub>H = -348.7 kJ/mol.</p>
+<p class="l">Net for the two steps = +495.8 - 348.7 = <b>+147.1 kJ/mol</b>. So forming the ion pair costs energy.</p>
+<p class="l">Packing the ions into the solid releases 788 kJ/mol ∴ far more than the 147.1 spent ∴ the solid is stable.</p>
+<p class="l"><b>Lattice enthalpy</b> = energy needed to pull 1 mole of solid apart into gaseous ions. NaCl: 788 kJ/mol in magnitude.</p>
+<p class="l">Stability of an ionic solid comes from the lattice energy, NOT from the octet alone.</p>
+<p class="l"><span class="k">Ex.</span>Energy in 495.8 + out 348.7 + out 788 (lattice) → net release = 788 - 147.1 = 640.9 kJ/mol.</p>
+<p class="l"><span class="k">Do you know</span>CsF is the most ionic compound. Cs is the most electropositive, F the most electronegative ∴ the EN gap is the largest.</p>
+<p class="l">Each cation sits among a set number of anions. The structure depends on ion size and packing.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text prints "+147.7 kJ mol<sup>-1</sup>" for Na<sup>+</sup>(g) + Cl<sup>-</sup>(g) → NaCl(g). The textbook's own two steps give 495.8 - 348.7 = 147.1. The same line also writes Cl<sup>-</sup>(s) where Cl<sup>-</sup>(g) is meant. Also it defines lattice enthalpy as the energy <i>required</i> to separate the solid, then writes the value as -788. Required energy is positive. The sign and the definition disagree, so read it as 788 kJ/mol in magnitude. Checked on the page image (printed page 56).</p></div>
+<div class="nb"><h4>Covalent bond</h4>
+<p class="l"><span class="k">1919 Lewis</span>two atoms share a pair → both get a noble shell. Each H in H<sub>2</sub> counts the shared pair as its own: duplet.</p>
+<p class="l">One shared pair = single bond (H-H). Two = double (O=C=O, C=C). Three = triple (N≡N, H-C≡C-H).</p>
+<p class="l">Lewis structure shows shared pairs and lone pairs. It does not give the shape.</p>
+<p class="l"><span class="k">learn</span>H<sub>2</sub>, O<sub>2</sub> (double), O<sub>3</sub>, NF<sub>3</sub>, CO<sub>3</sub><sup>2-</sup>, HNO<sub>3</sub>.</p></div>
+
+<h2>5.2.5 Lewis structures and formal charge</h2>
+<div class="nb"><h4>Steps for a Lewis structure</h4>
+<p class="l">1. Add up valence electrons of all atoms. 2. Anion: add 1 per negative charge. Cation: subtract 1 per positive charge.</p>
+<p class="l">3. Draw the skeleton. The least electronegative atom goes in the centre (S in SO<sub>4</sub><sup>2-</sup>, N in NO<sub>3</sub><sup>-</sup>).</p>
+<p class="l">4. Put one shared pair on each link. 5. Spend the leftover pairs as lone pairs to fill octets.</p>
+<p class="l">6. An octet still short → turn a lone pair into a double or triple bond.</p>
+<p class="l"><span class="k">Problem 5.1</span>NO<sub>2</sub><sup>-</sup>: N 5 + 2 × O 6 + 1 = <b>18 e<sup>-</sup></b>. Skeleton O-N-O uses 4. Fill O octets, then N has a short octet ∴ one N=O double bond. Two forms: [O=N-O]<sup>-</sup> and [O-N=O]<sup>-</sup>. N keeps one lone pair.</p>
+<p class="l"><span class="k">Problem 5.2</span>CO: 4 + 6 = <b>10 e<sup>-</sup></b>. C-O leaves C short ∴ triple bond. C≡O: C and O both have 8 (one lone pair each).</p></div>
+<div class="nb"><h4>Formal charge</h4>
+<p class="l"><b>FC = VE - NE - BE/2</b>. VE = valence electrons in the free atom. NE = non-bonding electrons. BE = bonding electrons.</p>
+<p class="l">It assumes electrons are shared equally. Several structures possible ∴ pick the one with FC nearest zero. That one has the lowest energy.</p>
+<p class="l"><span class="k">Ex. O<sub>3</sub></span>central O: 6 - 2 - 6/2 = <b>+1</b>. End O with a double bond: 6 - 4 - 4/2 = <b>0</b>. End O with a single bond: 6 - 6 - 2/2 = <b>-1</b>. Sum = 0 ✓.</p>
+<p class="l"><span class="k">Ex. CO<sub>2</sub></span>A O=C=O: C 4 - 0 - 8/2 = 0, each O 6 - 4 - 4/2 = 0. B O-C≡O: O<sub>1</sub> 6 - 2 - 6/2 = +1, O<sub>2</sub> 6 - 6 - 2/2 = -1. C is the mirror of B.</p>
+<p class="l">A has all zeros ∴ A is the best structure.</p>
+<p class="l"><span class="k">Problem 5.3</span>SCN<sup>-</sup>. A S=C=N: S 6 - 4 - 4/2 = 0, C 0, N 5 - 4 - 4/2 = -1. B S-C≡N: S 6 - 6 - 2/2 = -1, C 0, N 5 - 2 - 6/2 = 0. C S≡C-N: S 6 - 2 - 6/2 = +1, C 0, N 5 - 6 - 2/2 = -2.</p>
+<p class="l">C has +1 and -2 ∴ worst. A and B each have one -1 ∴ both are fine. The book stops at the values.</p>
+<p class="l"><span class="k">Use your brain power</span>NH<sub>4</sub><sup>+</sup>: N has 5 - 0 - 8/2 = <b>+1</b>. So N carries the +1.</p></div>
+<div class="nb"><h4>Limits of the octet rule</h4>
+<p class="l"><span class="k">i incomplete octet</span>BeCl<sub>2</sub> (Be has 4), BF<sub>3</sub> (B has 6), LiCl (Li has 2). Stable anyway.</p>
+<p class="l"><span class="k">ii expanded octet</span>SF<sub>6</sub> (12 around S), PCl<sub>5</sub> (10 around P), H<sub>2</sub>SO<sub>4</sub> (12 around S). BUT SCl<sub>2</sub> obeys it, S has 8.</p>
+<p class="l"><span class="k">iii odd electrons</span>NO (11 e<sup>-</sup>) and NO<sub>2</sub> (17 e<sup>-</sup>). An odd count cannot pair up into octets.</p>
+<p class="l">Also fails to give shape, and fails to explain why molecules with the same kind of bond differ in energy and reactivity.</p>
+<p class="l"><span class="k">Use your brain power</span>IF<sub>7</sub>: I gives 7 and 7 F give 7 → <b>14 electrons</b> around I. H<sub>2</sub> is stable because 2 electrons fill 1s, the duplet of He.</p></div>
+
+<h2>5.3 VSEPR theory</h2>
+<div class="nb"><h4>Rules</h4>
+<p class="l">Sidgwick and Powell: electron pairs around the central atom repel ∴ they sit as far apart as possible ∴ minimum energy, maximum stability.</p>
+<p class="l">Lone pairs count too. <b>LP-LP &gt; LP-BP &gt; BP-BP</b>.</p>
+<p class="l">Why: a lone pair feels one nucleus only, so it is fat and spreads. A bond pair is held by two nuclei, so it is thin.</p>
+<p class="l">No lone pairs → regular geometry. Lone pairs → the angles shrink.</p>
+<table><tr><th>Pairs</th><th>Geometry</th><th>Angle</th><th>Ex.</th></tr>
+<tr><td>2</td><td>linear</td><td>180°</td><td>BeBr<sub>2</sub>, CO<sub>2</sub></td></tr>
+<tr><td>3</td><td>trigonal planar</td><td>120°</td><td>BF<sub>3</sub>, BCl<sub>3</sub>, BH<sub>3</sub></td></tr>
+<tr><td>4</td><td>tetrahedral</td><td>109.5°</td><td>CH<sub>4</sub>, NH<sub>4</sub><sup>+</sup>, SiCl<sub>4</sub></td></tr>
+<tr><td>5</td><td>trigonal bipyramidal</td><td>90°, 120°</td><td>PCl<sub>5</sub>, SbF<sub>5</sub>, AsF<sub>5</sub></td></tr>
+<tr><td>6</td><td>octahedral</td><td>90°</td><td>SF<sub>6</sub>, TeF<sub>6</sub>, SeF<sub>6</sub></td></tr></table></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Table 5.3 prints "A5F5". The compound is AsF<sub>5</sub> (arsenic, As). The text before Table 5.4 prints "AB<sub>4</sub>D". The lone pair letter is E, so it is AB<sub>4</sub>E. Both are typing errors.</p></div>
+<div class="nb"><h4>With lone pairs (A = centre, B = bonded atom, E = lone pair)</h4>
+<table><tr><th>Type</th><th>LP</th><th>BP</th><th>Shape</th><th>Angle</th><th>Ex.</th></tr>
+<tr><td>AB<sub>2</sub>E</td><td>1</td><td>2</td><td>bent</td><td>119.3° (SO<sub>2</sub>)</td><td>SO<sub>2</sub>, O<sub>3</sub></td></tr>
+<tr><td>AB<sub>3</sub>E</td><td>1</td><td>3</td><td>trigonal pyramidal</td><td>about 107° (NH<sub>3</sub>)</td><td>NH<sub>3</sub>, PCl<sub>3</sub></td></tr>
+<tr><td>AB<sub>2</sub>E<sub>2</sub></td><td>2</td><td>2</td><td>bent</td><td>104.5°</td><td>H<sub>2</sub>O, OF<sub>2</sub>, H<sub>2</sub>S, SCl<sub>2</sub></td></tr>
+<tr><td>AB<sub>4</sub>E</td><td>1</td><td>4</td><td>see-saw</td><td></td><td>SF<sub>4</sub></td></tr>
+<tr><td>AB<sub>3</sub>E<sub>2</sub></td><td>2</td><td>3</td><td>T-shape</td><td></td><td>ClF<sub>3</sub>, BrF<sub>3</sub>, ICl<sub>3</sub></td></tr>
+<tr><td>AB<sub>5</sub>E</td><td>1</td><td>5</td><td>square pyramid</td><td></td><td>BrF<sub>5</sub>, IF<sub>5</sub></td></tr>
+<tr><td>AB<sub>4</sub>E<sub>2</sub></td><td>2</td><td>4</td><td>square planar</td><td></td><td>XeF<sub>4</sub></td></tr></table>
+<p class="l"><span class="k">NH<sub>3</sub></span>N has 5 valence e<sup>-</sup>. 3 N-H bonds use 3. One lone pair stays. 4 pairs → tetrahedral, would be 109°28'.</p>
+<p class="l">BUT the LP-BP push is stronger than BP-BP ∴ the bonds squeeze together → <b>107°18'</b>, pyramidal.</p>
+<p class="l"><span class="k">H<sub>2</sub>O</span>O has 6. 2 O-H bonds use 2. Two lone pairs stay. Two lone pairs push harder ∴ the angle drops further → <b>104°35'</b>, angular.</p>
+<p class="l"><span class="k">order</span>CH<sub>4</sub> 109.5° &gt; NH<sub>3</sub> 107° &gt; H<sub>2</sub>O 104.5°. Each lone pair costs about 2 to 3°.</p>
+<p class="l">Both N and O are sp<sup>3</sup> (shown later).</p></div>
+<h2>5.4 Valence bond theory</h2>
+<div class="nb"><h4>Postulates (Heitler and London, then Pauling and Slater)</h4>
+<p class="l">1. A covalent bond forms when two half-filled valence orbitals overlap. 2. The two electrons have opposite spins.</p>
+<p class="l">3. Overlap piles electron density between the nuclei ∴ nuclear repulsion falls ∴ energy is released.</p>
+<p class="l">4. More overlap = stronger bond. Overlap is never complete, because the nuclei repel.</p>
+<p class="l">5. Bonds formed = number of unpaired electrons. Ex. N (3 unpaired) → 3 bonds. O (2) → 2 bonds.</p>
+<p class="l">6. At the bond distance, attraction = repulsion ∴ energy is lowest ∴ stability is highest.</p>
+<p class="l">7. Paired electrons can unpair and use a vacant orbital close in energy (Be 2s → 2p).</p>
+<p class="l">8. s is spherical, so it overlaps in any direction. p overlaps only along x, y or z ∴ a covalent bond is <b>directional</b>.</p></div>
+<div class="nb"><h4>Forces and the energy curve (H<sub>2</sub>)</h4>
+<p class="l">Attraction: nucleus A to electron B, and nucleus B to electron A. Repulsion: nucleus-nucleus and electron-electron.</p>
+<p class="l">Far apart: no force, energy = 0 (taken as the zero). Closer: attraction wins ∴ energy falls. At the equilibrium distance the energy is at its minimum.</p>
+<p class="l">Closer still: repulsion wins ∴ energy climbs. Atoms with <b>parallel</b> spins cannot bond: the energy only rises.</p>
+<p class="l"><span class="k">H<sub>2</sub></span>bond length 74 pm. Dissociation energy about 436 kJ/mol.</p></div>
+<div class="fig"><svg viewBox="0 0 340 190" role="img" aria-label="Potential energy curve for H2" style="width:100%;height:auto;color:inherit">
+<line x1="40" y1="20" x2="40" y2="160" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="70" x2="320" y2="70" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+<path d="M62 20 C70 110 90 140 110 142 C140 144 190 110 310 76" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M62 20 C64 50 72 60 90 66 C130 72 200 70 310 70" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3" opacity=".5"/>
+<line x1="110" y1="142" x2="110" y2="170" stroke="currentColor" stroke-width="1"/>
+<text x="46" y="16" font-size="11" fill="currentColor">Energy</text>
+<text x="226" y="62" font-size="11" fill="currentColor">0 (atoms far apart)</text>
+<text x="122" y="150" font-size="11" fill="currentColor">minimum</text>
+<text x="70" y="184" font-size="11" fill="currentColor">r = 74 pm, about -436 kJ/mol</text>
+<text x="190" y="170" font-size="11" fill="currentColor">internuclear distance →</text>
+<text x="68" y="40" font-size="11" fill="currentColor">repulsion</text>
+</svg><span class="cap">Fig. 5.2 (own drawing): energy of two H atoms against distance. Red = opposite spins, a bond forms at the minimum.</span></div>
+<div class="nb"><h4>Sigma and pi overlap</h4>
+<p class="l"><b>σ bond</b> = overlap along the internuclear axis (head on). Types: s-s (H<sub>2</sub>), s-p (HF), p-p (F<sub>2</sub>).</p>
+<p class="l"><b>π bond</b> = two p orbitals overlap sideways, above and below the axis. It sits at 90° to the axis.</p>
+<p class="l">Head-on overlap is bigger than sideways overlap ∴ <b>σ is stronger than π</b>.</p>
+<p class="l"><span class="k">Ex.</span>H<sub>2</sub>: 1s + 1s → σ. F<sub>2</sub> (2p<sub>z</sub><sup>1</sup>): 2p<sub>z</sub> + 2p<sub>z</sub> → σ. HF: H 1s + F 2p<sub>z</sub> → σ (s-p).</p>
+<p class="l">A double bond = 1σ + 1π. A triple bond = 1σ + 2π. N≡N: 1σ + 2π.</p></div>
+<div class="nb"><h4>Hybridisation: why we need it</h4>
+<p class="l">VBT says bonds = unpaired electrons. Be (2s<sup>2</sup>) has 0. B (2s<sup>2</sup> 2p<sup>1</sup>) has 1. C (2s<sup>2</sup> 2p<sup>2</sup>) has 2.</p>
+<p class="l bt">It should have given BeH<sub>2</sub> no bonds, BF<sub>3</sub> one, CH<sub>4</sub> two. BUT they form 2, 3, 4, because the 2s electron is promoted to 2p.</p>
+<p class="l">Promotion gives Be 2, B 3 and C 4 half-filled orbitals ∴ the right count.</p>
+<p class="l bt">Still unsolved: the bonds would use one s and three p, so unequal. BUT in CH<sub>4</sub> all four C-H bonds have the same length, strength and angle.</p>
+<p class="l">Fix = <b>hybridisation</b>: mix valence orbitals of one atom into the same number of new equal orbitals.</p></div>
+<div class="nb"><h4>How it works</h4>
+<p class="l">Step i: excite (promote) an electron to a vacant orbital close in energy. Step ii: mix and recast the orbitals into equal hybrids.</p>
+<p class="l"><span class="k">conditions</span>same atom only, and nearly equal energy. 2s + 2p mix. 3s + 2p do not.</p>
+<p class="l"><span class="k">features</span>(1) hybrids formed = orbitals mixed. (2) Equal energy and shape. (3) Point as far apart as possible, so directional. (4) Each holds 2 electrons, opposite spins.</p>
+<p class="l">(5) Each has a large lobe and a small lobe. The big lobe overlaps more ∴ hybrid bonds are stronger than pure s or p bonds.</p>
+<table><tr><th>Type</th><th>Mix</th><th>Count</th><th>Angle</th><th>Shape</th><th>Ex.</th></tr>
+<tr><td>sp</td><td>1 s + 1 p</td><td>2</td><td>180°</td><td>linear</td><td>BeCl<sub>2</sub>, C<sub>2</sub>H<sub>2</sub></td></tr>
+<tr><td>sp<sup>2</sup></td><td>1 s + 2 p</td><td>3</td><td>120°</td><td>trigonal planar</td><td>BF<sub>3</sub>, C<sub>2</sub>H<sub>4</sub></td></tr>
+<tr><td>sp<sup>3</sup></td><td>1 s + 3 p</td><td>4</td><td>109.5°</td><td>tetrahedral</td><td>CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O</td></tr></table>
+<p class="l">Left-over p orbitals stay pure, at right angles to the hybrids. sp keeps 2 p. sp<sup>2</sup> keeps 1 p. sp<sup>3</sup> keeps none.</p>
+<p class="l"><span class="k">quick count</span>hybrid orbitals = σ bonds + lone pairs on the centre. CH<sub>4</sub>: 4 + 0 = 4 → sp<sup>3</sup>. NH<sub>3</sub>: 3 + 1 = 4 → sp<sup>3</sup>. BF<sub>3</sub>: 3 + 0 = 3 → sp<sup>2</sup>. BeCl<sub>2</sub>: 2 + 0 = 2 → sp.</p></div>
+<div class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="Shapes of sp, sp2 and sp3" style="width:100%;height:auto;color:inherit">
+<g stroke="currentColor" stroke-width="2" fill="none">
+<line x1="15" y1="60" x2="105" y2="60"/><circle cx="60" cy="60" r="3" fill="currentColor"/>
+<line x1="180" y1="60" x2="180" y2="60"/><line x1="180" y1="60" x2="180" y2="20"/><line x1="180" y1="60" x2="145" y2="82"/><line x1="180" y1="60" x2="215" y2="82"/>
+<line x1="300" y1="60" x2="300" y2="18"/><line x1="300" y1="60" x2="268" y2="84"/><line x1="300" y1="60" x2="332" y2="84"/><line x1="300" y1="60" x2="300" y2="96" stroke-dasharray="3 3"/>
+</g>
+<text x="25" y="110" font-size="12" fill="currentColor">sp  180°</text>
+<text x="140" y="110" font-size="12" fill="currentColor">sp² 120°</text>
+<text x="255" y="110" font-size="12" fill="currentColor">sp³ 109.5°</text>
+<text x="20" y="45" font-size="11" fill="currentColor">Be: 2 hybrids</text>
+</svg><span class="cap">Fig. 5.3 to 5.5 (own drawing): how far apart the hybrids sit. sp is a straight line, sp² is a flat triangle, sp³ points to the corners of a tetrahedron.</span></div>
+<div class="nb"><h4>Worked hybridisations</h4>
+<p class="l"><span class="k">CH<sub>4</sub></span>C ground 2s<sup>2</sup> 2p<sub>x</sub><sup>1</sup> 2p<sub>y</sub><sup>1</sup>. Promote one 2s electron → 2s<sup>1</sup> 2p<sup>3</sup>. Mix all four → 4 sp<sup>3</sup>, one electron each.</p>
+<p class="l">Each sp<sup>3</sup> overlaps an H 1s head on → 4 σ (sp<sup>3</sup>-s) bonds, 109.5°.</p>
+<p class="l"><span class="k">BF<sub>3</sub></span>B (5) 2s<sup>2</sup> 2p<sup>1</sup>. Promote → 2s<sup>1</sup> 2p<sup>2</sup>. Mix 3 → 3 sp<sup>2</sup>. Each overlaps an F 2p<sub>z</sub> → 3 σ (sp<sup>2</sup>-p), 120°, trigonal planar.</p>
+<p class="l"><span class="k">C<sub>2</sub>H<sub>4</sub></span>each C is sp<sup>2</sup>. 2 sp<sup>2</sup>-s σ to H, 1 sp<sup>2</sup>-sp<sup>2</sup> σ to the other C. Left-over p-p overlap sideways → 1 π. Total 5σ + 1π.</p>
+<p class="l"><span class="k">C<sub>2</sub>H<sub>2</sub></span>each C is sp. 1 sp-s σ to H, 1 sp-sp σ to the other C. Two left-over p orbitals → 2 π. Total 3σ + 2π, H-C≡C-H at 180°.</p>
+<p class="l"><span class="k">Problem 5.4 BeCl<sub>2</sub></span>Be 2s<sup>2</sup>. Promote → 2s<sup>1</sup> 2p<sup>1</sup>. Mix → 2 sp at 180°. Each sp overlaps a Cl 2p<sub>z</sub> → 2 σ (sp-p). Linear Cl-Be-Cl.</p>
+<p class="l"><span class="k">NH<sub>3</sub> and H<sub>2</sub>O</span>N: 3 σ + 1 lone pair = 4 → sp<sup>3</sup>. O: 2 σ + 2 lone pairs = 4 → sp<sup>3</sup>. The lone pairs squeeze the angle (107°, 104.5°).</p></div>
+<div class="nb"><h4>What VBT gave and where it fails</h4>
+<p class="l"><span class="k">gave</span>electron delocalisation over two nuclei, shielding, covalent character, partial ionic character, and resonance with resonance energy.</p>
+<p class="l"><span class="k">fails 1</span>coordinate bonds, where one atom gives both electrons.</p>
+<p class="l"><span class="k">fails 2</span>O<sub>2</sub>. VBT draws O=O with all electrons paired ∴ predicts <b>diamagnetic</b>. BUT O<sub>2</sub> is <b>paramagnetic</b>, it has 2 unpaired electrons. MO theory fixes this.</p>
+<p class="l"><span class="k">fails 3</span>electron deficient molecules such as B<sub>2</sub>H<sub>6</sub>.</p></div>
+
+<h2>5.5 Molecular orbital theory</h2>
+<div class="nb"><h4>LCAO</h4>
+<p class="l">MO theory treats the whole molecule. An MO = a wave function of the molecule. ψ<sup>2</sup> = chance of finding the electron. Max 2 electrons per MO, opposite spins.</p>
+<p class="l">Two AOs combine two ways. <b>Add</b> the waves → bonding MO (BMO), lower energy, high density between nuclei. <b>Subtract</b> → antibonding MO (AMO or σ*), higher energy, a node between nuclei.</p>
+<p class="l">An electron in a BMO makes the bond. An electron in an AMO weakens it. Number of MOs = number of AOs combined.</p>
+<p class="l"><span class="k">three conditions</span>(1) comparable energies. 1s with 1s, not 1s with 2s. (2) Same symmetry about the axis. 2s with 2p<sub>z</sub> only (z = bond axis), not with 2p<sub>x</sub>. (3) Maximum overlap, because more overlap = a stronger bond.</p>
+<p class="l"><span class="k">types</span><b>σ</b> = symmetric about the axis (from s-s, s-p<sub>z</sub>, p<sub>z</sub>-p<sub>z</sub>). <b>π</b> = a lobe above and below the axis, with a node in the axis plane.</p>
+<p class="l">From 2 × 1s → σ1s + σ*1s. From 2 × 2s → σ2s + σ*2s. From 6 × 2p → σ2p<sub>z</sub>, π2p<sub>x</sub>, π2p<sub>y</sub>, π*2p<sub>x</sub>, π*2p<sub>y</sub>, σ*2p<sub>z</sub>.</p></div>
+<div class="nb"><h4>Energy order and what the filling tells you</h4>
+<p class="l"><span class="k">Li<sub>2</sub> to N<sub>2</sub></span>σ1s &lt; σ*1s &lt; σ2s &lt; σ*2s &lt; (π2p<sub>x</sub> = π2p<sub>y</sub>) &lt; σ2p<sub>z</sub> &lt; (π*2p<sub>x</sub> = π*2p<sub>y</sub>) &lt; σ*2p<sub>z</sub>.</p>
+<p class="l"><span class="k">O<sub>2</sub>, F<sub>2</sub></span>σ1s &lt; σ*1s &lt; σ2s &lt; σ*2s &lt; σ2p<sub>z</sub> &lt; (π2p<sub>x</sub> = π2p<sub>y</sub>) &lt; (π*2p<sub>x</sub> = π*2p<sub>y</sub>) &lt; σ*2p<sub>z</sub>.</p>
+<p class="l">Only σ2p<sub>z</sub> and π2p swap places.</p>
+<p class="l">Fill from the lowest MO up, two per MO. Spread over equal MOs first (Hund).</p>
+<p class="l"><b>Bond order = (N<sub>b</sub> - N<sub>a</sub>) ÷ 2</b>. N<sub>b</sub> = electrons in bonding MOs. N<sub>a</sub> = in antibonding MOs. Positive → stable.</p>
+<p class="l"><b>Magnetism</b>: all MOs full → diamagnetic (repelled). Any half-filled MO → paramagnetic (attracted).</p></div>
+<div class="fig"><svg viewBox="0 0 360 255" role="img" aria-label="MO diagram of O2" style="width:100%;height:auto;color:inherit"><g stroke="currentColor" stroke-width="2"><line x1="130" y1="225" x2="180" y2="225"/><line x1="130" y1="205" x2="180" y2="205"/><line x1="130" y1="185" x2="180" y2="185"/><line x1="130" y1="165" x2="180" y2="165"/><line x1="130" y1="145" x2="180" y2="145"/><line x1="110" y1="125" x2="150" y2="125"/><line x1="160" y1="125" x2="200" y2="125"/><line x1="110" y1="105" x2="150" y2="105"/><line x1="160" y1="105" x2="200" y2="105"/><line x1="130" y1="85" x2="180" y2="85"/></g><g font-size="12" fill="currentColor"><text x="208" y="229">σ1s  ↑↓</text><text x="208" y="209">σ*1s  ↑↓</text><text x="208" y="189">σ2s  ↑↓</text><text x="208" y="169">σ*2s  ↑↓</text><text x="208" y="149">σ2p<tspan font-size="8" dy="3">z</tspan>  ↑↓</text><text x="208" y="129">π2p  ↑↓  ↑↓</text><text x="208" y="109">π*2p  ↑  ↑ (unpaired)</text><text x="208" y="89">σ*2p<tspan font-size="8" dy="3">z</tspan>  empty</text><text x="12" y="20">Energy ↑</text><text x="12" y="248">16 e⁻: Nb = 10, Na = 6, BO = 2, paramagnetic</text></g></svg><span class="cap">Fig. 5.11 (own drawing, simplified): the O<sub>2</sub> levels in order. The two π* electrons sit alone, which makes O<sub>2</sub> paramagnetic.</span></div>
+<div class="nb"><h4>Worked molecules</h4>
+<p class="l"><span class="k">H<sub>2</sub></span>2 e<sup>-</sup>: (σ1s)<sup>2</sup>. BO = (2 - 0) ÷ 2 = <b>1</b>. Length 74 pm. Diamagnetic.</p>
+<p class="l"><span class="k">Li<sub>2</sub></span>6 e<sup>-</sup>: (σ1s)<sup>2</sup> (σ*1s)<sup>2</sup> (σ2s)<sup>2</sup>. BO = (4 - 2) ÷ 2 = <b>1</b>. Diamagnetic. Exists as vapour.</p>
+<p class="l"><span class="k">N<sub>2</sub></span>14 e<sup>-</sup>: (σ1s)<sup>2</sup> (σ*1s)<sup>2</sup> (σ2s)<sup>2</sup> (σ*2s)<sup>2</sup> (π2p<sub>x</sub>)<sup>2</sup> (π2p<sub>y</sub>)<sup>2</sup> (σ2p<sub>z</sub>)<sup>2</sup>. BO = (10 - 4) ÷ 2 = <b>3</b>. Diamagnetic.</p>
+<p class="l"><span class="k">O<sub>2</sub></span>16 e<sup>-</sup>: ... (σ2p<sub>z</sub>)<sup>2</sup> (π2p<sub>x</sub>)<sup>2</sup> (π2p<sub>y</sub>)<sup>2</sup> (π*2p<sub>x</sub>)<sup>1</sup> (π*2p<sub>y</sub>)<sup>1</sup>. BO = (10 - 6) ÷ 2 = <b>2</b>. Paramagnetic, 2 unpaired.</p>
+<p class="l"><span class="k">F<sub>2</sub></span>18 e<sup>-</sup>: both π* full. BO = (10 - 8) ÷ 2 = <b>1</b>. Diamagnetic.</p>
+<p class="l"><span class="k">He<sub>2</sub></span>4 e<sup>-</sup>: (σ1s)<sup>2</sup> (σ*1s)<sup>2</sup>. BO = (2 - 2) ÷ 2 = <b>0</b> ∴ no bond ∴ He<sub>2</sub> does not exist. (Answer to "Can you tell?")</p>
+<p class="l"><span class="k">rank</span>BO: N<sub>2</sub> 3 &gt; O<sub>2</sub> 2 &gt; F<sub>2</sub> = H<sub>2</sub> = Li<sub>2</sub> 1 &gt; He<sub>2</sub> 0.</p></div>
+<h2>5.6 and 5.7 Bond parameters and dipole moment</h2>
+<div class="nb"><h4>Four parameters</h4>
+<p class="l"><b>Bond angle</b> = angle between the orbitals holding the bonding electrons. Found by spectroscopy. It shows the shape.</p>
+<table><tr><th>Molecule</th><th>H<sub>2</sub>O</th><th>NH<sub>3</sub></th><th>BF<sub>3</sub></th></tr><tr><td>Angle</td><td>104.5°</td><td>107°</td><td>120°</td></tr></table>
+<p class="l"><b>Bond enthalpy</b> = energy to break 1 mole of one type of bond in the gas phase. Bigger = stronger bond.</p>
+<p class="l"><span class="k">Ex.</span>H<sub>2</sub> about 436 kJ/mol. HCl 431.0. N≡N 946, the highest among diatomic molecules.</p>
+<p class="l">Diatomic: dissociation energy = bond enthalpy. Polyatomic: bond enthalpy = <b>average</b> of the successive dissociation steps.</p>
+<p class="l"><span class="k">Ex. water</span>H-OH: 502 kJ/mol. O-H: 427. Average = (502 + 427) ÷ 2 = <b>464.5 kJ/mol</b>.</p>
+<p class="l">The two steps differ ∴ after one H leaves, the O environment changes. Same reason O-H differs in H<sub>2</sub>O and C<sub>2</sub>H<sub>5</sub>OH.</p>
+<table><tr><th>Bond</th><th>Δ<sub>a</sub>H (kJ/mol)</th><th>Bond</th><th>Δ<sub>a</sub>H (kJ/mol)</th></tr>
+<tr><td>C-H</td><td>400 to 415</td><td>C-Br</td><td>275</td></tr>
+<tr><td>N-H</td><td>390</td><td>O-O</td><td>175 to 184</td></tr>
+<tr><td>O-H</td><td>460 to 464</td><td>C=C</td><td>610 to 630</td></tr>
+<tr><td>C-C</td><td>345</td><td>C≡C</td><td>835</td></tr>
+<tr><td>C-N</td><td>290 to 315</td><td>C=O</td><td>724 to 757</td></tr>
+<tr><td>C-O</td><td>355 to 380</td><td>C≡N</td><td>854</td></tr>
+<tr><td>C-Cl</td><td>330</td><td></td><td></td></tr></table></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Section 5.5.6 gives the H<sub>2</sub> bond dissociation energy as 438 kJ/mol. Section 5.6.2 gives the H<sub>2</sub> bond enthalpy as 435.8 kJ/mol. For a diatomic molecule these are the same number, so the two cannot both be right. The accepted value is about 436, so 438 is the likely misprint. The text also says "Table 5.4" for bond enthalpies and lengths. Those are Tables 5.6 and 5.7.</p></div>
+<div class="nb"><h4>Bond length and bond order</h4>
+<p class="l"><b>Bond length</b> = distance between the two nuclei at equilibrium. Found by X-ray and electron diffraction. Unit pm.</p>
+<p class="l">Grows with atom size. Shrinks with bond multiplicity. <b>C-C &gt; C=C &gt; C≡C</b> = 154 &gt; 133 &gt; 120 pm.</p>
+<table><tr><th>H-X</th><th>pm</th><th>X<sub>2</sub></th><th>pm</th><th>Bond</th><th>pm</th></tr>
+<tr><td>H-F</td><td>92</td><td>F<sub>2</sub></td><td>144</td><td>C-C</td><td>154</td></tr>
+<tr><td>H-Cl</td><td>127</td><td>Cl<sub>2</sub></td><td>199</td><td>C=C</td><td>133</td></tr>
+<tr><td>H-Br</td><td>141</td><td>Br<sub>2</sub></td><td>228</td><td>C≡C</td><td>120</td></tr>
+<tr><td>H-I</td><td>160</td><td>I<sub>2</sub></td><td>267</td><td>C=O</td><td>121</td></tr></table>
+<p class="l"><span class="k">Ex.</span>Down the halogens the atom grows ∴ H-F 92 &lt; H-Cl 127 &lt; H-Br 141 &lt; H-I 160.</p>
+<p class="l"><b>Bond order</b> (Lewis) = number of bonds between the two atoms. H<sub>2</sub> 1, O<sub>2</sub> 2, N<sub>2</sub> 3.</p>
+<p class="l">Same electron count → same bond order. N<sub>2</sub>, CO and NO<sup>+</sup> all have 3. F<sub>2</sub> and O<sub>2</sub><sup>2-</sup> both have 1.</p>
+<p class="l">Bond order ↑ → bond enthalpy ↑ → bond length ↓ → bond stronger.</p></div>
+<div class="nb"><h4>Polar and non-polar bonds</h4>
+<p class="l"><b>Non-polar</b>: same atoms (H-H, F-F, Cl-Cl). The pair sits in the middle. <b>Polar</b>: different atoms, so different electronegativity (EN). The pair shifts to the higher-EN atom: δ<sup>+</sup>H-Fδ<sup>-</sup>.</p>
+<p class="l">Polarity ↑ as the EN gap ↑. A gap of about 1.7 means about 50 % ionic.</p>
+<p class="l"><b>Dipole moment μ = Q × r</b>. Q = charge, r = distance between the centres. Unit debye (D). 1 D = 3.33564 × 10<sup>-30</sup> C m.</p>
+<p class="l">μ is a <b>vector</b>. The arrow points from the + end to the - end. For a polyatomic molecule, μ = vector sum of the bond dipoles and the lone pair dipoles.</p>
+<p class="l"><span class="k">Ex.</span>HF: 1.91 D × 3.33564 × 10<sup>-30</sup> = 6.37 × 10<sup>-30</sup> C m.</p>
+<p class="l"><span class="k">Ex.</span>NH<sub>3</sub>: 4.90 × 10<sup>-30</sup> ÷ 3.33564 × 10<sup>-30</sup> = 1.47 D ✓ (matches Table 5.8).</p></div>
+<div class="nb"><h4>When dipoles cancel</h4>
+<p class="l"><span class="k">NO LONE PAIRS, symmetric</span>BeF<sub>2</sub> is linear. The two Be-F dipoles are equal and opposite → net = 0. CO<sub>2</sub> works the same way → 0.</p>
+<p class="l">BF<sub>3</sub> is trigonal planar (120°). Any two B-F dipoles add up equal and opposite to the third → net = 0.</p>
+<p class="l">CH<sub>4</sub> and CCl<sub>4</sub> are tetrahedral and symmetric → 0.</p>
+<p class="l"><span class="k">NOT symmetric</span>CHCl<sub>3</sub>: the C-H and C-Cl dipoles differ → net 1.04 D. It is polar.</p>
+<p class="l"><span class="k">WITH LONE PAIRS</span>the lone pair adds its own dipole. NH<sub>3</sub> (1.47 D) and H<sub>2</sub>O (1.85 D) are highly polar. Water is higher ∴ O has two lone pairs, N has one.</p>
+<p class="l"><span class="k">NH<sub>3</sub> vs NF<sub>3</sub></span>both pyramidal with one lone pair. In NH<sub>3</sub> the N-H dipoles and the lone pair point the same way → they add → 1.47 D.</p>
+<p class="l">BUT in NF<sub>3</sub> F is more electronegative than N, so the N-F dipoles point the other way → the lone pair opposes them → they subtract → 0.24 D (0.80 × 10<sup>-30</sup> C m).</p>
+<table><tr><th>Molecule</th><th>μ (D)</th><th>Shape</th></tr>
+<tr><td>HF, HCl, HBr</td><td>1.91, 1.03, 0.79</td><td>linear</td></tr><tr><td>H<sub>2</sub></td><td>0</td><td>linear</td></tr>
+<tr><td>H<sub>2</sub>O, H<sub>2</sub>S</td><td>1.85, 0.95</td><td>bent</td></tr><tr><td>CO<sub>2</sub></td><td>0</td><td>linear</td></tr>
+<tr><td>NH<sub>3</sub>, NF<sub>3</sub></td><td>1.47, 0.23</td><td>pyramidal</td></tr><tr><td>BF<sub>3</sub></td><td>0</td><td>trigonal planar</td></tr>
+<tr><td>CH<sub>4</sub>, CHCl<sub>3</sub>, CCl<sub>4</sub></td><td>0, 1.04, 0</td><td>tetrahedral</td></tr></table>
+<p class="l"><span class="k">Can you tell?</span>Polar: H-I, H-O-H, H-Br, NH<sub>3</sub> (different atoms, no cancelling). Non-polar: Br<sub>2</sub>, N<sub>2</sub>, I<sub>2</sub> (same atoms).</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text says "BF<sub>3</sub> is angular". Its next lines say the bond angle is 120° and the three B-F bonds are symmetric. That describes a trigonal planar molecule. Table 5.8 also lists BF<sub>3</sub> as trigonal planar. Checked on the page image (printed page 76).</p></div>
+
+<h2>5.8 Fajans' rules and resonance</h2>
+<div class="nb"><h4>Covalent character of an ionic bond (Fajans)</h4>
+<p class="l">A small cation pulls the electron cloud of the anion toward itself (it <b>polarises</b> the anion). The more it polarises, the more covalent the bond.</p>
+<p class="l"><span class="k">1 size</span>small cation + large anion → more covalent. LiCl &gt; NaCl. LiI &gt; LiCl.</p>
+<p class="l"><span class="k">2 charge</span>higher cation charge → more covalent. AlCl<sub>3</sub> &gt; MgCl<sub>2</sub> &gt; NaCl (Al<sup>3+</sup>, Mg<sup>2+</sup>, Na<sup>+</sup>).</p>
+<p class="l"><span class="k">3 shell</span>at equal size and charge, an s<sup>2</sup>p<sup>6</sup>d<sup>10</sup> cation polarises more than an s<sup>2</sup>p<sup>6</sup> one. The d electrons shield the nucleus badly ∴ the effective nuclear charge is higher.</p>
+<p class="l"><span class="k">Ex.</span>Cu<sup>+</sup> (3d<sup>10</sup>) vs Na<sup>+</sup> (2p<sup>6</sup>) → CuCl is more covalent than NaCl.</p>
+<p class="l">LiCl, though ionic, shows covalent behaviour. It dissolves in organic solvents.</p></div>
+<div class="nb"><h4>Resonance</h4>
+<p class="l">One Lewis structure cannot fit a molecule that has several valid ones. The structures differ only in electron positions, not atom positions. Each is a <b>canonical form</b>.</p>
+<p class="l">The real molecule is the <b>resonance hybrid</b>, an average of all forms. Not a flipping between them.</p>
+<p class="l"><span class="k">Ex. CO<sub>3</sub><sup>2-</sup></span>three forms, the C=O double bond on a different O each time. Real ion: three equal C-O bonds. Bond order = (2 + 1 + 1) ÷ 3 = <b>1.33</b> (my arithmetic).</p>
+<p class="l"><span class="k">Ex. O<sub>3</sub></span>two forms. Each shows one O=O of 121 pm and one O-O of 148 pm. Real ozone: both bonds 128 pm ∴ between single and double.</p>
+<p class="l">The hybrid has <b>less energy</b> than any single form ∴ resonance stabilises the molecule. The energy gap = <b>resonance energy</b>.</p></div>
+<div class="next"><b>Next:</b> the chapter exercises, every one solved. About 60 minutes.</div>
+<h2>Exercises, solved</h2>
+<p>Textbook questions, re-worded. The page has no printed answers, so each answer is worked here from the chapter.</p>
+<h3>Q1. Choose the correct option</h3>
+<ol type="A">
+<li><b>Linear molecule: b. CO<sub>2</sub>.</b> It has 2 pairs and no lone pair on C, so 180°. SO<sub>3</sub> is planar, H<sub>2</sub>S and Cl<sub>2</sub>O are bent.</li>
+<li><b>Strength order: a. covalent &gt; hydrogen &gt; van der Waals.</b> The book gives no table for this. It is the standard order.</li>
+<li><b>VSEPR predicts: b. the shapes of molecules and ions.</b></li>
+<li><b>CO<sub>2</sub>: the C=O bond is polar, the molecule is non-polar. Option A.</b> The two bond dipoles are equal and opposite in a linear molecule.</li>
+<li><b>O<sub>2</sub> is paramagnetic. Explained by c. MOT.</b> Two unpaired electrons sit in π*2p<sub>x</sub> and π*2p<sub>y</sub>.</li>
+<li><b>Smallest angle: d. H<sub>2</sub>O (104.5°).</b> CH<sub>4</sub> 109.5°, C<sub>2</sub>H<sub>2</sub> 180°, NH<sub>3</sub> 107°.</li>
+</ol>
+<h3>Q2. Draw</h3>
+<ol type="A">
+<li><b>Lewis structures</b> (dots = lone pairs, lines = shared pairs).
+<br>H<sub>2</sub>: H-H (2 e<sup>-</sup>).
+<br>H<sub>2</sub>O: H-Ö-H, O has 2 lone pairs (8 e<sup>-</sup>).
+<br>CO<sub>2</sub>: Ö=C=Ö, each O has 2 lone pairs (16 e<sup>-</sup>).
+<br>CH<sub>4</sub>: C with four C-H lines (8 e<sup>-</sup>).
+<br>LiF: Li<sup>+</sup> [:F̈:]<sup>-</sup>. Li gives 1, F gets 8 (ionic).</li>
+<li><b>Ethene, sp<sup>2</sup>.</b> Each C: 3 sp<sup>2</sup> in a plane at 120°. Two form C-H σ with H 1s. One forms the C-C σ (sp<sup>2</sup>-sp<sup>2</sup>). The pure p on each C overlaps sideways, above and below the plane → one π. Total 5σ + 1π.</li>
+<li><b>Lewis structures.</b>
+<br>HF: H-F̈ with 3 lone pairs on F (8 e<sup>-</sup>).
+<br>C<sub>2</sub>H<sub>6</sub>: H<sub>3</sub>C-CH<sub>3</sub>, 7 single bonds (14 e<sup>-</sup>).
+<br>C<sub>2</sub>H<sub>4</sub>: H<sub>2</sub>C=CH<sub>2</sub> (12 e<sup>-</sup>).
+<br>CF<sub>3</sub>Cl: C bonded to 3 F and 1 Cl, each halogen with 3 lone pairs (32 e<sup>-</sup>).
+<br>SO<sub>2</sub>: 6 + 12 = 18 e<sup>-</sup>. O=S-Ö with one lone pair on S, plus the mirror form. FC: S 6 - 2 - 6/2 = +1, double O 0, single O -1. Two forms → resonance.</li>
+<li><b>Orbital diagrams.</b> F<sub>2</sub>: each F has 2p<sub>z</sub><sup>1</sup> half full. The two 2p<sub>z</sub> lobes overlap head on → one σ (p-p). The full 2p<sub>x</sub> and 2p<sub>y</sub> stay as lone pairs. HF: H 1s<sup>1</sup> overlaps F 2p<sub>z</sub><sup>1</sup> head on → one σ (s-p).</li>
+</ol>
+<h3>Q3. Answer</h3>
+<ol type="A">
+<li><b>σ vs π.</b> σ: head-on overlap along the axis. It is stronger. It can be the only bond. The atoms can spin about it. π: sideways overlap above and below the axis. It is weaker. It forms only after a σ bond exists. Double = 1σ + 1π. Triple = 1σ + 2π.</li>
+<li><b>Water.</b> O has 6 valence e<sup>-</sup>. 2 form O-H bonds. 2 pairs stay as lone pairs. 4 pairs → sp<sup>3</sup>. Shape: angular (bent). H-O-H = 104.5° (104°35').</li>
+<li><b>Octet rule.</b> Atoms lose, gain or share electrons until the valence shell holds 8. Incomplete octet: BeCl<sub>2</sub> (4 around Be), BF<sub>3</sub> (6 around B). Expanded octet: SF<sub>6</sub> (12 around S), PCl<sub>5</sub> (10 around P).</li>
+<li><b>Bond types.</b> Ionic: transfer of electrons, NaCl (Na<sup>+</sup> Cl<sup>-</sup>). Covalent: sharing of a pair, H<sub>2</sub> or Cl<sub>2</sub>. Coordinate: a shared pair where one atom supplies both electrons, NH<sub>4</sub><sup>+</sup> (N lone pair goes to H<sup>+</sup>). The chapter does not define the coordinate bond. This line is my addition.</li>
+<li><b>Need for hybridisation.</b> Be, B and C have too few unpaired electrons to give 2, 3 and 4 bonds. Promotion fixes the count. It does not make the bonds equal. Hybridisation makes equal bonds and gives the right angles.</li>
+<li><b>Methane.</b> C: 2s<sup>2</sup> 2p<sup>2</sup> → promote → 2s<sup>1</sup> 2p<sup>3</sup> → mix → 4 sp<sup>3</sup>. Each overlaps an H 1s. 4 equal σ bonds at 109.5°. Tetrahedral.</li>
+<li><b>NH<sub>3</sub> 107° vs H<sub>2</sub>O 104.5°.</b> Both N and O are sp<sup>3</sup>, so both start at 109.5°. LP-BP repulsion is bigger than BP-BP. NH<sub>3</sub> has 1 lone pair, so it squeezes by about 2.5°. H<sub>2</sub>O has 2, so it squeezes by about 5°.</li>
+<li><b>Reasons.</b> (a) σ is stronger than π ∴ head-on overlap is larger than sideways. (b) HF is polar ∴ F is far more electronegative than H, so the pair shifts to F. (c) Carbon is tetravalent ∴ 2s<sup>1</sup> 2p<sup>3</sup> gives 4 half-filled orbitals (sp<sup>3</sup>).</li>
+<li><b>Ammonia.</b> sp<sup>3</sup>. Trigonal pyramidal. About 107°.</li>
+<li><b>Overlap types.</b> H<sub>2</sub>: s-s σ. F<sub>2</sub>: p-p σ. HF: s-p σ. All three are head-on.</li>
+<li><b>BeF<sub>2</sub> linear, H<sub>2</sub>O angular.</b> Be: 2 σ pairs, no lone pair → sp → 180°. O: 2 σ pairs + 2 lone pairs → sp<sup>3</sup> → the lone pairs push the bonds to 104.5°.</li>
+<li><b>BF<sub>3</sub> planar, NH<sub>3</sub> pyramidal.</b> B: 3 σ pairs, no lone pair → sp<sup>2</sup> → flat 120°. N: 3 σ pairs + 1 lone pair → sp<sup>3</sup> → the lone pair pushes the three bonds into a pyramid.</li>
+<li><b>Acetylene.</b> (a) Covalent bonds: C≡C counts 3, plus 2 C-H = <b>5</b> shared pairs. (b) σ: 1 C-C + 2 C-H = <b>3</b>. π: <b>2</b>. (c) sp.</li>
+<li><b>Definitions.</b> Bond enthalpy: energy to break 1 mole of one type of bond in gas. Bond length: distance between the two bonded nuclei at the lowest energy.</li>
+<li><b>Shapes and angles.</b> CF<sub>4</sub>: 4 BP, tetrahedral, 109.5°. NF<sub>3</sub>: 3 BP + 1 LP, pyramidal, a little under 109.5° (near 107°, like NH<sub>3</sub>). HCN: H-C≡N, C has 2 pairs, linear, 180°. H<sub>2</sub>S: 2 BP + 2 LP, bent (the book puts it in the H<sub>2</sub>O class). The measured angle is about 92° (my addition, general knowledge, not from the chapter).</li>
+</ol>
+<h3>Q4. Use the table</h3>
+<table><tr><th></th><th>C<sub>2</sub>H<sub>6</sub></th><th>C<sub>2</sub>H<sub>4</sub></th><th>C<sub>2</sub>H<sub>2</sub></th></tr>
+<tr><td>Bond</td><td>C-C single</td><td>C=C double</td><td>C≡C triple</td></tr>
+<tr><td>Length (nm)</td><td>0.154</td><td>0.134</td><td>0.120</td></tr><tr><td>Enthalpy (kJ/mol)</td><td>348</td><td>612</td><td>837</td></tr></table>
+<ol type="a">
+<li>Unsaturation ↑ → bond length falls: 0.154 → 0.134 → 0.120 nm.</li>
+<li>Most stable: <b>C<sub>2</sub>H<sub>2</sub></b>. Its C≡C has the highest enthalpy (837) and the shortest length.</li>
+<li>Larger bond enthalpy = stronger bond. They rise together.</li>
+<li>Bond order ↑ → length ↓, enthalpy ↑, strength ↑, stability ↑.</li>
+</ol>
+<h3>Q5. Flow chart</h3>
+<table><tr><th>Formula</th><th>Structure</th><th>Shape</th><th>Angle</th></tr>
+<tr><td>BeCl<sub>2</sub></td><td>Cl-Be-Cl</td><td>linear</td><td>180°</td></tr>
+<tr><td>CO<sub>2</sub></td><td>O=C=O</td><td>linear</td><td>180°</td></tr>
+<tr><td>C<sub>2</sub>H<sub>2</sub></td><td>H-C≡C-H</td><td>linear</td><td>180°</td></tr></table>
+<h3>Q6. Complete the table</h3>
+<table><tr><th>Molecule</th><th>Hybridisation</th><th>Bonds</th><th>Geometry</th><th>Angle</th></tr>
+<tr><td>CH<sub>4</sub></td><td>sp<sup>3</sup></td><td>4 C-H σ</td><td>tetrahedral</td><td>109.5°</td></tr>
+<tr><td>NH<sub>3</sub></td><td>sp<sup>3</sup></td><td>3 N-H σ, 1 lone pair</td><td>trigonal pyramidal</td><td>107°</td></tr>
+<tr><td>H<sub>2</sub>O</td><td>sp<sup>3</sup></td><td>2 O-H σ, 2 lone pairs</td><td>angular</td><td>104.5°</td></tr>
+<tr><td>BF<sub>3</sub></td><td>sp<sup>2</sup></td><td>3 B-F σ</td><td>trigonal planar</td><td>120°</td></tr>
+<tr><td>C<sub>2</sub>H<sub>4</sub></td><td>sp<sup>2</sup></td><td>1 C-C σ, 4 C-H σ, 1 C-C π</td><td>planar at each C</td><td>120°</td></tr>
+<tr><td>BeF<sub>2</sub></td><td>sp</td><td>2 Be-F σ</td><td>linear</td><td>180°</td></tr>
+<tr><td>C<sub>2</sub>H<sub>2</sub></td><td>sp</td><td>1 C-C σ, 2 C-H σ, 2 C-C π</td><td>linear</td><td>180°</td></tr></table>
+<h3>Q7. One sentence each</h3>
+<ol type="A">
+<li>Lattice enthalpy measures the stability of an ionic compound.</li>
+<li>Lattice energy, high to low: <b>AlCl<sub>3</sub> &gt; BeF<sub>2</sub> &gt; CaCl<sub>2</sub> &gt; LiCl &gt; NaCl</b>. Higher cation charge raises it (3+ &gt; 2+ &gt; 1+). Smaller ions raise it (Li<sup>+</sup> &gt; Na<sup>+</sup>). The book gives only NaCl (788 kJ/mol), so this order is reasoned from charge and size. The BeF<sub>2</sub> versus AlCl<sub>3</sub> rank is the least certain.</li>
+<li>12 electrons around S in SF<sub>6</sub>.</li>
+<li>A p orbital overlaps only along x, y or z, and a hybrid points one fixed way ∴ the bond lies along that line.</li>
+<li>Attraction between each nucleus and the other atom's electron, and repulsion between the two nuclei and between the two electron clouds.</li>
+<li>A π bond forms by sideways overlap of two p orbitals.</li>
+<li>Steps: (1) promote an electron to make the excited state. (2) Mix and recast the orbitals into equal hybrids.</li>
+<li>Bond order = (N<sub>b</sub> - N<sub>a</sub>) ÷ 2.</li>
+<li>O<sub>2</sub> has two unpaired electrons in π*2p<sub>x</sub> and π*2p<sub>y</sub>.</li>
+<li>Formal charge = VE - NE - BE/2. It picks the best Lewis structure, the one with the smallest charges. Ex. CO<sub>2</sub> as O=C=O has all zeros, so it beats O-C≡O (+1, -1).</li>
+</ol>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">How many σ and π bonds are in HC≡C-CH=CH<sub>2</sub>?</span><br>Answer: bonds = 1 triple (1σ + 2π) + 1 single C-C σ + 1 double (1σ + 1π) + 4 C-H σ → σ = 1 + 1 + 1 + 4 = 7, π = 2 + 1 = 3.</li>
+<li><span class="q">Give the bond order and magnetism of O<sub>2</sub><sup>+</sup>.</span><br>Answer: 15 e<sup>-</sup>. One π* electron is removed, so N<sub>b</sub> = 10, N<sub>a</sub> = 5. BO = 2.5. One unpaired electron → paramagnetic.</li>
+<li><span class="q">Find the hybridisation and shape of NH<sub>4</sub><sup>+</sup> and SO<sub>2</sub>.</span><br>Answer: NH<sub>4</sub><sup>+</sup>: 4 σ + 0 lone pairs → sp<sup>3</sup>, tetrahedral. SO<sub>2</sub>: 2 σ + 1 lone pair = 3 → sp<sup>2</sup>, bent.</li>
+<li><span class="q">Which is more covalent, NaCl or AlCl<sub>3</sub>, and why?</span><br>Answer: AlCl<sub>3</sub>. Al<sup>3+</sup> has a higher charge and is smaller, so it polarises Cl<sup>-</sup> more (Fajans rules 1 and 2).</li>
+<li><span class="q">The dipole moment of CO<sub>2</sub> is 0 but H<sub>2</sub>O is 1.85 D. Why?</span><br>Answer: CO<sub>2</sub> is linear, so the two C=O dipoles cancel. H<sub>2</sub>O is bent with two lone pairs, so the dipoles add.</li>
+<li><span class="q">Formal charge on each atom of CO (C≡O)?</span><br>Answer: C: 4 - 2 - 6/2 = -1. O: 6 - 2 - 6/2 = +1. Sum 0.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check without looking. Redo the three shape rules: sp, sp<sup>2</sup>, sp<sup>3</sup>.</li>
+<li><b>After 3 days (10 min):</b> write the MO filling order for both cases from memory. Redo bond order and magnetism for N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>.</li>
+<li><b>After a week (10 min):</b> redo the VSEPR table and the dipole cases (cancel, add, subtract).</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">5 Chemical Bonding</div><ul class="sm-list"><li><span class="sm-key">A</span> octet rule, ionic bonds <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> Lewis structures, formal charge <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> VSEPR shapes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> VBT, σ and π <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> hybridisation <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> MO theory <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">G</span> parameters, dipole, Fajans, resonance <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 5, every exercise answered. The book prints no answers, so each one was worked from the chapter.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch5');
+  if (!root) return;
+  var KEY = 'kg-chem-ch5';
+  var NODES = {'A': 'octet, ionic', 'B': 'Lewis, FC', 'C': 'VSEPR', 'D': 'VBT', 'E': 'hybrid', 'F': 'MO theory', 'G': 'dipole etc.'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['D', 'E'], ['C', 'E'], ['D', 'F'], ['C', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch5-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch5-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

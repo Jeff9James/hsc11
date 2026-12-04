@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 11: Adsorption and Colloids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how surfaces hold molecules (adsorption), how that drives catalysis, and the colloids that sit between solutions and suspensions.</p>
+<p class="progress">Chapter 11 of 16 · Adsorption and Colloids</p>
+<h1>Chapter 11 · Adsorption and Colloids</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Surface particles have unbalanced forces, so a surface collects other particles. That is <b>adsorption</b>. Weak van der Waals forces give physisorption. Chemical bonds give chemisorption. A solid catalyst works by adsorbing reactants. A colloid has particles of 2 to 500 nm (the exercise key uses 1 nm to 1000 nm).</p>
+<p><b>Five facts carry the chapter.</b> (1) Adsorption is exothermic, so low T and high P favour it. (2) Physisorption is weak, reversible and multilayer. Chemisorption is specific, irreversible and monolayer. (3) Freundlich: x/m = kP<sup>1/n</sup>. (4) Heterogeneous catalysis = adsorb, react, desorb. (5) Hardy-Schulze: the higher the charge of the ion, the stronger the coagulation.</p>
+</div>
+<p><b>Time:</b> about 120 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with adsorption.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">11 Adsorption, colloids</div><ul class="sm-list">
+<li><span class="sm-key">A</span> adsorption basics <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> types and factors <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> Freundlich isotherm <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> catalysis <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> colloid types, making them <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> properties, coagulation, emulsions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs B. D needs B. E needs A. F needs E.</p>
+
+<div class="kg" id="kg-ch11"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="78" x2="60" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="132" x2="155" y2="132" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">adsorption</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">types</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">isotherm</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">catalysis</text></g><g class="kg-node" data-skill="E" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">colloids</text></g><g class="kg-node" data-skill="F" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">properties</text></g></svg><div class="kg-status" id="kg-ch11-status">Next: A - adsorption</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">Why do surface molecules of a liquid feel a net inward pull?</span><br>Answer: they have no neighbours above, so the forces are unbalanced.</li>
+<li><span class="q">What does a catalyst do to the rate and to its own mass?</span><br>Answer: it speeds up the reaction. It is not used up.</li>
+<li><span class="q">What does Le Chatelier say about heat released when you cool a system?</span><br>Answer: cooling favours the exothermic direction.</li>
+<li><span class="q">Name one force weaker than a covalent bond.</span><br>Answer: van der Waals (London) force.</li>
+</ol>
+
+<h2>11.1 and 11.2 Adsorption</h2>
+<div class="nb"><h4>What it is</h4>
+<p class="l">Dip a spoon in milk → a film of milk stays. Cold bottle in warm air → water films on the outside. Surfaces carry an invisible film of N<sub>2</sub>, O<sub>2</sub> and water from the air.</p>
+<p class="l"><b>Adsorption</b> = a substance collects on the surface of a solid or liquid.</p>
+<p class="l">Cause: surface molecules (B in Fig 11.1) have unsatisfied forces. Bulk molecules (A) are pulled equally in all directions. In a crystal, surface ions are not satisfied by close contact ∴ surfaces attract gases or dissolved matter.</p>
+<p class="l">Force: London (van der Waals), short range and additive. Total pull = sum over all atoms.</p>
+<p class="l">Energy view: surface tension = energy to stretch a unit area. The system tends to the minimum → free energy falls → adsorption.</p>
+<p class="l"><b>Adsorbent</b> = the material that holds the layer. <b>Adsorbate</b> = the substance that collects on it. <b>Desorption</b> = removing the adsorbed substance.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The heading "11.2.3 Examples of Absorption" leads into examples of <b>adsorption</b>. The definition of adsorbate says "getting absorbed", which should be adsorbed. In 11.3.1 the sentence "the adsorbent such as gas molecules" should read adsorbate, since the gas is the adsorbate (page 160 and 161 text).</p></div>
+<div class="nb"><h4>Examples</h4>
+<p class="l">H<sub>2</sub> and O<sub>2</sub> on finely divided Pt, Pd, Cu or Ni. N<sub>2</sub> and CO<sub>2</sub> on activated charcoal.</p>
+<p class="l">Dye removal: charcoal in methylene blue, shake → the solution turns colourless ∵ dye molecules sit on the charcoal surface.</p>
+<p class="l">Cotton in water, blotting paper in ink = <b>absorption</b> (bulk), not adsorption.</p>
+<p class="l"><b>Sorption</b> = both at once. Ex. chalk dipped in ink: ink particles stay on the surface (adsorption) and the solvent goes inside (absorption). Try this: the chalk shows a coloured surface.</p></div>
+<div class="nb"><h4>Table 11.1: adsorption vs absorption</h4>
+<table><tr><th>Point</th><th>Adsorption</th><th>Absorption</th></tr>
+<tr><td>Where</td><td>only at the surface; a surface phenomenon</td><td>uniform through the bulk; a bulk phenomenon</td></tr>
+<tr><td>Concentration</td><td>high only at the surface</td><td>same throughout</td></tr>
+<tr><td>T and P</td><td>depends on both</td><td>independent</td></tr>
+<tr><td>Heat</td><td>heat of adsorption is given out</td><td>no heat given or taken</td></tr>
+<tr><td>Surface area</td><td>depends on it</td><td>independent</td></tr>
+<tr><td>Example</td><td>acetic acid or a gas on activated charcoal</td><td>water by cotton, ink by blotting paper</td></tr></table></div>
+
+<h2>11.3 Types of adsorption</h2>
+<div class="nb"><h4>Physisorption</h4>
+<p class="l">Weak van der Waals forces → heat given out is near the heat of condensation (20 to 40 kJ/mol).</p>
+<p class="l">Several layers at high P. Large at low T. Equilibrium is quick. Reversed by lowering P or raising T.</p></div>
+<div class="nb"><h4>Chemisorption</h4>
+<p class="l">Irving Langmuir, 1916. Covalent or ionic bonds between gas and solid. Specific.</p>
+<p class="l">Usually exothermic, with heat about equal to bond-forming heat (40 to 200 kJ/mol). Exception: H<sub>2</sub> on glass is endothermic ∵ H<sub>2</sub> dissociates.</p>
+<p class="l">Needs a large activation energy = "activated adsorption". So it rises with T at first (more molecules reach the activation energy). At higher T it falls ∵ the bonds break.</p>
+<p class="l">At low T physisorption happens, and it can turn into chemisorption as T rises. Depends on surface area.</p></div>
+<div class="nb"><h4>Table 11.2</h4>
+<table><tr><th>Point</th><th>Physisorption</th><th>Chemisorption</th></tr>
+<tr><td>Force</td><td>weak van der Waals</td><td>chemical (covalent or ionic)</td></tr>
+<tr><td>Specific?</td><td>no. All gases on all solids, ex. on charcoal</td><td>yes. Needs a possible bond, ex. O<sub>2</sub> on W, H<sub>2</sub> on Ni</td></tr>
+<tr><td>Heat</td><td>20 to 40 kJ mol<sup>-1</sup></td><td>40 to 200 kJ mol<sup>-1</sup></td></tr>
+<tr><td>Temperature</td><td>low T; falls as T rises</td><td>high T; falls at very high T (bonds break)</td></tr>
+<tr><td>Example</td><td>N<sub>2</sub> on iron at low T</td><td>N<sub>2</sub> on iron at high T gives iron nitride; it desorbs at very high T</td></tr>
+<tr><td>Reversible?</td><td>reversible</td><td>irreversible</td></tr>
+<tr><td>Layers</td><td>multilayer at high P</td><td>one layer (monomolecular)</td></tr></table></div>
+
+<h2>11.4 Factors affecting adsorption of gases on solids</h2>
+<div class="nb"><h4>Five factors</h4>
+<p class="l">1. <b>Nature of the gas.</b> High T<sub>c</sub> → easy to liquefy → adsorbed more. SO<sub>2</sub>, Cl<sub>2</sub>, NH<sub>3</sub> (easy to liquefy) > N<sub>2</sub>, O<sub>2</sub>, H<sub>2</sub>.</p>
+<table><tr><th>Gas</th><th>T<sub>c</sub> (K)</th><th>Volume adsorbed (cm<sup>3</sup>)</th></tr><tr><td>N<sub>2</sub></td><td>126</td><td>8</td></tr><tr><td>HCl</td><td>324</td><td>72</td></tr><tr><td>NH<sub>3</sub></td><td>406</td><td>181</td></tr><tr><td>Cl<sub>2</sub></td><td>417</td><td>235</td></tr><tr><td>SO<sub>2</sub></td><td>430</td><td>380</td></tr></table><p class="cap">Table 11.3. Higher T<sub>c</sub> → easier to liquefy → more adsorbed.</p>
+
+<p class="l">2. <b>Nature of the adsorbent.</b> Large area per mass wins. Silica gel and charcoal are porous.</p>
+<p class="l">3. <b>Surface area.</b> Adsorption is a surface effect → more area, more adsorption. Fine powders, rough surfaces and colloids are good.</p>
+<p class="l">4. <b>Temperature.</b> Adsorption is exothermic. Le Chatelier (Ch. 12): low T favours it. So the amount adsorbed falls as T rises. Fig 11.2: 193 K to 273 K at constant P → less N<sub>2</sub>.</p>
+<p class="l">5. <b>Pressure.</b> More P → more adsorbed. At high P the surface is nearly full → adsorption stops depending on P.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="N2 adsorbed against pressure at 195, 244 and 273 K. Lower T gives more adsorption." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="165" x2="340" y2="165" stroke="currentColor"/><line x1="40" y1="165" x2="40" y2="15" stroke="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="40.0,165.0 49.0,150.3 58.0,137.3 67.0,125.7 76.0,115.4 85.0,106.3 94.0,98.3 103.0,91.1 112.0,84.8 121.0,79.1 130.0,74.2 139.0,69.7 148.0,65.8 157.0,62.3 166.0,59.2 175.0,56.5 184.0,54.1 193.0,51.9 202.0,50.0 211.0,48.3 220.0,46.8 229.0,45.5 238.0,44.3 247.0,43.2 256.0,42.3 265.0,41.5 274.0,40.7 283.0,40.1 292.0,39.5 301.0,39.0 310.0,38.6 319.0,38.2 328.0,37.8 337.0,37.5"/><text x="322" y="33" stroke="Canvas" stroke-width="4" paint-order="stroke">195 K</text><polyline fill="none" stroke="currentColor" stroke-width="2" points="40.0,165.0 49.0,156.2 58.0,148.4 67.0,141.4 76.0,135.3 85.0,129.8 94.0,125.0 103.0,120.7 112.0,116.9 121.0,113.5 130.0,110.5 139.0,107.8 148.0,105.5 157.0,103.4 166.0,101.5 175.0,99.9 184.0,98.4 193.0,97.1 202.0,96.0 211.0,95.0 220.0,94.1 229.0,93.3 238.0,92.6 247.0,91.9 256.0,91.4 265.0,90.9 274.0,90.4 283.0,90.1 292.0,89.7 301.0,89.4 310.0,89.1 319.0,88.9 328.0,88.7 337.0,88.5"/><text x="322" y="84" stroke="Canvas" stroke-width="4" paint-order="stroke">244 K</text><polyline fill="none" stroke="currentColor" stroke-width="2" points="40.0,165.0 49.0,159.9 58.0,155.3 67.0,151.2 76.0,147.7 85.0,144.5 94.0,141.6 103.0,139.1 112.0,136.9 121.0,135.0 130.0,133.2 139.0,131.7 148.0,130.3 157.0,129.1 166.0,128.0 175.0,127.0 184.0,126.2 193.0,125.4 202.0,124.7 211.0,124.2 220.0,123.6 229.0,123.2 238.0,122.7 247.0,122.4 256.0,122.1 265.0,121.8 274.0,121.5 283.0,121.3 292.0,121.1 301.0,120.9 310.0,120.7 319.0,120.6 328.0,120.5 337.0,120.4"/><text x="322" y="116" stroke="Canvas" stroke-width="4" paint-order="stroke">273 K</text><text x="190" y="184">Pressure P</text><text x="14" y="90" transform="rotate(-90 14 90)">x/m adsorbed</text></g></svg><p class="cap">Fig 11.2 redrawn. At one P, higher T gives less gas adsorbed. Every curve levels off at high P (surface full). Shape is schematic. The book gives no numbers.</p></div>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text says the temperature range is 193 K to 273 K, but the curves in Fig 11.2 are labelled 195 K, 244 K and 273 K (page 162 and 163). Also, "directly proportional to pressure" holds only at low P. The book itself says the extent becomes independent of P at high P.</p></div>
+
+<h2>11.5 Adsorption isotherm (Freundlich)</h2>
+<div class="nb"><h4>Definition and equation</h4>
+<p class="l"><b>Isotherm</b> = amount adsorbed per unit mass vs equilibrium pressure (gas) or concentration (solution), at constant T.</p>
+<p class="l">Freundlich (empirical): <b>x/m = kP<sup>1/n</sup></b> (11.1), n &gt; 1. For a solution: <b>x/m = kC<sup>1/n</sup></b> (11.2).</p>
+<p class="l">x = mass of gas adsorbed. m = mass of adsorbent. x/m = mass adsorbed per unit mass. P = equilibrium pressure. k and n depend on the adsorbate, the adsorbent and T.</p>
+<p class="l">Take logs: <b>log(x/m) = log k + (1/n) log C</b> (11.3). Plot log(x/m) against log C (or log P) → a straight line. Slope = 1/n. Intercept on the y axis = log k.</p>
+<p class="l">1/n lies between 0 and 1. Two limits: 1/n = 0 → x/m = k, constant, independent of P. 1/n = 1 → x/m = kP, so x/m ∝ P.</p>
+<p class="l">Valid over a limited range of P. Real curves level off at high P (Fig 11.3).</p>
+<p class="l">Ex. (my addition) n = 2, k = 3 at P = 4: x/m = 3 × 4<sup>1/2</sup> = 3 × 2 = 6.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Freundlich isotherm: a curve of x/m against P, and a straight line of log x/m against log P" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="30" y1="165" x2="170" y2="165" stroke="currentColor"/><line x1="30" y1="165" x2="30" y2="25" stroke="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="30.0,165.0 35.6,141.0 41.2,131.1 46.8,123.4 52.4,117.0 58.0,111.3 63.6,106.2 69.2,101.5 74.8,97.1 80.4,93.0 86.0,89.1 91.6,85.4 97.2,81.9 102.8,78.5 108.4,75.2 114.0,72.0 119.6,69.0 125.2,66.0 130.8,63.2 136.4,60.4 142.0,57.7 147.6,55.0 153.2,52.4 158.8,49.9 164.4,47.4 170.0,45.0"/><text x="100" y="182">P</text><text x="12" y="95" transform="rotate(-90 12 95)">x/m</text><text x="100" y="18">x/m = k P^(1/n)</text><line x1="210" y1="165" x2="345" y2="165" stroke="currentColor"/><line x1="210" y1="165" x2="210" y2="25" stroke="currentColor"/><line x1="210" y1="125" x2="335" y2="55" stroke="currentColor" stroke-width="2"/><line x1="210" y1="125" x2="300" y2="125" stroke="currentColor" stroke-dasharray="3 3"/><line x1="300" y1="125" x2="300" y2="75" stroke="currentColor" stroke-dasharray="3 3"/><text x="198" y="128" text-anchor="end">log k</text><text x="278" y="64" stroke="Canvas" stroke-width="4" paint-order="stroke">slope = 1/n</text><text x="278" y="182">log P (or log C)</text><text x="192" y="95" transform="rotate(-90 192 95)">log(x/m)</text><text x="278" y="18">log(x/m) = log k + (1/n) log C</text></g></svg><p class="cap">Freundlich isotherm (Figs 11.3, 11.4). Left: the curve levels off. Right: the log plot is a straight line. Slope = 1/n, intercept on the y axis = log k.</p></div>
+</div>
+<h2>11.6 Applications of adsorption</h2>
+<div class="nb"><h4>Eight uses</h4>
+<p class="l">i. <b>Catalysis.</b> Fe for NH<sub>3</sub>. Pt for H<sub>2</sub>SO<sub>4</sub> (contact process). Finely divided Ni to harden oils.</p>
+<p class="l">ii. <b>Gas masks.</b> Activated charcoal or a mix of adsorbents. For breathing in coal mines.</p>
+<p class="l">iii. <b>Humidity control.</b> Silica and alumina gels adsorb moisture.</p>
+<p class="l">iv. <b>High vacuum.</b> Lower T → faster adsorption. A pumped-out vessel is joined to a vessel of coconut charcoal cooled with liquid air. The charcoal takes the last traces of air and moisture.</p>
+<p class="l">v. <b>Adsorption indicators.</b> Eosin, fluorescein. NaCl + fluorescein titrated with AgNO<sub>3</sub>: NaCl + AgNO<sub>3</sub> → AgCl↓ (white) + NaNO<sub>3</sub>. When Cl<sup>-</sup> is used up, fluorescein is adsorbed on AgCl → red. End point: pale yellow to reddish pink.</p>
+<p class="l">vi. <b>Separating inert gases.</b> Each gas adsorbs to a different extent on coconut charcoal.</p>
+<p class="l">vii. <b>Froth flotation.</b> Pine oil (frothing agent) wets the sulfide ore, which rises in the froth. Silica and earth stay behind.</p>
+<p class="l">viii. <b>Chromatography.</b> Selective adsorption on silica or alumina gel. Others: surface area measurement, water purification.</p></div>
+
+<h2>11.7 Catalysis</h2>
+<div class="nb"><h4>Definition</h4>
+<p class="l">Catalyst = a substance that raises the rate of a reaction without itself undergoing a permanent chemical change. It lowers the temperature and energy cost.</p></div>
+<div class="nb"><h4>Homogeneous (same phase)</h4>
+<p class="l">i. I<sup>-</sup> in the decomposition of aqueous H<sub>2</sub>O<sub>2</sub> (both aqueous).</p>
+<p class="l">ii. 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2SO<sub>3</sub>(g) with NO(g) (lead chamber process).</p>
+<p class="l">iii. C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>(aq) + H<sub>2</sub>O(l) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructose), with H<sup>+</sup> from H<sub>2</sub>SO<sub>4</sub>.</p>
+<p class="l">iv. Enzyme catalysis.</p></div>
+<div class="nb"><h4>Heterogeneous (different phases)</h4>
+<p class="l">Catalyst is usually a solid. Reactants are gases or liquids. It does not dissolve. The reaction happens on its surface.</p>
+<p class="l">i. <b>Haber:</b> N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g), finely divided Fe with K<sub>2</sub>O and Al<sub>2</sub>O<sub>3</sub>. These two are <b>promoters</b>. Al<sub>2</sub>O<sub>3</sub> stops the Fe particles fusing. K<sub>2</sub>O helps chemisorb N atoms. Mo also works as a promoter.</p>
+<p class="l">ii. <b>Hydrogenation of oil:</b> vegetable oil (C=C) + H<sub>2</sub> → vegetable ghee (C-C), solid, with finely divided Ni, Pd or Pt. The product is vanaspati ghee.</p>
+<p class="l">iii. <b>Catalytic converter:</b> turns CO, NO etc. into CO<sub>2</sub>, H<sub>2</sub>O, N<sub>2</sub>, O<sub>2</sub>. Pb adsorbs on and poisons it ∴ unleaded petrol is needed.</p></div>
+<div class="nb"><h4>Inhibitors (lower the rate)</h4>
+<p class="l">i. CHCl<sub>3</sub> oxidises in air to poisonous COCl<sub>2</sub>: 4CHCl<sub>3</sub> + 3O<sub>2</sub> → 4COCl<sub>2</sub> + 2H<sub>2</sub>O + 2Cl<sub>2</sub>. Atoms balance (C 4, H 4, Cl 12, O 6). Add 2% ethanol → COCl<sub>2</sub> formation is suppressed.</p>
+<p class="l">ii. Dilute acid or glycerol slows 2H<sub>2</sub>O<sub>2</sub> → 2H<sub>2</sub>O + O<sub>2</sub>.</p></div>
+
+<h2>11.8 Adsorption theory of heterogeneous catalysis</h2>
+<div class="nb"><h4>Five steps</h4>
+<p class="l">1 Diffusion of reactants to the surface → 2 adsorption → 3 reaction on the surface, forming an intermediate → 4 product forms → 5 desorption, products leave.</p>
+<p class="l">Fresh reactants then take the freed sites. ∴ the catalyst keeps its mass and composition.</p></div>
+<div class="nb"><h4>Features of solid catalysts</h4>
+<p class="l"><b>a. Activity</b> = depends on the strength of chemisorption. Reactants must adsorb strongly, but not so strongly that they cannot move. d-block metals Fe, V, Cr adsorb O<sub>2</sub>, C<sub>2</sub>H<sub>2</sub>, C<sub>2</sub>H<sub>4</sub>, CO, H<sub>2</sub>, CO<sub>2</sub>, N<sub>2</sub>. Mn and Cu cannot adsorb N<sub>2</sub> and CO<sub>2</sub>. Mg and Li adsorb O<sub>2</sub> selectively.</p>
+<p class="l"><b>b. Selectivity</b> = same reactants, different catalyst, different product:</p>
+<p class="l">2C<sub>2</sub>H<sub>4</sub> + O<sub>2</sub> → 2CH<sub>3</sub>CHO (Pd/Al<sub>2</sub>O<sub>3</sub>). 2C<sub>2</sub>H<sub>4</sub> + O<sub>2</sub> → 2 ethylene oxide (Ag/Al<sub>2</sub>O<sub>3</sub>).</p>
+<p class="l">CO + 3H<sub>2</sub> → CH<sub>4</sub> + H<sub>2</sub>O (Ni). CO + 2H<sub>2</sub> → CH<sub>3</sub>OH (Cu/ZnO-Cr<sub>2</sub>O<sub>3</sub>).</p>
+<p class="l"><b>c. Shape selectivity (zeolites).</b> Aluminosilicates with Al-O-Si frames in a 3-D network (some Si replaced by Al) → microporous. Reaction depends on the size and shape of reactants, products, pores and cavities. Ex. ZSM-5 turns alcohols into gasoline (hydrocarbon mix) by dehydration.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Page 176 (checked on the page image) prints the Pd/Al<sub>2</sub>O<sub>3</sub> reaction as "C<sub>2</sub>H<sub>4</sub>(g) + O<sub>2</sub>(g) → 2CH<sub>3</sub>CHO(g)". It is not balanced: 2 C and 4 H on the left, 4 C and 8 H on the right. It needs 2C<sub>2</sub>H<sub>4</sub>, as in the Ag reaction below it.</p></div>
+<h2>11.9 Colloids</h2>
+<div class="nb"><h4>What a colloid is</h4>
+<p class="l">Everyday colloids: milk, butter, jelly, whipped cream, mayonnaise. Also cement, glass, rubber, plastics, paper, inks. Used in cooking, washing, dyeing, painting, ore flotation, water purification, photography and pharmacy.</p>
+<p class="l">Colloid = a heterogeneous mixture. <b>Dispersion medium</b> = the largest part. <b>Dispersed phase</b> = the rest. Particles are bigger than a molecule and smaller than anything visible to the eye.</p>
+<p class="l">Solution ← colloid → suspension. The key difference is particle size:</p>
+<table><tr><th></th><th>Solution</th><th>Colloid</th></tr>
+<tr><td>Particle diameter</td><td>0.1 to 2 nm (ion or small molecule)</td><td>2 to 500 nm</td></tr>
+<tr><td>Look</td><td>transparent, may be coloured</td><td>translucent to light</td></tr>
+<tr><td>On standing</td><td>does not separate</td><td>does not separate</td></tr>
+<tr><td>Example</td><td>salt in water</td><td>milk, fog</td></tr></table>
+<p class="cap">Ground coffee or tea leaves in milk = a suspension (settles).</p></div>
+<div class="nb"><h4>Daily examples</h4>
+<p class="l">Blue sky: tiny dust and water droplets in air scatter blue light.</p>
+<p class="l">Blood: colloidal plasma proteins and antibodies in water (also a suspension of cells and platelets).</p>
+<p class="l">Fertile soil: colloidal, humus is the protective colloid. It adsorbs moisture and nutrients.</p>
+<p class="l">Fog and mist: air with dust cools below the dew point → moisture condenses on dust → fine droplets float.</p></div>
+<div class="nb"><h4>Classification 1: by physical state (Table 11.4)</h4>
+<table><tr><th>Dispersed phase</th><th>Medium</th><th>Type</th><th>Examples</th></tr>
+<tr><td>solid</td><td>solid</td><td>solid sol</td><td>coloured glass, gem stones, porcelain, paper</td></tr>
+<tr><td>solid</td><td>liquid</td><td>sol, gel</td><td>paints, cell fluids, gelatin, muddy water, starch solution</td></tr>
+<tr><td>solid</td><td>gas</td><td>aerosol</td><td>smoke, dust</td></tr>
+<tr><td>liquid</td><td>solid</td><td>gel</td><td>cheese, butter, jellies</td></tr>
+<tr><td>liquid</td><td>liquid</td><td>emulsion</td><td>milk, hair cream</td></tr>
+<tr><td>liquid</td><td>gas</td><td>aerosol</td><td>fog, mist, cloud, sprays</td></tr>
+<tr><td>gas</td><td>solid</td><td>solid sol (foam)</td><td>pumice stone, foam rubber, plaster</td></tr>
+<tr><td>gas</td><td>liquid</td><td>foam</td><td>froth, whipped cream, soap lather</td></tr></table>
+<p class="cap">Table 11.4, rebuilt. Fruit jam (a Q1D question) = a gel.</p></div>
+<div class="nb"><h4>Classification 2: by affinity (Table 11.5)</h4>
+<p class="l">Lyo = liquid. If the medium is water: hydrophilic and hydrophobic.</p>
+<p class="l"><b>Lyophilic</b> = particles love the medium. Evaporate the sol → the phase separates. Re-mix → the sol forms again ∴ reversible. Stable, hard to coagulate. Ex. gum, starch, gelatin.</p>
+<p class="l"><b>Lyophobic</b> = no affinity. Ex. Ag, Au, Al(OH)<sub>3</sub>, Fe(OH)<sub>3</sub>, metal sulfides. Once coagulated they rarely return.</p>
+<table><tr><th>Point</th><th>Lyophilic</th><th>Lyophobic</th></tr>
+<tr><td>Formed</td><td>by direct mixing</td><td>only by special methods</td></tr>
+<tr><td>Reversible?</td><td>yes</td><td>no</td></tr>
+<tr><td>Ultramicroscope</td><td>particles not easily seen</td><td>particles easily seen</td></tr>
+<tr><td>Stability</td><td>self-stabilised</td><td>unstable, needs traces of stabiliser</td></tr>
+<tr><td>Electrolyte to precipitate</td><td>large amount</td><td>small amount</td></tr>
+<tr><td>Viscosity</td><td>much higher than the medium</td><td>about the same as the medium</td></tr>
+<tr><td>Surface tension</td><td>lower than the medium</td><td>about the same as the medium</td></tr></table></div>
+<div class="nb"><h4>Classification 3: by particle type</h4>
+<p class="l"><b>Multimolecular:</b> aggregates of atoms or small molecules, size below 10<sup>3</sup> pm, held by van der Waals forces. Ex. gold sol, sulfur sol (S<sub>8</sub>).</p>
+<p class="l"><b>Macromolecular:</b> the molecules themselves are colloid-sized. Ex. starch, cellulose, proteins, polythene, nylon.</p>
+<p class="l"><b>Associated (micelles):</b> act as normal electrolytes when dilute, associate at higher concentration. Ex. soap, detergent.</p>
+<p class="l">Soap = long hydrophobic hydrocarbon tail + hydrophilic ionic head (carboxylate). In water the tails point to the centre and the heads face the water → a spherical micelle. ∴ the soap dispersion is stable.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Soap micelle: heads outside, tails inside" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="180" cy="95" r="52" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-dasharray="3 3"/><line x1="198.0" y1="95.0" x2="222.0" y2="95.0" stroke="currentColor" stroke-width="2"/><circle cx="227.0" cy="95.0" r="5" fill="currentColor"/><line x1="195.6" y1="104.0" x2="216.4" y2="116.0" stroke="currentColor" stroke-width="2"/><circle cx="220.7" cy="118.5" r="5" fill="currentColor"/><line x1="189.0" y1="110.6" x2="201.0" y2="131.4" stroke="currentColor" stroke-width="2"/><circle cx="203.5" cy="135.7" r="5" fill="currentColor"/><line x1="180.0" y1="113.0" x2="180.0" y2="137.0" stroke="currentColor" stroke-width="2"/><circle cx="180.0" cy="142.0" r="5" fill="currentColor"/><line x1="171.0" y1="110.6" x2="159.0" y2="131.4" stroke="currentColor" stroke-width="2"/><circle cx="156.5" cy="135.7" r="5" fill="currentColor"/><line x1="164.4" y1="104.0" x2="143.6" y2="116.0" stroke="currentColor" stroke-width="2"/><circle cx="139.3" cy="118.5" r="5" fill="currentColor"/><line x1="162.0" y1="95.0" x2="138.0" y2="95.0" stroke="currentColor" stroke-width="2"/><circle cx="133.0" cy="95.0" r="5" fill="currentColor"/><line x1="164.4" y1="86.0" x2="143.6" y2="74.0" stroke="currentColor" stroke-width="2"/><circle cx="139.3" cy="71.5" r="5" fill="currentColor"/><line x1="171.0" y1="79.4" x2="159.0" y2="58.6" stroke="currentColor" stroke-width="2"/><circle cx="156.5" cy="54.3" r="5" fill="currentColor"/><line x1="180.0" y1="77.0" x2="180.0" y2="53.0" stroke="currentColor" stroke-width="2"/><circle cx="180.0" cy="48.0" r="5" fill="currentColor"/><line x1="189.0" y1="79.4" x2="201.0" y2="58.6" stroke="currentColor" stroke-width="2"/><circle cx="203.5" cy="54.3" r="5" fill="currentColor"/><line x1="195.6" y1="86.0" x2="216.4" y2="74.0" stroke="currentColor" stroke-width="2"/><circle cx="220.7" cy="71.5" r="5" fill="currentColor"/><text x="180" y="99" stroke="Canvas" stroke-width="4" paint-order="stroke">tails meet</text><text x="290" y="30">circle = hydrophilic head</text><text x="290" y="44">(carboxylate, faces water)</text><text x="80" y="170">line = hydrophobic tail (hydrocarbon,</text><text x="80" y="182">points to the centre)</text></g></svg><p class="cap">Q10d and Fig 11.5. Tails point to the centre. Heads sit on the sphere surface in contact with water. That keeps the soap dispersion stable.</p></div>
+</div>
+<div class="nb"><h4>Preparation</h4>
+<p class="l"><b>a. Chemical methods.</b> Insoluble products aggregate into a sol.</p>
+<p class="l">Oxidation: SO<sub>2</sub> + 2H<sub>2</sub>S → 3S↓ + 2H<sub>2</sub>O. Reduction: 2AuCl<sub>3</sub> + 3HCHO + 3H<sub>2</sub>O → 2Au↓ + 3HCOOH + 6HCl. Hydrolysis: FeCl<sub>3</sub> + 3H<sub>2</sub>O → Fe(OH)<sub>3</sub>↓ + 3HCl. (Double decomposition also works.)</p>
+<p class="l"><b>b. Bredig's arc method.</b> An electric arc between metal electrodes dipped in the medium. The heat vaporises the metal, the vapour condenses into colloidal particles. For Au, Ag, Pt sols.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Bredig arc method: an arc between metal electrodes under water" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="100" y="70" width="160" height="90" fill="none" stroke="currentColor" stroke-width="2"/><path d="M100 110 L260 110" stroke="currentColor" stroke-dasharray="4 3"/><line x1="150" y1="20" x2="150" y2="125" stroke="currentColor" stroke-width="4"/><line x1="210" y1="20" x2="210" y2="125" stroke="currentColor" stroke-width="4"/><polyline points="150,125 170,135 180,118 192,134 210,125" fill="none" stroke="currentColor" stroke-width="2"/><text x="180" y="14">metal electrodes, high-voltage supply</text><text x="180" y="98" stroke="Canvas" stroke-width="4" paint-order="stroke">water (dispersion medium)</text><text x="180" y="150" stroke="Canvas" stroke-width="4" paint-order="stroke">arc: metal vaporises then condenses</text><text x="180" y="176">ice bath keeps it cool; sol forms</text></g></svg><p class="cap">Q10c. An arc between metal electrodes dipped in water vaporises the metal. The vapour condenses into colloidal particles.</p></div>
+
+<p class="l"><b>c. Peptization.</b> Shake a precipitate with the medium plus a little electrolyte (the peptizing agent). The precipitate adsorbs an ion → gets a charge → breaks into colloid-sized particles.</p></div>
+<div class="nb"><h4>Purification: dialysis</h4>
+<p class="l">Sols hold extra electrolyte and soluble impurities. A little electrolyte keeps the sol stable. Too much → coagulation. So impurities are cut down.</p>
+<p class="l"><b>Dialysis</b> = removing a dissolved substance from a sol by diffusion through a membrane. A membrane bag of sol hangs in a vessel with fresh flowing water. Ions and small molecules diffuse out. Pure sol is left.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Dialysis: ions and small molecules diffuse out of the membrane bag, colloid stays" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="90" y="30" width="180" height="130" fill="none" stroke="currentColor" stroke-width="2"/><path d="M140 30 L140 120 Q180 145 220 120 L220 30" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="2"/><line x1="30" y1="50" x2="90" y2="50" stroke="currentColor"/><polygon points="90,50 82,46 82,54"/><line x1="270" y1="140" x2="330" y2="140" stroke="currentColor"/><polygon points="330,140 322,136 322,144"/><circle cx="150" cy="70" r="3" fill="currentColor"/><circle cx="161" cy="83" r="3" fill="currentColor"/><circle cx="172" cy="96" r="3" fill="currentColor"/><circle cx="183" cy="109" r="3" fill="currentColor"/><circle cx="194" cy="82" r="3" fill="currentColor"/><circle cx="205" cy="95" r="3" fill="currentColor"/><circle cx="156" cy="108" r="3" fill="currentColor"/><circle cx="167" cy="81" r="3" fill="currentColor"/><text x="180" y="22">dialyser (vessel, fresh water flowing)</text><text x="180" y="98" stroke="Canvas" stroke-width="4" paint-order="stroke">colloid in bag</text><text x="180" y="170">dashed bag = membrane</text><text x="48" y="42">fresh water in</text><text x="300" y="132">water + electrolyte out</text><text x="118" y="110" stroke="Canvas" stroke-width="4" paint-order="stroke">ions leave</text></g></svg><p class="cap">Q10b. Ions and small molecules pass through the membrane into the flowing water. The colloidal particles stay in the bag.</p></div>
+</div>
+<div class="nb"><h4>11.9.5 Properties</h4>
+<p class="l"><b>General.</b> Two phases (heterogeneous). Particles pass slowly through parchment or animal membrane. They pass easily through ordinary filter paper. An optical microscope usually cannot resolve them.</p>
+<p class="l"><b>Tyndall effect.</b> In a true solution the light path is invisible. In a colloid, particles scatter light in all directions → the path shows to an observer at right angles. The bright cone = <b>Tyndall cone</b>.</p>
+<p class="l">Needs: (i) particle diameter not much smaller than the wavelength of light. (ii) The refractive indices of phase and medium differ a lot.</p>
+<p class="l">Use: count particles and find their size. Tell a colloid from a true solution.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Tyndall effect: light path visible in a colloid, invisible in a true solution" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="150" y="30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2"/><rect x="150" y="110" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2"/><line x1="20" y1="60" x2="150" y2="60" stroke="currentColor" stroke-width="2"/><line x1="210" y1="60" x2="330" y2="60" stroke="currentColor" stroke-width="2"/><polygon points="150,55 210,45 210,75 150,65" fill="currentColor" fill-opacity=".25"/><line x1="20" y1="140" x2="150" y2="140" stroke="currentColor" stroke-width="2"/><circle cx="156" cy="118" r="1.8"/><circle cx="169" cy="135" r="1.8"/><circle cx="182" cy="152" r="1.8"/><circle cx="195" cy="125" r="1.8"/><circle cx="160" cy="142" r="1.8"/><circle cx="173" cy="159" r="1.8"/><circle cx="186" cy="132" r="1.8"/><circle cx="199" cy="149" r="1.8"/><circle cx="164" cy="122" r="1.8"/><circle cx="177" cy="139" r="1.8"/><circle cx="190" cy="156" r="1.8"/><circle cx="203" cy="129" r="1.8"/><circle cx="168" cy="146" r="1.8"/><circle cx="181" cy="119" r="1.8"/><text x="60" y="52">light in</text><text x="278" y="52">cone seen from the side</text><text x="180" y="22">colloid (milk in water)</text><text x="180" y="105">true solution</text><text x="270" y="145">no visible path</text><text x="270" y="158">in a solution</text></g></svg><p class="cap">Q10a. Colloid particles scatter light, so the path (Tyndall cone) shows from the side. A true solution shows no path.</p></div>
+
+<p class="l"><b>Colour.</b> Depends on the wavelength scattered and on the viewing way. Ex. milk drops in much water: blue by scattered light, red by transmitted light. Depends on size too. Ex. finest gold sol is red, bigger particles look purple.</p>
+<p class="l"><b>Brownian motion.</b> Constant random zig-zag motion of the particles. Robert Brown saw it in pollen. Einstein explained it in 1905. Cause: fast medium molecules keep hitting the particles, giving them kinetic energy.</p></div>
+<div class="nb"><h4>Electrical properties</h4>
+<p class="l">Particles of one sol all carry the same sign of charge (Table 11.6). Cause: they adsorb ions of one sign.</p>
+<table><tr><th>Positive sols</th><th>Negative sols</th></tr>
+<tr><td>hydrated oxides: Al<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O, CrO<sub>3</sub>·xH<sub>2</sub>O, Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O</td><td>metals: Cu, Ag, Au</td></tr>
+<tr><td>basic dyes (methylene blue)</td><td>sulfides As<sub>2</sub>S<sub>3</sub>, Sb<sub>2</sub>S<sub>3</sub>, CdS</td></tr>
+<tr><td>haemoglobin (blood)</td><td>acid dyes (eosin, Congo red)</td></tr>
+<tr><td>TiO<sub>2</sub> sol</td><td>starch, gum, gelatin, clay sols</td></tr></table>
+<p class="l"><b>Electrophoresis</b> = movement of colloid particles under an applied potential. Positive → cathode. Negative → anode. They deposit there.</p>
+<p class="l">Uses: find the sign of the charge, measure migration rate, separate a mixture (different rates).</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Electrophoresis in a U-tube" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><path d="M110 40 L110 130 Q180 175 250 130 L250 40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="130" y1="30" x2="130" y2="100" stroke="currentColor" stroke-width="4"/><line x1="230" y1="30" x2="230" y2="100" stroke="currentColor" stroke-width="4"/><text x="130" y="22">anode +</text><text x="230" y="22">cathode -</text><text x="70" y="70">- particles</text><text x="70" y="83">move here</text><text x="290" y="70">+ particles</text><text x="290" y="83">move here</text><text x="180" y="150" stroke="Canvas" stroke-width="4" paint-order="stroke">colloidal solution</text><text x="180" y="185">stopcock and reservoir omitted</text></g></svg><p class="cap">Q3G. Negative particles move to the anode, positive to the cathode, and deposit there. The direction shows the sign of the charge.</p></div>
+
+<p class="l"><b>Electroosmosis</b> = hold the particles still (a membrane) and the medium moves in the field.</p></div>
+<div class="nb"><h4>Coagulation</h4>
+<p class="l"><b>Coagulation</b> = precipitating a colloid by removing the charge on its particles. The charge comes from adsorbed ions.</p>
+<p class="l">Lyophobic: remove the charge. Lyophilic: the particles hold a layer of medium that may adsorb ions. So the charge on that layer must go.</p>
+<p class="l">Ways for a lyophobic sol: (i) electrophoresis, particles discharge at the electrode. (ii) Mix two oppositely charged sols in about equal amounts = mutual coagulation. Ex. hydrated Fe<sub>2</sub>O<sub>3</sub> (+) with As<sub>2</sub>S<sub>3</sub> (-). (iii) Boil: more collisions disturb the adsorbed layer. (iv) Persistent dialysis: it removes the stabilising electrolyte. (v) Add excess electrolyte.</p>
+<p class="l"><b>Hardy-Schulze rule:</b> the higher the valence of the flocculating ion, the greater its power to coagulate.</p>
+<p class="l">Negative sol: Al<sup>3+</sup> &gt; Ba<sup>2+</sup> &gt; Na<sup>+</sup>. Positive sol: [Fe(CN)<sub>6</sub>]<sup>4-</sup> &gt; PO<sub>4</sub><sup>3-</sup> &gt; SO<sub>4</sub><sup>2-</sup> &gt; Cl<sup>-</sup>.</p></div>
+<div class="nb"><h4>11.9.7 Emulsions</h4>
+<p class="l">Emulsion = one liquid dispersed in another immiscible liquid (fully or partly).</p>
+<p class="l"><b>o/w</b>: oil dispersed in water. Ex. milk (fat in water), vanishing cream, paint. <b>w/o</b>: water dispersed in oil. Ex. cod-liver oil, butter, cream.</p>
+<table><tr><th>Point</th><th>Oil in water</th><th>Water in oil</th></tr>
+<tr><td>Dispersed phase, medium</td><td>oil, water</td><td>water, oil</td></tr>
+<tr><td>Add water</td><td>mixes</td><td>does not mix; add oil to mix</td></tr>
+<tr><td>Small amount of electrolyte</td><td>becomes conducting</td><td>no effect on conduction</td></tr>
+<tr><td>Continuous phase</td><td>water</td><td>oil</td></tr>
+<tr><td>Emulsifier</td><td>water-soluble alkali metal soaps</td><td>water-insoluble soaps of Zn, Al, Fe, alkaline earths</td></tr></table>
+<p class="cap">Table 11.7, rebuilt. The book also lists "basic metal sulfates" for o/w.</p>
+<p class="l">Properties: dilute with any amount of the medium (the dispersed liquid forms a separate layer). Droplets are often negatively charged and precipitate with electrolytes. Show Brownian motion and the Tyndall effect. Heating, freezing or centrifuging separates the two liquids.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text says "two types of emulsions (Fig. 11.15)". The figure of the two types is Fig. 11.11 (page 171).</p></div>
+<p><b>Note (not a slip):</b> the text says colloid particles are 2 to 500 nm. Q1A offers 10<sup>-9</sup> to 10<sup>-6</sup> m (1 to 1000 nm). The text range sits inside option b, so b is the answer.</p>
+<div class="nb"><h4>11.9.8 Applications of colloids</h4>
+<p class="l">i. <b>Cottrell precipitator:</b> smoke (carbon, arsenic compounds, dust in air) passes between charged plates → particles lose charge and settle.</p>
+<p class="l">ii. <b>Water purification:</b> alum coagulates colloidal impurities → they settle.</p>
+<p class="l">iii. <b>Medicines:</b> colloidal medicines act better ∵ a large surface-to-volume ratio and easy assimilation. Argyrol = silver sol, an eye lotion. Milk of magnesia = an emulsion for stomach disorders.</p>
+<p class="l">iv. <b>Rubber:</b> from coagulated latex. v. <b>Soaps and detergents:</b> cleaning. vi. Photographic plates and films, paints, inks, plastics, graphite lubricants and cement are colloids.</p>
+<p class="l">Activity: surface area to volume ratio of a sphere = 4πr<sup>2</sup>/(4/3 πr<sup>3</sup>) = 3/r. Ex. r = 1 cm → 3 cm<sup>-1</sup>. r = 0.1 cm → 30 cm<sup>-1</sup>. r = 1 nm → 3 × 10<sup>7</sup> cm<sup>-1</sup>. Halve r → the ratio doubles. A plot of 3/r against r is a falling curve (a hyperbola). ∴ fine powders adsorb better.</p></div>
+<h2 class="ch">Exercises with solutions</h2>
+<p>The book prints no answers. Every answer was worked from the chapter.</p>
+<h3>Q1. Choose the correct option</h3>
+<p><b>A.</b> <b>b. 10<sup>-9</sup> m and 10<sup>-6</sup> m</b> (1 nm to 1000 nm).</p>
+<p><b>B.</b> <b>c. lyophilic sol.</b> Gum disperses in water on direct mixing and is reversible.</p>
+<p><b>C.</b> <b>c. promoter.</b> K<sub>2</sub>O helps the Fe catalyst chemisorb N. It is not itself the catalyst.</p>
+<p><b>D.</b> <b>b. gel.</b> Jam: liquid dispersed in a solid network (as in jellies).</p>
+<h3>Q2. One sentence</h3>
+<p><b>A.</b> <b>Physisorption</b> (physical adsorption). <b>B.</b> <b>Chemisorption.</b> <b>C.</b> x/m = kP<sup>1/n</sup> (n &gt; 1). For a solution, x/m = kC<sup>1/n</sup>.</p>
+<h3>Q3. Answer the following</h3>
+<p><b>A. Define.</b> a. <b>Inhibition:</b> lowering the rate of a reaction with an added substance (an inhibitor). Ex. 2% ethanol in CHCl<sub>3</sub> stops COCl<sub>2</sub> forming. b. <b>Electrophoresis:</b> movement of colloid particles under an applied electric potential. c. <b>Catalysis:</b> raising the rate of a reaction with a substance (a catalyst) that is not permanently changed.</p>
+<p><b>B. Adsorption and chalk.</b> Adsorption = collection of a substance on a surface. Chalk particles are adsorbed and stick to the blackboard surface as a visible layer, so the writing can be read. (My reading: the book asks it without a key.)</p>
+<p><b>C. Characteristics.</b> Surface phenomenon. Exothermic (heat of adsorption). Depends on the area, T and P. Larger at low T. Increases with P to a limit. Specific for chemisorption, not for physisorption. Reversible for physisorption.</p>
+<p><b>D. Lyophobic vs lyophilic.</b> See Table 11.5 above. Lyophilic: easy to form, reversible, self-stabilised, needs much electrolyte to coagulate, viscosity higher than the medium. Lyophobic: needs special methods, irreversible, needs a stabiliser, a little electrolyte coagulates it, viscosity near the medium.</p>
+<p><b>E. Dispersed phase and medium.</b> a. Milk: fat droplets (liquid) in water (liquid), an emulsion. b. Blood: plasma proteins (and cells) in water. c. Printing ink: solid pigment (carbon) particles in a liquid. (My addition: the book does not list ink.) d. Fog: liquid water droplets in air (gas).</p>
+<p><b>F. Notes.</b> a. <b>Tyndall effect:</b> colloid particles scatter light, so its path shows as a bright cone. Needs particle size near the wavelength of light and different refractive indices. b. <b>Brownian motion:</b> random zig-zag motion of colloid particles from hits by medium molecules (Brown, Einstein 1905). c. <b>Emulsions:</b> o/w (milk) and w/o (butter). d. <b>Hardy-Schulze:</b> the higher the ion's valence, the stronger its coagulating power. Negative sol: Al<sup>3+</sup> &gt; Ba<sup>2+</sup> &gt; Na<sup>+</sup>.</p>
+<p><b>G. Electrophoresis.</b> Platinum electrodes in a U-tube of sol. Apply a potential → positive particles go to the cathode, negative to the anode and deposit. Uses: find the sign of charge, measure the migration rate, separate mixtures.</p>
+<p><b>H. Finely divided substance.</b> Smaller pieces → larger surface area per mass (S/V = 3/r for a sphere) → more adsorption sites.</p>
+<p><b>I. Adsorption isotherm.</b> The graph or equation of the amount adsorbed per unit mass against equilibrium P (or C) at constant T. Ex. Freundlich.</p>
+<p><b>J. Raw sugar over animal charcoal.</b> The coloured impurities are adsorbed on the large porous surface of the charcoal, so the solution turns colourless.</p>
+<p><b>K. Light through a sol.</b> The particles scatter light, the path becomes visible (Tyndall effect).</p>
+<p><b>L. Factors.</b> Nature of the gas (high T<sub>c</sub> adsorbs more). Nature of the adsorbent. Surface area. Temperature (low T favours). Pressure (more P, more adsorption, then it levels off).</p>
+<p><b>M. Four uses.</b> Gas masks (charcoal). Humidity control (silica gel). High vacuum (charcoal cooled by liquid air). Froth flotation of ores. Also adsorption indicators, chromatography, catalysis.</p>
+<p><b>N. Bredig's arc method.</b> Arc between metal electrodes dipped in water kept in an ice bath. The heat vaporises the metal. It condenses into colloidal particles. Used for Au, Ag, Pt sols.</p>
+<p><b>O. Emulsions.</b> One liquid dispersed in another immiscible liquid. Types: oil in water (milk, vanishing cream) and water in oil (butter, cod-liver oil).</p>
+<h3>Q4 to Q10</h3>
+<p><b>Q4A.</b> As Q3H: finely divided substance has a large surface area, so adsorption rises. Ex. 1 cm cube cut into 1 mm cubes: area × 10 for the same mass (6 cm<sup>2</sup> → 60 cm<sup>2</sup>). (My addition.)</p>
+<p><b>Q4B. Freundlich isotherm.</b> x/m = kP<sup>1/n</sup>. log(x/m) = log k + (1/n) log P. The plot is a straight line with slope 1/n and intercept log k. The real curve levels off at high P. See the figure in 11.5.</p>
+<p><b>Q5A. Adsorption vs absorption.</b> Table 11.1. Ex. adsorption of acetic acid on charcoal. Absorption of water by cotton.</p>
+<p><b>Q5B. Physisorption vs chemisorption.</b> Table 11.2. Ex. N<sub>2</sub> on iron at low T (physical). N<sub>2</sub> on iron at high T, forming iron nitride (chemical).</p>
+<p><b>Q6. Adsorption is a surface phenomenon.</b> Only the surface molecules have unbalanced forces, so the adsorbate collects only there. The amount grows with the surface area and does not go into the bulk. That is why a fine powder adsorbs more than a lump.</p>
+<p><b>Q7.</b> a. <b>Nature:</b> easily liquefied gases (high T<sub>c</sub>: SO<sub>2</sub> 380 cm<sup>3</sup>, NH<sub>3</sub> 181, N<sub>2</sub> only 8) adsorb more. Porous adsorbents (charcoal, silica gel) hold more. b. <b>Surface area:</b> more area → more adsorbed. Fine powders and rough surfaces win.</p>
+<p><b>Q8. Two applications.</b> (1) Gas mask: activated charcoal adsorbs poisonous gases. (2) Silica gel adsorbs moisture and controls humidity. (Others in 11.6.)</p>
+<p><b>Q9. Micelle formation.</b> Soap = hydrophobic hydrocarbon tail + hydrophilic carboxylate head. Above a certain concentration the molecules gather into spheres. Tails point inward. Heads face the water. The sphere is a micelle. That makes the dispersion stable and lets soap carry oil (cleaning).</p>
+<p><b>Q10. Labelled diagrams.</b> a. Tyndall effect, b. dialysis, c. Bredig's arc method, d. soap micelle: drawn in this chapter (figures in 11.9). Each shows its labels.</p>
+<p>Activity: collecting information about methods to study surface chemistry is a research task. Nothing to answer here.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">Why does adsorption fall as T rises?</span><br>Answer: it is exothermic, so by Le Chatelier a higher T pushes it back.</li>
+<li><span class="q">One example each of physisorption and chemisorption.</span><br>Answer: N<sub>2</sub> on iron at low T. N<sub>2</sub> on iron at high T giving iron nitride.</li>
+<li><span class="q">What do the slope and intercept of log(x/m) against log P give?</span><br>Answer: slope = 1/n. Intercept = log k.</li>
+<li><span class="q">Why does Al<sup>3+</sup> coagulate a negative sol better than Na<sup>+</sup>?</span><br>Answer: higher charge (Hardy-Schulze rule).</li>
+<li><span class="q">What is the role of Al<sub>2</sub>O<sub>3</sub> and K<sub>2</sub>O in the Haber process?</span><br>Answer: promoters. Al<sub>2</sub>O<sub>3</sub> stops Fe fusing. K<sub>2</sub>O helps chemisorb N.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check. Say Table 11.2 from memory.</li>
+<li><b>After 3 days (10 min):</b> list the five factors for gas adsorption and the five steps of surface catalysis.</li>
+<li><b>After a week (10 min):</b> sort the 8 colloid types in Table 11.4 and give one example each. Redo the Hardy-Schulze orders.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">11 Adsorption, colloids</div><ul class="sm-list"><li><span class="sm-key">A</span> adsorption basics <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> types and factors <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> Freundlich isotherm <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> catalysis <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> colloid types, making them <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> properties, coagulation, emulsions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 11, every exercise answered. The book prints no answers, so each one was worked from the chapter.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch3');
+  if (!root) return;
+  var KEY = 'kg-chem-ch3';
+  var NODES = {'A': 'adsorption', 'B': 'types', 'C': 'isotherm', 'D': 'catalysis', 'E': 'colloids', 'F': 'properties'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['A', 'E'], ['E', 'F']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch3-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch3-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

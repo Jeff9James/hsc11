@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 9: Optics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how light behaves when it meets a surface or a block of glass. Reflection at plane and curved mirrors. Refraction, refractive index and total internal reflection. Refraction at spherical surfaces and lenses. Dispersion and prisms. Mirages and rainbows. The defects of lenses. And the instruments: microscopes and telescopes.</p>
+<p class="progress">Chapter 9 of 14 · Optics</p>
+<h1>Chapter 9 · Optics</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Light is an electromagnetic wave that needs no medium. Its speed in vacuum is c = 299792458 m/s ≈ 3×10⁸ m/s, the maximum speed for any object. In a material the speed drops to v = c/n, where n is the absolute refractive index. Most everyday light problems need only ray optics. It rests on four laws. Straight-line travel in a homogeneous isotropic medium. Rays cross without disturbing each other. The laws of reflection. Snell's law n₁ sin θ₁ = n₂ sin θ₂. All four follow from Fermat's principle: light takes the path of least time. Mirrors and lenses obey one equation, 1/f = 1/v + 1/u. The Cartesian sign convention runs it: measure from the pole, left negative, right positive, up positive, down negative. A spherical mirror has f = R/2. Refraction makes a water body look shallower: n = real depth/apparent depth. Going from a denser to a rarer medium, light reflects totally once the incidence exceeds the critical angle, sin i_c = 1/µ. That runs optical fibres, prism binoculars and the sparkle of a diamond. At a single spherical surface, (n₂ - n₁)/R = n₂/v - n₁/u. Combining two surfaces gives the lens makers' equation, 1/f = (n - 1)(1/R₁ - 1/R₂). A prism deviates light by δ = i + e - A, with A = r₁ + r₂, and splits white light because n depends on colour. A thin prism gives δ = A(n - 1), angular dispersion δ_VR = A(n_V - n_R), and dispersive power ω = (n_V - n_R)/(n_Y - 1). Lenses carry two main defects: spherical aberration, fixed by parabolic or shaped surfaces, and chromatic aberration, fixed by an achromatic pair with ω₂/ω₁ = f₂Y/f₁Y. Optical instruments raise the visual angle: magnifying power M = β/α. A simple microscope gives D/f to 1 + D/f. A compound microscope gives M = m_o × M_e with length L = v_o + u_e. An astronomical telescope gives M = f_o/f_e with length L = f_o + f_e.</p>
+<p><b>Five facts carry the chapter.</b> (1) n = c/v. The frequency belongs to the source and never changes across media. The speed and the wavelength do. (2) One sign convention runs every formula: measure distances from the pole, left negative, right positive, up positive, down negative. (3) 1/f = 1/v + 1/u works for spherical mirrors and thin lenses alike. For lenses, 1/f = (n - 1)(1/R₁ - 1/R₂). (4) Light going denser to rarer beyond the critical angle reflects totally. That is why fibres carry signals for kilometres and why diamonds glitter. (5) An instrument does not make the object bigger. It makes the visual angle bigger: M = β/α.</p>
+</div>
+<p><b>Time:</b> about 240 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with the nature of light.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">9 Optics</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Use the four laws + sign convention</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Work mirrors: f, u, v, m</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use n, real and apparent depth</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Handle TIR and the critical angle</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Use lens formulas + lens makers</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Run prisms and dispersion</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Handle aberrations and achromatism</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Compute magnifying power</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p9"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="124" x2="284" y2="58" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="207" y2="118" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="76" x2="310" y2="106" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="82" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="214" x2="159" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="146" x2="207" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="158" x2="310" y2="188" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">ray laws</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">mirrors</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">refraction</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">TIR</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">lenses</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">prisms</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">aberrations</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">instruments</text></g></svg><div class="kg-status" id="kg-p9-status">Next: A - ray laws</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. A pencil half-dipped in a glass of water looks bent at the surface. Is the light bending, and what is this called?</b><br>
+Answer: yes. The light from the dipped part changes direction at the water-air surface on its way to your eye. This is refraction. Your brain reads the rays as straight lines, so the dipped part looks raised and the pencil looks broken.</p>
+<p><b>2. You stand in front of a plane mirror. Where is your image, how big, and is it real?</b><br>
+Answer: as far behind the mirror as you are in front, same size, erect, and virtual. Virtual means no light actually comes from behind the mirror. The rays only appear to diverge from there.</p>
+<p><b>3. Why can't you read this page held 5 cm from your eye?</b><br>
+Answer: the eye lens cannot focus strongly enough for objects closer than about 25 cm. That limit is the least distance of distinct vision D. Closer than that, the retinal image blurs.</p>
+<p><b>4. A diamond glitters far more than a piece of glass cut the same way. Why?</b><br>
+Answer: diamond's refractive index is about 2.4, so its critical angle is small, about 24.5°. Most of the light entering a cut diamond suffers total internal reflection and comes back out. Glass (n ≈ 1.5, i_c ≈ 42°) lets far more escape.</p>
+<p><b>5. A convex glass lens in air converges sunlight. Now imagine a convex air bubble inside water. Does it still converge?</b><br>
+Answer: no. It diverges. The roles flip when the lens material is optically rarer than the surrounding medium. A rarer convex lens diverges and a rarer concave lens converges.</p>
+</div>
+
+<h2>9.1-9.2 Light and its nature</h2>
+<p class="sec">Acoustics is the science of sound. Optics is the science of light. Sound waves and light waves differ in nature, as chapter 8 showed and chapter 13 will develop.</p>
+<div class="unit"><span class="utag">What light is</span>
+<p>Old view: light is the form of radiant energy that stimulates the retina and makes objects visible.</p>
+<p>Current view: light is an electromagnetic (EM) wave. It travels with or without a medium.</p>
+<p>Quantum theory adds the particle side. Light comes in energy-carrier particles called photons.</p>
+<p><b>Dual nature, established fact:</b> light consists of energy-carrier photons guided by the rules of EM waves. An experiment with a countable number of photons settles this.</p>
+<p>In vacuum, light travels at <b>c = 299792458 m/s</b>. Einstein's special relativity makes this the maximum possible speed for any object. In practice, c = 3×10⁸ m/s.</p>
+<p>In a material medium the speed is 1/√(εµ), where permittivity ε and permeability µ depend on the electric and magnetic properties of the medium.</p>
+<p class="f">n = c/v — absolute refractive index of the medium</p>
+</div>
+<div class="unit"><span class="utag">Three ways to treat light</span>
+<p><b>(I) Ray optics (geometrical optics):</b> track the direction of energy flow, the ray. Handles reflection, refraction, double refraction, total internal reflection. This chapter lives here.</p>
+<p><b>(II) Wave optics (physical optics):</b> treat light as EM waves. Needed for interference, diffraction, polarization and the Doppler effect of light. Comes in the XIIth standard.</p>
+<p><b>(III) Particle nature:</b> photons. Needed for the photoelectric effect, emission of spectral lines and the Compton effect, where light interacts with matter. Also XIIth standard.</p>
+</div>
+<h2>9.3 Ray optics</h2>
+<div class="unit"><span class="utag">The four fundamental laws</span>
+<p><b>(i) Rectilinear travel:</b> light travels in a straight line in a homogeneous and isotropic medium. Homogeneous: same properties everywhere. Isotropic: same properties in all directions.</p>
+<p><b>(ii) Independence of rays:</b> two or more rays can cross at a point without affecting each other's paths beyond that point.</p>
+<p><b>(iii) Laws of reflection:</b> (a) the reflected ray lies in the plane of the incident ray and the normal at the point of incidence. It falls on the other side of the normal. (b) Angle of incidence = angle of reflection.</p>
+<p><b>(iv) Laws of refraction:</b> (a) the refracted ray lies in the plane of the incident ray and the normal, on the other side of the normal. (b) Snell's law:</p>
+<p class="f">n₁ sin θ₁ = n₂ sin θ₂</p>
+<p>θ₁ in medium of index n₁, θ₂ in medium of index n₂, both measured from the normal.</p>
+</div>
+<div class="unit"><span class="utag">Fermat's principle (book's "Do you know")</span>
+<p>All four laws come from one principle. "While travelling from one point to another by one or more reflections or refractions, a ray of light always chooses the path of least time."</p>
+<p>More exactly, the path of extreme time: minimum or maximum. The book recommends a reference book for the proofs of i = r and of Snell's law from Fermat's principle.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.1 · Light crossing a spectacle glass</span>
+<p>Thickness of spectacle glass = 2 mm, n_glass = 1.5. Time for light to cross it, with the most convenient prefix?</p>
+<p class="f">v_glass = c/n = 3×10⁸/1.5 = 2×10⁸ m/s</p>
+<p class="f">t = s/v = 2×10⁻³/(2×10⁸) = 10⁻¹¹ s</p>
+<p class="f">10⁻¹¹ = 10 × 10⁻¹² = <b>10 ps</b> (pico = 10⁻¹²) ✓</p>
+</div>
+<h2>9.3.1 Cartesian sign convention</h2>
+<div class="unit"><span class="utag">Why a convention</span>
+<p>The relation between the numerical values of u, v and f changes with object position and mirror type. A sign convention lets one formula cover every case. The Cartesian convention matches coordinate geometry, so it is the most convenient.</p>
+</div>
+<div class="unit"><span class="utag">The five rules</span>
+<p><b>i)</b> Measure all distances from the optical center or pole. For most optical objects (spherical mirrors, thin lenses) the optical center coincides with the geometrical center.</p>
+<p><b>ii)</b> Draw figures so that incident rays travel from left to right. A diverging incident beam means a real point object. A converging incident beam means a virtual object. A parallel beam means an object at infinity. So a real object sits to the left of the pole, a virtual object or image to the right.</p>
+<p><b>iii)</b> Take the principal axis as the x-axis, with the origin at the pole.</p>
+<p><b>iv)</b> Distances to the left of the pole are negative. Distances to the right are positive.</p>
+<p><b>v)</b> Distances above the principal axis are positive. Distances below it are negative.</p>
+<p>Unless stated otherwise, objects are real in everything that follows.</p>
+</div>
+
+<h2>9.4 Reflection</h2>
+<div class="unit"><span class="utag">9.4.1 Reflection from a plane surface</span>
+<p><b>a)</b> Object in front of a plane reflecting surface → image is virtual and laterally inverted. Same size as the object, same distance behind the surface.</p>
+<p><b>b)</b> Stand by still water or a plane mirror and look at your image: laterally reversed, same size, on the other side.</p>
+<p><b>c)</b> Object between two plane mirrors inclined at an angle θ (a kaleidoscope): multiple reflections give several images. Count them with n = 360/θ and the rules below.</p>
+<p><b>I)</b> n an even integer → N = n - 1, wherever the object is.</p>
+<p><b>II)</b> n an odd integer, object exactly on the angle bisector → N = n - 1.</p>
+<p><b>III)</b> n an odd integer, object off the bisector → N = n.</p>
+<p><b>IV)</b> n not an integer → N = the integral part of n.</p>
+</div>
+<p class="tabtitle">Table 9.1 · Number of images between two inclined mirrors</p>
+<table><tr><th>θ</th><th>n = 360/θ</th><th>Position of object</th><th>N</th></tr>
+<tr><td>120°</td><td>3</td><td>on angle bisector</td><td>2</td></tr>
+<tr><td>120°</td><td>3</td><td>off angle bisector</td><td>3</td></tr>
+<tr><td>110°</td><td>3.28</td><td>anywhere</td><td>3</td></tr>
+<tr><td>90°</td><td>4</td><td>anywhere</td><td>3</td></tr>
+<tr><td>80°</td><td>4.5</td><td>anywhere</td><td>4</td></tr>
+<tr><td>72°</td><td>5</td><td>on angle bisector</td><td>4</td></tr>
+<tr><td>72°</td><td>5</td><td>off angle bisector</td><td>5</td></tr>
+<tr><td>60°</td><td>6</td><td>anywhere</td><td>5</td></tr>
+<tr><td>50°</td><td>7.2</td><td>anywhere</td><td>7</td></tr></table>
+<div class="ex"><span class="etag">Ex. 9.2 · Mirrors opened from 38° to 41°</span>
+<p>Object kept symmetrically between two plane mirrors inclined at 38°. The angle grows slowly to 41°, the object staying symmetrical. Count the images during the process.</p>
+<p class="f">θ = 38° → n = 360/38 = 9.47 → N = 9</p>
+<p>Valid till θ = 40°, because the object stays on the bisector and rule IV holds till n stays above 9.</p>
+<p class="f">Beyond 40°: n falls below 9, down to 360/41 = 8.78 → N = <b>8</b> till 41°</p>
+</div>
+<h2>9.4.2 Reflection from curved mirrors</h2>
+<div class="unit"><span class="utag">Why curved, and which</span>
+<p>Focusing a parallel or divergent beam by reflection needs a curved mirror. Torch and headlight reflectors, rear-view mirrors: concave or convex, never plane. Search-light mirrors are parabolic.</p>
+<p>We study only spherical mirrors, because simple mathematics covers them. They are parts of a sphere polished outside (convex) or inside (concave).</p>
+<p><b>Radius of curvature R:</b> the radius of the sphere of which the mirror is a part.</p>
+<p class="f">f = R/2 — only for spherical mirrors</p>
+<p>For a concave mirror, f is where parallel incident rays converge. For a convex mirror, f is where they appear to diverge from.</p>
+<p>Incident rays run left to right and face the polished surface. So a convex mirror has positive f (Fig 9.3 a) and a concave mirror has negative f (Fig 9.3 b).</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 210" role="img" aria-label="Two panels. Left: parallel rays hitting a convex mirror diverge after reflection and appear to come from F behind the mirror. Right: parallel rays hitting a concave mirror converge at F in front." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="9" fill="currentColor"><path d="M120 30 Q 95 105 120 180" fill="none" stroke="currentColor" stroke-width="2"/><line x1="18" y1="60" x2="112" y2="72" stroke="currentColor" stroke-width="1.2"/><line x1="18" y1="105" x2="100" y2="105" stroke="currentColor" stroke-width="1.2"/><line x1="18" y1="150" x2="112" y2="138" stroke="currentColor" stroke-width="1.2"/><line x1="112" y1="72" x2="45" y2="38" stroke="currentColor" stroke-width="1.2"/><line x1="100" y1="105" x2="18" y2="105" stroke="currentColor" stroke-width="0"/><line x1="100" y1="105" x2="30" y2="105" stroke="currentColor" stroke-width="1.2"/><line x1="112" y1="138" x2="45" y2="172" stroke="currentColor" stroke-width="1.2"/><line x1="112" y1="72" x2="152" y2="95" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 3"/><line x1="100" y1="105" x2="152" y2="105" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 3"/><line x1="112" y1="138" x2="152" y2="115" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 3"/><circle cx="152" cy="105" r="3" fill="currentColor"/><text x="156" y="109">F (+f)</text><text x="14" y="28">convex mirror</text><path d="M235 30 Q 260 105 235 180" fill="none" stroke="currentColor" stroke-width="2"/><line x1="355" y1="60" x2="243" y2="72" stroke="currentColor" stroke-width="1.2"/><line x1="355" y1="105" x2="255" y2="105" stroke="currentColor" stroke-width="1.2"/><line x1="355" y1="150" x2="243" y2="138" stroke="currentColor" stroke-width="1.2"/><line x1="243" y1="72" x2="293" y2="102" stroke="currentColor" stroke-width="1.2"/><line x1="255" y1="105" x2="293" y2="105" stroke="currentColor" stroke-width="1.2"/><line x1="243" y1="138" x2="293" y2="108" stroke="currentColor" stroke-width="1.2"/><circle cx="293" cy="105" r="3" fill="currentColor"/><text x="297" y="109">F (-f)</text><text x="266" y="28">concave mirror</text></g></svg><p class="cap">Fig 9.3 (a) and (b), own drawing. Left: parallel rays from the left reflect off a convex mirror and diverge. Traced back (dashed), they meet at F behind the mirror. F sits on the positive side of the pole. Right: parallel rays reflect off a concave mirror and converge at F in front, on the negative side.</p></div>
+<div class="unit"><span class="utag">Mirror formula, power, magnification</span>
+<p>For a point object or a small finite object, a small spherical mirror (concave or convex) links f, u and v as:</p>
+<p class="f">1/f = 1/v + 1/u — Eq (9.1)</p>
+<p><b>Small mirror</b> means its aperture (diameter) is much smaller than u, v and f, at least one tenth.</p>
+<p><b>Focal power:</b> the converging or diverging ability of a lens or mirror.</p>
+<p class="f">P = 1/f — SI unit: dioptre. 1 dioptre (D) = 1 m⁻¹</p>
+<p><b>Lateral magnification:</b> ratio of the linear size of the image to that of the object, measured perpendicular to the principal axis.</p>
+<p class="f">m = v/u (as a ratio of sizes)</p>
+<p>A convex mirror always forms a virtual, erect and diminished image: m &lt; 1. For a concave mirror it depends on the object position.</p>
+</div>
+<p class="tabtitle">Table 9.2 · Image from a concave mirror (f negative) against object position</p>
+<table><tr><th>Position of object</th><th>Position of image</th><th>Real (R) or Virtual (V)</th><th>Lateral magnification</th></tr>
+<tr><td>u = ∞</td><td>v = f</td><td>R</td><td>m = 0</td></tr>
+<tr><td>u &gt; 2f</td><td>2f &gt; v &gt; f</td><td>R</td><td>m &lt; 1</td></tr>
+<tr><td>u = 2f</td><td>v = 2f</td><td>R</td><td>m = 1</td></tr>
+<tr><td>2f &gt; u &gt; f</td><td>v &gt; 2f</td><td>R</td><td>m &gt; 1</td></tr>
+<tr><td>u = f</td><td>v = ∞</td><td>R</td><td>m = ∞</td></tr>
+<tr><td>u &lt; f</td><td>v &gt; u</td><td>V</td><td>m &gt; 1</td></tr></table>
+<div class="ex"><span class="etag">Ex. 9.3 · Pencil along the axis of a concave mirror</span>
+<p>Pencil of length 20 cm lies along the principal axis of a concave mirror of curvature 30 cm. Nearest end is 20 cm from the pole. Size of the image?</p>
+<p class="f">R = 30 cm → f = R/2 = -15 cm (concave)</p>
+<p class="f">Near end: u₁ = -20 cm → 1/v₁ = 1/f - 1/u₁ = -1/15 + 1/20 → v₁ = -60 cm</p>
+<p class="f">Far end: u₂ = -40 cm → 1/v₂ = -1/15 + 1/40 → v₂ = -24 cm</p>
+<p class="f">Image length = 60 - 24 = <b>36 cm</b> ✓</p>
+</div>
+<h2>Defects or aberrations of images (mirrors)</h2>
+<div class="unit"><span class="utag">The three assumptions behind the formulas</span>
+<p><b>(i)</b> Objects and images sit close to the principal axis.</p>
+<p><b>(ii)</b> Rays diverging from the object stay confined to a cone of very small angle.</p>
+<p><b>(iii)</b> A parallel beam is paraxial: parallel and close to the principal axis.</p>
+<p>Real life breaks these. The image distorts. The common defects are spherical aberration, coma, astigmatism, curvature and distortion. Except spherical aberration, all come from beams inclined to the principal axis. The book covers only spherical aberration.</p>
+</div>
+<div class="unit"><span class="utag">Spherical aberration of mirrors</span>
+<p>f = R/2 and the single point focus hold only for small-aperture mirrors and paraxial rays. Rays farther from the axis focus progressively closer to the pole (Fig 9.4). The defect comes from the spherical shape, hence the name. The image turns unsharp, with unclear boundaries.</p>
+<p><b>Longitudinal spherical aberration:</b> the distance between the marginal focus F_M and the paraxial focus F_P. With no aberration, a screen perpendicular to the axis at the focus shows a point. With aberration, no position gives a point. The image is always a circle.</p>
+<p><b>Circle of least confusion:</b> at one screen position the circle's diameter is minimum (across AB in the figure). Its radius is the <b>transverse spherical aberration</b>.</p>
+<p><b>The complete fix for mirrors:</b> use a parabolic mirror. That is why search lights, torches, car headlights and telescopes use parabolic surfaces, not spherical ones.</p>
+</div>
+<div class="unit"><span class="utag">Why a parabola has no spherical aberration (book's "Do you know")</span>
+<p>A parabola is drawn so that every point on it is equidistant from a fixed line and a fixed point. The line is the directrix RS, the point the focus F. So for points A, B, C on it: A′A = AF, B′B = BF, C′C = CF.</p>
+<p>If rays of equal optical path converge at a point, that point is the real image for that beam. The paths A″AA′, B″BB′, C″CC′ are equal without the mirror. With the parabola as mirror, the paths become A″AF, B″BF, C″CF, and by the definition of the parabola these are equal too.</p>
+<p>∴ F is the single point focus for the whole beam parallel to the axis, with no spherical aberration.</p>
+</div>
+
+<h2>9.5 Refraction</h2>
+<div class="unit"><span class="utag">What refraction is</span>
+<p>Light is an EM wave. Its speed, wavelength and direction depend on the medium it travels through. A ray reaching the interface between two media and entering a medium of different refractive index adjusts itself to the new medium. This is refraction. The index of refraction n decides how much the properties change.</p>
+<p><b>Absolute refractive index:</b> the ratio of the speed of light in vacuum to that in the medium.</p>
+<p class="f">n = c/v — unitless and dimensionless</p>
+<p>For every material medium, including air, n &gt; 1: light travels fastest in vacuum. A medium with greater n is optically denser. Optically denser need not mean physically denser. Many oils are optically denser than water, yet water is physically denser than them.</p>
+<p><b>Relative refractive index:</b> index of medium 2 with respect to medium 1.</p>
+<p class="f">₁n₂ = n₂/n₁ = v₁/v₂</p>
+</div>
+<div class="unit"><span class="utag">Book's "Do you know": the word refract</span>
+<p><b>(a)</b> Why the symbol ₁n₂: n stands for refractive index, n₂ belongs to medium 2, and ₁n₂ says "with respect to medium 1". Light goes from medium 1 to 2, so medium 2 is discussed in context of medium 1.</p>
+<p><b>(b)</b> Dictionary meaning of refract is "change the path". Physics needs the word deviate for that. At normal incidence there is refraction but no deviation: the path does not change. Deviation comes with refraction only at oblique incidence. Deviation or bending also appears in reflection, diffraction, scattering and gravitational bending by a massive object.</p>
+</div>
+<div class="unit"><span class="utag">Real and apparent depth</span>
+<p>Seen from outside, the bottom of a water body looks raised. Refraction at the plane water surface does it. A plane parallel transparent slab does the same.</p>
+<p>Fig 9.6: point object O at real depth R appears at I, apparent depth A, seen from air. Ray OA goes undeviated, ray OB deviates along BC. The two locate the image.</p>
+<p>For small i and r (in radian), tan r ≅ sin r and tan i ≅ sin i. Write x for the horizontal offset of ray OB at the surface. i is the incidence in water, r the refraction in air. Snell gives sin r/sin i = n.</p>
+<p class="f">tan r = x/A, tan i = x/R</p>
+<p class="f">∴ n = sin r/sin i ≅ tan r/tan i = (x/A)/(x/R) = R/A</p>
+<p class="f">n = Real depth/Apparent depth</p>
+<p><b>2)</b> A stick or pencil held obliquely in a glass of water looks broken: the dipped part appears raised.</p>
+</div>
+<div class="unit"><span class="utag">Small-angle approximation (book's box)</span>
+<p>For small angles in radian, sin θ ≅ θ ≅ tan θ. Example: at θ = 30°, sin 30° = 0.5 while θ = 0.5236 rad, an error of 4.72%. Below 10° the error in sin θ ≅ θ stays under 0.51%. Even at 60° it is 15.7%. The book leaves you to verify tan θ ≅ θ holds only till about 20°.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.4 · The crane and the fish</span>
+<p>A crane flying 6 m above a still, clear lake sees a fish that appears 6 cm below the water surface. How deep should the crane dip its beak? And how high above the surface does the crane appear to the fish? n_water = 4/3.</p>
+<p class="f">Crane's view (water w.r.t. air): n = R/A → 4/3 = R/6 → R = <b>8 cm</b></p>
+<p class="f">Fish's view (air w.r.t. water): ₃n₄ = 3/4 = R/A = 6/A → A = <b>8 m</b></p>
+<p>Both apparent positions are farther than the real ones from the viewer's side. Each sees the other farther away than reality.</p>
+</div>
+<h2>9.6 Total internal reflection</h2>
+<div class="unit"><span class="utag">Critical angle and TIR</span>
+<p>Fig 9.7 tracks rays going from a denser into a rarer medium at growing angles of incidence. The angle of refraction in the rarer medium always exceeds the angle of incidence.</p>
+<p>At one particular angle i_c in the denser medium, the refracted ray runs along the surface: angle of refraction = 90°. Beyond i_c the ray does not enter the rarer medium at all. It reflects totally back into the denser medium. This is <b>total internal reflection (TIR)</b>.</p>
+<p>Ordinarily an interface partly reflects and partly refracts. During TIR it is total reflection and no refraction, and the incidence in the denser medium is at or above the critical angle.</p>
+<p><b>Critical angle</b> for a pair of media: the incidence in the denser medium that makes the refraction in the rarer medium 90°.</p>
+<p>Snell's law at i_c, with µ = index of denser w.r.t. rarer: µ sin i_c = 1 × sin 90°</p>
+<p class="f">sin i_c = 1/µ</p>
+<p class="f">Glass µ = 1.5 → i_c = 41°49′ ≅ 42°. Water µ = 4/3 → i_c = 48°35′. (Both w.r.t. air.)</p>
+</div>
+<div class="unit"><span class="utag">Book's "Do you know": the word critical</span>
+<p>Physics uses critical where phenomena stop applying or more than one apply.</p>
+<p><b>(i)</b> At the critical angle, reversibility of light fails for TIR. Refraction is possible only below the critical angle.</p>
+<p><b>(ii)</b> At the critical temperature a substance coexists in all three states. Elsewhere only two are simultaneously possible.</p>
+<p><b>(iii)</b> Streamline flow holds till the critical velocity. At the critical velocity the flow can be streamline or turbulent.</p>
+</div>
+<h2>9.6.1 Applications of TIR</h2>
+<div class="unit"><span class="utag">(i) Optical fibre</span>
+<p>Costly to set up, but the most effective telecommunication channel using EM waves.</p>
+<p><b>Construction (Fig 9.8 a):</b> an extremely thin transparent flexible core, slightly thicker than a human hair. An optically rarer flexible cladding wraps it. Then a buffer and a jacket. Total thickness under half a millimetre. Many fibres pack into one outer cover.</p>
+<p><b>Working (Fig 9.8 b):</b> a signal ray entering the core suffers multiple total internal reflections. It emerges after several kilometres with extremely low loss. It travels at the highest speed the material allows, about 2,00,000 km/s for glass.</p>
+<p><b>Advantages:</b></p>
+<p><b>(a) Broad bandwidth:</b> one fibre can carry over 90000 independent TV channels.</p>
+<p><b>(b) Immune to EM interference:</b> electrically non-conductive, so it picks up no nearby EM signals.</p>
+<p><b>(c) Low attenuation:</b> loss below 0.2 dB/km, so one long cable runs for kilometres.</p>
+<p><b>(d) Electrical insulator:</b> no ground loops of metal wires, no lightning issues.</p>
+<p><b>(e) Theft prevention:</b> it does not use copper or other expensive material.</p>
+<p><b>(f) Security of information:</b> internal damage is most unlikely.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p166, advantage (e): "Theft prevention: <b>It is does not</b> use copper or other expensive material". The "is" is extra. Checked on the page image (200 dpi), pdf p176.</p>
+</div>
+<div class="unit"><span class="utag">(ii) Prism binoculars</span>
+<p>Two plain cylinders limit the field of view, because the cylinders cannot sit farther apart than the eyes. Two right-angled glass prisms (i_c ~ 42°) per side fix this by folding the path with total internal reflections inside isosceles right-angled prisms (Fig 9.9).</p>
+</div>
+<div class="unit"><span class="utag">(iii) Periscope</span>
+<p>Used to see objects on the surface from inside water. Rays reflect twice through a right angle, again by TIR inside isosceles right-angled prisms, same geometry as the binoculars (Fig 9.10).</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.5 · LED at the bottom of a beaker</span>
+<p>A tiny LED bulb sits at the center of the bottom of a cylindrical vessel. The vessel has diameter 6 cm and height 4 cm. It is filled completely with an optically dense liquid. The bulb is visible from any inclined position but just visible along the edge of the beaker. Refractive index of the liquid?</p>
+<p>Just visible along the edge → the incidence in the liquid at the edge equals the critical angle. The path runs 3 cm across (radius) and 4 cm up, a 3-4-5 triangle.</p>
+<p class="f">tan i_c = 3/4 → sin i_c = 3/5</p>
+<p class="f">n_liquid = sin 90°/sin i_c = 1/(3/5) = <b>5/3</b> ✓</p>
+</div>
+
+<h2>9.7 Refraction at a spherical surface and lenses</h2>
+<p class="sec">The n = real/apparent depth rule holds only for plane surfaces. Liquid drops, lenses and paperweights have curved surfaces, so radius of curvature joins refractive index as a parameter.</p>
+<div class="unit"><span class="utag">Lenses: shapes and signs</span>
+<p>Common lenses are intersections of two spheres of radii R₁ and R₂, or of one sphere and a plane (R = ∞).</p>
+<p><b>Convex lens:</b> thicker in the middle, narrowing towards the periphery. Visualize it as the internal cross section of two spheres (or one sphere and a plane).</p>
+<p><b>Concave lens:</b> thicker at the periphery, narrowing towards the center. It is the external cross section of the two spheres.</p>
+<p>The six shapes (Fig 9.11 a-f): convex, concave, plano-convex, plano-concave, concavo-convex, convexo-concave. The last two serve spectacles of positive and negative numbers respectively.</p>
+<p>For lenses denser than the surrounding medium: convex lenses have positive focal length and converge the beam. Concave lenses have negative focal length and diverge it.</p>
+<p><b>Thin lens:</b> maximum thickness negligible (at least 50 times smaller) against R₁, R₂, u, v, f. Its physical center works as the common pole for both surfaces.</p>
+<p class="f">1/f = 1/v + 1/u — Eq (9.2), any thin lens</p>
+<p>Thin lenses in contact with a common axis: focal powers add algebraically.</p>
+<p class="f">P = P₁ + P₂ + P₃ + … i.e. 1/f = 1/f₁ + 1/f₂ + 1/f₃ + …</p>
+<p>Two thin lenses separated in air by distance d:</p>
+<p class="f">1/f = 1/f₁ + 1/f₂ - d/(f₁f₂), i.e. P = P₁ + P₂ - d·P₁P₂</p>
+<p>For lenses, f = R/2 does NOT hold. The lens relation needs the refractive index too, derived below.</p>
+<p><b>Rarer-medium lenses (book's caution):</b> an air lens in water, or a spherical hole in glass, is a lens of rarer material in a denser medium. Then a shape-wise convex lens diverges the beam and a concave lens converges it.</p>
+</div>
+<div class="unit"><span class="utag">Refraction at a single spherical surface: the derivation</span>
+<p>Setup (Fig 9.12): surface YPY′ of radius R separates media n₁ and n₂, with n₁ &lt; n₂. P is the pole, X′PX the principal axis. Point object O sits at distance -u in medium n₁. The surface is convex towards the incident rays (convexity is always judged from the side of the real object).</p>
+<p>Take two paraxial rays to cut spherical aberration. Ray OP along the axis goes undeviated. Ray OA strikes at A, with normal CAN from the center of curvature C. Incidence i in n₁, refraction r in n₂. Since n₁ &lt; n₂ the ray bends towards the normal, travels AZ, and cuts the axis at I: real image.</p>
+<p class="f">n₁ sin i = n₂ sin r — Eq (9.3)</p>
+<p>Let α, β, γ be the angles that the incident ray, the normal and the refracted ray make with the axis. Then i = α + β and r = β - γ.</p>
+<p>Paraxial rays → small angles → sin i ≅ i, sin r ≅ r, and PA is effectively an arc:</p>
+<p class="f">α ≅ arc AP/PO = arc AP/(-u), β = arc AP/PC = arc AP/R, γ ≅ arc AP/PI = arc AP/v</p>
+<p class="f">∴ n₁(α + β) = n₂(β - γ) → (n₂ - n₁)β = n₂γ + n₁α</p>
+<p>Substitute α, β, γ and cancel "arc AP":</p>
+<p class="f">(n₂ - n₁)/R = n₂/v - n₁/u — Eq (9.4)</p>
+</div>
+<div class="ex"><span class="etag">Ex. 6 (book's numbering) · Air bubble in a glass paper-weight</span>
+<p>Glass paper-weight (n = 1.5), radius 3 cm, with a tiny air bubble inside. Closest distance of the bubble from the surface is 2 cm. Where does it appear from the other end, where it is farthest?</p>
+<p class="f">n₁ = 1.5 (medium of the real object), n₂ = 1, u = -4 cm, R = -3 cm</p>
+<p class="f">(1 - 1.5)/(-3) = 1/v - 1.5/(-4) → 1/6 = 1/v + 3/8 → 1/v = 1/6 - 3/8</p>
+<p class="f">∴ v = <b>-4.8 cm</b> ✓</p>
+<p>Apparent depth here is NOT less than real depth. The curvature of the refracting surface causes that.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Example numbering breaks in this chapter. Examples 9.1 to 9.5, 9.9 and 9.11 to 9.13 carry the chapter prefix. Examples 6, 7, 8, 10 and 14 do not. This page keeps the book's numbers and notes the prefix where the book drops it. Checked on the page images, pdf p169, p180, p181, p185, p194 against p172.</p>
+</div>
+<div class="unit"><span class="utag">Eq (9.4) covers every case (book's box)</span>
+<p>The derivation substituted symbols by the Cartesian convention (u negative, etc.). So Eq (9.4) holds for any surface between any two media, and for real or virtual images, as long as you substitute values with signs.</p>
+<p>Only restriction: n₁ is the medium of the real object, n₂ the other medium, not necessarily the medium of the image. A real image forms in medium n₂. A virtual image sits in medium n₁ with negative image distance. The book asks you to justify that, and to redo the derivation for object in the denser medium, virtual image and concave surface. Every case lands on Eq (9.4).</p>
+</div>
+<div class="unit"><span class="utag">Lens makers' equation: the derivation</span>
+<p>Thin lens of radii R₁ and R₂ in a medium, with n = index of the lens material w.r.t. the outside medium. P is the common pole. Object O on the axis at distance u. First surface R₁ faces the object (Fig 9.13).</p>
+<p>Axial ray OP goes undeviated. Paraxial ray OA bends towards the normal and would meet the axis at I₁ if the second surface were absent. PI₁ = v₁ is the intermediate image distance. Apply Eq (9.4) with n₂ = n, n₁ = 1, R = R₁, u = u, v = v₁:</p>
+<p class="f">(n - 1)/R₁ = n/v₁ - 1/u — Eq (9.5)</p>
+<p>Before reaching I₁ the ray meets the second surface at B. I₁ now acts as a virtual object for surface R₂, at object distance +v₁. The incident rays sit in medium n, so n₁ = n and n₂ = 1. After refraction the ray bends away from the normal and meets the axis at I, the real image: PI = v.</p>
+<p class="f">(1 - n)/R₂ = 1/v - n/v₁ — Eq (9.6)</p>
+<p class="f">(9.5) + (9.6): (n - 1)(1/R₁ - 1/R₂) = 1/v - 1/u</p>
+<p class="f">1/f = (n - 1)(1/R₁ - 1/R₂) — Eq (9.7), the lens makers' equation</p>
+<p>Grinding glass to chosen radii sets the focal length, so Eq (9.7) earns its name. In Eqs (9.1), (9.2), (9.4), (9.7) you substitute values with their signs: algebraic substitution.</p>
+</div>
+<div class="unit"><span class="utag">Special cases: symmetric thin lenses</span>
+<p><b>(A) Double convex:</b> R₁ positive, R₂ negative, numerically equal, R₁ = |R₂| = R.</p>
+<p class="f">1/f = (n - 1)(1/R + 1/R) = 2(n - 1)/R</p>
+<p>For common glasses n ≅ 1.5, so f = R.</p>
+<p><b>(B) Double concave:</b> R₁ negative, R₂ positive, numerically equal.</p>
+<p class="f">1/f = (n - 1)(-1/R - 1/R) = -2(n - 1)/R</p>
+<p><b>(C) Plano-convex:</b> one radius R, the other ∞.</p>
+<p class="f">1/f = (n - 1)/R</p>
+</div>
+<div class="ex"><span class="etag">Ex. 7 (book's numbering) · Dense glass lens, |R₁| : |R₂| = 1 : 5</span>
+<p>Dense glass double convex lens (n = 2), built to cut spherical aberration, with |R₁| : |R₂| = 1 : 5. A point object at 15 cm forms a real image at 7.5 cm. Find R₁ and R₂.</p>
+<p class="f">u = -15 cm, v = +7.5 cm → 1/f = 1/7.5 + 1/15 → f = 5 cm</p>
+<p>Double convex: R₁ positive, R₂ negative, |R₂| = 5R₁, n = 2.</p>
+<p class="f">(2 - 1)(1/R₁ - 1/(-5R₁)) = 1/5 → (6/5R₁) = 1/5</p>
+<p class="f">∴ R₁ = <b>6 cm</b>, R₂ = <b>30 cm</b> ✓</p>
+</div>
+
+<h2>9.8 Dispersion of light and prisms</h2>
+<div class="unit"><span class="utag">Angular and lateral dispersion</span>
+<p>Colour depends on frequency. Refractive index also depends on frequency and rises with it. So one material has a different n for each colour. An obliquely incident ray then refracts each colour through a different angle, and the colours separate. This is <b>angular dispersion</b> (Fig 9.14).</p>
+<p>Send a polychromatic beam obliquely through a plane parallel slab. The emergent beam holds all colours, each parallel to the incident direction and to each other, but slightly shifted sideways. The perpendicular distance between the incident direction and each emergent colour is the <b>lateral dispersion</b> (Fig 9.15). To make it detectable, the parallel surfaces must be very far apart and i large.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 8 (book's numbering) · Lateral dispersion through a 5 cm slab</span>
+<p>Fine beam of white light on the longer side of a plane parallel glass slab, breadth 5 cm, at i = 60°. Angular deviation of red and violet inside the slab, and the lateral dispersion between them at emergence? n_R = 1.51, n_V = 1.53.</p>
+<p class="f">sin r_R = sin 60°/1.51 = 0.5735 → r_R = 35°</p>
+<p class="f">sin r_V = sin 60°/1.53 = 0.566 → r_V = 34°28′</p>
+<p class="f">∴ r_R - r_V = 32′ (angular separation inside)</p>
+<p class="f">i - r_R = 25°, i - r_V = 25°32′</p>
+<p class="f">L_R = AR·sin(i - r_R) = 2.58 cm, L_V = AV·sin(i - r_V) = 2.58 cm</p>
+<p>The two lateral shifts are nearly equal. The lateral dispersion between the colours is too small to detect. Parallel surfaces are useless for observable dispersion, so we use prisms.</p>
+</div>
+<h2>Refraction through a prism</h2>
+<div class="unit"><span class="utag">Prism geometry and the two angle relations</span>
+<p>Popular prisms have three rectangular surfaces forming a triangle. Two take part in refraction at a time. The one not involved is the base (Fig 9.16). A section perpendicular to the base is the principal section, and all rays are taken in that plane. Fig 9.17 (a) shows refraction for a monochromatic beam, Fig 9.17 (b) the angular dispersion of a white beam.</p>
+<p>Fig 9.18: principal section ABC, absolute index n in air. Refracting surfaces AB and AC meet at the <b>refracting angle A</b> (the angle of prism). BC is the base. Ray PQ strikes AB at Q with incidence i. It refracts (r₁) to R on AC. There it refracts again (r₂) and emerges along RS with emergence angle e. Normals MQN at Q and MRN at R.</p>
+<p>∠AQN = ∠ARN = 90° → quadrilateral AQNR gives A + ∠QNR = 180° — Eq (9.8). Triangle QNR gives r₁ + r₂ + ∠QNR = 180° — Eq (9.9).</p>
+<p class="f">∴ A = r₁ + r₂ — Eq (9.10)</p>
+<p>δ is the exterior angle of triangle XQR (X where the emergent ray meets the incident ray traced forward):</p>
+<p class="f">δ = (i - r₁) + (e - r₂) = (i + e) - (r₁ + r₂)</p>
+<p class="f">∴ δ = i + e - A — Eq (9.11)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p172, Fig 9.17 (a) caption: "Refraction through a prism (<b>monocromatic</b> light)". Should be "monochromatic". Checked on the page image (200 dpi), pdf p182.</p>
+</div>
+<div class="unit"><span class="utag">Deviation curve, minimum deviation, prism formula</span>
+<p>Eqs (9.10) and (9.11) show δ, e, r₁ and r₂ depend on i, A and n. Below a minimum incidence i_min no emergent ray exists: r₂ exceeds i_c and TIR kills the emergence (shown later). Above it, as i grows, r₁ grows (sin r₁ = sin i/n) while r₂ and e shrink.</p>
+<p>Fig 9.19 plots δ against i. δ falls to a minimum δ_m and rises again. The curve is not a symmetric parabola: the slope after δ_m is gentler. Except at δ = δ_m, two values of i give the same δ. Reversibility of light along PQRS says: if one of them is i, the other is e.</p>
+<p><b>At δ = δ_m: i = e, and r₁ = r₂ = r.</b> Then A = 2r, so r = A/2, and QR runs parallel to the base. The figure is symmetric only here.</p>
+<p>Putting this in Eq (9.11): i = (A + δ_m)/2. Snell's law then gives the <b>prism formula</b>:</p>
+<p class="f">n = sin((A + δ_m)/2)/sin(A/2) — Eq (9.12)</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Deviation curve for a prism: angle of deviation delta on the y-axis against angle of incidence i on the x-axis. The curve falls steeply to a minimum delta_m and rises gently afterwards. Two incidences i and e share each deviation above the minimum." style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="9" fill="currentColor"><line x1="40" y1="160" x2="355" y2="160" stroke="currentColor" stroke-width="1.2"/><text x="310" y="175">i →</text><line x1="40" y1="160" x2="40" y2="15" stroke="currentColor" stroke-width="1.2"/><text x="20" y="22">δ</text><path d="M70 40 C 110 90 130 105 160 108 C 210 112 280 88 340 70" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="108" x2="160" y2="108" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="160" y1="108" x2="160" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><text x="14" y="112">δ_m</text><text x="152" y="175">i = e</text><line x1="40" y1="88" x2="120" y2="88" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="120" y1="88" x2="120" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="245" y1="88" x2="245" y2="160" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 2"/><text x="112" y="175">i</text><text x="240" y="175">e</text><text x="14" y="92">δ</text></g></svg><p class="cap">Fig 9.19, own drawing. Deviation curve for a prism. Every δ above δ_m comes from two incidences, i and e, interchangeable by reversibility. At the minimum, i = e.</p></div>
+<div class="unit"><span class="utag">The book's four boxed points</span>
+<p><b>(I) Grazing emergence and minimum incidence.</b> At emergence the ray goes denser to rarer. If r₂ = sin⁻¹(1/n) is the critical angle, then e = 90°: grazing emergence, the ray just emerges. A is fixed and A = r₁ + r₂, so r₁ and i take their minimum possible values there.</p>
+<p><b>(II) Numbers for common glass.</b> n = 1.5 → r₂(max) = sin⁻¹(1/1.5) = 41°49′. For an equilateral prism A = 60°, so r₁ = 60° - 41°49′ = 18°11′, and i_min = 27°55′ ≈ 28°.</p>
+<p><b>(III) Symmetric prism formula.</b> With A = 60°, Eq (9.12) reads n = sin(30° + δ_m/2)/sin 30° = 2 sin(30° + δ_m/2).</p>
+<p><b>(IV) Denser prism in a rarer medium.</b> The ray bends towards the normal at the first refraction and away at the second. Both times it deviates towards the base only.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.9 · Range of incidence for an equilateral glass prism</span>
+<p>Glass prism, n = 1.5, A = 60°. Range of incidence for which an emergent ray exists, the corresponding emergence angles, the incidence for i = e, and δ_m.</p>
+<p class="f">From box (II): i_min = 27°55′ with e_max = 90°</p>
+<p class="f">Reversibility: i_max = 90° with e_min = 27°55′</p>
+<p>i = e at minimum deviation: i + e = A + δ_m and i = e. First get δ_m from box (III):</p>
+<p class="f">1.5 = 2 sin(30° + δ_m/2) → 30° + δ_m/2 = 48°35′ → δ_m = 37°10′</p>
+<p class="f">2i = 60° + 37°10′ = 97°10′ → i = <b>48°35′</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">Thin prisms</span>
+<p>Thin prism: refracting angle under 10°. The ray should deviate towards the base at both refractions. So i must also stay under 10°. Every angle is then small and sin θ ≅ θ applies.</p>
+<p class="f">i = nr₁, e = nr₂</p>
+<p class="f">i + e = n(r₁ + r₂) = nA = A + δ</p>
+<p class="f">∴ δ = A(n - 1) — Eq (9.13)</p>
+<p>A and n are fixed for a given prism. So for thin prisms at small incidence, the deviation is constant, independent of the angle of incidence.</p>
+</div>
+<div class="unit"><span class="utag">Angular dispersion, mean deviation, dispersive power</span>
+<p>A polychromatic beam through a prism emerges with its colours angularly separated. This is angular dispersion (Fig 9.20), measured between two component colours: δ₂₁ = δ₂ - δ₁. For white light the extreme colours are violet and red: δ_VR = δ_V - δ_R.</p>
+<p class="f">δ_VR = A(n_V - 1) - A(n_R - 1) = A(n_V - n_R) — Eq (9.14)</p>
+<p>Yellow is the practical mean colour of violet and red. Mean deviation:</p>
+<p class="f">δ_Y = (δ_V + δ_R)/2 = A(n_Y - 1) — Eq (9.15)</p>
+<p><b>Dispersive power ω:</b> the material's ability to disperse. Ratio of angular dispersion to mean deviation for two colours. For the extremes of white light:</p>
+<p class="f">ω = (δ_V - δ_R)/δ_Y = (n_V - n_R)/(n_Y - 1) — Eq (9.16)</p>
+<p>ω is unitless and dimensionless. It depends only on the material's refractive indices, never on the prism's dimensions. Common glasses: about 0.03.</p>
+</div>
+<div class="unit"><span class="utag">Book's "Do you know"</span>
+<p><b>(i)</b> Seen widthwise, yellow sits at the center of a rainbow. So yellow's angular deviation averages the whole colour span. That may be why yellow is the mean colour. Red's band is widest, violet much thinner than blue.</p>
+<p><b>(ii)</b> The expression for ω used the thin-prism δ, but Eq (9.16) stays valid for equilateral and right-angled prisms too.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 10 (book's numbering) · Dense flint prism</span>
+<p>Dense flint glass prism, refracting angle 10°. Angular deviations of the extreme colours and the dispersive power. n_red = 1.712, n_violet = 1.792.</p>
+<p class="f">δ_V = A(n_V - 1) = 10(1.792 - 1) = 7.92°</p>
+<p class="f">δ_R = A(n_R - 1) = 10(1.712 - 1) = 7.12°</p>
+<p class="f">δ_VR = δ_V - δ_R = 0.8°</p>
+<p class="f">ω = (δ_V - δ_R)/((δ_V + δ_R)/2) = 2 × 0.8/15.04 = <b>0.1064</b> ✓</p>
+<p>Much higher than popular crown glass.</p>
+</div>
+
+<h2>9.9 Natural phenomena due to sunlight</h2>
+<div class="unit"><span class="utag">Mirage</span>
+<p>On a hot clear sunny day, a level road seems to carry a pond of water ahead. Reach the spot and there is only dry road, with the pond again ahead. This illusion is a mirage (Fig 9.21).</p>
+<p>The air touching the road is hottest, and it cools gradually with height. So the refractive index of air increases with height. A ray from the top of an object turns more and more horizontal as it nearly touches the road. Then it bends upward (reasons below) and keeps bending up through denser air. The observer reads it as coming from below, an illusion of reflection from a water surface.</p>
+</div>
+<div class="unit"><span class="utag">Book's "Do you know": why the ray bends up, and why no TIR</span>
+<p>Possible reasons for the upward bending at the road:</p>
+<p><b>(i)</b> The incidence at the road is glancing. At glancing incidence the reflection coefficient is very large, which causes reflection.</p>
+<p><b>(ii)</b> The air almost touching the road is unsteady. Its non-uniform motion bends the ray upward, and once bent, it keeps going up.</p>
+<p><b>(iii)</b> Maxwell's equations for EM waves give the correct explanation of the reflection.</p>
+<p><b>Total internal reflection is never possible in a mirage.</b> The relative refractive index is just under 1, so the critical angle approaches 90°.</p>
+</div>
+<div class="unit"><span class="utag">Rainbow: the facts to explain</span>
+<p>A rainbow comes from rain and sunlight, and anyone on Earth can see one. Lucky observers see two, one above the other. From an aeroplane the bow closes into a full circle.</p>
+<p><b>(i)</b> Seen during rains, on the side opposite the Sun. <b>(ii)</b> Seen only in mornings and evenings, not through the day. <b>(iii)</b> In the common rainbow the red arch is outside, violet inside. <b>(iv)</b> In the rare concentric secondary rainbow, violet is outside and red inside. <b>(v)</b> It is an arc of a circle. <b>(vi)</b> The full circle is visible from higher altitude. <b>(vii)</b> Total internal reflection is not possible here.</p>
+<p><b>Conditions:</b> light shower with relatively large raindrops, morning or evening, enough sunlight.</p>
+<p><b>Optics involved:</b> sunlight entering a water drop deviates and disperses on refraction, reflects internally once (primary) or twice (secondary), and refracts out again. Angular dispersion at every stage separates the colours cleanly.</p>
+</div>
+<div class="unit"><span class="utag">Primary rainbow (Fig 9.22 a)</span>
+<p>A white ray AB strikes the upper portion of a drop at incidence i. It deviates and disperses on entry. The extremes violet (V) and red (R) are tracked. Rays BV and BR hit the far inner surface and reflect internally, NOT totally. They emerge from V′ and R′ to a ground observer, appearing to come from the side opposite the Sun.</p>
+<p class="f">Minimum-deviation rays: θ_R = 42.8° ≅ 43°, θ_V = 40.8° ≅ 41° above the horizontal</p>
+<p>So in the primary bow, red is the outer (upper) arch and violet the inner (lower).</p>
+</div>
+<div class="unit"><span class="utag">Secondary rainbow (Fig 9.22 b)</span>
+<p>Now the white ray AB strikes the lower portion of the drop. It deviates and disperses on entry, suffers TWO internal reflections, and emerges from V′ and R′.</p>
+<p class="f">Minimum-deviation rays: θ_R ≅ 51°, θ_V ≅ 53°</p>
+<p>So in the secondary bow, violet is the outer arch and red the inner: the order flips.</p>
+</div>
+<div class="unit"><span class="utag">Book's "Do you know" I-IV</span>
+<p><b>(I) Why no TIR in a rainbow?</b> The incidence i in air at the drop cannot exceed 90°, so the refraction r in water always stays below the critical angle. Geometry shows this same r is the angle of incidence for the internal reflections. TIR is impossible.</p>
+<p><b>(II) Why only a definite angle range?</b> Visibility needs a beam of enough intensity. The deviation curve (Fig 9.19) is nearly flat near minimum deviation. Most incidences there give nearly the same deviation. Those rays run almost parallel and form a strong beam. Rays outside this range disperse widely and stay too weak. Geometry on the drop gives δ = π + 2i - 4r (primary) and δ = 2π + 2i - 6r (secondary). Apply Snell's law sin i = n sin r and set the first derivative of δ to zero. That locates the extremum and fixes θ_R and θ_V at the horizontal.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p177, on the rainbow extremum: "Second derivative of δ comes out to be <b>negative</b>, which shows that it is the <b>minima</b> condition". A negative second derivative marks a maximum. The rainbow ray is a minimum of deviation, so the second derivative should be positive. Recomputed: with δ = π + 2i - 4r and sin i = n sin r at i ≈ 59.4°, the second derivative comes to about +2.5. Checked on the page image, pdf p187.</p>
+<p><b>(III) Why a bow, and when a full circle?</b> The common center O of the bows is where the Sun-observer line meets the Earth extended. Each colour appears on the arch of a cone of its angle. As the Sun rises, O sinks, and less of the arches stays visible. Sun above 41°: no violet arch of the primary. Above 53°: nothing. That is why rainbows belong to mornings and evenings. From an aeroplane the line PO rises with the observer, and past a certain elevation the entire circle of every cone shows.</p>
+<p><b>(IV) Drop size.</b> Too-small drops let diffraction dominate (the redistribution of energy by obstacles, XIIth standard) and no clear rainbow forms.</p>
+</div>
+<h2>9.10 Defects of lenses (aberrations of optical images)</h2>
+<p class="sec">As with mirrors in 9.4, the lens formulas assume paraxial rays and small apertures. Real objects have finite sizes, and real devices (telescope mirrors and lenses metres wide) break the assumptions. The beam stops being paraxial, often not even parallel. The spherical aberration of mirrors occurs for lenses too. The book covers one monochromatic defect and the chromatic one.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p178: "the spherical <b>oberration</b> discussed for spherical mirrors can occur for lenses also". Should be "aberration". Checked on the page image, pdf p188.</p>
+</div>
+<div class="unit"><span class="utag">Chromatic aberration</span>
+<p>Mirrors show no dispersion, since reflection involves no refractive index. Lenses are transparent material with a different n per colour, so angular dispersion is present. A convex lens behaves like two thin prisms base to base, a concave lens like two vertex to vertex (Fig 9.23 a, b).</p>
+<p>A thick lens then focuses each colour of a polychromatic beam at a different point: <b>chromatic aberration</b>. Violet, most deviated, focuses closest to the pole (Fig 9.24 a, b). Longitudinal chromatic aberration, transverse chromatic aberration and the circle of least confusion follow the same definitions as for spherical aberration of mirrors.</p>
+</div>
+<div class="unit"><span class="utag">Achromatic combination of two lenses in contact</span>
+<p>Killing chromatic aberration for all colours at once is impossible. Eliminate it for the extremes and the rest shrink. Two routes: a convex and a concave lens in contact, or two thin convex lenses properly separated. Either is an <b>achromatic combination</b>.</p>
+<p>Setup: ω₁, ω₂ the dispersive powers of the two materials in contact. Focal lengths carry suffixes V, R, Y (yellow = mean colour). K₁ = (1/R₁ - 1/R₂) for lens 1, K₂ likewise.</p>
+<p>Two thin lenses in contact: 1/f = 1/f₁ + 1/f₂, used separately per colour. Achromatism needs the combination's focal length equal for violet and red: 1/f_V = 1/f_R. With lens makers (Eq 9.7):</p>
+<p class="f">(n₁V - 1)K₁ + (n₂V - 1)K₂ = (n₁R - 1)K₁ + (n₂R - 1)K₂</p>
+<p class="f">∴ K₁/K₂ = (n₂V - n₂R)/(n₁V - n₁R) — Eq (9.17)</p>
+<p>For the mean colour yellow, 1/f_Y = 1/f₁Y + 1/f₂Y with 1/f₁Y = (n₁Y - 1)K₁ and 1/f₂Y = (n₂Y - 1)K₂:</p>
+<p class="f">K₁/K₂ = (n₂Y - 1)/(n₁Y - 1) × (f₂Y/f₁Y) — Eq (9.18)</p>
+<p>Equate the right sides of (9.17) and (9.18) and rearrange:</p>
+<p class="f">f₂Y/f₁Y = ω₂/ω₁ — Eq (9.19), the condition for achromatism of two lenses in contact</p>
+<p>ω is always positive, so one lens must be convex and the other concave. If the second is concave, f₂Y is negative.</p>
+<p class="f">1/f_Y = 1/f₁Y + 1/f₂Y; for a converging combination f_Y &gt; 0 → f₁Y &lt; f₂Y and ω₁ &gt; ω₂</p>
+<p>So between flint (n = 1.655) and crown (n = 1.517): the converging (convex) lens must be crown glass, the diverging (concave) lens flint glass.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.11 · Spectacles after a cataract operation</span>
+<p>Concavo-convex spectacles of curvatures 10 cm and 50 cm, crown glass n_R = 1.51, n_V = 1.53. Longitudinal chromatic aberration between the extreme colours?</p>
+<p>Concavo-convex: both radii same sign. Convex face towards the object → both positive.</p>
+<p class="f">1/R₁ - 1/R₂ = 1/10 - 1/50 = 0.08 cm⁻¹</p>
+<p class="f">1/f_R = (1.51 - 1) × 0.08 = 0.0408 → f_R = 1/0.0408 = 24.51 cm</p>
+<p class="f">1/f_V = (1.53 - 1) × 0.08 = 0.0424 → f_V = 1/0.0424 = 23.58 cm</p>
+<p class="f">Longitudinal chromatic aberration = f_R - f_V = 24.51 - 23.58 = <b>0.93 cm</b> (recomputed; the book prints 1.93 cm, see the Slip box)</p>
+<p>The book asks you to verify the same answer with the concave surface facing the incident rays.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p179, Ex 9.11: it prints 1/f_R = 0.0408 and then "f_R = <b>25.51 cm</b>". But 1/0.0408 = 24.51 cm. The printed aberration "25.51 - 23.58 = 1.93 cm" should be 24.51 - 23.58 = <b>0.93 cm</b>. The same solution also says "For a <b>concavo-concave</b> lens, both the radii of curvature are either positive or both negative". The problem's lens is concavo-convex. A double concave lens has radii of opposite signs. So the word should be "concavo-convex". Checked on the page image, pdf p189.</p>
+</div>
+<div class="unit"><span class="utag">Spherical aberration of lenses and its four fixes</span>
+<p>Longitudinal, transverse and circle of least confusion follow the mirror definitions (Fig 9.25 a, b).</p>
+<p><b>(i)</b> Cheapest: use a planoconvex or planoconcave lens with the curved side facing the incident rays. Reversing it raises the aberration appreciably.</p>
+<p><b>(ii)</b> A certain ratio of radii for a given n almost eliminates it: R₁/R₂ = 1/6 for n = 1.5, and 1/5 for n = 2.</p>
+<p><b>(iii)</b> Two thin converging lenses separated by the difference of their focal lengths, the larger-f lens facing the incident rays, reduces it considerably.</p>
+<p><b>(iv)</b> Convex lens has positive spherical aberration (real image), concave negative. A suitable pair, preferably a double convex of smaller f with a planoconcave of larger f, eliminates it completely.</p>
+</div>
+
+<h2>9.11 Optical instruments</h2>
+<div class="unit"><span class="utag">Visual angle and the limit of the eye</span>
+<p>Apparent size does not follow actual size. A far mountain looks smaller than a near tree, because the mountain subtends the smaller <b>visual angle</b> at the eye. Apparent size depends on the visual angle subtended from the object's position. To see bigger, bring the object closer or go closer to it.</p>
+<p>The eye lens cannot focus on objects closer than a limit: the <b>least distance of distinct vision D</b>. For a normal unaided eye, D = 25 cm. Closer than that, no clear vision. An object too small (an ant's legs) subtends too small a visual angle even at 25 cm, and a star is beyond bringing closer. The microscope handles the first case, the telescope the second. Both increase the visual angle: <b>angular magnification or magnifying power</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p180 calls D the "least distance of <b>distance</b> vision". Should be "distinct vision", which is what the book itself says later on the same page. Checked on the page image, pdf p190.</p>
+</div>
+<div class="unit"><span class="utag">Magnifying power</span>
+<p class="f">M = β/α — visual angle of the image over visual angle of the object</p>
+<p>For microscopes, α is the angle at the least distance of distinct vision (Fig 9.26 a, b). For telescopes, α is the angle subtended from the object's own position, since it cannot be brought closer.</p>
+</div>
+<div class="unit"><span class="utag">Simple microscope (reading glass)</span>
+<p>A convex lens used to read small print, or by a watch-maker on tiny parts, is a simple microscope. Object within the focus → erect, virtual, magnified image. Object and image share the visual angle β. The image sits no closer than D, while the object now sits nearer than D. So β &gt; α and the object appears bigger.</p>
+<p class="f">M = β/α ≅ tan β/tan α = (BA/u)/(BA/D) = D/u (numerically)</p>
+<p><b>Limiting cases:</b></p>
+<p><b>(i) Maximum M:</b> image at D. Then 1/f = 1/v - 1/u with v = -D gives 1/u = 1/f + 1/D, so:</p>
+<p class="f">M_max = D/u = 1 + D/f</p>
+<p><b>(ii) Minimum M:</b> image at infinity, i.e. u = f (numerically).</p>
+<p class="f">M_min = D/u = D/f</p>
+<p>So a lens of focal length f magnifies angularly between D/f and 1 + D/f only. With D = 25 cm and f = 5 cm: M_min = 5, M_max = 6. The image appears only 5 to 6 times bigger.</p>
+<p>Note the difference from lateral magnification. At M_min = 5 the image is at infinity: m = v/u = ∞, infinite image size, yet it appears only 5 times bigger. At M_max = 6, v = -25 cm, u = -25/6 cm, m = v/u = 6: image size 6 times the object, and it appears 6 times larger.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.12 · Reading 0.5 mm letters with an f = 10 cm lens</span>
+<p>Magnifying glass f = 10 cm, letters of thickness 0.5 mm held 8 cm away. Image size? How big do the letters appear? Can you read them at 5 cm from the lens?</p>
+<p class="f">f = +10 cm, u = -8 cm → 1/v = 1/10 - 1/8 → v = -40 cm</p>
+<p class="f">m = v/u = 40/8 = 5 → image size = 5 × 0.5 mm = 2.5 mm</p>
+<p class="f">M = D/u = 25/8 = 3.125 → letters appear 3.125 times bigger: 3.125 × 0.5 mm = 1.5625 mm</p>
+<p>Held at u = -5 cm: v = -10 cm. An average eye needs the image at or beyond 25 cm. The image at 10 cm is too close, so the letters cannot be read at 5 cm from the lens.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p182, Ex 9.12: "i.e., 3.125 × 0.5 = <b>1.5625 cm</b>". The input was 0.5 mm, so the apparent size is 1.5625 <b>mm</b>, not cm. Two lines later it prints "For <b>µ</b> = - 5 cm", the Greek letter µ where the object distance u is meant. Checked on the page image, pdf p192.</p>
+</div>
+<h2>Compound microscope</h2>
+<div class="unit"><span class="utag">Why two lenses, and the construction</span>
+<p>A simple microscope's power grows as f shrinks, but a smaller-f lens is thicker and its spherical and chromatic aberrations dominate. For higher power, use more than one lens: a compound microscope, viewing objects of sizes about 10⁻¹ mm to 10⁻³ mm. Erect or inverted does not matter here.</p>
+<p>Two convex lenses in a tube with adjustable length. The smaller one (aperture ~4 to 6 mm) facing the object is the <b>objective</b>. The one the observer jams the eye against is the <b>eye lens</b>. In practice it is an eyepiece of two planoconvex lenses (Fig 9.27).</p>
+<p>Tiny object AB sits between f and 2f of the objective → real, inverted, magnified image A′B′ in front of the eye lens. The eye lens is adjusted so A′B′ falls within its focus. The eye lens then works as a simple microscope. It gives the virtual, magnified final image A″B″, inverted w.r.t. the original object.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p182: "Other lens with which the observer jams her/his eye is <b>litter</b> larger and called as the eye lens". Should be "little". Checked on the page image, pdf p192.</p>
+</div>
+<div class="unit"><span class="utag">Magnifying power and length</span>
+<p>The final image A″B″ makes visual angle β at the eye jammed at the eye lens. The object from distance D makes α. With tan β = A″B″/v_e = A′B′/u_e and tan α = AB/D:</p>
+<p class="f">M = tan β/tan α = (A′B′/AB) × (D/u_e)</p>
+<p class="f">∴ M = m_o × M_e</p>
+<p>m_o = A′B′/AB = v_o/u_o is the linear magnification of the objective. M_e = D/u_e is the angular magnification of the eye lens. Length of the microscope:</p>
+<p class="f">L = distance between the lenses = v_o + u_e</p>
+<p><b>Remarks:</b></p>
+<p><b>(i)</b> Raising m_o needs smaller u_o, so the object moves towards the focus of the objective. That raises v_o and hence the length. m_o grows only within the length limit.</p>
+<p><b>(ii)</b> M_e ranges from D/f_e (final image at infinity) to 1 + D/f_e (final image at D). M_e and m_o together fix the minimum and maximum power of the microscope.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p182, in the compound-microscope derivation: "tan α = AB/D (<b>Fig. 9.29</b> (a))". The visual-angle figure is Fig. 9.26 (a). The chapter has no Fig. 9.29. Checked on the page image, pdf p192.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 9.13 · Pocket microscope</span>
+<p>Eye lens f_e = 6.25 cm, objective f_o = 2 cm. At microscope length 15 cm the final image appears biggest. Estimate the object distance from the objective and the magnifying power.</p>
+<p>Biggest final image → final image at D = 25 cm. Eye lens:</p>
+<p class="f">1/f_e = 1/v_e - 1/u_e → 1/6.25 = 1/(-25) - 1/u_e → u_e = -5 cm</p>
+<p class="f">v_o = L - u_e = 15 - 5 = 10 cm</p>
+<p class="f">Objective: 1/f_o = 1/v_o - 1/u_o → 1/2 = 1/10 - 1/u_o → u_o = -2.5 cm</p>
+<p class="f">M = (v_o/u_o)(D/u_e) = (10/2.5)(25/5) = 4 × 5 = <b>20</b> ✓</p>
+</div>
+<h2>Telescope</h2>
+<div class="unit"><span class="utag">Terrestrial and astronomical</span>
+<p>Telescopes view terrestrial or astronomical bodies. Essentially two lenses, or one large parabolic mirror plus a lens. The objective (facing the object) has as large an aperture as possible. Newtonian telescopes put a large parabolic mirror facing the object.</p>
+<p><b>Terrestrial telescope:</b> objects on the Earth (mountains, trees, players in a stadium). The final image must be erect, so the eye lens is concave (the popular binocular) or a third convex lens re-inverts the image. This text discusses the astronomical telescope.</p>
+<p><b>Astronomical telescope:</b> planets, stars, galaxies. No need of an erect image. Convex eye lens (Fig 9.28).</p>
+</div>
+<div class="unit"><span class="utag">Magnifying power and length</span>
+<p>The object cannot be brought to D, so α is its visual angle from its own position, practically at infinity. The final image's angle β can be adjusted to D. Under normal adjustment, though, the final image is also at infinity. It subtends a larger angle than the object. (An image truly at infinity gives no parallax at the cross wires.) The incident beam leans at α to the axis. The emergent beam leans at the larger β. That is angular magnification.</p>
+<p>The objective (f_o) focuses the parallel beam at f_o, giving an inverted image AB. For normal adjustment the eye lens places AB at its own focus, so the rays beyond it leave parallel, inclined at β.</p>
+<p class="f">M = tan β/tan α = (BA/f_e)/(BA/f_o) = f_o/f_e</p>
+<p class="f">L = f_o + f_e — normal adjustment</p>
+<p>Within the length limit, choose the largest possible f_o and the smallest possible f_e for maximum power.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 14 (book's numbering) · f_o = 1 m, L = 1.05 m</span>
+<p>Objective of an astronomical telescope has f_o = 1 m. Under normal adjustment the length is 1.05 m. Eyepiece focal length and magnifying power?</p>
+<p class="f">L = f_o + f_e → 1.05 = 1 + f_e → f_e = 0.05 m = 5 cm</p>
+<p class="f">M = f_o/f_e = 1/0.05 = <b>20</b> ✓</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p184, Ex 14: the solution prints "1.05 = 1 + <b>f₀</b> ∴ f_e = 0.05 m". The middle term should read 1 + f_e; as printed it says f₀ = 0.05 and then concludes f_e = 0.05. Checked on the page image (200 dpi), pdf p194.</p>
+</div>
+
+<h2 class="ch">Exercises</h2>
+<h3>Q1 · Choose the correct option</h3>
+<div class="unit"><span class="utag">i) Light consists of</span>
+<p>(A) rays (B) waves (C) corpuscles (D) photons obeying the rules of waves.</p>
+<p>The dual nature: energy-carrier photons guided by EM wave rules (9.2).</p>
+<p class="key">Answer: (D) photons obeying the rules of waves.</p>
+</div>
+<div class="unit"><span class="utag">ii) Which of the lenses P, Q, R, S have positive focal length?</span>
+<p>Four optically denser lens outlines, P Q R S. (A) Only P (B) Only P and Q (C) Only P and R (D) Only Q and S.</p>
+<p>For a denser lens, positive f means thicker in the middle. In the book's figure, Q (biconvex) and S (a meniscus thick in the middle) qualify. P and R are thicker at the edge.</p>
+<p class="key">Answer: (D) Only Q and S.</p>
+</div>
+<div class="unit"><span class="utag">iii) Mirrors inclined at 40°, object between them: number of images?</span>
+<p>(A) Only 8 (B) Only 9 (C) 8 or 9 (D) 9 or 10.</p>
+<p>n = 360/40 = 9, odd. Object on the bisector → 8, off it → 9 (Table 9.1 rules II and III).</p>
+<p class="key">Answer: (C) 8 or 9.</p>
+</div>
+<div class="unit"><span class="utag">iv) Concave mirror of curvature 40 cm for shaving: image double the object size. Object distance?</span>
+<p>(A) 10 cm only (B) 20 cm only (C) 30 cm only (D) 10 cm or 30 cm.</p>
+<p>f = -20 cm. Real inverted double image: m = 2 → v = 2u → 1/f = 1/2u + 1/u → u = 3f/2 = -30 cm. Virtual erect double image (the shaving case): u = -10 cm, m = v/u with v = +20 → m = 2. Both give |m| = 2.</p>
+<p class="key">Answer: (D) 10 cm or 30 cm.</p>
+</div>
+<div class="unit"><span class="utag">v) Which aberration will NOT occur for spherical mirrors?</span>
+<p>(A) Chromatic aberration (B) Coma (C) Distortion (D) Spherical aberration.</p>
+<p>Chromatic aberration needs a refractive index that varies with colour. Reflection has no refractive index.</p>
+<p class="key">Answer: (A) Chromatic aberration.</p>
+</div>
+<div class="unit"><span class="utag">vi) The fish, the monkey and Proxima b's water</span>
+<p>Fish sees a monkey at 2.5 m on the treetop. Monkey sees the fish 1.6 m below the surface. Tree height = fish depth. Refractive index? (A) 6/5 (B) 5/4 (C) 4/3 (D) 7/5.</p>
+<p>Real height = real depth = h. Fish looks up: apparent height = n·h = 2.5. Monkey looks down: apparent depth = h/n = 1.6. Multiply: h² = 2.5 × 1.6 = 4 → h = 2 m. Then n = 2.5/2 = 1.25 = 5/4.</p>
+<p class="key">Answer: (B) 5/4.</p>
+</div>
+<div class="unit"><span class="utag">vii) TIR is involved in: P) mirage, Q) rainbow, R) optical fibre, S) glittering of diamond</span>
+<p>(A) Only R and S (B) Only R (C) Only P, R and S (D) all the four.</p>
+<p>Mirage: relative index just under 1, critical angle near 90°, so TIR never happens (9.9). Rainbow: internal reflection, but never total (r always under i_c). Fibre and diamond: both run on TIR.</p>
+<p class="key">Answer: (A) Only R and S.</p>
+</div>
+<div class="unit"><span class="utag">viii) Spectacles of number -2 for distant vision</span>
+<p>(A) bi-concave (B) double concave (C) concavo-convex (D) convexo-concave.</p>
+<p>Negative number needs a diverging lens, and spectacle lenses are meniscus shaped. Concavo-convex serves negative numbers (9.7, Fig 9.11 e).</p>
+<p class="key">Answer: (C) concavo-convex.</p>
+</div>
+<div class="unit"><span class="utag">ix) Air bubble at the centre of a glass marble</span>
+<p>Marble n = 1.5, radius of curvature 1.5 cm, bubble at its centre. Where does it appear from outside? (A) 1 cm inside (B) at the centre (C) 5/3 cm inside (D) 2 cm inside.</p>
+<p>Single spherical surface, Eq (9.4). n₁ = 1.5, n₂ = 1, u = -1.5 cm, R = -1.5 cm:</p>
+<p class="f">(1 - 1.5)/(-1.5) = 1/v - 1.5/(-1.5) → 1/3 = 1/v + 1 → 1/v = -2/3 → v = -1.5 cm</p>
+<p>The image sits 1.5 cm inside, exactly at the centre. Rays from the centre hit the sphere along radii, normal to the surface, so they pass undeviated.</p>
+<p class="key">Answer: (B) at the centre.</p>
+</div>
+<div class="unit"><span class="utag">x) Select the WRONG statement</span>
+<p>(A) Smaller angle of prism is recommended for greater angular dispersion. (B) Right-angled isosceles glass prism is commonly used for TIR. (C) Angle of deviation is practically constant for thin prisms. (D) For an emergent ray to be possible from the second refracting surface, a certain minimum angle of incidence is necessary from the first surface.</p>
+<p>Angular dispersion δ_VR = A(n_V - n_R) grows with A, not shrinks. So A is wrong. B, C, D are all true (9.6.1, Eq 9.13, 9.8).</p>
+<p class="key">Answer: (A).</p>
+</div>
+<div class="unit"><span class="utag">xi) Which prism material has maximum dispersive power?</span>
+<p>Deviations of extreme colours: (A) 7°, 10° (B) 8°, 11° (C) 12°, 16° (D) 10°, 14°.</p>
+<p>ω = 2(δ_V - δ_R)/(δ_V + δ_R). A: 2×3/17 = 0.353. B: 2×3/19 = 0.316. C: 2×4/28 = 0.286. D: 2×4/24 = 0.333.</p>
+<p class="key">Answer: (A) 7°, 10°.</p>
+</div>
+<div class="unit"><span class="utag">xii) Which is NOT involved in the formation of a rainbow?</span>
+<p>(A) refraction (B) angular dispersion (C) angular deviation (D) total internal reflection.</p>
+<p>The drop refracts twice, deviates and disperses each time, and reflects internally, but never totally (fact vii).</p>
+<p class="key">Answer: (D) total internal reflection.</p>
+</div>
+<div class="unit"><span class="utag">xiii) Statements about a simple microscope</span>
+<p>(P) It allows us to keep the object within the least distance of distinct vision. (Q) Image appears biggest if the object is at the focus. (R) It is simply a convex lens. (A) Only P correct (B) Only P and Q (C) Only Q and R (D) Only P and R.</p>
+<p>P: correct, the object sits within D and the image lands at or beyond D. Q: wrong. Object at the focus gives the image at infinity, M = D/f = M_min, the smallest power, not the biggest. R: correct.</p>
+<p class="key">Answer: (D) Only (P) and (R) are correct.</p>
+</div>
+<h3>Q2 · Answer in detail</h3>
+<div class="unit"><span class="utag">i) Nature of light. What wave and particle optics explain</span>
+<p>Light is an EM wave that also comes as photons: energy-carrier particles guided by EM wave rules. Wave optics explains interference, diffraction, polarization and the Doppler effect. Particle nature explains the photoelectric effect, emission of spectral lines and the Compton effect, all interactions of light with matter.</p>
+</div>
+<div class="unit"><span class="utag">ii) What ray optics explains, and its assumptions</span>
+<p>Ray optics handles reflection, refraction, double refraction and total internal reflection. Assumptions (the four laws): straight-line travel in a homogeneous isotropic medium. Rays cross without disturbing each other. The laws of reflection. Snell's law of refraction.</p>
+</div>
+<div class="unit"><span class="utag">iii) Focal power</span>
+<p>Focal power is the converging or diverging ability of a mirror or lens: P = 1/f, in dioptre (1 D = 1 m⁻¹). Why the inverse: a stronger converger bends rays through a shorter distance, so its f is smaller. Power must grow as f shrinks, hence 1/f.</p>
+</div>
+<div class="unit"><span class="utag">iv) Concave mirror: diminished and magnified positions</span>
+<p>Diminished real image: object beyond 2f (image between f and 2f). Magnified real image: object between f and 2f (image beyond 2f). Magnified virtual erect image: object within f.</p>
+</div>
+<div class="unit"><span class="utag">v) Restrictions for clear images from spherical mirrors</span>
+<p>Objects and images close to the principal axis. Rays from the object confined to a cone of very small angle. Parallel beams paraxial. In short, a small aperture: at most one tenth of u, v and f.</p>
+</div>
+<div class="unit"><span class="utag">vi) Spherical aberration of mirrors: minimize and eliminate</span>
+<p>Rays far from the axis focus progressively closer to the pole. No single point focus exists, and the image blurs. The measures: longitudinal and transverse aberration, and the circle of least confusion. Minimize with a small aperture. Eliminate completely only by changing shape: a parabolic mirror focuses the whole parallel beam at one point.</p>
+</div>
+<div class="unit"><span class="utag">vii) Absolute and relative refractive index</span>
+<p>Absolute: n = c/v, speed in vacuum over speed in the medium. Glass n = 1.5 means light goes 1.5 times slower in glass than in vacuum. Relative: ₁n₂ = n₂/n₁ = v₁/v₂, index of medium 2 w.r.t. medium 1. Glass (1.5) w.r.t. water (4/3): 1.5/(4/3) = 1.125.</p>
+</div>
+<div class="unit"><span class="utag">viii) Mirage as refraction</span>
+<p>Hot road → hottest air at road level → refractive index rising with height. A ray from the top of an object bends progressively horizontal, then upward. It reaches the observer as if from below the road. That is the illusion of a water surface. No TIR: the relative index is just under 1, so i_c ≈ 90°.</p>
+</div>
+<div class="unit"><span class="utag">ix) Conditions for TIR. Critical angle expression</span>
+<p>Two conditions. First, light travels from the denser to the rarer medium. Second, the incidence in the denser medium meets or exceeds the critical angle. Example: the LED in Ex 9.5, visible everywhere but just visible along the edge. Critical angle i_c: incidence in the denser medium for which the refraction is 90°. Snell at i_c: µ sin i_c = sin 90° = 1 → sin i_c = 1/µ.</p>
+</div>
+<div class="unit"><span class="utag">x) Optical fibre: construction, working, advantages</span>
+<p>Hair-thin transparent flexible core in an optically rarer cladding, plus buffer and jacket. Under 0.5 mm total. The signal ray suffers multiple total internal reflections in the core and emerges kilometres away with very low loss at about 2,00,000 km/s. Advantages over electronic communication: broad bandwidth (90000+ TV channels), immunity to EM interference, and loss under 0.2 dB/km. Also electrical insulation (no ground loops or lightning), no copper to steal, and security against internal damage.</p>
+</div>
+<div class="unit"><span class="utag">xi) Why prism binoculars beat traditional ones</span>
+<p>Two plain cylinders cannot sit farther apart than the eyes, which caps the field of view. Two isosceles right-angled glass prisms per side fold the optical path by total internal reflection (i_c ≈ 42°). The objectives sit wider apart while the eyepieces stay at eye spacing. Wider field, shorter body.</p>
+</div>
+<div class="unit"><span class="utag">xii) Single spherical surface: derive the object-image relation</span>
+<p>Setup as in 9.7: surface of radius R between media n₁ and n₂ (n₁ &lt; n₂), object O at -u in n₁. Snell for paraxial rays: n₁i = n₂r, with i = α + β, r = β - γ and α = arc AP/(-u), β = arc AP/R, γ = arc AP/v. Substitute and cancel the arc:</p>
+<p class="f">(n₂ - n₁)/R = n₂/v - n₁/u</p>
+<p>Assumptions: paraxial rays, small angles (sin θ ≅ θ), point object. Same expression holds for every combination of media, surface shape and image type, values substituted with Cartesian signs.</p>
+</div>
+<div class="unit"><span class="utag">xiii) Lens makers' equation. Why the name. When f = |R|</span>
+<p>Apply the single-surface formula to each surface of a thin lens and add: (n-1)/R₁ = n/v₁ - 1/u and (1-n)/R₂ = 1/v - n/v₁ give 1/f = (n - 1)(1/R₁ - 1/R₂). Spectacle-makers grind glass to the radii this equation prescribes, hence the name. f and R are numerically equal for a thin symmetric double convex lens with n = 1.5: 1/f = 2(n-1)/R = 1/R.</p>
+</div>
+<h3>Q3 · Numerical examples</h3>
+<div class="unit"><span class="utag">i) Light reaching the bottom of a 36 cm water vessel</span>
+<p>Ray strikes water (n = 4/3) at i = 53°. Depth 36 cm. Time to reach the bottom? (3:4:5 triangle: angles ≈ 37°, 53°, 90°.)</p>
+<p class="f">sin r = sin 53°/(4/3) = 0.8 × 3/4 = 0.6 → r = 37°</p>
+<p class="f">path = 36/cos 37° = 36/0.8 = 45 cm; v = c/n = 2.25×10⁸ m/s</p>
+<p class="f">t = 0.45/2.25×10⁸ = 2×10⁻⁹ s = <b>2 ns</b> ✓ (printed answer)</p>
+</div>
+<div class="unit"><span class="utag">ii) Images between mirrors at 35°, 36°, 40°, 45°</span>
+<p class="f">35°: n = 360/35 = 10.28 → N = 10</p>
+<p class="f">36°: n = 10, even → N = 9</p>
+<p class="f">40°: n = 9, odd → N = 8 on the bisector (rule II), N = 9 off it (rule III) → 9 or 8</p>
+<p class="f">45°: n = 8, even → N = 7</p>
+<p><b>10, 9, 9 or 8, 7</b> ✓ (printed answers)</p>
+</div>
+<div class="unit"><span class="utag">iii) Sheet on the axis of a concave mirror</span>
+<p>Sheet 30 cm × 3 cm on the principal axis of a concave mirror, f = 30 cm. Draw the image to scale.</p>
+<p>The printed problem states no position, but its answer fixes it: nearer end at 45 cm, far end at 75 cm (see the Slip box). Then:</p>
+<p class="f">u = -45 → 1/v = 1/f - 1/u = -1/30 + 1/45 → v = -90 cm; m = 90/45 = 2 → height 6 cm</p>
+<p class="f">u = -75 → v = -50 cm; m = 50/75 = 2/3 → height 2 cm</p>
+<p class="f">At u = -60 (2f): v = -60, m = 1 → height 3 cm</p>
+<p>Inverted image from <b>50 cm to 90 cm</b>, height running from 2 cm to 6 cm, 3 cm at 60 cm. The outer boundary is a curve ✓ (printed answer)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p186, Q3 iii: the problem never says where the sheet is placed, and the image depends on that. The printed answer (image from 50 cm to 90 cm) needs a position. The nearer end at 45 cm, the far end at 75 cm. Checked on the page image, pdf p196.</p>
+</div>
+<div class="unit"><span class="utag">iv) Minibus in a convex rear-view mirror</span>
+<p>Convex mirror of curvature 1.2 m. Minibus 2.4 m × 2.4 m, 6.6 m away. Image size?</p>
+<p class="f">f = +0.6 m, u = -6.6 m → 1/v = 1/f - 1/u = 1/0.6 + 1/6.6 = 7.2/3.96 → v = 0.55 m</p>
+<p class="f">m = v/u = 0.55/6.6 = 1/12 → image = 2.4/12 = <b>0.2 m square</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">v) Ink spot under glass and water</span>
+<p>Glass slab 2.5 cm (n = 5/3) on an ink spot; thin-bottomed beaker with 8 cm of water (n = 4/3) on the glass. Apparent depth from outside air?</p>
+<p class="f">Apparent depth = t₁/n₁ + t₂/n₂ = 2.5/(5/3) + 8/(4/3) = 1.5 + 6 = <b>7.5 cm</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">vi) Same-size image after shifting the lens by f</span>
+<p>Convex lens above a 6 cm pencil: image of some size. Shift the lens by exactly f: image of the SAME size again. Image size?</p>
+<p>Same size at two positions f apart means one virtual, one real image, both with |m| equal. Solve with u₁ = f/2 (virtual, m = 2) and u₂ = 3f/2 (real, m = 2):</p>
+<p class="f">u₁ = f/2: 1/v₁ = 1/f - 2/f → v₁ = -f → |m₁| = f/(f/2) = 2</p>
+<p class="f">u₂ = 3f/2: 1/v₂ = 1/f - 2/3f = 1/3f → v₂ = 3f → |m₂| = 2</p>
+<p class="f">Shift = 3f/2 - f/2 = f ✓. Image size = 2 × 6 = <b>12 cm</b> ✓</p>
+</div>
+<div class="unit"><span class="utag">vii) TIR inside a slab: find n and DQ</span>
+<p>Rectangular section ABCD of a slab, 6 cm wide, 3 cm tall. Green LED at bottom-left corner B. A ray suffers TIR at P on the top edge AD, 4 cm from A.</p><p>It then strikes the right edge CD at Q. Find n and DQ. At Q: partial or total internal reflection? (Use the 3:4:5 angles.)</p>
+<p class="f">At P: incidence on the top surface = 53° (tan = 4/3 from the normal). TIR there → i_c = 53° → n = 1/sin 53° = 1/0.8 = <b>5/4</b></p>
+<p class="f">Reflected ray travels 2 cm across to edge CD, dropping 1.5 cm (same 3:4:5 slope) → DQ = <b>1.5 cm</b></p>
+<p class="f">At Q the incidence on the vertical edge is 37° &lt; i_c = 53° → <b>partial</b> internal reflection ✓ (printed answers)</p>
+</div>
+<div class="unit"><span class="utag">viii) Thick double convex lens, object 10 cm away</span>
+<p>Thick double convex lens, n = 1.5, radii 10 cm and 8 cm, central thickness 2 cm. Object 10 cm from one surface. Final image? Use the single-surface formula twice.</p>
+<p class="f">Surface 1 (R = +10, n₁ = 1, n₂ = 1.5): (1.5-1)/10 = 1.5/v₁ - 1/(-10) → 0.05 = 1.5/v₁ + 0.1 → v₁ = -30 cm</p>
+<p class="f">Virtual image 30 cm left of surface 1 → object for surface 2 at 32 cm left of it</p>
+<p class="f">Surface 2 (R = -8, n₁ = 1.5, n₂ = 1): (1-1.5)/(-8) = 1/v₂ - 1.5/(-32) → 0.0625 = 1/v₂ + 0.0469 → v₂ = <b>64 cm</b> ✓ (64 cm beyond the other surface, printed answer)</p>
+</div>
+<div class="unit"><span class="utag">ix) Ray at 37° on an equilateral prism. Then adjustable A</span>
+<p>i = 37°, A = 60°, n = 3/2. Emergence and deviation? Then the A for which the ray just emerges at the same i.</p>
+<p class="f">sin r₁ = sin 37°/1.5 = 0.6/1.5 = 0.4 → r₁ = 23.6° (using sin 37° = 0.6)</p>
+<p class="f">r₂ = 60 - 23.6 = 36.4° → sin e = 1.5 sin 36.4° = 1.5 × 0.593 = 0.889 → e = <b>63°</b></p>
+<p class="f">δ = i + e - A = 37 + 63 - 60 = <b>40°</b> ✓</p>
+<p class="f">Just emerges: r₂ = i_c = sin⁻¹(1/1.5) = 41°49′ → A = r₁ + i_c = 23°35′ + 41°49′ = <b>65°24′</b> ✓ (printed answers)</p>
+</div>
+<div class="unit"><span class="utag">x) Angular dispersion and dispersive power from data</span>
+<p>n_R = 1.62, n_V = 1.66, δ_R = 3.1°. Find δ_VR and ω_VR.</p>
+<p class="f">δ_R = A(n_R - 1) → A = 3.1/0.62 = 5°</p>
+<p class="f">δ_VR = A(n_V - n_R) = 5 × 0.04 = <b>0.2°</b></p>
+<p class="f">δ_Y = A(n_Y - 1) = 5 × 0.64 = 3.2° (n_Y = 1.64, the mean)</p>
+<p class="f">ω_VR = 0.2/3.2 = <b>1/16 = 0.0625</b> ✓ (printed answers)</p>
+</div>
+<div class="unit"><span class="utag">xi) Chromatic aberration of a flint lens</span>
+<p>Flint glass, n from 1.60 to 1.66 over the visible range. Thin convex lens, radii 10 cm and 15 cm. Aberration between extreme colours?</p>
+<p class="f">K = 1/10 + 1/15 = 1/6 cm⁻¹ (both surfaces converging)</p>
+<p class="f">1/f_R = (1.60 - 1)/6 = 0.1 → f_R = 10 cm</p>
+<p class="f">1/f_V = (1.66 - 1)/6 = 0.11 → f_V = 9.09 cm</p>
+<p class="f">f_R - f_V = 10 - 9.09 = <b>10/11 cm ≈ 0.91 cm</b> ✓ (printed answer)</p>
+</div>
+<div class="unit"><span class="utag">xii) Reading spectacles of number 2.00</span>
+<p>Spectacles of number 2.00 for reading. Range of magnifying power? Then: concavo-convex lens (n = 1.5), one curvature 10 cm. Estimate the other.</p>
+<p class="f">P = 2 D → f = 50 cm. M_min = D/f = 25/50 = <b>0.5</b>; M_max = 1 + D/f = <b>1.5</b> ✓</p>
+<p class="f">1/50 = (1.5 - 1)(1/10 - 1/R₂) → 1/10 - 1/R₂ = 1/25 → 1/R₂ = 3/50 → R₂ = <b>50/3 cm</b> ✓ (printed answers)</p>
+</div>
+<div class="unit"><span class="utag">xiii) Designing a compound microscope</span>
+<p>Eye lens power 6 D. Maximum magnifying power at least 12.5. Length capped at 25 cm. Minimum focal power of the objective, and its radius if biconvex with n = 1.5.</p>
+<p class="f">f_e = 1/6 m = 16.67 cm → M_e(max) = 1 + D/f_e = 1 + 25/16.67 = 2.5</p>
+<p class="f">M = m_o × M_e ≥ 12.5 → m_o ≥ 5</p>
+<p class="f">u_e = D/M_e = 25/2.5 = 10 cm → v_o = L - u_e = 25 - 10 = 15 cm</p>
+<p class="f">m_o = v_o/u_o = 5 → u_o = 3 cm → 1/f_o = 1/15 + 1/3 = 6/15 → f_o = 2.5 cm → P_o = 1/0.025 = <b>40 D</b></p>
+<p class="f">Biconvex, n = 1.5: f = R → R = <b>2.5 cm</b> ✓ (printed answers)</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<div class="check"><span class="tag">Final check</span>
+<ol>
+<li>State the four laws of ray optics and the principle they all come from.</li>
+<li>Two mirrors at 50°: how many images, and why? What changes at 45°?</li>
+<li>Write 1/f = 1/v + 1/u with the Cartesian rules. Why is a convex mirror's f positive?</li>
+<li>Why does a pool look shallower than it is? Derive n = real/apparent depth.</li>
+<li>State the two conditions for TIR and derive sin i_c = 1/µ. Why does a diamond glitter?</li>
+<li>Derive (n₂ - n₁)/R = n₂/v - n₁/u and say what each symbol is.</li>
+<li>Write the lens makers' equation. When is f numerically equal to R?</li>
+<li>Prism: derive A = r₁ + r₂ and δ = i + e - A. What is special at minimum deviation?</li>
+<li>Define dispersive power. Why does it not depend on the prism's size?</li>
+<li>Why is a rainbow seen only mornings and evenings, and why is the secondary bow's order flipped?</li>
+<li>What is the achromatism condition for two lenses in contact? Which lens is crown, which flint?</li>
+<li>Give the magnifying power and length of a simple microscope, a compound microscope and an astronomical telescope.</li>
+</ol>
+<div class="soln">
+<p>1. Straight-line travel in a homogeneous isotropic medium. Independence of rays. Laws of reflection. Snell's law. All from Fermat's principle of least (extreme) time.</p>
+<p>2. n = 360/50 = 7.2, not an integer → N = 7. At 45°, n = 8, even → N = 7. Same count, different rule.</p>
+<p>3. Distances from the pole, left negative, right positive, up positive, down negative, incident rays left to right facing the polished side. A convex mirror's focus lies behind the surface, to the right of the pole, so f &gt; 0.</p>
+<p>4. Rays from the bottom bend away from the normal on leaving water. The eye reads them straight, so the bottom looks raised. With tan ≅ sin for small angles, n = sin r/sin i = (x/A)/(x/R) = R/A.</p>
+<p>5. Denser to rarer medium, and i ≥ i_c. Snell at i_c with 90° refraction gives µ sin i_c = 1. Diamond's n ≈ 2.4 makes i_c ≈ 24.5°, so most entering light totally reflects and returns.</p>
+<p>6. n₁i = n₂r with i = α + β, r = β - γ; α = arc/u, β = arc/R, γ = arc/v; cancel the arc. n₁: medium of the real object, n₂: the other medium, R: radius of curvature, u and v: object and image distances from the pole.</p>
+<p>7. 1/f = (n - 1)(1/R₁ - 1/R₂). f = R for a thin symmetric double convex lens with n = 1.5.</p>
+<p>8. Quadrilateral and triangle on the normals give A + ∠QNR = 180° and r₁ + r₂ + ∠QNR = 180°, so A = r₁ + r₂. δ is the exterior angle: δ = (i - r₁) + (e - r₂) = i + e - A. At minimum deviation, i = e and r₁ = r₂, the only symmetric passage, QR parallel to the base.</p>
+<p>9. ω = (δ_V - δ_R)/δ_Y = (n_V - n_R)/(n_Y - 1). The prism angle A cancels, so ω is a material property.</p>
+<p>10. The bow sits on cones of 41-43° (primary) and 51-53° (secondary) about the Sun-observer line. A high Sun pushes the common center down and the arches below the horizon. The secondary forms from rays hitting the lower part of the drop with two internal reflections, so its colour order flips.</p>
+<p>11. f₂Y/f₁Y = ω₂/ω₁. ω is positive, so one lens is convex and one concave. Converging combination: f₁Y &lt; f₂Y and ω₁ &gt; ω₂, so the convex lens is crown glass and the concave one flint.</p>
+<p>12. Simple: M between D/f and 1 + D/f. Compound: M = (v_o/u_o)(D/u_e), L = v_o + u_e. Telescope (normal adjustment): M = f_o/f_e, L = f_o + f_e.</p>
+</div>
+</div>
+<p>Done. You can now run any mirror or lens with one equation and one sign convention. Count images between inclined mirrors. Explain shallow pools, fibres, mirages and both rainbows. Split white light with a prism and measure its dispersive power. And size a microscope or a telescope from its lenses.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write n = c/v, sin i_c = 1/µ, (n₂-n₁)/R = n₂/v - n₁/u, 1/f = (n-1)(1/R₁ - 1/R₂), δ = A(n-1) and ω = (n_V-n_R)/(n_Y-1) from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Q3 i, iv, ix and x without looking. Derive the prism formula at minimum deviation and the achromatism condition.</li>
+<li><b>In a week (15 min):</b> redo Q1 and the instrument formulas of Q2 viii-xi. Explain to a friend why a mirage is not TIR, and why the secondary rainbow flips its colours. Also why a small-f lens is not the route to a better microscope.</li>
+</ol>
+
+</main>
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p9');
+  if (!root) return;
+  var KEY = 'kg-phys-ch9';
+  var NODES = {'A': 'ray laws + signs', 'B': 'mirrors', 'C': 'refraction + depth', 'D': 'TIR + critical angle', 'E': 'lenses + lens makers', 'F': 'prisms + dispersion', 'G': 'aberrations', 'H': 'instruments'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p9-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p9-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

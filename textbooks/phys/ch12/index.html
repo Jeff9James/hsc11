@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 12: Magnetism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> magnetism as a field story. Magnetic lines of force and the rules they obey. The bar magnet as a magnetic dipole, with pole strength and dipole moment. The field of a short magnet on its axis, on its equator, and at any point. Gauss' law of magnetism and what it says about monopoles. Then the Earth itself: its magnetic axis, the declination and dip at a place, and the maps that record them.</p>
+<p class="progress">Chapter 12 of 14 · Magnetism</p>
+<h1>Chapter 12 · Magnetism</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A magnet always carries two poles. Break it and each piece is a complete magnet again. No isolated magnetic pole has ever been found. A magnet's field is pictured with lines of force that leave the north pole, enter the south pole, and close inside the magnet. The field of a short bar magnet of dipole moment m at distance r is Ba = (µ0/4π)(2m/r³) on its axis and Beq = (µ0/4π)(m/r³) on its equator. The axial field is exactly twice the equatorial field at the same distance. At any other point the field has magnitude B = (µ0/4π)(m/r³)√(3cos²θ + 1). Because field lines always close, the total flux through any closed surface is zero. That is Gauss' law of magnetism. The Earth behaves like a huge magnet tilted from its spin axis. At any place the needle feels a horizontal part BH = B cos φ and a vertical part BV = B sin φ, where φ is the dip. Declination α measures how far magnetic north sits from true north. It is small in India.</p>
+<p><b>Five facts carry the chapter.</b> (1) Magnetic poles never come alone, so every magnet is a dipole with moment m = qm(2l). (2) Ba = (µ0/4π)(2m/r³) and Beq = (µ0/4π)(m/r³), so Ba = 2Beq at the same r. (3) At a general point, B = (µ0/4π)(m/r³)√(3cos²θ + 1) and tan α = ½ tan θ. (4) Gauss' law of magnetism: ∮B·dS = 0 over any closed surface, because lines of force close on themselves. (5) Earth's field splits as BH = B cos φ and BV = B sin φ, with tan φ = BV/BH.</p>
+</div>
+<p><b>Time:</b> about 140 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with the lines of force.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">12 Magnetism</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Read lines of force and magnetic flux</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Use pole strength and dipole moment</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Get the axial and equatorial fields</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Find the field at any point</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>State and use Gauss' law of magnetism</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Define declination, dip, and Earth's terms</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Split B into BH and BV, read magnetic maps</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p12"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="158" x2="60" y2="188" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="50" x2="284" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="76" x2="310" y2="106" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="207" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="214" x2="284" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">lines + flux</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">bar magnet</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">axial + equat</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">any point</text></g><g class="kg-node" data-skill="E" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">Gauss law</text></g><g class="kg-node" data-skill="F" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">Earth terms</text></g><g class="kg-node" data-skill="G" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">BH + BV</text></g></svg><div class="kg-status" id="kg-p12-status">Next: A - lines of force</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. You snap a bar magnet in two. Do you end up with a separate north pole and a separate south pole?</b><br>
+Answer: no. Each piece is a complete magnet with its own north and south poles. Isolated magnetic poles do not exist.</p>
+<p><b>2. At the same distance from a short bar magnet, where is the field stronger, on the axis or on the equator?</b><br>
+Answer: on the axis. The axial field is (µ0/4π)(2m/r³), exactly twice the equatorial field (µ0/4π)(m/r³).</p>
+<p><b>3. You wrap a closed surface around the north end of a magnet. What is the net magnetic flux through it?</b><br>
+Answer: zero. Every line of force that leaves the surface comes back through it, because the lines close on themselves.</p>
+<p><b>4. A dip needle at the magnetic equator. How does it settle?</b><br>
+Answer: horizontal. There the vertical component BV is zero and the dip angle is 0°. The whole field lies along the surface.</p>
+<p><b>5. What is the angle between the geographic meridian and the magnetic meridian called?</b><br>
+Answer: the magnetic declination. It is small in India, about 0°58′ west at Mumbai and 0°41′ east at Delhi.</p>
+</div>
+<h2>12.1 Introduction</h2>
+<div class="unit"><span class="utag">From lodestones to one force</span>
+<p>Magnetism has been known since before 600 B.C. Yet only in the twentieth century did scientists truly understand it. William Gilbert (1544-1603) was the first to study magnetism with the scientific method. He also showed that the Earth itself is a weak magnet. Hans Oersted (1777-1851) proposed a link between electricity and magnetism. James Clerk Maxwell (1831-1879) proved the two are different faces of one fundamental force field.</p>
+<p>In electrostatics you met fields and forces from charges and electric dipoles. Magnetism has the parallel ideas, with one difference. Magnetic poles never exist alone. Nature gives us dipoles, or quadrupoles, but never a single pole. This chapter covers elementary magnetism and the magnetism of the Earth.</p>
+</div>
+<div class="unit"><span class="utag">Facts worth fixing first</span>
+<p>Every magnet, whatever its size or shape, has two poles. We call them the north pole and the south pole. Break a magnet into pieces and each piece is an independent magnet with a somewhat weaker field. That is why isolated magnetic monopoles do not exist. The search for them still goes on.</p>
+<p>Like poles repel each other. Unlike poles attract. Hang a bar magnet or a needle freely and it settles along the geographic north-south line. These four facts run through everything that follows.</p>
+</div>
+
+<h2>12.2 Magnetic lines of force and the magnetic field</h2>
+<div class="unit"><span class="utag">Lines that leave N and enter S</span>
+<p>You already know electric lines of force from electrostatics. Magnetic lines of force play the same picturing role here. Outside a bar magnet they run from the north pole to the south pole. Inside the magnet they run back from south to north, so each line closes on itself.</p>
+</div>
+<div class="unit"><span class="utag">Four properties to hold on to</span>
+<p><b>1. Closed loops.</b> The lines of force of a magnet or a solenoid form closed loops. Electric dipole lines do not. They start on the positive charge and stop on the negative charge, with no return path.</p>
+<p><b>2. Tangent gives the direction.</b> The net magnetic field B at any point points along the tangent to the line of force there, in the direction of the line.</p>
+<p><b>3. Crowding gives the strength.</b> The number of lines crossing unit area tells you the magnitude of B. Where lines crowd, the field is strong. Where they spread, it is weak.</p>
+<p><b>4. Lines never cross.</b> If two lines intersected, the field would have two directions at that point. The field has one direction everywhere, so crossing is impossible.</p>
+</div>
+<div class="unit"><span class="utag">Flux, and B as flux per area</span>
+<p>Count the lines passing through a surface and you have the magnetic flux φ through it. Spread over an area A, the flux per unit area is the field strength.</p>
+<p class="f">B = φ/A</p>
+<p>The SI unit of B is the tesla (T), one weber per square metre. An older unit, the gauss, still turns up in tables.</p>
+<p class="f">1 Tesla = 10⁴ Gauss</p>
+<p>In a uniform field the lines are parallel and evenly spaced. In a nonuniform field they bend and crowd, as they do near a pole.</p>
+</div>
+<h2>12.3 The bar magnet as a dipole</h2>
+<div class="unit"><span class="utag">Pole strength and magnetic length</span>
+<p>Give each pole a pole strength qm, positive at the north pole and negative at the south pole. The poles sit a short distance in from the ends. The separation of the poles inside the magnet is 2l. We call 2l the magnetic length of the magnet.</p>
+<p>The magnetic length is about 5/6 of the geometric length you measure with a ruler.</p>
+<p class="f">magnetic length = (5/6) × geometric length</p>
+</div>
+<div class="unit"><span class="utag">Magnetic dipole moment</span>
+<p>The pole strength times the pole separation gives the magnetic dipole moment m. Its direction runs from the south pole to the north pole, inside the magnet.</p>
+<p class="f">m = qm (2l)</p>
+<p>Units: qm in ampere-metre (A·m), so m in A·m², which is the same as J/T. The line joining the two poles is the magnetic axis. The line through the centre, perpendicular to the axis, is the magnetic equator.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Bar magnet with north and south poles, magnetic axis, equatorial line, and magnetic length 2l marked.">
+<defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="110" y="60" width="150" height="26" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="125" y1="60" x2="125" y2="86" stroke="currentColor" stroke-width="1.5"/>
+<line x1="245" y1="60" x2="245" y2="86" stroke="currentColor" stroke-width="1.5"/>
+<text x="118" y="55" font-size="12" fill="currentColor">S</text>
+<text x="248" y="55" font-size="12" fill="currentColor">N</text>
+<text x="112" y="100" font-size="11" fill="currentColor">-qm</text>
+<text x="238" y="100" font-size="11" fill="currentColor">+qm</text>
+<line x1="125" y1="118" x2="245" y2="118" stroke="currentColor" stroke-width="1" marker-start="url(#m12a)" marker-end="url(#m12a)"/>
+<text x="163" y="132" font-size="12" fill="currentColor">2l (magnetic length)</text>
+<line x1="60" y1="73" x2="310" y2="73" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#m12a)"/>
+<text x="272" y="66" font-size="11" fill="currentColor">axis</text>
+<line x1="185" y1="20" x2="185" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#m12a)"/>
+<text x="191" y="30" font-size="11" fill="currentColor">equator</text>
+<line x1="140" y1="73" x2="230" y2="73" stroke="currentColor" stroke-width="3" marker-end="url(#m12a)"/>
+<text x="160" y="48" font-size="11" fill="currentColor">m points S → N</text>
+</svg><p class="cap">A bar magnet (book Fig 12.1, redrawn). The poles sit 2l apart inside the magnet. The moment m points from south to north. The axis joins the poles. The equator bisects it.</p></div>
+<div class="unit"><span class="utag">The electrostatic analogue</span>
+<p>Every magnetic quantity has an electric twin. The swap that takes you from electrostatics to magnetism is this: q becomes qm, the dipole moment p becomes m, and 1/(4πε0) becomes µ0/4π. Table 12.1 in the book lays out the pairs side by side.</p>
+<table>
+<tr><th>Electrostatics</th><th>Magnetism</th></tr>
+<tr><td>charge q (C)</td><td>pole strength qm (A·m)</td></tr>
+<tr><td>electric dipole moment p = q(2l)</td><td>magnetic dipole moment m = qm(2l)</td></tr>
+<tr><td>constant 1/(4πε0)</td><td>constant µ0/4π = 10⁻⁷</td></tr>
+<tr><td>axial field E = (1/4πε0)(2p/r³)</td><td>axial field Ba = (µ0/4π)(2m/r³)</td></tr>
+<tr><td>equatorial field E = (1/4πε0)(p/r³)</td><td>equatorial field Beq = (µ0/4π)(m/r³)</td></tr>
+</table>
+</div>
+
+<h2>12.3.1 Field on the axis and on the equator</h2>
+<div class="unit"><span class="utag">Short magnet, far point</span>
+<p>Take a short bar magnet, one whose half-length l is much smaller than the distance r to the point P where you want the field. The pole separation is 2l. Place P on the axis and you have the axial point. Place P on the equator and you have the equatorial point. In each case the two poles contribute, and the 1/r² terms add up to a clean 1/r³ law once r ≫ l.</p>
+</div>
+<div class="unit"><span class="utag">The axial result</span>
+<p>On the axis, the two pole fields pull along the axis in opposite directions. The nearer pole wins. Working through the subtraction for r ≫ l gives the axial field, directed along the axis away from the north pole.</p>
+<p class="f">Ba = (µ0/4π)(2m/r³)  ···  (12.3)</p>
+</div>
+<div class="unit"><span class="utag">The equatorial result</span>
+<p>On the equator, both poles sit at the same slant distance √(r² + l²) from P. The fields point along the two slant lines. Their components along the axis cancel. Their components antiparallel to m add. For r ≫ l the equatorial field comes out parallel to the axis, pointing from north to south, that is, opposite to m.</p>
+<p class="f">Beq = (µ0/4π)(m/r³)  ···  (12.4)</p>
+<p>Compare the two. At the same distance, the axial field is twice the equatorial field.</p>
+<p class="f">Ba = 2 Beq  ···  (12.5)</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 175" role="img" aria-label="Left panel: axial point P beyond the north pole with field Ba along the axis. Right panel: equatorial point P above the centre with field Beq antiparallel to m.">
+<defs><marker id="m12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="52" y="80" width="72" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="58" y="76" font-size="11" fill="currentColor">S</text>
+<text x="114" y="76" font-size="11" fill="currentColor">N</text>
+<line x1="20" y1="89" x2="160" y2="89" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="152" cy="89" r="2.5" fill="currentColor"/>
+<text x="149" y="106" font-size="11" fill="currentColor">P</text>
+<line x1="152" y1="89" x2="176" y2="89" stroke="currentColor" stroke-width="2" marker-end="url(#m12b)"/>
+<text x="158" y="84" font-size="11" fill="currentColor">Ba</text>
+<text x="30" y="135" font-size="11" fill="currentColor">(a) axial point</text>
+<rect x="246" y="80" width="72" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="252" y="76" font-size="11" fill="currentColor">S</text>
+<text x="308" y="76" font-size="11" fill="currentColor">N</text>
+<line x1="282" y1="30" x2="282" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="282" cy="48" r="2.5" fill="currentColor"/>
+<text x="288" y="46" font-size="11" fill="currentColor">P</text>
+<line x1="282" y1="48" x2="258" y2="48" stroke="currentColor" stroke-width="2" marker-end="url(#m12b)"/>
+<text x="260" y="42" font-size="11" fill="currentColor">Beq</text>
+<text x="224" y="135" font-size="11" fill="currentColor">(b) equatorial point</text>
+</svg><p class="cap">The two special points (book Fig 12.2 a and b, redrawn). On the axis the field points away from the magnet. On the equator it points opposite to m.</p></div>
+<h2>12.3.2 Field at an arbitrary point</h2>
+<div class="unit"><span class="utag">Split the moment, reuse the two results</span>
+<p>Let P sit anywhere at distance r from the centre O, with the line OP making an angle θ with the axis. Resolve m into two parts about the centre: m cos θ along r and m sin θ perpendicular to r. For the m cos θ part, P is an axial point. For the m sin θ part, P is an equatorial point. So the two fields are (µ0/4π)(2m cos θ/r³) along r and (µ0/4π)(m sin θ/r³) perpendicular to r.</p>
+<p>The two parts are at right angles. Add them as vectors.</p>
+<p class="f">B = (µ0/4π)(m/r³)√(3cos²θ + 1)</p>
+<p>The resultant B makes an angle α with the direction of r, where</p>
+<p class="f">tan α = ½ tan θ</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 180" role="img" aria-label="Bar magnet at O, point P at angle theta from the axis, m resolved into m cos theta along OP and m sin theta perpendicular to OP.">
+<defs><marker id="m12c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="118" y="96" width="72" height="18" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-18 154 105)"/>
+<text x="118" y="128" font-size="11" fill="currentColor">S</text>
+<text x="186" y="82" font-size="11" fill="currentColor">N</text>
+<line x1="154" y1="105" x2="288" y2="52" stroke="currentColor" stroke-width="1.5" marker-end="url(#m12c)"/>
+<text x="240" y="60" font-size="12" fill="currentColor">r</text>
+<circle cx="292" cy="50" r="2.5" fill="currentColor"/>
+<text x="298" y="48" font-size="12" fill="currentColor">P</text>
+<line x1="154" y1="105" x2="320" y2="105" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M 210 105 A 56 56 0 0 0 203 87" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="214" y="92" font-size="12" fill="currentColor">θ</text>
+<line x1="154" y1="105" x2="246" y2="75" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#m12c)"/>
+<text x="200" y="118" font-size="10.5" fill="currentColor">m cos θ along r</text>
+<line x1="154" y1="105" x2="184" y2="160" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#m12c)"/>
+<text x="176" y="172" font-size="10.5" fill="currentColor">m sin θ ⊥ r</text>
+<text x="36" y="40" font-size="11" fill="currentColor">B = (µ0/4π)(m/r³)√(3cos²θ + 1)</text>
+</svg><p class="cap">The field at an arbitrary point (book Fig 12.3, redrawn). Resolve m about O. P is axial for one component and equatorial for the other.</p></div>
+<div class="ex"><span class="etag">Example 12.1 · Field of a short dipole on axis and equator</span>
+<p>A short magnetic dipole has m = 0.5 A·m². Find B at r = 20 cm = 0.2 m on (i) the axis (ii) the equator.</p>
+<p>Axis: Ba = (µ0/4π)(2m/r³) = 10⁻⁷ × 2 × 0.5 / (0.2)³ = 10⁻⁷/8×10⁻³.</p>
+<p class="f">Ba = 1.25×10⁻⁵ Wb/m² ✓</p>
+<p>Equator: Beq = (µ0/4π)(m/r³) = 10⁻⁷ × 0.5 / (0.2)³ = 0.5×10⁻⁷/8×10⁻³.</p>
+<p class="f">Beq = 0.625×10⁻⁵ Wb/m² ✓</p>
+<p>Check: Ba is exactly twice Beq, as eq 12.5 demands.</p>
+</div>
+
+<h2>12.4 Gauss' law of magnetism</h2>
+<div class="unit"><span class="utag">The electric law you know</span>
+<p>Gauss' law for the electric field says the net electric flux through a closed surface is proportional to the charge enclosed. For a surface around a charge q, that flux is q/ε0. The reason is simple. Electric field lines start on positive charge and end on negative charge, so a net charge inside leaves a net flux out.</p>
+</div>
+<div class="unit"><span class="utag">The magnetic version</span>
+<p>Magnetic lines of force behave differently. They never start and never end. Every line closes on itself. So whatever line leaves a closed surface returns through it. The net magnetic flux through any closed surface is zero.</p>
+<p class="f">ΦB = ∮ B · dS = 0  (Gauss' law for magnetic fields)</p>
+</div>
+<div class="unit"><span class="utag">Why the figures prove it</span>
+<p>Look at the three cases in the figure. In (a), a bar magnet, surface (i) wraps the whole magnet. Every line out of the north pole re-enters at the south pole. Net flux zero. Surface (ii) wraps only the north pole. Even then, the south pole of that piece sits inside too, because even a thin slice of a magnet has both poles. Net flux zero again. Case (b), a current-carrying solenoid, behaves the same way.</p>
+<p>Case (c) is the electric dipole. Here surface (ii) holds a genuine net charge, the positive end. Electric lines begin on it and leave for good. The net outward flux is q/ε0. This is the real difference. In electrostatics an isolated charge exists. In magnetism an isolated pole does not. Only dipoles exist.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Three panels: bar magnet with closed field lines and two Gaussian surfaces, solenoid with closed lines, electric dipole with open lines ending on the negative charge.">
+<defs><marker id="m12d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="36" y="86" width="50" height="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="40" y="82" font-size="10" fill="currentColor">S</text>
+<text x="78" y="82" font-size="10" fill="currentColor">N</text>
+<ellipse cx="61" cy="93" rx="56" ry="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<ellipse cx="88" cy="93" rx="30" ry="26" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M 88 90 Q 61 40 34 90" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 90 96 Q 61 150 32 96" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 88 86 Q 61 8 34 86" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<text x="34" y="180" font-size="10" fill="currentColor">(a) bar magnet</text>
+<text x="100" y="60" font-size="9.5" fill="currentColor">(ii)</text>
+<text x="6" y="60" font-size="9.5" fill="currentColor">(i)</text>
+<g transform="translate(150,0)">
+<rect x="36" y="86" width="50" height="14" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 86 90 Q 61 40 36 90" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 88 96 Q 61 150 34 96" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 86 86 Q 61 12 36 86" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<text x="30" y="180" font-size="10" fill="currentColor">(b) solenoid</text>
+</g>
+<g transform="translate(272,0)">
+<circle cx="22" cy="93" r="4" fill="currentColor"/>
+<text x="14" y="82" font-size="10" fill="currentColor">+q</text>
+<circle cx="72" cy="93" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="66" y="82" font-size="10" fill="currentColor">-q</text>
+<ellipse cx="22" cy="93" rx="20" ry="26" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="27" y1="88" x2="66" y2="88" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<line x1="27" y1="98" x2="66" y2="98" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 26 84 Q 47 60 68 84" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<path d="M 26 102 Q 47 126 68 102" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12d)"/>
+<text x="2" y="180" font-size="10" fill="currentColor">(c) electric dipole</text>
+<text x="30" y="66" font-size="9.5" fill="currentColor">(ii)</text>
+</g>
+</svg><p class="cap">Field lines and Gaussian surfaces (book Fig 12.4 a, b, c, redrawn). Magnetic lines close, so surfaces (i) and (ii) hold zero net flux. Electric lines can end inside, so surface (ii) in (c) holds a real flux q/ε0.</p></div>
+
+<h2>12.5 Earth's magnetism</h2>
+<div class="unit"><span class="utag">The needle knows something</span>
+<p>Hang a bar magnet or a needle freely in air and it always settles along the geographic north-south line. Give it freedom to turn about a horizontal axis and it tips down by some angle in the vertical north-south plane. The Earth is acting on it. The Earth is itself a huge magnet.</p>
+</div>
+<div class="unit"><span class="utag">The vocabulary of Earth's field</span>
+<p><b>Magnetic axis.</b> Treat the Earth as a huge magnet. Its magnetic north pole (N) lies below Antarctica. Its south pole (S) lies below northern Canada. The line NS joining these poles is the magnetic axis, MM′.</p>
+<p><b>Magnetic equator.</b> The great circle in the plane perpendicular to the magnetic axis is the magnetic equatorial circle, AA′. It happens to pass through India, near Thiruvananthapuram.</p>
+<p><b>Geographic meridian.</b> A vertical plane at the place, perpendicular to the geographic axis, is the geographic meridian.</p>
+<p><b>Magnetic meridian.</b> A vertical plane at the place that passes through the magnetic axis is the magnetic meridian. The resultant magnetic field of the Earth always lies along, or parallel to, the magnetic meridian.</p>
+</div>
+<div class="unit"><span class="utag">Declination: how far off true north</span>
+<p>The angle between the geographic meridian and the magnetic meridian at a place is the magnetic declination α. In India it is small. At Mumbai it is 0°58′ west. At Delhi it is 0°41′ east. So at both places the magnetic needle points almost at true north.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p225 prints the Delhi declination as "0041′" with a superscript 0 in place of the degree sign and no space. It should read "0° 41′", matching the Mumbai value printed just before it. Checked on the page image, pdf p235.</p>
+</div>
+<div class="unit"><span class="utag">Dip: how steeply the field dives</span>
+<p>The angle the resultant field makes with the horizontal at a place is the magnetic inclination, or angle of dip, φ. At the magnetic equator the field lies flat. At the magnetic poles it points straight up or down.</p>
+</div>
+<div class="unit"><span class="utag">Splitting B into BH and BV</span>
+<p>The magnetic field B at a place is the magnetic force per unit pole strength there. Split it into a horizontal part BH and a vertical part BV. The dip φ links them.</p>
+<p class="f">BH = B cos φ   BV = B sin φ   tan φ = BV/BH</p>
+<p>Squaring and adding gives the total field back.</p>
+<p class="f">B = √(BV² + BH²)  ···  (12.11)</p>
+<p><b>Three special cases.</b> At the magnetic north pole, B = BV directed upward, BH = 0, φ = 90°. At the magnetic south pole, B = BV directed downward, BH = 0, φ = 270°. Anywhere on the magnetic equator, B = BH running south to north, BV = 0, φ = 0°.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 180" role="img" aria-label="Earth as a globe with geographic axis tilted from the magnetic axis MM prime, the magnetic equatorial circle AA prime, and field lines closing between the magnetic poles.">
+<defs><marker id="m12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="185" cy="92" r="62" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="185" y1="14" x2="185" y2="170" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="178" y="12" font-size="10.5" fill="currentColor">geographic axis</text>
+<line x1="160" y1="26" x2="210" y2="158" stroke="currentColor" stroke-width="2" marker-start="url(#m12e)" marker-end="url(#m12e)"/>
+<text x="143" y="24" font-size="11" fill="currentColor">M</text>
+<text x="212" y="168" font-size="11" fill="currentColor">M′</text>
+<line x1="106" y1="110" x2="264" y2="74" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3" marker-start="url(#m12e)" marker-end="url(#m12e)"/>
+<text x="88" y="114" font-size="11" fill="currentColor">A</text>
+<text x="268" y="76" font-size="11" fill="currentColor">A′</text>
+<path d="M 212 40 Q 300 60 224 130" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12e)"/>
+<path d="M 158 144 Q 70 120 146 52" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12e)"/>
+<text x="232" y="30" font-size="10" fill="currentColor">S (below Canada)</text>
+<text x="60" y="176" font-size="10" fill="currentColor">N (below Antarctica)</text>
+</svg><p class="cap">Earth's magnetism (book Fig 12.5, redrawn). The magnetic axis MM′ tilts away from the spin axis. The magnetic equator AA′ is the great circle square to MM′.</p></div>
+<div class="fig"><svg viewBox="0 0 370 150" role="img" aria-label="Resultant field B dipping below the horizontal by angle phi, split into horizontal BH and vertical BV components.">
+<defs><marker id="m12f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="70" y1="70" x2="330" y2="70" stroke="currentColor" stroke-width="1.5"/>
+<text x="300" y="62" font-size="11" fill="currentColor">horizontal</text>
+<circle cx="110" cy="70" r="3" fill="currentColor"/>
+<line x1="110" y1="70" x2="240" y2="118" stroke="currentColor" stroke-width="2" marker-end="url(#m12f)"/>
+<text x="238" y="112" font-size="12" fill="currentColor">B</text>
+<line x1="110" y1="70" x2="240" y2="70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#m12f)"/>
+<text x="196" y="64" font-size="11" fill="currentColor">BH = B cos φ</text>
+<line x1="240" y1="70" x2="240" y2="118" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#m12f)"/>
+<text x="248" y="98" font-size="11" fill="currentColor">BV = B sin φ</text>
+<path d="M 150 70 A 40 40 0 0 1 148 84" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="154" y="84" font-size="12" fill="currentColor">φ</text>
+</svg><p class="cap">Angle of dip (book Fig 12.7, redrawn). The resultant field B tips below the horizontal by φ. Its parts are BH along the ground and BV into it.</p></div>
+<div class="unit"><span class="utag">Magnetic maps</span>
+<p>The magnetic elements BH, α and φ change from place to place, and slowly with time. Maps that record them are magnetic maps, and navigators rely on them. Join places sharing one value of an element and you get an isomagnetic chart.</p>
+<p>Lines of equal horizontal component BH are <b>isodynamic lines</b>. Lines of equal declination α are <b>isogonic lines</b>. Lines of equal dip φ are <b>aclinic lines</b>.</p>
+</div>
+<div class="ex"><span class="etag">Example 12.2 · Earth's dipole moment</span>
+<p>Earth's field at the equator is about 4×10⁻⁵ T. Find Earth's dipole moment. Radius of Earth = 6.4×10⁶ m, µ0 = 4π×10⁻⁷ SI units.</p>
+<p>Model the Earth as a bar magnet with its poles at the geographic poles. Then the equator is an equatorial point, so Beq = (µ0/4π)(m/r³). Solve for m.</p>
+<p class="f">m = 4π Beq r³/µ0 = 4×10⁻⁵ × (6.4×10⁶)³ × 10⁷</p>
+<p class="f">m = 4 × 262.144×10¹⁸ × 10² = 1.05×10²³ A·m²</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p226 prints the answer as "1.05×10²⁰ A m²". The exponent is wrong. The arithmetic in the same lines, 4×10⁻⁵ × (6.4×10⁶)³ × 10⁷, gives 4 × 262.144×10²⁰ = 1.05×10²³ A·m². Checked on the page image, pdf p236.</p>
+</div>
+<div class="ex"><span class="etag">Example 12.3 · Bar magnet east-west, neutral points</span>
+<p>A bar magnet of moment m lies horizontal in the east-west direction. P and Q are the two neutral points, where the magnet's field cancels the Earth's horizontal component BH. (A) Find the angles the position vectors of P and Q make with m. (B) P and Q are 1 m from the centre, BH = 3.5×10⁻⁵ T. Find m.</p>
+<p><b>(A)</b> At a neutral point the magnet's field is opposite to BH. The Earth's BH points north. So the cancellation happens at P and Q, on the north and south sides of the east-west magnet. There the angle between B and m satisfies (θ + α) = 90° at P and 270° at Q.</p>
+<p>Use tan α = ½ tan θ with α = 90° - θ at P. Then tan θ = 2 tan α = 2 tan(90° - θ) = 2 cot θ, and the same holds at Q through 270° - θ. So tan²θ = 2.</p>
+<p class="f">sec²θ = 1 + tan²θ = 3  ⇒  cos²θ = 1/3</p>
+<p><b>(B)</b> At the neutral point, B = BH = 3.5×10⁻⁵ T and r = 1 m. Use the arbitrary-point formula.</p>
+<p class="f">BH = (µ0/4π)(m/r³)√(3cos²θ + 1) = 10⁻⁷ × m × √2</p>
+<p class="f">m = 3.5×10⁻⁵/(10⁻⁷√2) = 350/√2 = <b>247.5 A·m²</b> ✓</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Compass directions with a bar magnet lying east-west and neutral points P and Q on its north and south sides, where its field opposes the Earth's horizontal field BH pointing north.">
+<defs><marker id="m12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="185" y1="20" x2="185" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="60" y1="100" x2="310" y2="100" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="189" y="30" font-size="11" fill="currentColor">N</text>
+<text x="189" y="176" font-size="11" fill="currentColor">S</text>
+<text x="296" y="94" font-size="11" fill="currentColor">E</text>
+<text x="64" y="94" font-size="11" fill="currentColor">W</text>
+<rect x="125" y="92" width="120" height="16" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="131" y="88" font-size="11" fill="currentColor">S</text>
+<text x="236" y="88" font-size="11" fill="currentColor">N</text>
+<line x1="185" y1="100" x2="185" y2="52" stroke="currentColor" stroke-width="1.5" marker-end="url(#m12g)"/>
+<circle cx="185" cy="52" r="3" fill="currentColor"/>
+<text x="192" y="50" font-size="12" fill="currentColor">P</text>
+<line x1="185" y1="100" x2="185" y2="148" stroke="currentColor" stroke-width="1.5" marker-end="url(#m12g)"/>
+<circle cx="185" cy="148" r="3" fill="currentColor"/>
+<text x="192" y="152" font-size="12" fill="currentColor">Q</text>
+<line x1="60" y1="40" x2="110" y2="40" stroke="currentColor" stroke-width="2" marker-end="url(#m12g)"/>
+<text x="66" y="32" font-size="11" fill="currentColor">BH (Earth, → N)</text>
+<text x="250" y="150" font-size="10.5" fill="currentColor">magnet's field at P points S</text>
+</svg><p class="cap">Example 12.3 geometry (redrawn from the book's figure). The magnet lies east-west. At P and Q its field points south and cancels BH, so the total field there is zero.</p></div>
+
+<h2 class="ch">Exercises</h2>
+<div class="ex"><span class="etag">Q1 · Choose the correct option</span>
+<p><b>i) The field at a point on the axis of a bar magnet, distance r from its centre, is always proportional to:</b> (A) 1/r² (B) 1/r³ (C) 1/r (D) not necessarily 1/r³ at all points.<br>
+Answer: <b>(D)</b>. The 1/r³ law is the far-field form. It holds only when r ≫ l. Close to the magnet the field does not follow it.</p>
+<p><b>ii) The magnetic meridian is the plane:</b><br>(A) perpendicular to the magnetic axis.<br>(B) perpendicular to the geographic axis.<br>(C) passing through the magnetic axis of the Earth.<br>(D) passing through the geographic axis.<br>
+Answer: <b>(C)</b>. A vertical plane through the magnetic axis, by definition.</p>
+<p><b>iii) BH and BV are equal at some place. The dip there is:</b> (A) 30° (B) 45° (C) 0° (D) 90°.<br>
+Answer: <b>(B)</b>. tan φ = BV/BH = 1, so φ = 45°.</p>
+<p><b>iv) Inside a bar magnet, the magnetic field lines:</b> run from the S pole to the N pole.<br>
+Answer: <b>(D)</b>. Outside they run N to S. Inside they return S to N, which is what closes the loops.</p>
+<p><b>v) A place where the vertical component of Earth's field is zero has dip:</b> (A) 0° (B) 45° (C) 60° (D) 90°.<br>
+Answer: <b>(A)</b>. BV = B sin φ = 0 means φ = 0°. That is the magnetic equator.</p>
+<p><b>vi) A place where the horizontal component of Earth's field is zero lies at:</b> (A) geographic equator (B) geomagnetic equator (C) one of the geographic poles (D) one of the geomagnetic poles.<br>
+Answer: <b>(D)</b>. BH = B cos φ = 0 means φ = 90°, and the field stands vertical only at the geomagnetic poles.</p>
+<p><b>vii) A magnetic needle kept nonparallel to the field in a nonuniform magnetic field experiences:</b> (A) a force but not a torque (B) a torque but not a force (C) both (D) neither.<br>
+Answer: <b>(C)</b>. The field turns it toward alignment, which is the torque. The nonuniformity pulls it toward the stronger region, which is the force.</p>
+</div>
+<div class="ex"><span class="etag">Q2 · Short answers</span>
+<p><b>i) What happens if a bar magnet is cut into two pieces transverse to its length? Along its length?</b><br>
+Cut across the length and you get two shorter complete magnets. Each keeps the original pole strength, because the cross-section is unchanged. Each has half the magnetic length, so half the dipole moment. Cut along the length and you get two thinner complete magnets. The pole strength splits, so each piece has weaker poles. Either way, both pieces carry a north and a south pole. A cut never isolates a single pole.</p>
+<p><b>ii) What would Gauss' law of magnetism look like if a monopole of pole strength p sat inside the surface?</b><br>
+The field of a lone pole would be B = (µ0/4π)(p/r²), radial like a charge's field. The flux through a sphere around it would then be 4πr² × (µ0/4π)(p/r²) = µ0 p. So the law would read ΦB = ∮B·dS = µ0 p, the exact magnetic twin of ∮E·dS = q/ε0. Nature's version has zero on the right, because no enclosed pole ever stands alone.</p>
+</div>
+
+<div class="ex"><span class="etag">Q3 · Answer in detail</span>
+<p><b>i) Explain Gauss' law for magnetic fields.</b><br>
+The law says the net magnetic flux through any closed surface is zero: ∮B·dS = 0. Magnetic lines of force have no start and no end. Each one closes on itself, running from north to south outside the magnet and back inside. So every line leaving a closed surface returns through it, and the net count is zero. Contrast with electrostatics, where ∮E·dS = q/ε0 because lines genuinely begin and end on charges. The zero on the magnetic side is the statement that isolated magnetic poles do not exist.</p>
+<p><b>ii) What is a geographic meridian? How does declination vary, and where is it minimum?</b><br>
+The geographic meridian at a place is the vertical plane perpendicular to the Earth's geographic axis, the plane holding true north and south. The declination, the angle between this plane and the magnetic meridian, is not fixed. It changes from place to place across the globe, and it drifts slowly with time. It is minimum, in fact zero, along the line of places where the two meridians coincide. Navigators call that the agonic line. Over India the declination stays small, under a degree at Mumbai and Delhi.</p>
+<p><b>iii) Define the angle of dip. What happens to it going from the magnetic equator toward a magnetic pole?</b><br>
+The angle of dip φ is the angle the resultant magnetic field makes with the horizontal at a place. At the magnetic equator the field lies flat, so φ = 0°. Moving toward a magnetic pole, the field tips more and more steeply. The dip grows steadily and reaches 90° at the pole itself, where the field points straight up or down.</p>
+</div>
+<div class="ex"><span class="etag">Q4 · Problems</span>
+<p><b>i) A pole of strength 100 A·m sits on the axis of a bar magnet, 20 cm from its centre. The magnet has pole strength 200 A·m and length 5 cm. Find the force on the pole.</b><br>
+The magnet's poles sit 2.5 cm either side of its centre. The outside pole is then 17.5 cm from the near pole and 22.5 cm from the far pole. Repulsion from the near like pole beats attraction from the far one.</p>
+<p class="f">F = (µ0/4π) q1 q2 [1/r1² - 1/r2²] = 10⁻⁷ × 100 × 200 × [1/(0.175)² - 1/(0.225)²]</p>
+<p class="f">F = 2×10⁻³ × (32.65 - 19.75) = 2.58×10⁻² ≈ <b>2.5×10⁻² N</b> ✓ (book's rounded answer)</p>
+<p><b>ii) A magnet dips 45° in a vertical plane that makes 30° with the magnetic meridian. Find the true dip.</b><br>
+In a plane turned by β from the meridian, the horizontal component stretches to BH/cos β. The apparent dip obeys tan φapp = tan φtrue / cos β. Turn that around.</p>
+<p class="f">tan φtrue = tan 45° × cos 30° = 1 × 0.866 = 0.866</p>
+<p class="f">φtrue = <b>tan⁻¹(0.866)</b> ✓</p>
+<p><b>iii) Two small bar magnets, m = 1.0 A·m² each, lie with axes perpendicular. The axis of one passes through the centre of the other, centres 2 m apart. Find B at the midpoint.</b><br>
+The midpoint sits 1 m from each centre. It is an axial point for the first magnet and an equatorial point for the second.</p>
+<p class="f">Ba = (µ0/4π)(2m/r³) = 10⁻⁷ × 2×1/1³ = 2×10⁻⁷ T</p>
+<p class="f">Beq = (µ0/4π)(m/r³) = 10⁻⁷ × 1/1³ = 1×10⁻⁷ T</p>
+<p>The two fields lie along the two axes, which are perpendicular. Add them as vectors.</p>
+<p class="f">B = √(Ba² + Beq²) = √(4+1)×10⁻⁷ = <b>√5×10⁻⁷ T</b> ✓</p>
+</div>
+<div class="ex"><span class="etag">iv · The circular magnet (drawing)</span>
+<p>A hypothetical circular magnet has its north pole at the centre and a south pole ring around it, with an air gap between. In the gap the lines run radially outward, straight from the central N to the surrounding S, like spokes. Bring two such magnets together with their south poles facing and the lines from each ring bend away from the other. A neutral point sits midway between the two south poles, where the fields cancel.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Left: circular magnet with central north pole and radial field lines crossing the air gap to the outer south ring. Right: two south poles facing each other with field lines bending apart and a neutral point midway.">
+<defs><marker id="m12h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<circle cx="85" cy="85" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="81" y="89" font-size="11" fill="currentColor">N</text>
+<circle cx="85" cy="85" r="52" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="85" cy="85" r="62" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="140" y="140" font-size="11" fill="currentColor">S</text>
+<line x1="95" y1="85" x2="130" y2="85" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<line x1="85" y1="75" x2="85" y2="38" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<line x1="78" y1="78" x2="55" y2="55" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<line x1="92" y1="78" x2="115" y2="55" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<line x1="75" y1="85" x2="40" y2="85" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<text x="40" y="165" font-size="10" fill="currentColor">(iv) radial lines in the gap</text>
+<g transform="translate(210,0)">
+<path d="M 20 30 A 60 60 0 0 0 20 140" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M 140 30 A 60 60 0 0 1 140 140" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="8" y="88" font-size="11" fill="currentColor">S</text>
+<text x="146" y="88" font-size="11" fill="currentColor">S</text>
+<path d="M 24 60 Q 60 55 74 40" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<path d="M 136 60 Q 100 55 86 40" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<path d="M 24 110 Q 60 115 74 130" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<path d="M 136 110 Q 100 115 86 130" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12h)"/>
+<circle cx="80" cy="85" r="3" fill="currentColor"/>
+<text x="86" y="89" font-size="10.5" fill="currentColor">neutral pt</text>
+<text x="14" y="165" font-size="10" fill="currentColor">two S poles facing</text>
+</g>
+</svg><p class="cap">Q4 iv (redrawn as our own diagram). Lines cross the air gap radially, centre N to ring S. Two south poles facing push their lines apart and leave a neutral point between.</p></div>
+<div class="ex"><span class="etag">v · Two north poles facing (drawing)</span>
+<p>Two bar magnets lie on one line with their north poles facing. Each magnet's lines leave its north pole heading for the other. The two sets refuse to cross. They bow outward and sweep around to the far south ends. Exactly midway between the facing north poles, the two fields are equal and opposite. That point has no resultant field. It is the neutral point, marked X.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 160" role="img" aria-label="Two bar magnets on one line with north poles facing, field lines bowing outward between them and a neutral point X midway.">
+<defs><marker id="m12i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="30" y="66" width="90" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="250" y="66" width="90" height="18" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="36" y="62" font-size="11" fill="currentColor">S</text>
+<text x="110" y="62" font-size="11" fill="currentColor">N</text>
+<text x="254" y="62" font-size="11" fill="currentColor">N</text>
+<text x="330" y="62" font-size="11" fill="currentColor">S</text>
+<path d="M 122 75 Q 160 30 196 40" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12i)"/>
+<path d="M 248 75 Q 210 30 174 40" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12i)"/>
+<path d="M 122 75 Q 160 120 196 110" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12i)"/>
+<path d="M 248 75 Q 210 120 174 110" fill="none" stroke="currentColor" stroke-width="1" marker-end="url(#m12i)"/>
+<circle cx="185" cy="75" r="3" fill="currentColor"/>
+<text x="192" y="79" font-size="11" fill="currentColor">X</text>
+<text x="150" y="150" font-size="10.5" fill="currentColor">neutral point X, midway</text>
+</svg><p class="cap">Q4 v (redrawn as our own diagram). Facing north poles drive their lines apart. Midway sits the neutral point X.</p></div>
+
+<h2 class="ch">Final check</h2>
+<ol class="fc">
+<li>State the four properties of magnetic lines of force.</li>
+<li>Define magnetic flux, and write the field as flux per area with its units. How many gauss in a tesla?</li>
+<li>Define pole strength and magnetic dipole moment, with units. How does magnetic length relate to geometric length?</li>
+<li>Write the axial and equatorial fields of a short bar magnet. What is their ratio at the same distance?</li>
+<li>Write the field at an arbitrary point: the magnitude, and the angle α it makes with r.</li>
+<li>State Gauss' law of magnetism. What does it say about isolated poles?</li>
+<li>Define magnetic declination and angle of dip. Give the declination at Mumbai and at Delhi.</li>
+<li>Write BH and BV in terms of B and φ, and B in terms of BH and BV.</li>
+<li>Name the isomagnetic lines for BH, α and φ.</li>
+<li>What is the order of magnitude of the Earth's magnetic dipole moment?</li>
+</ol>
+<div class="soln">
+<p>1. They form closed loops. The tangent gives the direction of B. Their crowding gives the magnitude of B. They never intersect.</p>
+<p>2. Flux φ counts the lines through a surface. B = φ/A, in tesla, with 1 T = 10⁴ gauss.</p>
+<p>3. qm is the pole strength in A·m. The moment is m = qm(2l) in A·m², pointing from S to N inside the magnet. The magnetic length is about 5/6 of the geometric length.</p>
+<p>4. Ba = (µ0/4π)(2m/r³), Beq = (µ0/4π)(m/r³). The axial field is twice the equatorial field at the same r.</p>
+<p>5. B = (µ0/4π)(m/r³)√(3cos²θ + 1), with tan α = ½ tan θ between B and r.</p>
+<p>6. ∮B·dS = 0 over every closed surface, because lines of force always close. No isolated magnetic pole exists.</p>
+<p>7. Declination is the angle between the geographic and magnetic meridians. Dip is the angle the field makes with the horizontal. Mumbai: 0°58′ west. Delhi: 0°41′ east.</p>
+<p>8. BH = B cos φ, BV = B sin φ, and B = √(BH² + BV²).</p>
+<p>9. Isodynamic for equal BH, isogonic for equal α, aclinic for equal φ.</p>
+<p>10. About 10²³ A·m², from m = 4πBeq r³/µ0 with Beq = 4×10⁻⁵ T.</p>
+</div>
+<p>Done. You can now picture a magnet's field as closing loops and compute it on the axis, on the equator, and anywhere else. You can state Gauss' law of magnetism and say why it forbids monopoles. And you can read the Earth's own field: its axis, its declination and dip, and the maps that track them.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write m = qm(2l), Ba = (µ0/4π)(2m/r³), Beq = (µ0/4π)(m/r³), B = (µ0/4π)(m/r³)√(3cos²θ + 1), ∮B·dS = 0, and BH = B cos φ, BV = B sin φ from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Example 12.1, Example 12.3 and Q4 iii without looking. Explain why Ba = 2Beq and why the flux through any closed surface around a magnet is zero.</li>
+<li><b>In a week (15 min):</b> redo Q1 and Q4 i and ii. Explain to a friend why a snapped magnet never gives a lone pole, and why a dip needle stands vertical at the magnetic pole.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p12');
+  if (!root) return;
+  var KEY = 'kg-phys-ch12';
+  var NODES = {'A': 'lines of force + flux', 'B': 'bar magnet + dipole moment', 'C': 'axial + equatorial fields', 'D': 'field at any point', 'E': 'Gauss law of magnetism', 'F': 'Earth magnetism terms', 'G': 'BH + BV + magnetic maps'};
+  var EDGES = [['A', 'B'], ['A', 'E'], ['B', 'C'], ['C', 'D'], ['C', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p12-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p12-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

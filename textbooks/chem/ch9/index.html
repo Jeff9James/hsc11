@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 9: Elements of Groups 13, 14 and 15</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the boron, carbon and nitrogen families. Their trends, chemistry, allotropes, structures and key compounds.</p>
+<p class="progress">Chapter 9 of 16 · Elements of Groups 13, 14 and 15</p>
+<h1>Chapter 9 · Elements of Groups 13, 14 and 15</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>These are p-block elements. Their outer shell is ns<sup>2</sup>np<sup>1</sup>, ns<sup>2</sup>np<sup>2</sup> and ns<sup>2</sup>np<sup>3</sup>. The top element of each group is small and covalent. The bottom elements are metallic. Heavy members prefer an oxidation state 2 units below the group value. That is the inert pair effect.</p>
+<p><b>Five facts carry the chapter.</b> (1) Group oxidation state = number of valence electrons (+3, +4, +5). (2) Heavy elements favour the state 2 lower (Tl<sup>+</sup>, Pb<sup>2+</sup>, Bi<sup>3+</sup>). (3) B, C and N have no d orbitals and cannot expand their octet. (4) Carbon has the strongest catenation. (5) Allotropes: diamond, graphite, fullerene, nanotube and graphene of C. White and red P.</p>
+</div>
+<p><b>Time:</b> about 120 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with the families.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">9 Groups 13, 14, 15</div><ul class="sm-list">
+<li><span class="sm-key">A</span> configuration and trends <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> oxidation states, inert pair <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> bonding and reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> catenation, allotropes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> molecular structures <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> borax, silicones <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> ammonia <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs B. D needs C. E needs C. F needs E. G needs C.</p>
+
+<div class="kg" id="kg-ch9"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="78" x2="310" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="157" y1="132" x2="90" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="293" y1="72" x2="203" y2="190" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">trends</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">ox. states</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">reactions</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">allotropes</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">structures</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">borax, Si</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">NH3</text></g></svg><div class="kg-status" id="kg-ch9-status">Next: A - trends</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">An element has the outer configuration 3s<sup>2</sup>3p<sup>1</sup>. Which block and group?</span><br>Answer: p-block, group 13 (Al).</li>
+<li><span class="q">What does Z<sub>eff</sub> do down a group?</span><br>Answer: it falls, so the radius rises.</li>
+<li><span class="q">Name the hybridisation of C in diamond.</span><br>Answer: sp<sup>3</sup>, tetrahedral.</li>
+<li><span class="q">Why does the ionization enthalpy fall down a group?</span><br>Answer: the outer electron sits in a bigger shell with more shielding.</li>
+</ol>
+
+<h2>9.1 Introduction</h2>
+<div class="nb"><h4>The three families</h4>
+<p class="l">p-block: the last electron enters a p orbital. A p subshell holds 6 electrons ∴ six groups, 13 to 18.</p>
+<p class="l">The p-block varies more than the s-block.</p>
+<p class="l"><b>Group 13</b> (boron family): B (5), Al (13), Ga (31), In (49), Tl (81).</p>
+<p class="l"><b>Group 14</b> (carbon family): C (6), Si (14), Ge (32), Sn (50), Pb (82).</p>
+<p class="l"><b>Group 15</b> (nitrogen family): N (7), P (15), As (33), Sb (51), Bi (83).</p></div>
+
+<h2>9.2 Electronic configuration</h2>
+<div class="nb"><h4>General outer configuration</h4>
+<p class="l">Group 13: ns<sup>2</sup>np<sup>1</sup>. Group 14: ns<sup>2</sup>np<sup>2</sup>. Group 15: ns<sup>2</sup>np<sup>3</sup>.</p>
+<p class="l">Each is 3 or 4 electrons away from the nearest noble gas ∴ these elements do not exist as free single atoms.</p>
+<p class="l">They occur in compounds or as polyatomic forms: N<sub>2</sub>, P<sub>4</sub>, C<sub>60</sub>, or covalent arrays (graphite, diamond).</p></div>
+<table><tr><th>Group 13</th><th>Group 14</th><th>Group 15</th></tr>
+<tr><td>B [He]2s<sup>2</sup>2p<sup>1</sup></td><td>C [He]2s<sup>2</sup>2p<sup>2</sup></td><td>N [He]2s<sup>2</sup>2p<sup>3</sup></td></tr>
+<tr><td>Al [Ne]3s<sup>2</sup>3p<sup>1</sup></td><td>Si [Ne]3s<sup>2</sup>3p<sup>2</sup></td><td>P [Ne]3s<sup>2</sup>3p<sup>3</sup></td></tr>
+<tr><td>Ga [Ar]3d<sup>10</sup>4s<sup>2</sup>4p<sup>1</sup></td><td>Ge [Ar]3d<sup>10</sup>4s<sup>2</sup>4p<sup>2</sup></td><td>As [Ar]3d<sup>10</sup>4s<sup>2</sup>4p<sup>3</sup></td></tr>
+<tr><td>In [Kr]4d<sup>10</sup>5s<sup>2</sup>5p<sup>1</sup></td><td>Sn [Kr]4d<sup>10</sup>5s<sup>2</sup>5p<sup>2</sup></td><td>Sb [Kr]4d<sup>10</sup>5s<sup>2</sup>5p<sup>3</sup></td></tr>
+<tr><td>Tl [Xe]4f<sup>14</sup>5d<sup>10</sup>6s<sup>2</sup>6p<sup>1</sup></td><td>Pb [Xe]4f<sup>14</sup>5d<sup>10</sup>6s<sup>2</sup>6p<sup>2</sup></td><td>Bi [Xe]4f<sup>14</sup>5d<sup>10</sup>6s<sup>2</sup>6p<sup>3</sup></td></tr></table>
+<p class="cap">Table 9.1, condensed configurations.</p>
+<div class="nb"><h4>Worked: Problem 9.1</h4>
+<p class="l">Order B, Al, Ga, In, Tl by the radius of M<sup>3+</sup>.</p>
+<p class="l">M<sup>3+</sup> forms when 3 electrons leave the outer shell n. The shell (n-1) is now outermost. It is larger down the group.</p>
+<p class="l">Answer: <b>B<sup>3+</sup> &lt; Al<sup>3+</sup> &lt; Ga<sup>3+</sup> &lt; In<sup>3+</sup> &lt; Tl<sup>3+</sup></b>.</p></div>
+
+<h2>9.3 Trends in atomic and physical properties</h2>
+<div class="nb"><h4>Group 13</h4>
+<p class="l">Wide variation. <b>Boron is a metalloid</b>: glossy and hard like a metal, but a poor conductor like a nonmetal.</p>
+<p class="l">The others are fairly reactive metals. Al is the third most abundant element in the earth's crust.</p></div>
+<table><tr><th>El.</th><th>Z</th><th>Mass</th><th>Atomic r (pm)</th><th>Ionic r (pm)</th><th>&Delta;<sub>i</sub>H<sub>1</sub></th><th>&Delta;<sub>i</sub>H<sub>2</sub></th><th>&Delta;<sub>i</sub>H<sub>3</sub></th><th>EN</th><th>Density</th><th>m.p. (K)</th><th>b.p. (K)</th></tr><tr><td>B</td><td>5</td><td>10.81</td><td>88</td><td>27</td><td>801</td><td>2427</td><td>3659</td><td>2.0</td><td>2.35</td><td>24.53</td><td>3923</td></tr><tr><td>Al</td><td>13</td><td>26.98</td><td>143</td><td>53.5</td><td>577</td><td>1816</td><td>2744</td><td>1.5</td><td>2.70</td><td>933</td><td>2740</td></tr><tr><td>Ga</td><td>31</td><td>69.72</td><td>135</td><td>62.0</td><td>579</td><td>1979</td><td>2962</td><td>1.6</td><td>5.90</td><td>303</td><td>2676</td></tr><tr><td>In</td><td>49</td><td>114.82</td><td>167</td><td>80.0</td><td>558</td><td>1820</td><td>2704</td><td>1.7</td><td>7.31</td><td>430</td><td>2353</td></tr><tr><td>Tl</td><td>81</td><td>204.38</td><td>170</td><td>88.5</td><td>589</td><td>1971</td><td>2877</td><td>1.8</td><td>11.85</td><td>576</td><td>1730</td></tr></table><p class="cap">Table 9.2, group 13. Ionic radius is for M<sup>3+</sup>. Ionization enthalpy in kJ mol<sup>-1</sup>. Density in g/cm<sup>3</sup>.</p>
+
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Atomic radius in group 13 with a dip at Ga" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><text x="180.0" y="12" font-size="11">Atomic radius, group 13 (pm)</text><rect x="34.0" y="107.8" width="56.0" height="57.2" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="62.0" y="103.8">88</text><text x="62.0" y="178">B</text><rect x="98.0" y="72.0" width="56.0" height="93.0" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="126.0" y="68.0">143</text><text x="126.0" y="178">Al</text><rect x="162.0" y="77.2" width="56.0" height="87.8" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="190.0" y="73.2">135</text><text x="190.0" y="178">Ga</text><rect x="226.0" y="56.5" width="56.0" height="108.5" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="254.0" y="52.5">167</text><text x="254.0" y="178">In</text><rect x="290.0" y="54.5" width="56.0" height="110.5" fill="currentColor" fill-opacity=".28" stroke="currentColor"/><text x="318.0" y="50.5">170</text><text x="318.0" y="178">Tl</text><text x="4" y="95" transform="rotate(-90 8 95)">pm</text></g></svg>
+<p class="cap">Ga is smaller than Al. Values from Table 9.2.</p></div>
+
+<div class="nb"><h4>Worked: Problem 9.2 (Ga smaller than Al)</h4>
+<p class="l">Radius should rise down a group (a new shell). But Ga (135) &lt; Al (143).</p>
+<p class="l">From Al to Ga the nuclear charge rises by 18 (31 - 13). Ten of those 18 electrons fill the inner 3d subshell.</p>
+<p class="l">d electrons shield poorly ∴ the outer electrons of Ga feel the extra charge strongly → <b>the radius is smaller than Al</b>.</p></div>
+<div class="nb"><h4>Worked: Problem 9.3 (Al, Si, P)</h4>
+<p class="l">Δ<sub>i</sub>H<sub>1</sub>: Al 577, Si 786, P 1012 kJ mol<sup>-1</sup>. It rises.</p>
+<p class="l">All three are in period 3 with the same valence shell. The nuclear charge rises, so the valence electrons are held tighter → more energy to remove one.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Problem 9.3 says Al, Si and P "belong to 13 period". It should be period 3 (printed page 124, page image). Table 9.3 heads the group 14 ionic radius column "M<sup>3+</sup>". It should be M<sup>4+</sup> (Si 40, Ge 53, Sn 69, Pb 78 pm are for the 4+ ions).</p></div>
+<div class="nb"><h4>Group 14</h4>
+<p class="l">All three types appear. <b>C nonmetal. Si metalloid. Ge metalloid</b> (brittle, hard, lustrous). <b>Sn and Pb are metals</b>: corrosion resistant and moderately reactive.</p></div>
+<table><tr><th>El.</th><th>Z</th><th>Mass</th><th>Atomic r (pm)</th><th>Ionic r (pm)</th><th>&Delta;<sub>i</sub>H<sub>1</sub></th><th>&Delta;<sub>i</sub>H<sub>2</sub></th><th>&Delta;<sub>i</sub>H<sub>3</sub></th><th>&Delta;<sub>i</sub>H<sub>4</sub></th><th>EN</th><th>Density</th><th>m.p. (K)</th><th>b.p. (K)</th></tr><tr><td>C</td><td>6</td><td>12.01</td><td>77</td><td>-</td><td>1086</td><td>2352</td><td>4620</td><td>6220</td><td>2.5</td><td>3.51</td><td>4373</td><td>-</td></tr><tr><td>Si</td><td>14</td><td>28.09</td><td>118</td><td>40</td><td>786</td><td>1577</td><td>3228</td><td>4354</td><td>1.8</td><td>2.34</td><td>1693</td><td>3550</td></tr><tr><td>Ge</td><td>32</td><td>72.60</td><td>122</td><td>53</td><td>761</td><td>1537</td><td>3300</td><td>4400</td><td>1.8</td><td>5.32</td><td>1218</td><td>3123</td></tr><tr><td>Sn</td><td>50</td><td>118.71</td><td>140</td><td>69</td><td>708</td><td>1411</td><td>2942</td><td>3929</td><td>1.8</td><td>7.26</td><td>505</td><td>2896</td></tr><tr><td>Pb</td><td>82</td><td>207.2</td><td>146</td><td>78</td><td>715</td><td>1450</td><td>3081</td><td>4082</td><td>1.9</td><td>11.34</td><td>600</td><td>2024</td></tr></table><p class="cap">Table 9.3, group 14. Ionic radius is for M<sup>4+</sup> (see the slip). Units as in Table 9.2.</p>
+
+<div class="nb"><h4>Group 15</h4>
+<p class="l">All three types appear. <b>N (gas) and P (brittle) are nonmetals. As and Sb are metalloids. Bi is a moderately reactive metal.</b></p></div>
+<table><tr><th>El.</th><th>Z</th><th>Mass</th><th>Atomic r (pm)</th><th>Ionic r (pm)</th><th>&Delta;<sub>i</sub>H<sub>1</sub></th><th>&Delta;<sub>i</sub>H<sub>2</sub></th><th>&Delta;<sub>i</sub>H<sub>3</sub></th><th>EN</th><th>Density</th><th>m.p. (K)</th><th>b.p. (K)</th></tr><tr><td>N</td><td>7</td><td>14.01</td><td>70</td><td>171 (N<sup>3-</sup>)</td><td>1402</td><td>2856</td><td>4577</td><td>3.0</td><td>0.879</td><td>6.3</td><td>77.2</td></tr><tr><td>P</td><td>15</td><td>30.97</td><td>110</td><td>212 (P<sup>3-</sup>)</td><td>1012</td><td>1903</td><td>2910</td><td>2.1</td><td>1.823</td><td>317</td><td>554</td></tr><tr><td>As</td><td>33</td><td>74.92</td><td>121</td><td>222 (As<sup>3-</sup>)</td><td>947</td><td>1798</td><td>2736</td><td>2.0</td><td>5.778</td><td>1089</td><td>-</td></tr><tr><td>Sb</td><td>51</td><td>121.75</td><td>141</td><td>76 (Sb<sup>3+</sup>)</td><td>834</td><td>1595</td><td>2443</td><td>1.9</td><td>6.697</td><td>904</td><td>1860</td></tr><tr><td>Bi</td><td>83</td><td>208.98</td><td>148</td><td>103 (Bi<sup>3+</sup>)</td><td>703</td><td>1610</td><td>2466</td><td>1.9</td><td>9.808</td><td>544</td><td>1837</td></tr></table><p class="cap">Table 9.4, group 15. Units as in Table 9.2.</p>
+
+<h2>9.4 Chemical properties</h2>
+<div class="nb"><h4>9.4.1 Oxidation state</h4>
+<p class="l"><b>Group oxidation state</b> = the highest state = total valence electrons (s + p). Group 13 +3. Group 14 +4. Group 15 +5.</p>
+<p class="l">For the lighter members, the group state is the most stable.</p>
+<p class="l">Other states sit <b>2 units lower</b>. They get more stable down the group.</p>
+<p class="l"><b>Inert pair effect</b> = the two s electrons take part less readily.</p><p class="l">Cause: in heavy p-block atoms the ten inner d electrons shield the s electrons poorly.</p></div>
+<table><tr><th>Group</th><th>13</th><th>14</th><th>15</th></tr>
+<tr><td>Outer</td><td>ns<sup>2</sup>np<sup>1</sup></td><td>ns<sup>2</sup>np<sup>2</sup></td><td>ns<sup>2</sup>np<sup>3</sup></td></tr>
+<tr><td>Group state</td><td>+3</td><td>+4</td><td>+5</td></tr>
+<tr><td>Other states</td><td>+1</td><td>+2, -4</td><td>+3, -3</td></tr>
+<tr><td>Stable compounds</td><td>BF<sub>3</sub>, AlCl<sub>3</sub>, GaCl<sub>3</sub>, InCl<sub>3</sub>, TlBr</td><td>CH<sub>4</sub>, CO<sub>2</sub>, CCl<sub>4</sub>, SiCl<sub>4</sub>, GeCl<sub>4</sub>, SnCl<sub>2</sub>, PbCl<sub>2</sub></td><td>N<sub>2</sub>O<sub>5</sub>, NH<sub>3</sub>, NF<sub>3</sub>, PH<sub>3</sub>, PCl<sub>5</sub>, AsH<sub>3</sub>, SbH<sub>3</sub>, SbCl<sub>3</sub>, BiCl<sub>3</sub></td></tr></table>
+<p class="cap">Table 9.5, oxidation states.</p>
+<div class="nb"><h4>Worked: Problem 9.4</h4>
+<p class="l">Why is Tl<sup>+</sup> more stable than Tl<sup>3+</sup>?</p>
+<p class="l">Tl is a heavy group 13 element. The group state is +3. In heavy p-block elements the state 2 lower is more stable (inert pair effect) → <b>Tl<sup>+</sup> is more stable</b>.</p></div>
+<div class="nb"><h4>9.4.2 Bonding</h4>
+<p class="l"><b>Light members</b> (small radius, high Δ<sub>i</sub>H) → <b>covalent bonds</b> by overlap of valence orbitals.</p>
+<p class="l"><b>Heavy members</b> (lower Δ<sub>i</sub>H, bigger and more diffuse orbitals) → tend to form <b>ionic bonds</b>.</p>
+<p class="l">B, C and N are in period 2. They have no d orbitals ∴ <b>they cannot expand their octet</b>.</p>
+<p class="l">The later members have vacant d orbitals ∴ they can expand the octet and form many more compounds.</p></div>
+<div class="nb"><h4>9.4.3 Reaction with air and oxygen</h4>
+<p class="l"><b>Group 13</b> (heated): oxide E<sub>2</sub>O<sub>3</sub>. 4E + 3O<sub>2</sub> → 2E<sub>2</sub>O<sub>3</sub>. With N<sub>2</sub>: 2E + N<sub>2</sub> → 2EN.</p>
+<p class="l"><b>Group 14</b> (heated): EO or EO<sub>2</sub>, by the stable state and the oxygen supply. E + ½O<sub>2</sub> → EO. E + O<sub>2</sub> → EO<sub>2</sub>.</p>
+<p class="l"><b>Group 15</b> (heated): E<sub>2</sub>O<sub>3</sub> and E<sub>2</sub>O<sub>5</sub> types.</p>
+<p class="l">P<sub>4</sub> + 3O<sub>2</sub> → P<sub>4</sub>O<sub>6</sub>. P<sub>4</sub> + 5O<sub>2</sub> → P<sub>4</sub>O<sub>10</sub>. As<sub>4</sub> + 3O<sub>2</sub> → As<sub>4</sub>O<sub>6</sub>. 2Bi + 3O<sub>2</sub> → Bi<sub>2</sub>O<sub>3</sub>.</p>
+<p class="l">Metallic character rises down each group ∴ the oxides go from <b>acidic → amphoteric → basic</b>.</p></div>
+<table><tr><th>Group</th><th>Element</th><th>Oxide</th><th>Nature</th></tr>
+<tr><td rowspan="5">13</td><td>B</td><td>B<sub>2</sub>O<sub>3</sub></td><td>acidic</td></tr><tr><td>Al</td><td>Al<sub>2</sub>O<sub>3</sub></td><td>amphoteric</td></tr><tr><td>Ga</td><td>Ga<sub>2</sub>O<sub>3</sub></td><td>amphoteric</td></tr><tr><td>In</td><td>In<sub>2</sub>O<sub>3</sub></td><td>basic</td></tr><tr><td>Tl</td><td>Tl<sub>2</sub>O<sub>3</sub></td><td>basic</td></tr>
+<tr><td rowspan="5">14</td><td>C</td><td>CO<sub>2</sub></td><td>acidic</td></tr><tr><td>Si</td><td>SiO<sub>2</sub></td><td>acidic</td></tr><tr><td>Ge</td><td>GeO<sub>2</sub></td><td>acidic</td></tr><tr><td>Sn</td><td>SnO<sub>2</sub></td><td>amphoteric</td></tr><tr><td>Pb</td><td>PbO<sub>2</sub></td><td>amphoteric</td></tr>
+<tr><td rowspan="5">15</td><td>N</td><td>N<sub>2</sub>O<sub>5</sub></td><td>acidic</td></tr><tr><td>P</td><td>P<sub>2</sub>O<sub>5</sub></td><td>acidic</td></tr><tr><td>As</td><td>As<sub>4</sub>O<sub>6</sub></td><td>amphoteric</td></tr><tr><td>Sb</td><td>Sb<sub>2</sub>O<sub>3</sub></td><td>amphoteric</td></tr><tr><td>Bi</td><td>Bi<sub>2</sub>O<sub>3</sub></td><td>basic</td></tr></table>
+<p class="cap">Table 9.6, stable oxides. Boron nitride is also called "inorganic graphite".</p>
+<div class="nb"><h4>9.4.4 Reaction with water</h4>
+<p class="l">Most of these elements do not react with water.</p>
+<p class="l">Al (heated): 2Al + 6H<sub>2</sub>O → 2Al(OH)<sub>3</sub> + 3H<sub>2</sub>. Sn (steam): Sn + 2H<sub>2</sub>O → SnO<sub>2</sub> + 2H<sub>2</sub>.</p>
+<p class="l">Pb does not react ∴ a protective oxide film forms.</p>
+<p class="l">Phosphorus is stored under water ∴ it catches fire in air.</p></div>
+<div class="nb"><h4>Reaction with halogens</h4>
+<p class="l"><b>Group 13:</b> trihalides EX<sub>3</sub>. 2E + 3X<sub>2</sub> → 2EX<sub>3</sub>. Tl is the exception and forms the monohalide TlX.</p>
+<p class="l"><b>Group 14</b> (not C): tetrahalides EX<sub>4</sub>. Ge and Pb also give dihalides. Dihalide stability rises down the group (inert pair). The ionic character of the halides also rises.</p>
+<p class="l"><b>Group 15:</b> EX<sub>3</sub> and EX<sub>5</sub>. The pentahalides are more covalent ∴ vacant d orbitals bond. N has no d orbitals ∴ <b>no pentahalides</b>. Trihalides are mostly covalent, except BiF<sub>3</sub>. NF<sub>3</sub> is the only stable halide of N.</p></div>
+<div class="nb"><h4>Worked: Problems 9.5 and 9.6</h4>
+<p class="l"><b>9.5</b> GeCl<sub>4</sub> is more stable than GeCl<sub>2</sub>, but PbCl<sub>2</sub> is more stable than PbCl<sub>4</sub>. Group state +4. The state 2 lower gets more stable down the group (inert pair) → Pb(+2) is far more stable than Ge(+2).</p>
+<p class="l"><b>9.6</b> NCl<sub>5</sub> and NF<sub>5</sub> do not exist ∴ N has no d orbitals in its second shell. P can use d orbitals, so PX<sub>3</sub> and PX<sub>5</sub> both form.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Section numbers are out of order or repeated (printed pages 126 and 127). 9.4.4 appears twice (water, then halogens). The halogens section should be 9.4.5. The text sends you to "9.3.1, inert pair effect", but that is section 9.4.1. Table 9.6 writes the phosphorus oxide as P<sub>2</sub>O<sub>5</sub>, while the equation above it gives P<sub>4</sub>O<sub>10</sub>. Both are the same oxide (one is the empirical formula).</p></div>
+
+<h2>9.5 Catenation</h2>
+<div class="nb"><h4>Self-linking of atoms</h4>
+<p class="l"><b>Catenation</b> = atoms of one element link by covalent bonds into chains and rings.</p>
+<p class="l">It depends on the bond strength.</p>
+<p class="l">Group 14: <b>C has the most</b> ∴ the strongest bond (C-C 348 kJ mol<sup>-1</sup>).</p>
+<p class="l">Order: <b>C &gt;&gt; Si &gt; Ge ≈ Sn</b>. Pb shows none.</p></div>
+<table><tr><th>Bond</th><th>C-C</th><th>Si-Si</th><th>Ge-Ge</th><th>Sn-Sn</th></tr>
+<tr><td>Bond enthalpy (kJ mol<sup>-1</sup>)</td><td>348</td><td>297</td><td>260</td><td>240</td></tr></table>
+<p class="l">Note: the book writes Ge = Sn. The values are 260 and 240, so they are close, not equal. <span class="k">my addition</span></p>
+
+<h2>9.6 Allotropy</h2>
+<div class="nb"><h4>Definition</h4>
+<p class="l"><b>Allotropy</b> = one solid element in different crystal forms, with different colour, density, melting point and so on. Each form is an <b>allotrope</b>.</p>
+<p class="l">C: diamond, graphite, fullerenes, graphene, nanotubes. B, Bi and Si also show allotropy. The chapter covers C and P.</p></div>
+<div class="nb"><h4>9.6.1 Carbon allotropes</h4>
+<p class="l"><b>Diamond.</b> Each C bonds to 4 others (sp<sup>3</sup>), tetrahedral. C-C = 154 pm. A 3D network of strong single bonds.</p>
+<p class="l">Hardest natural substance. Very high melting point. Bad electrical conductor. Uses: cutting glass, drilling tools, wire-drawing dies, jewellery.</p>
+<p class="l"><b>Graphite.</b> Layers of 2D hexagonal sheets. Each C is sp<sup>2</sup> with 3 sigma bonds. The 4th electron sits in an unhybridised p orbital. These overlap sideways to give π bonds, delocalised over the layer.</p>
+<p class="l">C-C = 141.5 pm. Layers are 335 pm apart and held by weak van der Waals forces ∴ <b>soft and slippery</b>. Graphite is the most thermodynamically stable allotrope of C.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text gives diamond a melting point of 3930 °C. Table 9.3 gives C 4373 K. 3930 °C is 4203 K. The values disagree (pages 124 and 128). I keep both as printed and do not pick one.</p></div>
+<div class="nb"><h4>Fullerene, nanotube, graphene</h4>
+<p class="l"><b>Fullerene</b> = C molecules with a set number of atoms (C<sub>60</sub>). Made by an electric arc between graphite electrodes in argon or helium. The soot has C<sub>60</sub> and a little C<sub>32</sub>, C<sub>50</sub>, C<sub>70</sub>, C<sub>84</sub>.</p>
+<p class="l"><b>C<sub>60</sub> = buckminsterfullerene</b> (bucky ball), shaped like a football. <b>20 hexagons + 12 pentagons.</b></p>
+<p class="l">Two C-C distances: 143.5 pm and 138.3 pm. Covalent molecules. Soluble in organic solvents.</p>
+<p class="l">C<sub>60</sub> reacts with group 1 metals. K<sub>3</sub>C<sub>60</sub> is a <b>superconductor</b> below 18 K (zero resistance).</p>
+<p class="l"><b>Carbon nanotube</b> = a rolled graphite sheet. Single-walled (SWNT): diameter under 1 nm. Multi-walled (MWNT): diameter over 100 nm. Length: micrometres to millimetres.</p>
+<p class="l">They bend and spring back. High electrical and heat conductivity. Highest strength-to-weight ratio known. NASA is testing composites for light spacecraft.</p>
+<p class="l"><b>Graphene</b> = one isolated layer of graphite. A 2D solid with unique electronic properties. Nobel Prize 2010: Geim and Novoselov.</p></div>
+<div class="nb"><h4>9.6.2 Phosphorus allotropes</h4>
+<p class="l"><b>White (yellow):</b> discrete tetrahedral P<sub>4</sub> molecules. The P-P-P angle = 60°. The angle is strained ∴ <b>less stable, more reactive</b>.</p>
+<p class="l">Translucent white waxy solid. Glows in the dark (chemiluminescence). Insoluble in water. Dissolves in boiling NaOH. Poisonous.</p>
+<p class="l"><b>Red:</b> chains of P<sub>4</sub> tetrahedra joined by covalent bonds → polymeric. Stable and less reactive.</p>
+<p class="l">Odourless. Iron-grey lustre. Does not glow. Insoluble in water. Not poisonous.</p>
+<p class="l">Made by heating white P at 573 K in an inert atmosphere.</p></div>
+<table><tr><th></th><th>White P</th><th>Red P</th></tr>
+<tr><td>Structure</td><td>discrete P<sub>4</sub></td><td>chains of P<sub>4</sub> (polymer)</td></tr>
+<tr><td>Stability</td><td>less stable</td><td>stable</td></tr>
+<tr><td>Glow in dark</td><td>yes</td><td>no</td></tr>
+<tr><td>Poison</td><td>yes</td><td>no</td></tr></table>
+<p class="l">Recall check: B or Tl, higher Δ<sub>i</sub>H? <b>B</b>. N or Bi? <b>N</b>. Both are lighter, smaller atoms.</p>
+<h2>9.7 Molecular structures of important compounds</h2>
+<p>Light elements of these groups form covalent compounds. Covalent molecules have a fixed shape (bond lengths and angles). The shape explains the reactivity.</p>
+<div class="nb"><h4>9.7.1 BCl<sub>3</sub></h4>
+<p class="l">Covalent. B is sp<sup>2</sup> with one <b>vacant</b> unhybridised p orbital → B has an incomplete octet.</p>
+<p class="l">Shape: <b>trigonal planar</b>, Cl-B-Cl = 120°. Nonpolar.</p></div>
+<div class="nb"><h4>9.7.2 AlCl<sub>3</sub></h4>
+<p class="l">Al is sp<sup>2</sup> with one vacant unhybridised p orbital.</p>
+<p class="l">It exists as the <b>dimer Al<sub>2</sub>Cl<sub>6</sub></b>. The vacant 3d orbital of Al overlaps with a lone pair on Cl (the book's wording).</p></div>
+<div class="nb"><h4>9.7.3 Orthoboric acid (H<sub>3</sub>BO<sub>3</sub>)</h4>
+<p class="l">Central B bonded to three -OH groups: B(OH)<sub>3</sub>, trigonal planar.</p>
+<p class="l">The solid has a <b>layered</b> structure. The B(OH)<sub>3</sub> units join by <b>hydrogen bonds</b>.</p></div>
+<div class="nb"><h4>9.7.4 Diborane (B<sub>2</sub>H<sub>6</sub>)</h4>
+<p class="l">B has only 3 valence electrons. Each B is <b>sp<sup>3</sup></b>: three hybrid orbitals half filled, the fourth <b>vacant</b>.</p>
+<p class="l">Two half-filled sp<sup>3</sup> orbitals of each B overlap with 1s orbitals of 2 H atoms → <b>4 terminal B-H bonds</b> (2c-2e).</p>
+<p class="l">The other 2 H atoms are the <b>bridging</b> H. Each overlaps a half-filled hybrid orbital of one B.</p><p class="l">It also overlaps the vacant hybrid orbital of the other B. That gives <b>two 3c-2e bonds</b> (banana bonds).</p>
+<p class="l">Geometry: 2 B and 4 terminal H lie in one plane. The 2 bridging H sit above and below it.</p></div>
+<div class="fig"><svg viewBox="0 0 340 150" role="img" aria-label="Diborane with two bridging hydrogens" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle" stroke="currentColor" stroke-width="1.5">
+<line x1="120" y1="75" x2="220" y2="75" stroke-dasharray="3 3" opacity=".5"/>
+<line x1="120" y1="75" x2="70" y2="35"/><line x1="120" y1="75" x2="70" y2="115"/>
+<line x1="220" y1="75" x2="270" y2="35"/><line x1="220" y1="75" x2="270" y2="115"/>
+<path d="M120 75 Q170 30 220 75" fill="none"/><path d="M120 75 Q170 120 220 75" fill="none"/>
+<g stroke="none"><text x="120" y="79" stroke="Canvas" stroke-width="5" paint-order="stroke" font-size="14" font-weight="bold">B</text><text x="220" y="79" stroke="Canvas" stroke-width="5" paint-order="stroke" font-size="14" font-weight="bold">B</text>
+<text x="60" y="30">H</text><text x="60" y="124">H</text><text x="280" y="30">H</text><text x="280" y="124">H</text>
+<text x="170" y="42">H (bridge, above)</text><text x="170" y="116">H (bridge, below)</text>
+<text x="170" y="146" font-size="10">4 terminal B-H in the plane. 2 bridging H make 3c-2e bonds.</text></g></g></svg>
+<p class="cap">Diborane sketch. Not to scale. The book's Fig. shows it in 3D (page 130).</p></div>
+<div class="nb"><h4>9.7.5 SiO<sub>2</sub> (silica)</h4>
+<p class="l">Crystal forms: quartz, cristobalite, tridymite. They interconvert at a suitable temperature.</p>
+<p class="l">A covalent <b>3D network solid</b>. Each Si bonds to <b>4 O</b>, tetrahedral. The crystal has 8-membered rings of alternate Si and O.</p></div>
+<div class="nb"><h4>9.7.6 Nitric acid (HNO<sub>3</sub>)</h4>
+<p class="l">A strong, oxidising mineral acid. Central N is sp<sup>2</sup>. HNO<sub>3</sub> shows <b>resonance</b>.</p></div>
+<div class="nb"><h4>9.7.7 Orthophosphoric acid (H<sub>3</sub>PO<sub>4</sub>)</h4>
+<p class="l">P forms many oxyacids. H<sub>3</sub>PO<sub>4</sub> = strong, nontoxic mineral acid. Three ionisable H. <b>P is tetrahedral</b>.</p>
+<p class="l">Try this: look up the structures of the oxyacids of P (a research task).</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The H<sub>3</sub>PO<sub>4</sub> section is numbered "9.6.7". It sits in section 9.7, so it should be 9.7.7. Section 9.7.4 (diborane) also prints before 9.7.3 (boric acid) on page 130 (page image).</p></div>
+
+<h2>9.8 Notable compounds</h2>
+<div class="nb"><h4>9.8.1 Borax (Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub>)</h4>
+<p class="l">An important boron compound. Crystalline: Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub>·10H<sub>2</sub>O, or Na<sub>2</sub>[B<sub>4</sub>O<sub>5</sub>(OH)<sub>4</sub>]·8H<sub>2</sub>O.</p>
+<p class="l">Occurs as <b>tincal</b> (about 90% borax) in inland lakes in India, Tibet and California.</p>
+<p class="l"><b>Preparation:</b> boil the mineral colemanite with sodium carbonate solution.</p>
+<p class="l">Ca<sub>2</sub>B<sub>6</sub>O<sub>11</sub> + 2Na<sub>2</sub>CO<sub>3</sub> → Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> + 2NaBO<sub>2</sub> + 2CaCO<sub>3</sub>. Check: B 6 = 4 + 2 ✓. Na 4 = 2 + 2 ✓. O 17 = 7 + 4 + 6 ✓.</p></div>
+<div class="nb"><h4>Properties of borax</h4>
+<p class="l">(i) White crystalline solid.</p>
+<p class="l">(ii) Dissolves in water. Hydrolysis gives an <b>alkaline</b> solution: Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> + 7H<sub>2</sub>O → 2NaOH + 4H<sub>3</sub>BO<sub>3</sub>.</p>
+<p class="l">(iii) Heat: loses water and swells. Then it melts and sets to a glassy <b>borax bead</b>. Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub>·10H<sub>2</sub>O → (-10H<sub>2</sub>O) Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> → 2NaBO<sub>2</sub> + B<sub>2</sub>O<sub>3</sub>.</p>
+<p class="l"><b>Borax bead test:</b> the bead (sodium metaborate + boric anhydride) detects coloured transition metal ions. <span class="k">Ex.</span>CoO on a Pt loop in a Bunsen flame gives a <b>blue Co(BO<sub>2</sub>)<sub>2</sub></b> bead.</p>
+<p class="l">(iv) Heat with ethyl alcohol and conc. H<sub>2</sub>SO<sub>4</sub> → volatile triethyl borate. It burns with a <b>green-edged flame</b>.</p>
+<p class="l">Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> + H<sub>2</sub>SO<sub>4</sub> + 5H<sub>2</sub>O → Na<sub>2</sub>SO<sub>4</sub> + 4H<sub>3</sub>BO<sub>3</sub>. H<sub>3</sub>BO<sub>3</sub> + 3C<sub>2</sub>H<sub>5</sub>OH → B(OC<sub>2</sub>H<sub>5</sub>)<sub>3</sub> + 3H<sub>2</sub>O.</p>
+<p class="l">This is the <b>test for borate</b> in qualitative analysis.</p>
+<p class="l"><b>Uses:</b> borosilicate glass, a flux for soldering and welding, a mild antiseptic in medical soaps, the borax bead test, a brightener in washing powder.</p></div>
+<div class="nb"><h4>9.8.2 Silicones</h4>
+<p class="l">Organosilicon polymers. Repeating unit {R<sub>2</sub>SiO}. Held by Si-O-Si links. Empirical formula R<sub>2</sub>SiO (R = CH<sub>3</sub> or C<sub>6</sub>H<sub>5</sub>), like a ketone R<sub>2</sub>CO ∴ the name "silicones".</p>
+<p class="l"><b>Preparation:</b> start from alkyl or aryl silicon chlorides, R<sub>n</sub>SiCl<sub>(4-n)</sub>.</p>
+<p class="l">CH<sub>3</sub>Cl + Si (Cu powder, 573 K) → MeSiCl<sub>3</sub>, Me<sub>2</sub>SiCl<sub>2</sub>, Me<sub>3</sub>SiCl and a little Me<sub>4</sub>Si.</p>
+<p class="l">Hydrolysis of (CH<sub>3</sub>)<sub>2</sub>SiCl<sub>2</sub> gives (CH<sub>3</sub>)<sub>2</sub>Si(OH)<sub>2</sub> (-2HCl). Condensation polymerisation (-H<sub>2</sub>O) gives <b>straight-chain silicone polymers</b>.</p>
+<p class="l">Add (CH<sub>3</sub>)<sub>3</sub>SiCl to cap the ends → this controls the chain length.</p>
+<p class="l"><b>Properties:</b> water repellent, high thermal stability, good electrical insulators, resistant to oxidation and chemicals.</p>
+<p class="l"><b>Uses:</b> electrical insulation, waterproofing fabrics, sealants, high-temperature lubricants, additives in paints and enamels (heat, sunlight and chemical resistant).</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The Haber equation is printed as N<sub>2</sub>(g) + 2H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g) (page image, printed page 132). It does not balance (N: 2 = 2, H: 4 ≠ 6). It should be N<sub>2</sub> + <b>3</b>H<sub>2</sub> ⇌ 2NH<sub>3</sub>. The value -46.1 kJ mol<sup>-1</sup> is per mole of NH<sub>3</sub>. For the equation as written with 2NH<sub>3</sub>, the enthalpy change is 2 × (-46.1) = -92.2 kJ. <span class="k">my addition</span></p></div>
+<div class="nb"><h4>9.8.3 Ammonia (NH<sub>3</sub>)</h4>
+<p class="l"><b>Preparation 1.</b> Traces occur in air and soil. Urea (NH<sub>2</sub>CONH<sub>2</sub>) and other nitrogenous matter break down: NH<sub>2</sub>CONH<sub>2</sub> + 2H<sub>2</sub>O ⇌ (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> ⇌ 2NH<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>.</p>
+<p class="l"><b>2. In the lab:</b> heat an ammonium salt with Ca(OH)<sub>2</sub> or NaOH.</p>
+<p class="l">2NH<sub>4</sub>Cl + Ca(OH)<sub>2</sub> → 2NH<sub>3</sub> + CaCl<sub>2</sub> + 2H<sub>2</sub>O. (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> + 2NaOH → 2NH<sub>3</sub> + Na<sub>2</sub>SO<sub>4</sub> + 2H<sub>2</sub>O.</p>
+<p class="l"><b>3. Large scale: Haber's process.</b> N<sub>2</sub>(g) + 3H<sub>2</sub>(g) ⇌ 2NH<sub>3</sub>(g). High pressure favours NH<sub>3</sub>.</p>
+<p class="l">Conditions: <b>200 × 10<sup>5</sup> Pa (200 atm), about 700 K</b>, iron oxide catalyst with a little K<sub>2</sub>O and Al<sub>2</sub>O<sub>3</sub>. Equilibrium is reached quickly.</p></div>
+<div class="nb"><h4>Properties of ammonia</h4>
+<p class="l"><b>Physical:</b> colourless, pungent gas. Freezing point 198.4 K. Boiling point 239.7 K. Very soluble in water. The concentrated solution = liquor ammonia.</p>
+<p class="l">Higher m.p. and b.p. than expected ∴ NH<sub>3</sub> molecules link by <b>hydrogen bonds</b> in the solid and liquid, and breaking them needs more energy.</p>
+<p class="l"><b>Basic:</b> NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>-</sup>.</p>
+<p class="l"><b>With acids → ammonium salts:</b> NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl. 2NH<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.</p>
+<p class="l"><b>Precipitates metal hydroxides:</b> ZnSO<sub>4</sub> + 2NH<sub>4</sub>OH → Zn(OH)<sub>2</sub> (white ppt) + (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>. FeCl<sub>3</sub> + 2NH<sub>4</sub>OH → Fe<sub>2</sub>O<sub>3</sub>·xH<sub>2</sub>O + NH<sub>4</sub>Cl (as printed, unbalanced; the book gives no coefficients for the product).</p>
+<p class="l"><b>Complexes:</b> the N lone pair binds transition metal ions. Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> (<b>deep blue</b>). AgCl + 2NH<sub>3</sub> → [Ag(NH<sub>3</sub>)<sub>2</sub>]Cl (<b>colourless</b>, a clear solution). These detect Cu<sup>2+</sup> and Ag<sup>+</sup>.</p>
+<p class="l"><b>Nessler's reagent</b> (alkaline K<sub>2</sub>HgI<sub>4</sub>) gives a <b>brown ppt</b> with NH<sub>3</sub>. 2KI + HgCl<sub>2</sub> → HgI<sub>2</sub> + 2KCl. HgI<sub>2</sub> + 2KI → K<sub>2</sub>HgI<sub>4</sub>. 2K<sub>2</sub>HgI<sub>4</sub> + NH<sub>3</sub> + 3KOH → H<sub>2</sub>N-Hg-O-Hg-I (iodide of Millon's base, brown) + 7KI + 2H<sub>2</sub>O.</p>
+<p class="l"><b>Uses:</b> fertilisers (urea, diammonium phosphate, ammonium nitrate, ammonium sulphate), making nitric acid, a refrigerant (liquid NH<sub>3</sub>), a lab reagent.</p></div>
+<div class="next"><b>Next:</b> the chapter exercises, every one solved. About 90 minutes.</div>
+<h2>Exercises, all solved</h2>
+<p>The book prints no answers. Each one below was worked from the chapter. Where I used an idea that the chapter does not state, the line says <span class="k">my addition</span>.</p>
+<h3>Q1. Choose the correct option</h3>
+<table><tr><th>Part</th><th>Answer</th><th>Reason</th></tr>
+<tr><td>A</td><td><b>d</b> emerald</td><td>Bucky ball, diamond and graphite are C allotropes. Emerald is a mineral (not an element).</td></tr>
+<tr><td>B</td><td><b>c</b> boron nitride</td><td>Table 9.6 note: BN is "inorganic graphite".</td></tr>
+<tr><td>C</td><td><b>b</b> NH<sub>3</sub></td><td>Haber's process makes ammonia.</td></tr>
+<tr><td>D</td><td><b>a</b> inert pair effect</td><td>Tl shows +1 and +3 ∴ the 6s pair resists reacting.</td></tr>
+<tr><td>E</td><td><b>d</b> Pb</td><td>The effect grows down the group. Pb is the heaviest.</td></tr></table>
+<h3>Q2. Group 14 element for each description</h3>
+<table><tr><th>Part</th><th>Answer</th><th>Reason</th></tr>
+<tr><td>A. Nonmetal</td><td><b>C</b></td><td>The only nonmetal in group 14.</td></tr>
+<tr><td>B. Most acidic oxide</td><td><b>C</b> (CO<sub>2</sub>)</td><td>Acidic character falls down the group. C is at the top. SiO<sub>2</sub> and GeO<sub>2</sub> are also acidic but less so. (Ranking by position is my addition.)</td></tr>
+<tr><td>C. Prefers +2</td><td><b>Pb</b> (and Sn)</td><td>Inert pair effect. PbCl<sub>2</sub> is more stable than PbCl<sub>4</sub>. Sn also forms SnCl<sub>2</sub>.</td></tr>
+<tr><td>D. Strong π bonds</td><td><b>C</b></td><td>C is small, so p orbitals overlap sideways well (as in graphite, C=C). The chapter shows π bonding in graphite only. The reason is my addition.</td></tr></table>
+<h3>Q3. Give reasons</h3>
+<p><b>A. "Ga<sup>3+</sup> salts are better reducing agents, Tl<sup>3+</sup> salts better oxidising agents."</b> The second half is right. Tl<sup>3+</sup> readily gains 2 electrons to give the more stable Tl<sup>+</sup> (inert pair), so it is an oxidant. For Ga, +3 is the stable state. Ga<sup>3+</sup> cannot lose more electrons, so it is not a reducing agent. The low state Ga<sup>+</sup> would reduce.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Exercise 3A calls Ga<sup>3+</sup> salts "better reducing agents". Ga<sup>3+</sup> is already the stable group state (+3), so it cannot lose more electrons. The reducing agent is the low state Ga<sup>+</sup>. The statement fits Ga(I) or Tl(III). I answer what the chapter supports and flag the wording (printed page 134).</p></div>
+<p><b>B. PbCl<sub>4</sub> is less stable than PbCl<sub>2</sub>.</b> Pb is a heavy group 14 element. The group state is +4. The state 2 lower (+2) is more stable down the group (inert pair effect, poor shielding of the 6s pair by 4f and 5d electrons). So PbCl<sub>2</sub> is more stable.</p>
+<h3>Q4. Oxidation state of carbon</h3>
+<p>(A) +4: <b>CO<sub>2</sub></b> or CCl<sub>4</sub> (Table 9.5). (B) +2: <b>CO</b>. <span class="k">my addition</span> The book lists no +2 compound of C. (C) -4: <b>CH<sub>4</sub></b>.</p>
+<h3>Q5. Trends in group 13</h3>
+<ul>
+<li><b>A. Atomic radius:</b> B 88, Al 143, Ga 135, In 167, Tl 170 pm. It rises down the group (new shell). Ga is smaller than Al ∴ poorly shielding 3d electrons (Problem 9.2).</li>
+<li><b>B. Ionization enthalpy:</b> Δ<sub>i</sub>H<sub>1</sub> B 801, Al 577, Ga 579, In 558, Tl 589. It falls from B to Al and In (bigger atoms). The small rises at Ga and Tl come from poor shielding by d and f electrons. Overall it falls, not smoothly.</li>
+<li><b>C. Electron affinity:</b> <span class="k">my addition</span> The chapter gives no group 13 data. The general rule (chapter 7): it gets less negative down a group because the electron joins a farther shell. In group 13 the order is irregular, as with Δ<sub>i</sub>H, for the same shielding reason.</li>
+</ul>
+<h3>Q6. Answer the following</h3>
+<p><b>A.</b> Al in AlCl<sub>3</sub> is <b>sp<sup>2</sup></b>, with one vacant unhybridised p orbital (section 9.7.2). <b>B.</b> <b>Diborane (B<sub>2</sub>H<sub>6</sub>)</b> has banana (3c-2e) bonds.</p>
+<h3>Q7. Draw the structures</h3>
+<p><b>A. Orthophosphoric acid, H<sub>3</sub>PO<sub>4</sub></b>. Tetrahedral P. One P=O and three P-OH.</p>
+<div class="fig"><svg viewBox="0 0 340 160" role="img" aria-label="Structures of H3PO4 and resonance forms of HNO3" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle" stroke="currentColor" stroke-width="1.5">
+<line x1="80" y1="70" x2="80" y2="30"/><line x1="82" y1="70" x2="82" y2="30"/><line x1="80" y1="70" x2="40" y2="105"/><line x1="80" y1="70" x2="120" y2="105"/><line x1="80" y1="70" x2="80" y2="125"/>
+<g stroke="none"><text x="80" y="76" stroke="Canvas" stroke-width="5" paint-order="stroke" font-weight="bold" font-size="14">P</text><text x="80" y="24">O</text><text x="30" y="118">HO</text><text x="130" y="118">OH</text><text x="80" y="140">OH</text><text x="80" y="156" font-size="10">H3PO4, P tetrahedral</text></g>
+<line x1="220" y1="60" x2="260" y2="35"/><line x1="222" y1="64" x2="262" y2="39"/><line x1="220" y1="60" x2="260" y2="85"/><line x1="220" y1="60" x2="180" y2="85"/>
+<g stroke="none"><text x="220" y="66" stroke="Canvas" stroke-width="5" paint-order="stroke" font-weight="bold" font-size="14">N</text><text x="270" y="38">O</text><text x="270" y="95">O</text><text x="170" y="95">O-H</text><text x="226" y="54" font-size="9">+</text><text x="282" y="88" font-size="9">-</text>
+<text x="250" y="125" font-size="10">HNO3 (one form shown)</text><text x="250" y="140" font-size="10">N=O and N-O(-) swap ends</text></g></g></svg>
+<p class="cap">Q7 sketches. Not to scale. HNO<sub>3</sub> resonance: O=N(+) with O(-) on one end O, and the reverse. The hybrid shows partial charge (δ-) on both. The book gives 120° and 130° angles and N-O bond lengths on page 131.</p></div>
+<p><b>B. HNO<sub>3</sub> resonance.</b> Two forms: N has one N=O double bond and one N-O<sup>-</sup>. They differ by which end O carries the double bond. The real molecule is a <b>hybrid</b> with both N-O bonds equal and each end O carrying δ-.</p>
+<h3>Q8. Differences</h3>
+<table><tr><th></th><th>Diamond</th><th>Graphite</th></tr>
+<tr><td>Hybridisation</td><td>sp<sup>3</sup>, tetrahedral</td><td>sp<sup>2</sup>, hexagonal layers</td></tr>
+<tr><td>Structure</td><td>3D network, C-C 154 pm</td><td>2D sheets, C-C 141.5 pm, layers 335 pm apart</td></tr>
+<tr><td>Bonding between units</td><td>strong covalent</td><td>weak van der Waals between layers</td></tr>
+<tr><td>Hardness</td><td>hardest natural substance</td><td>soft and slippery</td></tr>
+<tr><td>Electricity</td><td>bad conductor</td><td>conducts (delocalised π electrons) <span class="k">my addition</span></td></tr></table>
+<table><tr><th></th><th>White P</th><th>Red P</th></tr>
+<tr><td>Structure</td><td>discrete tetrahedral P<sub>4</sub>, 60° angle</td><td>chains of P<sub>4</sub>, polymeric</td></tr>
+<tr><td>Stability</td><td>less stable, reactive (angular strain)</td><td>stable, less reactive</td></tr>
+<tr><td>Look</td><td>translucent, waxy, glows in the dark</td><td>iron-grey lustre, odourless, no glow</td></tr>
+<tr><td>Solubility</td><td>insoluble in water, dissolves in boiling NaOH</td><td>insoluble in water</td></tr>
+<tr><td>Toxicity</td><td>poisonous</td><td>not poisonous</td></tr></table>
+<h3>Q9 to Q14</h3>
+<p><b>Q9. Silicones.</b> Organosilicon polymers with the repeating unit R<sub>2</sub>SiO, held by Si-O-Si links (R = CH<sub>3</sub> or C<sub>6</sub>H<sub>5</sub>). Made by hydrolysis and condensation of (CH<sub>3</sub>)<sub>2</sub>SiCl<sub>2</sub>. Uses: electrical insulation, waterproofing fabrics, sealants, high-temperature lubricants, paints and enamels.</p>
+<p><b>Q10. Oxidation states N to Bi.</b> Group state +5. Other state +3 (and -3 for N, P, As in hydrides). Lighter members favour +5 (N<sub>2</sub>O<sub>5</sub>, PCl<sub>5</sub>). Down the group +3 gets more stable (inert pair): SbCl<sub>3</sub> and BiCl<sub>3</sub>. For Bi, +3 is the more stable state.</p>
+<p><b>Q11. Test for borate.</b> Heat the salt with ethyl alcohol and conc. H<sub>2</sub>SO<sub>4</sub>. Volatile triethyl borate forms. It burns with a <b>green-edged flame</b>.</p>
+<p><b>Q12. Diborane.</b> Each B is sp<sup>3</sup> with three half-filled and one vacant hybrid orbital. Four terminal B-H bonds are 2c-2e. Two bridging H make two 3c-2e (banana) bonds, one above and one below the plane of the 2 B and 4 terminal H.</p>
+<p><b>Q13. Colemanite + Na<sub>2</sub>CO<sub>3</sub>.</b> (a) <b>Borax</b>, Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> (white crystalline solid, used in qualitative analysis). (b) Ca<sub>2</sub>B<sub>6</sub>O<sub>11</sub> + 2Na<sub>2</sub>CO<sub>3</sub> → Na<sub>2</sub>B<sub>4</sub>O<sub>7</sub> + 2NaBO<sub>2</sub> + 2CaCO<sub>3</sub>.</p>
+<p><b>Q14. Ammonia is a good complexing agent.</b> The lone pair on N binds transition metal ions. Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup> (deep blue). AgCl + 2NH<sub>3</sub> → [Ag(NH<sub>3</sub>)<sub>2</sub>]Cl (colourless).</p>
+<h3>Q15 to Q18</h3>
+<p><b>Q15. True or false.</b> (A) <b>False.</b> The acidic nature of group 13 oxides <b>decreases</b> down the group: B<sub>2</sub>O<sub>3</sub> acidic, Al<sub>2</sub>O<sub>3</sub> and Ga<sub>2</sub>O<sub>3</sub> amphoteric, In<sub>2</sub>O<sub>3</sub> and Tl<sub>2</sub>O<sub>3</sub> basic. (B) <b>True.</b> C has the strongest C-C bond (348 vs 297 kJ mol<sup>-1</sup> for Si-Si).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Exercise 15A says "down the graph". It means "down the group" (page 134, spelling slip). Exercise 16 lists "Angular molecule" as an option. None of the three molecules is angular.</p></div>
+<p><b>Q16. Match.</b> BCl<sub>3</sub> → <b>planar trigonal</b> (sp<sup>2</sup>, 120°). SiO<sub>2</sub> → <b>tetrahedral</b> (each Si bonded to 4 O in a network). CO<sub>2</sub> → <b>linear covalent</b>. (My addition: CO<sub>2</sub> shape is not in the chapter. Angular is left over.)</p>
+<p><b>Q17. Reactions showing the basic nature of NH<sub>3</sub>.</b> NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>-</sup> (OH<sup>-</sup> forms). NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl. 2NH<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>. ZnSO<sub>4</sub> + 2NH<sub>4</sub>OH → Zn(OH)<sub>2</sub> + (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>.</p>
+<p><b>Q18. Shravani's salt.</b> The white ppt with AgNO<sub>3</sub> is <b>AgCl</b>, so the salt has chloride. It dissolves in NH<sub>4</sub>OH because it forms a soluble complex. Ag<sup>+</sup> + Cl<sup>-</sup> → AgCl (white ppt). AgCl + 2NH<sub>3</sub> → [Ag(NH<sub>3</sub>)<sub>2</sub>]Cl (clear, colourless).</p>
+<p>Activity: building models of the C and P allotropes is a hands-on task. Nothing to answer here.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">Why is the radius of Ga smaller than that of Al?</span><br>Answer: 10 added 3d electrons shield poorly. The outer electrons feel the extra +18 charge.</li>
+<li><span class="q">Which is more stable, PbCl<sub>2</sub> or PbCl<sub>4</sub>, and why?</span><br>Answer: PbCl<sub>2</sub>. Inert pair effect. The +2 state gets more stable down group 14.</li>
+<li><span class="q">Why does nitrogen not form NCl<sub>5</sub>?</span><br>Answer: N has no d orbitals in its second shell. It cannot expand its octet.</li>
+<li><span class="q">Why is graphite soft and slippery?</span><br>Answer: layers 335 pm apart are held only by weak van der Waals forces.</li>
+<li><span class="q">How does the borate test work?</span><br>Answer: borax with ethanol and conc. H<sub>2</sub>SO<sub>4</sub> gives triethyl borate. It burns with a green-edged flame.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check. Say the group oxidation states and the lower states from memory.</li>
+<li><b>After 3 days (10 min):</b> write the Haber reaction (with 3H<sub>2</sub>), its conditions, and the three uses of NH<sub>3</sub>.</li>
+<li><b>After a week (10 min):</b> redo Problems 9.2, 9.4 and 9.5 on a blank page. List the C allotropes with one fact each.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">9 Groups 13, 14, 15</div><ul class="sm-list"><li><span class="sm-key">A</span> configuration and trends <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> oxidation states <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> bonding and reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> catenation, allotropes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> structures <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> borax, silicones <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">G</span> ammonia <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 9, every exercise answered. The book prints no answers, so each one was worked from the chapter.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch9');
+  if (!root) return;
+  var KEY = 'kg-chem-ch9';
+  var NODES = {'A': 'trends', 'B': 'ox. states', 'C': 'reactions', 'D': 'allotropes', 'E': 'structures', 'F': 'borax, Si', 'G': 'NH3'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['C', 'E'], ['E', 'F'], ['C', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch9-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch9-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

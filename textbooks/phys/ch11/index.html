@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 11: Electric Current Through Conductors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how charge actually moves. Current as a flow of charge, I = q/t. The drift of free electrons and the link J = neVd. Ohm's law, its microscopic origin, and where it fails. Electrical energy and power, P = VI. Resistors: the colour code, the rheostat, and series and parallel combinations. Resistivity and how resistance changes with temperature, down to superconductivity. The emf of a cell, its internal resistance, and cells in series and parallel. Primary, secondary and fuel cells.</p>
+<p class="progress">Chapter 11 of 14 · Electric Current Through Conductors</p>
+<h1>Chapter 11 · Electric Current Through Conductors</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Current is the net flow of charge per unit time, I = q/t, measured in amperes. By convention it points the way positive charge would move, opposite to the electron flow in a metal. The carriers in a metal are free electrons. They drift at only about 10⁻⁴ m/s. Yet the current density is large, because there are so many of them: J = neVd. Ohm's law says I ∝ V for a conductor whose physical state is unchanged, so V = IR with R in ohms. Many devices bend away from this line, and their resistance depends on the applied voltage. A current delivers power P = VI. A resistor turns that energy into heat, P = I²R = V²/R. Commercial resistors carry their value in coloured bands. A rheostat is a resistor you can adjust. Resistors add in series, Rs = R₁ + R₂, and add as reciprocals in parallel, 1/Rp = 1/R₁ + 1/R₂. Resistance comes from the material and the shape: R = ρl/A, and ρ grows roughly linearly with temperature, ρ = ρ₀[1 + α(T - T₀)]. Below a critical temperature some metals lose all resistance: superconductivity. To keep a current going you need an emf device, ε = dw/dq. A real one has internal resistance r, so its terminal voltage is V = ε - Ir and the current is I = ε/(R + r). Cells in series add their emfs, cells in parallel share the load, and cells come as primary, secondary and fuel cells.</p>
+<p><b>Five facts carry the chapter.</b> (1) I = q/t, and conventional current points the way positive charge would move. (2) J = neVd: electrons drift at about 10⁻⁴ m/s, but there are about 10²⁸ of them per cubic metre. (3) V = IR, with R = ρl/A and ρ = ρ₀[1 + α∆T]. (4) P = VI = I²R = V²/R, and 1 unit = 1 kWh of energy. (5) A real cell gives V = ε - Ir, so I = ε/(R + r) and Imax = ε/r.</p>
+</div>
+<p><b>Time:</b> about 220 minutes for the core, plus 90 minutes for the exercises. <b>Next:</b> rate yourself, then start with current itself.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">11 Electric Current Through Conductors</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Read current as a flow of charge</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Link current to drift speed, J = neVd</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Run Ohm's law and know its limits</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Compute energy and power, P = VI</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Decode a resistor's colour bands</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Combine resistors: series and parallel</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Use R = ρl/A and the temperature rule</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Handle emf, internal resistance, cells</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p11"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="50" x2="284" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="207" y2="118" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="76" x2="310" y2="106" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="82" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="214" x2="284" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="207" y2="200" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">current</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">drift</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">Ohm</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">power</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">colour code</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">series-parallel</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">resistivity</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">emf + cells</text></g></svg><div class="kg-status" id="kg-p11-status">Next: A - current</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. A wire carries a steady current of 2 A. How many electrons pass a cross-section each second?</b><br>
+Answer: n = q/e = It/e = 2/(1.6×10⁻¹⁹) = 1.25×10¹⁹ electrons per second. Current counts charge, and charge comes in electron-sized packets.</p>
+<p><b>2. Electrons drift through a wire at only about 10⁻⁴ m/s. Why does a lamp light the instant you flip the switch?</b><br>
+Answer: the electric field sets up along the whole wire at nearly the speed of light. Every free electron starts drifting at once, so charge enters the lamp immediately. No single electron has to travel the length of the wire.</p>
+<p><b>3. A copper wire is stretched to twice its length, its volume unchanged. What happens to its resistance?</b><br>
+Answer: it becomes 4R. Volume fixed means the area halves, and R = ρl/A. Double l and halve A, and R multiplies by 4.</p>
+<p><b>4. Two resistors are connected in parallel. Is the equivalent resistance larger or smaller than the smaller of the two?</b><br>
+Answer: smaller. Since 1/Rp = 1/R₁ + 1/R₂, the right side is bigger than either single term, so Rp is smaller than either resistor.</p>
+<p><b>5. A 12 V battery shows only 11.4 V across its terminals while it runs a circuit. Where did the missing 0.6 V go?</b><br>
+Answer: it dropped across the battery's own internal resistance. The terminal voltage is V = ε - Ir, and the Ir part is lost inside the cell itself.</p>
+</div>
+<h2>11.1-11.2 Introduction, and what current is</h2>
+<div class="unit"><span class="utag">Free electrons do the carrying</span>
+<p>When a large number of atoms come together in a metal, their outermost electrons, the valence electrons, become de-localized. They no longer belong to one atom. These are the conduction electrons, or free electrons. Apply a potential difference across the conductor and their flow is an electric current.</p>
+</div>
+<div class="unit"><span class="utag">Net charge across a plane</span>
+<p>Picture a gas of positively and negatively charged particles, all moving across a plane P in random directions. In a time t, let q+ be the positive charge carried forward across P and q- the negative charge carried forward. The net charge flowing forward is q = q+ - q-.</p>
+<p>For a steady flow, q grows in proportion to t. The ratio is the current.</p>
+<p class="f">I = q/t</p>
+<p>If the current varies with time, take the limit over a small interval ∆t in which ∆q crosses the plane.</p>
+<p class="f">I(t) = lim (∆q/∆t) as ∆t → 0</p>
+</div>
+<div class="unit"><span class="utag">Sign convention and the size of currents</span>
+<p>We draw current in the direction positive charges would move, even when the actual carriers are electrons moving the other way, against the field. This is only a convention, and we use it everywhere.</p>
+<p>SI units: ampere (A) for current, coulomb (C) for charge, second (s) for time. A lightning current can reach 10,000 A. A household circuit carries a few amperes. Semiconductor devices commonly work with milliamperes (mA), microamperes (µA) or nanoamperes (nA).</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p207: "respectivly". Should be "respectively". Checked on the page image, pdf p217.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Positive and negative particles crossing a plane P in random directions.">
+<defs><marker id="a11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="185" y1="14" x2="185" y2="156" stroke="currentColor" stroke-width="2"/>
+<text x="191" y="22" font-size="12" fill="currentColor">plane P</text>
+<circle cx="70" cy="40" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="67" y="44" font-size="9" fill="currentColor">+</text>
+<line x1="77" y1="44" x2="168" y2="70" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11a)"/>
+<circle cx="60" cy="120" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="57" y="124" font-size="9" fill="currentColor">-</text>
+<line x1="67" y1="116" x2="168" y2="96" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11a)"/>
+<circle cx="300" cy="36" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="297" y="40" font-size="9" fill="currentColor">-</text>
+<line x1="293" y1="41" x2="202" y2="66" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11a)"/>
+<circle cx="312" cy="128" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="309" y="132" font-size="9" fill="currentColor">+</text>
+<line x1="305" y1="123" x2="202" y2="100" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11a)"/>
+<circle cx="120" cy="90" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="117" y="94" font-size="9" fill="currentColor">+</text>
+<line x1="127" y1="90" x2="170" y2="88" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11a)"/>
+<text x="96" y="166" font-size="11" fill="currentColor">net forward charge q = q+ - q-</text>
+</svg><p class="cap">Flow of charged particles across a plane P (book Fig 11.1, redrawn). The current counts the net charge carried forward per unit time.</p></div>
+
+<h2>11.3-11.4 Flow through a conductor, and drift speed</h2>
+<div class="unit"><span class="utag">Who carries the current</span>
+<p>Positively or negatively charged particles can generate a current. In an electrolyte, both kinds take part in conduction. In a metal, the free electrons do it alone. Under an applied electric field they flow and generate a net current. As long as a steady field exists, the electrons keep flowing as a steady current. Cells and batteries are what generate such steady fields.</p>
+<p>Direction of the electric field at a point: the direction of the force on a test charge placed there.</p>
+</div>
+<div class="unit"><span class="utag">Random motion plus a slow drift</span>
+<p>Take a copper rod carrying no current. Its free electrons move randomly, with no net motion in any direction. Apply an electric field along the rod and a current is set up. The electrons still move randomly, but now they also drift in one particular direction, opposite to the applied field, because they are negative.</p>
+<p>The drift speed in a copper conductor is of the order of 10⁻⁴ to 10⁻⁵ m/s. The random speed is of the order of 10⁶ m/s. The drift is tiny compared with the random motion, but it is the only part with a net direction, so it alone carries the current.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Free electrons in random motion inside a conductor, with no net direction.">
+<defs><marker id="a11b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="30" y="20" width="310" height="120" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="80" cy="55" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="84" y1="52" x2="108" y2="38" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="150" cy="95" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="147" y1="98" x2="124" y2="116" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="215" cy="50" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="219" y1="53" x2="238" y2="72" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="290" cy="100" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="294" y1="97" x2="318" y2="82" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="105" cy="115" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="109" y1="113" x2="132" y2="106" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="255" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="252" y1="116" x2="236" y2="98" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<circle cx="185" cy="135" r="4" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="189" y1="133" x2="212" y2="126" stroke="currentColor" stroke-width="1.2" marker-end="url(#a11b)"/>
+<text x="88" y="162" font-size="11" fill="currentColor">random motion, no net direction</text>
+</svg><p class="cap">Free electrons in random motion inside a conductor (book Fig 11.2, redrawn). With no field, the motions average to zero.</p></div>
+<div class="unit"><span class="utag">Counting the charge: I = nAVde</span>
+<p>Take a conducting wire of cross-section A. All its electrons drift at the same drift speed, opposite to the field. The current I is the same through every cross-section. Let n be the number of free electrons per unit volume. In a length L of wire there are nAL electrons, carrying a total charge</p>
+<p class="f">q = n A L e</p>
+<p>All of this charge crosses any section in the time the drift takes to cover L.</p>
+<p class="f">t = L/Vd</p>
+<p>Divide charge by time.</p>
+<p class="f">I = q/t = nALe / (L/Vd) = n A Vd e</p>
+<p class="f">∴ Vd = I/(nAe) = J/(ne), with J = I/A the current density, in A/m²</p>
+<p>As vectors, J = (ne)Vd. For electrons ne is negative, so J and Vd point in opposite directions. J stays uniform over the cross-section of the wire.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 150" role="img" aria-label="A conducting wire with applied field E to the right, electrons drifting left at drift speed Vd, length L marked.">
+<defs><marker id="a11c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="40" y="46" width="290" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="48" y1="30" x2="320" y2="30" stroke="currentColor" stroke-width="1.6" marker-end="url(#a11c)"/>
+<text x="330" y="34" font-size="12" fill="currentColor">E</text>
+<circle cx="250" cy="66" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="247" y="70" font-size="9" fill="currentColor">-</text>
+<circle cx="200" cy="82" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="197" y="86" font-size="9" fill="currentColor">-</text>
+<circle cx="290" cy="84" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="287" y="88" font-size="9" fill="currentColor">-</text>
+<line x1="240" y1="72" x2="150" y2="72" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11c)"/>
+<text x="180" y="64" font-size="12" fill="currentColor">Vd (drift, opposite to E)</text>
+<line x1="60" y1="112" x2="60" y2="124" stroke="currentColor" stroke-width="1.2"/><line x1="310" y1="112" x2="310" y2="124" stroke="currentColor" stroke-width="1.2"/><line x1="60" y1="118" x2="310" y2="118" stroke="currentColor" stroke-width="1.2" marker-start="url(#a11c)" marker-end="url(#a11c)"/>
+<text x="178" y="136" font-size="11" fill="currentColor">length L, area A, n electrons per unit volume</text>
+</svg><p class="cap">Conducting wire with the applied field (book Fig 11.3, redrawn). The drift creeps against E at about 10⁻⁴ m/s.</p></div>
+<div class="ex"><span class="etag">Ex. 11.1 · Drift velocity in a wire carrying 100 A</span>
+<p>Wire of diameter 0.02 m, n = 10²⁸ free electrons per cubic metre, I = 100 A, e = 1.6×10⁻¹⁹ C. Find Vd.</p>
+<p class="f">A = πr² = 3.142 × (0.01)² = 3.142×10⁻⁴ m²</p>
+<p class="f">Vd = I/(nAe) = 100 / (3.142×10⁻⁴ × 10²⁸ × 1.6×10⁻¹⁹) = 100/(5.027×10⁵)</p>
+<p class="f">Vd = 10⁻³ × 0.1989 = <b>1.99×10⁻⁴ m/s</b> (recomputed)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p208, Ex 11.1: the last line reads "Vd = 10⁻³ × 0.1989 = <b>1.9</b> × 10⁻⁴ m/s". Should be 1.99×10⁻⁴ m/s, since 10⁻³ × 0.1989 = 1.989×10⁻⁴. Checked on the page image at 200 dpi, pdf p218.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 11.2 · Current density in a copper wire</span>
+<p>Copper wire of radius 0.6 mm carries 1 A, uniformly distributed over its cross-section. Find J.</p>
+<p class="f">A = πr² = 3.142 × (0.6×10⁻³)² = 3.142 × 0.36×10⁻⁶ = 1.1311×10⁻⁶ m²</p>
+<p class="f">J = I/A = 1/(1.1311×10⁻⁶) = <b>0.884×10⁶ A/m²</b> ✓ (matches the book)</p>
+</div>
+
+<h2>11.5-11.6 Ohm's law, why it holds, and where it fails</h2>
+<div class="unit"><span class="utag">The law itself</span>
+<p>George Simon Ohm found the relationship between current and applied potential difference in 1828. Ohm's law: the current I through a conductor is directly proportional to the potential difference V applied across its two ends. The condition: the physical state of the conductor is unchanged.</p>
+<p>The I-V graph is then a straight line through the origin.</p>
+<p class="f">I ∝ V → R = V/I, or V = IR</p>
+<p>R is the proportionality constant, called the resistance of the conductor, in ohms (Ω). One ohm: 1 Ω = 1 volt/1 ampere. A conductor has resistance 1 Ω if 1 volt across it drives 1 ampere through it.</p>
+<p>The reciprocal of resistance is conductance, C = 1/R, measured in siemens, or (Ω)⁻¹.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 200" role="img" aria-label="I-V curve for an ohmic conductor: a straight line through the origin, I on the vertical axis, V on the horizontal axis.">
+<defs><marker id="a11d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="55" y1="165" x2="340" y2="165" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11d)"/>
+<line x1="55" y1="165" x2="55" y2="15" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11d)"/>
+<line x1="55" y1="165" x2="300" y2="45" stroke="currentColor" stroke-width="2.2"/>
+<text x="336" y="184" font-size="12" fill="currentColor">V</text>
+<text x="34" y="22" font-size="12" fill="currentColor">I</text>
+<text x="176" y="96" font-size="11" fill="currentColor">slope = 1/R</text>
+<text x="120" y="150" font-size="10" fill="currentColor">straight line through the origin</text>
+</svg><p class="cap">I-V curve for a conductor obeying Ohm's law (book Fig 11.4, redrawn). The constant slope means a constant R.</p></div>
+<div class="ex"><span class="etag">Ex. 11.3 · Resistance of a flashlight filament</span>
+<p>A flashlight uses two 1.5 V batteries to drive a steady 0.5 A through the filament. Find the resistance of the glowing filament.</p>
+<p class="f">V = 2 × 1.5 = 3 V → R = V/I = 3/0.5 = <b>6.0 Ω</b> ✓ (matches the book)</p>
+</div>
+<div class="unit"><span class="utag">Physical origin: collisions set the speed limit</span>
+<p>Conduction electrons are assumed free to move inside the conductor. In their random motion they collide with the ion cores, not with each other, and the random motions average to zero. Apply a field E and the motion becomes random motion plus a drift against E.</p>
+<p>The force on an electron is F = eE, so its acceleration is</p>
+<p class="f">a = eE/m</p>
+<p>Each collision wipes out the drift the electron had built up. Let τ be the average time between two successive collisions. On average the electron picks up a drift speed</p>
+<p class="f">Vd = aτ = eEτ/m</p>
+<p>Feed this into J = neVd.</p>
+<p class="f">J = ne × eEτ/m = (ne²τ/m) E</p>
+<p class="f">∴ E = (m/ne²τ) J = ρJ, with ρ = m/(ne²τ)</p>
+<p>For a given material, m, n, e and τ are constant, so ρ is constant. It does not depend on the applied field E. That is why the I-V line is straight.</p>
+</div>
+<div class="unit"><span class="utag">Limitations: the non-ohmic world</span>
+<p>Devices whose V-I curve is a straight line through the origin, inclined to the V axis, are linear or ohmic devices. Their resistance is constant. Several conductors behave this way.</p>
+<p>Devices whose I-V curve is not a straight line are non-ohmic. They do not obey Ohm's law, and their resistance is a function of V or I. Examples: liquid electrolytes, vacuum tubes, junction diodes, thermistors.</p>
+<p>For a non-linear device, the resistance at a particular value of V is the local slope ratio.</p>
+<p class="f">R = lim (∆V/∆I) as ∆I → 0 = dV/dI</p>
+<p>Here ∆V spans the two potentials V - ∆V/2 to V + ∆V/2, and ∆I is the matching change in current.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 200" role="img" aria-label="I-V curve for a non-ohmic device: a curve through the origin that bends, steepening at higher V.">
+<defs><marker id="a11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="55" y1="165" x2="340" y2="165" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11d)"/>
+<line x1="55" y1="165" x2="55" y2="15" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11d)"/>
+<path d="M55,165 C150,160 210,140 250,95 C275,66 292,42 302,30" fill="none" stroke="currentColor" stroke-width="2.2"/>
+<text x="336" y="184" font-size="12" fill="currentColor">V</text>
+<text x="34" y="22" font-size="12" fill="currentColor">I</text>
+<text x="150" y="100" font-size="11" fill="currentColor">R changes along the curve</text>
+</svg><p class="cap">I-V curve for a non-ohmic device (book Fig 11.5, redrawn). The slope is not constant, so R depends on V.</p></div>
+
+<h2>11.7 Electrical energy and power</h2>
+<div class="unit"><span class="utag">Work done by the cell</span>
+<p>Connect a resistor AB to a cell. Current flows from A to B through it. The cell maintains a potential difference V between the terminals, with A at the higher potential. Let a charge Q flow through the resistor in time ∆t. The potential difference V is the work W per unit positive charge carried from A to B.</p>
+<p class="f">V = W/Q, so W = VQ</p>
+<p>The cell provides this energy through the charge Q to the resistor, where the work is performed. Flowing through a potential drop V, the charge's potential energy decreases by</p>
+<p class="f">∆U = QV = I∆tV</p>
+<p>Where does this energy go? By conservation of energy it converts into some other form. In the limit ∆t → 0, the rate of transfer is the power.</p>
+<p class="f">P = dU/dt = I V</p>
+<p>You can also read it as power transferred by the cell to the load. The load can be a motor or a rechargeable battery.</p>
+</div>
+<div class="unit"><span class="utag">Why a resistor heats up</span>
+<p>The field pushes the free electrons across the resistor and their kinetic energy rises as they move. When they collide with the ion cores, the gained energy is shared among the cores. The ions vibrate more, and the resistor heats up. The energy dissipated in time ∆t is ∆U = I∆tV, and the dissipated power follows from P = IV and Ohm's law.</p>
+<p class="f">P = IV = I²R = V²/R</p>
+<p>This dissipation heats a bulb filament to incandescence, which then radiates heat and light.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Simple circuit: a cell connected across a resistor AB, current flowing from A to B through the resistor.">
+<defs><marker id="a11f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="70" y1="130" x2="70" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="70" y1="40" x2="150" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220" y1="40" x2="300" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300" y1="40" x2="300" y2="130" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300" y1="130" x2="70" y2="130" stroke="currentColor" stroke-width="1.5"/>
+<line x1="55" y1="60" x2="85" y2="60" stroke="currentColor" stroke-width="3"/>
+<line x1="62" y1="76" x2="78" y2="76" stroke="currentColor" stroke-width="1.5"/>
+<text x="42" y="64" font-size="12" fill="currentColor">+</text><text x="42" y="82" font-size="12" fill="currentColor">-</text>
+<text x="50" y="105" font-size="11" fill="currentColor">cell</text>
+<path d="M150,40 l8,-12 l12,24 l12,-24 l12,24 l12,-24 l12,24 l8,-12" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="150" y="24" font-size="12" fill="currentColor">A</text><text x="214" y="24" font-size="12" fill="currentColor">B</text>
+<text x="172" y="70" font-size="11" fill="currentColor">resistor R</text>
+<line x1="160" y1="96" x2="210" y2="96" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11f)"/>
+<text x="172" y="112" font-size="11" fill="currentColor">I: A → B</text>
+<text x="312" y="90" font-size="11" fill="currentColor">V across AB</text>
+</svg><p class="cap">A cell driving a resistor (book Fig 11.6, redrawn). The cell does work VQ on each charge Q, and the resistor turns it into heat.</p></div>
+<div class="ex"><span class="etag">Ex. 11.4 · Power and energy of an electric heater</span>
+<p>A heater draws 6 A from a 230 V line. Find its power and the energy it consumes in 5 hours.</p>
+<p class="f">P = I × V = 6 × 230 = 1380 W = <b>1.38 kW</b> ✓</p>
+<p class="f">energy = power × time = 1.38 kW × 5 h = <b>6.90 kWh = 6.9 units</b> ✓</p>
+<p>One kilowatt-hour is one "unit" of electrical energy, the unit the electricity bill counts.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p211, Ex 11.4: "1.0 <b>Kwh</b> = 1 unit of <b>power</b>". Two errors. The symbol is kWh, and the kilowatt-hour is a unit of energy, not power: power × time = kW × h. Checked on the page image, pdf p221.</p>
+</div>
+
+<h2>11.8 Resistors: colour code and the rheostat</h2>
+<div class="unit"><span class="utag">Two commercial types</span>
+<p>Resistors limit the current following through a particular path of a circuit. Commercially available resistors are mainly of two types: carbon resistors and wire wound resistors. High value resistors are mostly carbon. They are small and inexpensive, and their values are colour coded in ohms. The Electronic Industries Association (EIA) standardizes the coding.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 150" role="img" aria-label="Carbon composition resistor with four colour bands: first digit, second digit, multiplier, and tolerance set apart.">
+<line x1="10" y1="72" x2="70" y2="72" stroke="currentColor" stroke-width="2"/>
+<line x1="300" y1="72" x2="360" y2="72" stroke="currentColor" stroke-width="2"/>
+<rect x="70" y="48" width="230" height="48" rx="14" fill="none" stroke="currentColor" stroke-width="1.8"/>
+<rect x="108" y="48" width="16" height="48" fill="currentColor" opacity="0.85"/>
+<rect x="150" y="48" width="16" height="48" fill="currentColor" opacity="0.55"/>
+<rect x="192" y="48" width="16" height="48" fill="currentColor" opacity="0.3"/>
+<rect x="262" y="48" width="12" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="116" y1="100" x2="116" y2="118" stroke="currentColor"/><text x="98" y="132" font-size="10" fill="currentColor">1st digit</text>
+<line x1="158" y1="100" x2="158" y2="118" stroke="currentColor"/><text x="140" y="132" font-size="10" fill="currentColor">2nd digit</text>
+<line x1="200" y1="100" x2="200" y2="118" stroke="currentColor"/><text x="182" y="132" font-size="10" fill="currentColor">multiplier</text>
+<line x1="268" y1="100" x2="268" y2="118" stroke="currentColor"/><text x="238" y="132" font-size="10" fill="currentColor">tolerance (spaced off)</text>
+<text x="86" y="30" font-size="11" fill="currentColor">read from the end where the bands bunch together</text>
+</svg><p class="cap">Carbon composition resistor and its four bands (book Fig 11.7, redrawn). The gap before the last band tells you which end to start from.</p></div>
+<div class="unit"><span class="utag">The colour code table</span>
+<table><tr><th>Colour</th><th>1st digit</th><th>2nd digit</th><th>Multiplier</th><th>Tolerance</th></tr>
+<tr><td>Black</td><td>0</td><td>0</td><td>×10⁰</td><td>-</td></tr>
+<tr><td>Brown</td><td>1</td><td>1</td><td>×10¹</td><td>±1%</td></tr>
+<tr><td>Red</td><td>2</td><td>2</td><td>×10²</td><td>±2%</td></tr>
+<tr><td>Orange</td><td>3</td><td>3</td><td>×10³</td><td>-</td></tr>
+<tr><td>Yellow</td><td>4</td><td>4</td><td>×10⁴</td><td>-</td></tr>
+<tr><td>Green</td><td>5</td><td>5</td><td>×10⁵</td><td>-</td></tr>
+<tr><td>Blue</td><td>6</td><td>6</td><td>×10⁶</td><td>-</td></tr>
+<tr><td>Violet</td><td>7</td><td>7</td><td>×10⁷</td><td>-</td></tr>
+<tr><td>Gray</td><td>8</td><td>8</td><td>×10⁸</td><td>-</td></tr>
+<tr><td>White</td><td>9</td><td>9</td><td>×10⁹</td><td>-</td></tr>
+<tr><td>Gold</td><td>-</td><td>-</td><td>×10⁻¹</td><td>±5%</td></tr>
+<tr><td>Silver</td><td>-</td><td>-</td><td>×10⁻²</td><td>±10%</td></tr>
+<tr><td>No colour</td><td>-</td><td>-</td><td>-</td><td>±20%</td></tr></table>
+<p>The first three bands sit closest together and give the value in ohms. The first two bands are the two digits, the third is the decimal multiplier. The fourth band stands apart by a space, which tells you which end to read from, and gives the tolerance.</p>
+<p>The book's one-liner for the sequence: "B. B. Roy in Great Britain has Very Good Wife". The initials give Black, Brown, Red, Orange, Yellow, Green, Blue, Violet, Gray, White, the digits 0 to 9 in order.</p>
+</div>
+<div class="ex"><span class="etag">Ex. · Reading bands, both directions</span>
+<p>i) Bands Yellow, Violet, Orange, Gold.</p>
+<p class="f">4, 7, ×10³ → 47×10³ Ω = <b>47 kΩ ±5%</b> ✓ (matches the book)</p>
+<p>ii) Bands for a 330 Ω resistor.</p>
+<p class="f">330 = 33×10¹ → 3, 3, ×10¹ → <b>Orange, Orange, Brown</b>, plus a tolerance band ✓</p>
+</div>
+<div class="unit"><span class="utag">11.8.1 The rheostat: a resistor you can turn</span>
+<p>A rheostat is an adjustable resistor, used where a circuit needs its current or resistance adjusted. With it you can set the potential difference between two points, change the intensity of lights, or control the speed of motors. Its resistive element can be a metal wire or ribbon, a carbon film, or a conducting liquid, depending on the application. Hi-fi equipment uses rheostats for volume control.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 150" role="img" aria-label="Rheostat: a resistive wire between fixed end terminals A and B, with a sliding contact C that picks off a variable length.">
+<defs><marker id="a11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path d="M60,90 l10,-14 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l12,28 l12,-28 l10,14" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="48" y="112" font-size="12" fill="currentColor">A</text><text x="306" y="112" font-size="12" fill="currentColor">B</text>
+<line x1="185" y1="30" x2="185" y2="66" stroke="currentColor" stroke-width="1.8" marker-end="url(#a11g)"/>
+<text x="191" y="26" font-size="12" fill="currentColor">C (sliding contact)</text>
+<text x="104" y="136" font-size="11" fill="currentColor">resistance between A and C grows as C slides right</text>
+</svg><p class="cap">Rheostat (book Fig 11.8, redrawn). Moving the contact changes the length of resistive wire in the circuit, so it changes R.</p></div>
+
+<h2>11.8.2 Resistors in series and in parallel</h2>
+<div class="unit"><span class="utag">Series: one path, shared voltage</span>
+<p>In a series combination the resistors sit in a single electrical path, so the same current I flows through each of them. The supply voltage divides across them: V₁ across R₁, V₂ across R₂.</p>
+<p class="f">R₁ = V₁/I, R₂ = V₂/I, and V = V₁ + V₂</p>
+<p class="f">V = I(R₁ + R₂) = I Rs → Rs = R₁ + R₂</p>
+<p>For n resistors in series the equivalent resistance is the sum of the individual resistances.</p>
+<p class="f">Rs = R₁ + R₂ + ... + Rn = Σ Ri</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 130" role="img" aria-label="Series circuit: a battery across two resistors R1 and R2 in one path, with voltage drops V1 and V2 and the same current I.">
+<defs><marker id="a11h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="40" y1="100" x2="40" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="34" x2="90" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<path d="M90,34 l7,-10 l11,20 l11,-20 l11,20 l11,-20 l7,10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="148" y1="34" x2="196" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<path d="M196,34 l7,-10 l11,20 l11,-20 l11,20 l11,-20 l7,10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="254" y1="34" x2="310" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310" y1="34" x2="310" y2="100" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310" y1="100" x2="40" y2="100" stroke="currentColor" stroke-width="1.5"/>
+<line x1="28" y1="46" x2="52" y2="46" stroke="currentColor" stroke-width="3"/><line x1="34" y1="60" x2="46" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="112" y="20" font-size="11" fill="currentColor">R₁, drop V₁</text><text x="218" y="20" font-size="11" fill="currentColor">R₂, drop V₂</text>
+<line x1="150" y1="58" x2="200" y2="58" stroke="currentColor" stroke-width="1.4" marker-end="url(#a11h)"/><text x="162" y="74" font-size="11" fill="currentColor">same I</text>
+<text x="96" y="122" font-size="11" fill="currentColor">Rs = R₁ + R₂: voltage divides, current is the same</text>
+</svg><p class="cap">Two resistors in series (book Fig 11.9, redrawn). One path, so one current, and the drops add.</p></div>
+<div class="unit"><span class="utag">Parallel: shared voltage, divided current</span>
+<p>In a parallel combination the same voltage V is applied across each resistor. All of them sit between the same two electrical points, each on its own path. The total current divides: I = I₁ + I₂, while V stays the same across them.</p>
+<p class="f">V = I₁R₁ → I₁ = V/R₁ · V = I₂R₂ → I₂ = V/R₂</p>
+<p class="f">I = V/R₁ + V/R₂ = V/Rp → 1/Rp = 1/R₁ + 1/R₂</p>
+<p>For n resistors in parallel, the reciprocal of the equivalent resistance is the sum of the reciprocals of the individual resistances.</p>
+<p class="f">1/Rp = 1/R₁ + 1/R₂ + ... + 1/Rn = Σ 1/Ri</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Parallel circuit: two resistors R1 and R2 between the same two nodes, currents I1 and I2 through the branches, total current I.">
+<defs><marker id="a11i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="60" y1="30" x2="310" y2="30" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60" y1="140" x2="310" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130" y1="30" x2="130" y2="62" stroke="currentColor" stroke-width="1.5"/>
+<path d="M130,62 l-10,7 l20,11 l-20,11 l20,11 l-20,11 l10,7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130" y1="120" x2="130" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240" y1="30" x2="240" y2="62" stroke="currentColor" stroke-width="1.5"/>
+<path d="M240,62 l-10,7 l20,11 l-20,11 l20,11 l-20,11 l10,7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240" y1="120" x2="240" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<text x="140" y="90" font-size="11" fill="currentColor">R₁</text><text x="250" y="90" font-size="11" fill="currentColor">R₂</text>
+<line x1="100" y1="20" x2="150" y2="20" stroke="currentColor" stroke-width="1.3" marker-end="url(#a11i)"/><text x="112" y="14" font-size="10" fill="currentColor">I</text>
+<line x1="108" y1="52" x2="108" y2="86" stroke="currentColor" stroke-width="1.3" marker-end="url(#a11i)"/><text x="96" y="76" font-size="10" fill="currentColor">I₁</text>
+<line x1="264" y1="52" x2="264" y2="86" stroke="currentColor" stroke-width="1.3" marker-end="url(#a11i)"/><text x="270" y="76" font-size="10" fill="currentColor">I₂</text>
+<text x="78" y="162" font-size="11" fill="currentColor">1/Rp = 1/R₁ + 1/R₂: voltage the same, current divides</text>
+</svg><p class="cap">Two resistors in parallel (book Fig 11.10, redrawn). Both see the full V, and the branches share the current.</p></div>
+<div class="ex"><span class="etag">Ex. 11.5 · Mixed combination: total R and total I</span>
+<p>R₁ = 3 Ω and R₂ = 6 Ω in parallel, the pair in series with R₃ = 5 Ω, across V = 14 V. Find the total resistance and total current.</p>
+<p class="f">Rp = R₁R₂/(R₁+R₂) = 3×6/9 = 2 Ω</p>
+<p class="f">RT = Rp + R₃ = 2 + 5 = <b>7 Ω</b> ✓</p>
+<p class="f">I = V/RT = 14/7 = <b>2 A</b> ✓ (both match the book)</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 170" role="img" aria-label="Circuit for Example 11.5: 3 ohm and 6 ohm in parallel, the pair in series with 5 ohm, across a 14 volt supply.">
+<line x1="40" y1="140" x2="40" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="34" x2="120" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120" y1="34" x2="120" y2="66" stroke="currentColor" stroke-width="1.5"/>
+<path d="M120,66 l-8,6 l16,9 l-16,9 l16,9 l8,6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="120" y1="104" x2="120" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="190" y1="34" x2="190" y2="66" stroke="currentColor" stroke-width="1.5"/>
+<path d="M190,66 l-8,6 l16,9 l-16,9 l16,9 l8,6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="190" y1="104" x2="190" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120" y1="34" x2="190" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120" y1="140" x2="190" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<text x="98" y="90" font-size="11" fill="currentColor">3 Ω</text><text x="196" y="90" font-size="11" fill="currentColor">6 Ω</text>
+<line x1="190" y1="34" x2="250" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<path d="M250,34 l7,-10 l11,20 l11,-20 l11,20 l11,-20 l7,10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="308" y1="34" x2="330" y2="34" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330" y1="34" x2="330" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330" y1="140" x2="40" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<text x="262" y="20" font-size="11" fill="currentColor">5 Ω</text>
+<line x1="28" y1="60" x2="52" y2="60" stroke="currentColor" stroke-width="3"/><line x1="34" y1="76" x2="46" y2="76" stroke="currentColor" stroke-width="1.5"/>
+<text x="14" y="70" font-size="11" fill="currentColor">14 V</text>
+<text x="120" y="160" font-size="11" fill="currentColor">Rp = 2 Ω, RT = 7 Ω, I = 2 A</text>
+</svg><p class="cap">Circuit for Ex. 11.5 (redrawn from the book). The parallel pair collapses to 2 Ω, then adds in series with 5 Ω.</p></div>
+
+<h2>11.9 Specific resistance (resistivity)</h2>
+<div class="unit"><span class="utag">Where R comes from</span>
+<p>At a particular temperature, the resistance of a conductor depends on three things: the nature of its material, its area of cross-section, and its length. For a conductor of uniform cross-section, R is directly proportional to its length l and inversely proportional to its area A.</p>
+<p class="f">R ∝ l and R ∝ 1/A → R = ρ l/A</p>
+<p>The constant ρ is the specific resistance, or resistivity, of the material at the given temperature. Rearranged, ρ = RA/l, so its SI unit is the ohm-metre (Ω·m). Numerically, ρ is the resistance per unit length and per unit area of cross-section: when R = 1 Ω, A = 1 m² and l = 1 m, then ρ = 1 Ω·m.</p>
+</div>
+<div class="unit"><span class="utag">A property of the material, not the object</span>
+<p>Resistivity ρ is a property of a material, while resistance R refers to a particular object. The same split appears in the field picture: The field E at a point stands in for the potential difference across the resistor. The current density J stands in for the current through it. For an isotropic material the two combine into the field form of the law.</p>
+<p class="f">E = ρJ</p>
+<p>Compare with R = V/I for a particular resistor: the field form is the same law, written per unit length and per unit area. Units check out: (V/m)/(A/m²) = V·m/A = Ω·m.</p>
+<p>In terms of conductivity σ, the reciprocal of resistivity, σ = (ρ)⁻¹, the same law reads</p>
+<p class="f">J = σE, with σ in (Ωm)⁻¹, that is siemens/metre (S m⁻¹)</p>
+</div>
+<div class="unit"><span class="utag">Table 11.1 · Resistivity of various materials (Ω·m)</span>
+<table><tr><th>Conductors</th><th>ρ (Ω·m)</th><th>Semiconductors</th><th>ρ (Ω·m)</th></tr>
+<tr><td>Silver</td><td>1.59×10⁻⁸</td><td>Carbon</td><td>3.5×10⁻⁵</td></tr>
+<tr><td>Copper</td><td>1.72×10⁻⁸</td><td>Germanium</td><td>0.5</td></tr>
+<tr><td>Gold</td><td>2.44×10⁻⁸</td><td>Silicon</td><td>3×10⁴</td></tr>
+<tr><td>Aluminium</td><td>2.82×10⁻⁸</td><td><b>Insulators</b></td><td></td></tr>
+<tr><td>Tungsten</td><td>5.6×10⁻⁸</td><td>Glass</td><td>10¹¹-10¹³</td></tr>
+<tr><td>Iron</td><td>9.7×10⁻⁸</td><td>Mica</td><td>10¹¹-10¹⁵</td></tr>
+<tr><td>Mercury</td><td>95.8×10⁻⁸</td><td>Rubber (hard)</td><td>10¹³-10¹⁶</td></tr>
+<tr><td>Nichrome (alloy)</td><td>100×10⁻⁸</td><td>Teflon</td><td>10¹⁶</td></tr>
+<tr><td></td><td></td><td>Wood (maple)</td><td>3×10⁸</td></tr></table>
+<p>Read the spread: about 10⁻⁸ for metals, up to 10¹⁶ for teflon. Twenty-four orders of magnitude separate the best conductor from the best insulator on this table.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 11.6 · Resistance per metre of a constantan wire</span>
+<p>Constantan wire of diameter 1.25 mm, ρ = 5.0×10⁻⁷ Ω·m at room temperature. Find the resistance per metre.</p>
+<p class="f">r = 0.625×10⁻³ m → A = πr² = 3.142 × (0.625×10⁻³)² = 1.227×10⁻⁶ m²</p>
+<p class="f">R/l = ρ/A = 5.0×10⁻⁷/(1.227×10⁻⁶) = <b>0.41 Ω/m</b> ✓ (matches the book)</p>
+</div>
+
+<h2>11.10 Resistance and temperature, plus superconductivity</h2>
+<div class="unit"><span class="utag">The linear rule</span>
+<p>The resistivity of a material varies with temperature. It is a property of the material. For copper, the variation of ρ with temperature (in K) is linear over a certain range of temperatures, and the linear relation is</p>
+<p class="f">ρ = ρ₀[1 + α(T - T₀)]</p>
+<p>T₀ is the chosen reference temperature, and ρ₀ is the resistivity at that temperature. For example, T₀ can be 0 °C.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p214: "ρ₀ <b>in</b> the resistivity at the chosen temperature". Should be "ρ₀ <b>is</b> the resistivity". Checked on the page image, pdf p224.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Resistivity of copper against absolute temperature: a straight line that meets the vertical axis above the origin.">
+<defs><marker id="a11j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="60" y1="155" x2="340" y2="155" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11j)"/>
+<line x1="60" y1="155" x2="60" y2="15" stroke="currentColor" stroke-width="1.5" marker-end="url(#a11j)"/>
+<line x1="60" y1="118" x2="320" y2="38" stroke="currentColor" stroke-width="2.2"/>
+<text x="336" y="174" font-size="12" fill="currentColor">T (K)</text>
+<text x="40" y="24" font-size="12" fill="currentColor">ρ</text>
+<circle cx="60" cy="118" r="3" fill="currentColor"/><text x="66" y="126" font-size="11" fill="currentColor">ρ₀ at T = 0 of the line</text>
+<text x="180" y="80" font-size="11" fill="currentColor">linear over a range of T</text>
+</svg><p class="cap">Resistivity of copper as a function of temperature (book Fig 11.11, redrawn). A straight line over a range of temperatures.</p></div>
+<div class="unit"><span class="utag">The temperature coefficient α</span>
+<p>Rearranging the linear rule gives</p>
+<p class="f">α = (ρ - ρ₀)/(ρ₀(T - T₀)) = (R - R₀)/(R₀(T - T₀))</p>
+<p>α is the temperature coefficient of resistivity. In words: the increase in resistance per unit original resistance at the reference temperature, per degree rise in temperature. Its unit is °C⁻¹ or K⁻¹. The same rule written for resistance is</p>
+<p class="f">R = R₀[1 + α(T - T₀)]</p>
+<p>For small temperature differences, α = (1/R₀)(dR/dT). What matters is the temperature difference, not the temperature alone. Degrees Celsius and kelvin are the same size, so either scale works for the difference.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 11.7 · Platinum wire heated to 80 °C</span>
+<p>A platinum wire has R₀ = 2.5 Ω at 0 °C, and α = 4×10⁻³/°C. Find its resistance at 80 °C.</p>
+<p class="f">RT = R₀(1 + αT) = 2.5 × (1 + 0.004 × 80) = 2.5 × 1.32 = <b>3.3 Ω</b> ✓ (matches the book)</p>
+</div>
+<div class="unit"><span class="utag">Superconductivity</span>
+<p>The resistivity of a metal decreases as the temperature decreases. For some metals and metal alloys, the resistivity suddenly drops to zero at a particular temperature Tc, the critical temperature. Mercury, for example, loses its resistance completely at 4.2 K.</p>
+<p>Superconductivity is already in use. Superconducting magnets produce very high magnetic fields, a few tesla, for research quality NMR spectrometers. To operate, the current carrying coils must be kept below the critical temperature of the coil material.</p>
+</div>
+
+<h2>11.11 Electromotive force (emf)</h2>
+<div class="unit"><span class="utag">The device that maintains the difference</span>
+<p>Current through a conductor needs a potential difference between its two ends, and a steady current needs that difference maintained. A device that does so by doing work on the charges is an emf device. It provides the emf ε. The charges move in the conductor on the energy the device supplies through its work.</p>
+<p>Emf devices you already know: power cells, batteries, solar cells, fuel cells, even generators.</p>
+<p>In the circuit, the emf device keeps its positive terminal at a higher potential than its negative terminal. We draw the emf as an arrow from the negative terminal to the positive terminal. With the circuit open, there is no net flow of carriers inside the device. With the circuit closed, carriers flow from one terminal to the other inside the device. The positive carriers move toward the positive terminal, which acts as the cathode inside the device, so they climb from lower to higher potential energy. In a cell the energy source is chemical. In a solar cell it is the photon energy of solar radiation.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 180" role="img" aria-label="Circuit with an emf device and a resistor R. The emf arrow points from the negative terminal to the positive terminal inside the device.">
+<defs><marker id="a11k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="40" y="60" width="90" height="70" rx="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text x="60" y="82" font-size="12" fill="currentColor">emf</text><text x="56" y="100" font-size="12" fill="currentColor">device</text>
+<line x1="70" y1="112" x2="102" y2="112" stroke="currentColor" stroke-width="1.6" marker-end="url(#a11k)"/>
+<text x="72" y="126" font-size="10" fill="currentColor">ε: - to +</text>
+<line x1="130" y1="80" x2="180" y2="80" stroke="currentColor" stroke-width="1.5"/><text x="136" y="74" font-size="12" fill="currentColor">+</text>
+<line x1="130" y1="110" x2="180" y2="110" stroke="currentColor" stroke-width="1.5"/><text x="136" y="124" font-size="12" fill="currentColor">-</text>
+<line x1="180" y1="80" x2="220" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<path d="M220,80 l7,-11 l11,22 l11,-22 l11,22 l11,-22 l7,11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="278" y1="80" x2="320" y2="80" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320" y1="80" x2="320" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320" y1="110" x2="180" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<text x="238" y="66" font-size="11" fill="currentColor">R</text>
+<text x="100" y="160" font-size="11" fill="currentColor">the device works on the charge, the resistor spends it</text>
+</svg><p class="cap">Circuit with an emf device (book Fig 11.12, redrawn). The arrow marks the emf direction, negative terminal to positive.</p></div>
+<div class="unit"><span class="utag">Defining emf, and the real device</span>
+<p>Let a charge dq flow through a cross-section of the circuit in time dt. The same dq flows everywhere, including through the device. It enters the negative terminal and leaves the positive terminal, so the device must do work dw on it. The emf is the work per unit charge.</p>
+<p class="f">ε = dw/dq, SI unit joule/coulomb (J/C)</p>
+<p>In an ideal device there is no internal resistance to the motion of charge carriers, and the emf equals the potential difference across the terminals. A real emf device has an internal resistance r. With the device unconnected, no current flows and the emf still equals the potential difference across its terminals. Once a current I flows, the emf differs from the terminal voltage V.</p>
+<p class="f">V = ε - Ir</p>
+<p>The minus sign appears because the current flows through the device from its negative terminal to its positive terminal. With V = IR across the external resistor,</p>
+<p class="f">IR = ε - Ir → I = ε/(R + r)</p>
+<p>The maximum current comes at R = 0: Imax = ε/r. This sets the maximum current rating of a cell or a battery.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p216: the sentence on an unconnected device is garbled. It runs "...the two terminals of the emf device <b>connected in a circuit</b>", then repeats the earlier clause about no current. The duplication garbles the sentence. The intended sense: unconnected, no current flows and emf equals the terminal potential difference. Connected, a current flows and V = ε - Ir. Checked on the page image, pdf p226.</p>
+</div>
+<h2>11.12-11.13 Cells in series and in parallel</h2>
+<div class="unit"><span class="utag">Series: voltages add</span>
+<p>In a series combination the cells sit in a single electrical path. The positive terminal of one cell connects to the negative terminal of the next, and so on. The terminal voltage of the combination is the sum of the individual voltages. Two 1.5 V cells in series give 3.0 V.</p>
+<p>For n cells, the equivalent emf is the algebraic sum of the individual emfs. The equivalent internal resistance is the sum of the individual internal resistances.</p>
+<p class="f">V = Σ εi - I Σ ri</p>
+<p>Advantages: the series combination produces a larger resultant voltage, and a damaged cell is easy to identify and replace.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p216: the caption "Fig. 11.13 (a): Cells in <b>parallel</b>" is wrong. The figure shows two cells end to end, and the text describes a series combination giving 3.0 V. It should read "Cells in series". Fig 11.13(b) is captioned "Cells in parallel", and that one is correct. Checked on the page image, pdf p226.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 190" role="img" aria-label="Left: two cells in series, plus of one to minus of the next, giving 3.0 V. Right: two cells in parallel, positives together and negatives together.">
+<text x="30" y="20" font-size="12" fill="currentColor">(a) series: 3.0 V</text>
+<line x1="40" y1="60" x2="40" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<line x1="28" y1="76" x2="52" y2="76" stroke="currentColor" stroke-width="3"/><line x1="34" y1="92" x2="46" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<text x="56" y="80" font-size="11" fill="currentColor">+</text><text x="56" y="98" font-size="11" fill="currentColor">-</text><text x="8" y="90" font-size="10" fill="currentColor">1.5 V</text>
+<line x1="40" y1="110" x2="100" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<line x1="100" y1="60" x2="100" y2="110" stroke="currentColor" stroke-width="1.5"/>
+<line x1="88" y1="76" x2="112" y2="76" stroke="currentColor" stroke-width="3"/><line x1="94" y1="92" x2="106" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<text x="116" y="80" font-size="11" fill="currentColor">+</text><text x="116" y="98" font-size="11" fill="currentColor">-</text><text x="66" y="126" font-size="10" fill="currentColor">1.5 V</text>
+<line x1="100" y1="60" x2="140" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="60" x2="40" y2="40" stroke="currentColor" stroke-width="1.5"/><line x1="40" y1="40" x2="140" y2="40" stroke="currentColor" stroke-width="1.5"/><line x1="140" y1="40" x2="140" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="200" y="20" font-size="12" fill="currentColor">(b) parallel</text>
+<line x1="210" y1="40" x2="330" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="210" y1="140" x2="330" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="245" y1="40" x2="245" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="233" y1="76" x2="257" y2="76" stroke="currentColor" stroke-width="3"/><line x1="239" y1="92" x2="251" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<text x="261" y="80" font-size="11" fill="currentColor">+</text><text x="261" y="98" font-size="11" fill="currentColor">-</text>
+<line x1="300" y1="40" x2="300" y2="140" stroke="currentColor" stroke-width="1.5"/>
+<line x1="288" y1="76" x2="312" y2="76" stroke="currentColor" stroke-width="3"/><line x1="294" y1="92" x2="306" y2="92" stroke="currentColor" stroke-width="1.5"/>
+<text x="316" y="80" font-size="11" fill="currentColor">+</text><text x="316" y="98" font-size="11" fill="currentColor">-</text>
+<text x="196" y="162" font-size="10" fill="currentColor">current divides, voltage unchanged</text>
+</svg><p class="cap">Cells in series and in parallel (book Fig 11.13 a and b, redrawn). Series adds the voltages. Parallel keeps the voltage and shares the current.</p></div>
+<div class="unit"><span class="utag">Parallel: currents add</span>
+<p>In a parallel connection, the positive terminals of all the cells join together and the negative terminals join together. The current divides among the branches, I₁ and I₂. Take the two common points B₁ and B₂ at potentials VB₁ and VB₂. For the first cell,</p>
+<p class="f">V = VB₁ - VB₂ = ε₁ - I₁r₁ → I₁ = (ε₁ - V)/r₁, and similarly I₂ = (ε₂ - V)/r₂</p>
+<p>Add the branch currents, I = I₁ + I₂, and collect terms.</p>
+<p class="f">V = (ε₁r₂ + ε₂r₁)/(r₁ + r₂) - I · r₁r₂/(r₁ + r₂)</p>
+<p>Now replace the pair by a single cell of emf εeq and internal resistance req, so that V = εeq - I·req. Comparing,</p>
+<p class="f">1/req = 1/r₁ + 1/r₂, and εeq/req = ε₁/r₁ + ε₂/r₂</p>
+<p>For n cells in parallel: 1/req = Σ 1/ri and εeq/req = Σ εi/ri. Substitute the emfs algebraically, with ± signs according to each cell's polarity.</p>
+<p>Advantage: the circuit does not break open even if one cell is damaged or open. Disadvantage: adding more cells in parallel cannot increase the voltage.</p>
+</div>
+<h2>11.14 Types of cells</h2>
+<div class="unit"><span class="utag">Primary, secondary, fuel</span>
+<p>A primary cell cannot be charged again. It works once. Dry cells and alkaline cells are examples. Primary cells are low cost and easy to use, but not suitable for heavy loads.</p>
+<p>A secondary cell is rechargeable, because its chemical reaction is reversible. The lead acid cell is the standard example, used widely in vehicles and other applications that need high load currents. Solar cells are secondary cells that convert solar energy into electrical energy.</p>
+<p>A fuel cell burns a fuel to generate electricity. Fuel cell vehicles (FCVs) run on fuel cells instead of lead acid batteries, with hydrogen as the fuel. The by-product of burning hydrogen is water, so these vehicles cut the greenhouse gas emissions of traditional gasoline vehicles. They are more environment friendly.</p>
+</div>
+<div class="ex"><span class="etag">Ex. 11.8 · A resistor network on a real battery</span>
+<p>Two 4 Ω resistors in parallel between A and B, a 1 Ω resistor between B and C, two 6 Ω resistors in parallel between C and D, all across a 15 V battery of internal resistance 1 Ω. Find the equivalent resistance, the current in each resistor, and the voltage drops VAB, VBC, VCD.</p>
+<p class="f">RAB = 4×4/(4+4) = 2 Ω · RCD = 6×6/(6+6) = 3 Ω · RBC = 1 Ω</p>
+<p class="f">Req = 2 + 1 + 3 = <b>6 Ω</b> ✓</p>
+<p class="f">I = ε/(Req + r) = 15/7 ≈ <b>2.1 A</b> ✓</p>
+<p class="f">4 Ω pair: I₁ = I₂ by symmetry, I₁ + I₂ = 2.1 → <b>1.05 A each</b> ✓ · 1 Ω: 2.1 A · 6 Ω pair: <b>1.05 A each</b> ✓</p>
+<p class="f">VAB = 2.1 × 2 = <b>4.2 V</b> · VBC = 2.1 × 1 = <b>2.1 V</b> (see slip) · VCD = 2.1 × 3 = <b>6.3 V</b> ✓</p>
+<p>Check: 4.2 + 2.1 + 6.3 = 12.6 V against the 15 V emf. The difference of 2.4 V is the drop across the internal resistance.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p218, Ex 11.8: "VBC = I × 1 = <b>2.1 × 2.1 = 2 V</b>". Garbled. It should read 2.1 × 1 = 2.1 V, since the resistor between B and C is 1 Ω. Checked on the page image, pdf p228.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 200" role="img" aria-label="Circuit for Example 11.8: nodes A B C D along the top. Two 4 ohm resistors in parallel between A and B, a 1 ohm between B and C, two 6 ohm in parallel between C and D, and a 15 volt battery with 1 ohm internal resistance closing the loop.">
+<circle cx="50" cy="40" r="3" fill="currentColor"/><text x="44" y="32" font-size="11" fill="currentColor">A</text>
+<circle cx="170" cy="40" r="3" fill="currentColor"/><text x="164" y="32" font-size="11" fill="currentColor">B</text>
+<circle cx="240" cy="40" r="3" fill="currentColor"/><text x="234" y="32" font-size="11" fill="currentColor">C</text>
+<circle cx="330" cy="40" r="3" fill="currentColor"/><text x="324" y="32" font-size="11" fill="currentColor">D</text>
+<line x1="50" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140" y1="40" x2="170" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80" y1="40" x2="80" y2="24" stroke="currentColor" stroke-width="1.4"/><line x1="80" y1="24" x2="140" y2="24" stroke="currentColor" stroke-width="1.4"/>
+<path d="M92,24 l6,-8 l10,16 l10,-16 l10,16 l10,-16 l6,8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<line x1="80" y1="40" x2="80" y2="56" stroke="currentColor" stroke-width="1.4"/><line x1="80" y1="56" x2="140" y2="56" stroke="currentColor" stroke-width="1.4"/>
+<path d="M92,56 l6,-8 l10,16 l10,-16 l10,16 l10,-16 l6,8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<line x1="140" y1="24" x2="140" y2="40" stroke="currentColor" stroke-width="1.4"/><line x1="140" y1="56" x2="140" y2="40" stroke="currentColor" stroke-width="1.4"/>
+<text x="96" y="16" font-size="10" fill="currentColor">4 Ω</text><text x="96" y="72" font-size="10" fill="currentColor">4 Ω</text>
+<path d="M170,40 l6,-9 l11,18 l11,-18 l11,18 l11,-18 l6,9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="192" y="26" font-size="10" fill="currentColor">1 Ω</text>
+<line x1="240" y1="40" x2="258" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306" y1="40" x2="330" y2="40" stroke="currentColor" stroke-width="1.5"/>
+<line x1="258" y1="40" x2="258" y2="24" stroke="currentColor" stroke-width="1.4"/><line x1="258" y1="24" x2="306" y2="24" stroke="currentColor" stroke-width="1.4"/>
+<path d="M268,24 l5,-8 l9,16 l9,-16 l9,16 l9,-16 l5,8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<line x1="258" y1="40" x2="258" y2="56" stroke="currentColor" stroke-width="1.4"/><line x1="258" y1="56" x2="306" y2="56" stroke="currentColor" stroke-width="1.4"/>
+<path d="M268,56 l5,-8 l9,16 l9,-16 l9,16 l9,-16 l5,8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+<line x1="306" y1="24" x2="306" y2="40" stroke="currentColor" stroke-width="1.4"/><line x1="306" y1="56" x2="306" y2="40" stroke="currentColor" stroke-width="1.4"/>
+<text x="272" y="16" font-size="10" fill="currentColor">6 Ω</text><text x="272" y="72" font-size="10" fill="currentColor">6 Ω</text>
+<line x1="50" y1="40" x2="50" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330" y1="40" x2="330" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50" y1="120" x2="150" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150" y1="120" x2="210" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<line x1="138" y1="104" x2="162" y2="104" stroke="currentColor" stroke-width="3"/><line x1="144" y1="120" x2="156" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<text x="118" y="140" font-size="10" fill="currentColor">15 V</text>
+<path d="M210,120 l6,-9 l11,18 l11,-18 l11,18 l6,-9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="222" y="140" font-size="10" fill="currentColor">r = 1 Ω</text>
+<line x1="255" y1="120" x2="330" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<text x="120" y="180" font-size="11" fill="currentColor">Req = 6 Ω, I = 2.1 A: drops 4.2, 2.1, 6.3 V</text>
+</svg><p class="cap">The Ex. 11.8 network (redrawn from the book). Series chain: parallel pair, single 1 Ω, parallel pair, plus the internal resistance.</p></div>
+
+<h2 class="ch">Exercises</h2>
+<h3>Q1 · Choose the correct option</h3>
+<div class="unit"><span class="utag">i) 25, 40, 60, 100 W bulbs, all on 230 V: which has the lowest resistance?</span>
+<p>(A) 25 W (B) 40 W (C) 60 W (D) 100 W.</p>
+<p>P = V²/R, so at a fixed voltage R = V²/P. The highest power means the lowest resistance.</p>
+<p class="key">Answer: (D) 100 W.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p219, Q1 i: the options print "(A) 25 W (C) 40 W (C) 60 W (D) 100 W". The second option should be (B). Checked on the page image, pdf p229.</p>
+</div>
+<div class="unit"><span class="utag">ii) Which of these is an ohmic conductor?</span>
+<p>(A) transistor (B) vacuum tube (C) electrolyte (D) nichrome wire.</p>
+<p>Transistors, vacuum tubes and electrolytes all have bent I-V curves. Nichrome is a metallic alloy with a straight I-V line.</p>
+<p class="key">Answer: (D) nichrome wire.</p>
+</div>
+<div class="unit"><span class="utag">iii) A rheostat is used</span>
+<p>(A) to bring on a known change of resistance to alter the current. (B) to continuously change the resistance in any arbitrary manner and thereby alter the current. (C) to make and break the circuit at any instant. (D) neither to alter the resistance nor the current.</p>
+<p>A rheostat is an adjustable resistor: its sliding contact changes the resistance continuously, and that alters the current.</p>
+<p class="key">Answer: (B) to continuously change the resistance in any arbitrary manner and thereby alter the current.</p>
+</div>
+<div class="unit"><span class="utag">iv) Wire of length L and resistance R stretched so its radius halves: new resistance?</span>
+<p>(A) 5R (B) 8R (C) 4R (D) 16R.</p>
+<p>Volume fixed: A × L stays constant. Radius halved quarters A, so L grows fourfold. R = ρl/A picks up a factor 4 × 4.</p>
+<p class="key">Answer: (D) 16R.</p>
+</div>
+<div class="unit"><span class="utag">v) Three wires of the same metal: masses 1:3:5, lengths 5:3:1. Ratio of resistances?</span>
+<p>(A) 1:3:5 (B) 5:3:1 (C) 1:15:125 (D) 125:15:1.</p>
+<p>Same metal, so volume ∝ mass, and A = V/l ∝ m/l. Then R = ρl/A ∝ l²/m. Compute l²/m for each: 25/1, 9/3, 1/5 = 25, 3, 0.2. Multiply by 5.</p>
+<p class="key">Answer: (D) 125:15:1.</p>
+</div>
+<div class="unit"><span class="utag">vi) Cell of emf 2 V, internal resistance 0.1 Ω, across a 0.9 Ω resistor: voltage across the cell?</span>
+<p>(A) 0.5 V (B) 1.8 V (C) 1.95 V (D) 3 V.</p>
+<p>I = ε/(R + r) = 2/1.0 = 2 A, then V = ε - Ir = 2 - 2×0.1 = 1.8 V. Equivalently V = IR = 2 × 0.9.</p>
+<p class="key">Answer: (B) 1.8 V.</p>
+</div>
+<div class="unit"><span class="utag">vii) 100 cells, each 5 V and 1 Ω, to drive maximum current through 25 Ω: how many rows?</span>
+<p>(A) 2 (B) 4 (C) 5 (D) 100.</p>
+<p>Let m rows of n cells in series, mn = 100. Each row: emf 5n, resistance n. The m rows in parallel give internal resistance n/m. Maximum current needs internal = external: n/m = 25, so n = 25m. Then mn = 25m² = 100, so m² = 4.</p>
+<p class="key">Answer: (A) 2.</p>
+</div>
+<div class="unit"><span class="utag">viii) Five 1.5 V dry cells connected as shown: the overall voltage?</span>
+<p>(A) 0 V (B) 4.5 V (C) 6.0 V (D) 7.5 V.</p>
+<p>The third cell sits the wrong way round. Four cells drive forward, one fights back: 5 × 1.5 - 2 × 1.5 = 4.5 V.</p>
+<p class="key">Answer: (B) 4.5 V.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 110" role="img" aria-label="Five dry cells in a row. Cells 1, 2, 4 and 5 point plus to minus left to right. Cell 3 is reversed, minus to plus.">
+<line x1="20" y1="60" x2="50" y2="60" stroke="currentColor" stroke-width="3"/><line x1="55" y1="60" x2="65" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="20" y="46" font-size="10" fill="currentColor">+</text><text x="56" y="46" font-size="10" fill="currentColor">-</text>
+<line x1="65" y1="60" x2="85" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="85" y1="60" x2="115" y2="60" stroke="currentColor" stroke-width="3"/><line x1="120" y1="60" x2="130" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="85" y="46" font-size="10" fill="currentColor">+</text><text x="121" y="46" font-size="10" fill="currentColor">-</text>
+<line x1="130" y1="60" x2="150" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150" y1="60" x2="160" y2="60" stroke="currentColor" stroke-width="1.5"/><line x1="165" y1="60" x2="195" y2="60" stroke="currentColor" stroke-width="3"/>
+<text x="150" y="46" font-size="10" fill="currentColor">-</text><text x="176" y="46" font-size="10" fill="currentColor">+</text>
+<line x1="195" y1="60" x2="215" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="215" y1="60" x2="245" y2="60" stroke="currentColor" stroke-width="3"/><line x1="250" y1="60" x2="260" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="215" y="46" font-size="10" fill="currentColor">+</text><text x="251" y="46" font-size="10" fill="currentColor">-</text>
+<line x1="260" y1="60" x2="280" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280" y1="60" x2="310" y2="60" stroke="currentColor" stroke-width="3"/><line x1="315" y1="60" x2="325" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="280" y="46" font-size="10" fill="currentColor">+</text><text x="316" y="46" font-size="10" fill="currentColor">-</text>
+<line x1="325" y1="60" x2="345" y2="60" stroke="currentColor" stroke-width="1.5"/>
+<text x="150" y="80" font-size="10" fill="currentColor">reversed</text>
+<text x="70" y="100" font-size="11" fill="currentColor">5 × 1.5 - 2 × 1.5 = 4.5 V (long line = +, short line = -)</text>
+</svg><p class="cap">Q1 viii cell arrangement (book diagram, redrawn). The middle cell opposes the other four, so it cancels one of them.</p></div>
+<h3>Q2 · Give reasons / short answers</h3>
+<div class="unit"><span class="utag">i) An 8 Ω and a 6 Ω resistor in series on a 5 V supply</span>
+<p>a] The current is I = 5/(8 + 6) = 5/14 A, so the potential difference across the 8 Ω resistor is</p>
+<p class="f">V₈ = IR = (5/14) × 8 = <b>2.86 V</b></p>
+<p>b] Connect a third resistor in parallel with the 6 Ω. The right side's resistance drops below 6 Ω, so the total resistance falls and the current rises. Then V₈ = IR₈ rises too.</p>
+<p class="key">Answer: a] 2.86 volts. b] Larger. The parallel branch lowers the total resistance, and the increased current drops more voltage across the 8 Ω resistor.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 370 120" role="img" aria-label="Series circuit: 5 volt supply across an 8 ohm and a 6 ohm resistor.">
+<line x1="40" y1="90" x2="40" y2="30" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40" y1="30" x2="100" y2="30" stroke="currentColor" stroke-width="1.5"/>
+<path d="M100,30 l7,-10 l11,20 l11,-20 l11,20 l11,-20 l7,10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="158" y1="30" x2="206" y2="30" stroke="currentColor" stroke-width="1.5"/>
+<path d="M206,30 l7,-10 l11,20 l11,-20 l11,20 l11,-20 l7,10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264" y1="30" x2="310" y2="30" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310" y1="30" x2="310" y2="90" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310" y1="90" x2="40" y2="90" stroke="currentColor" stroke-width="1.5"/>
+<line x1="28" y1="44" x2="52" y2="44" stroke="currentColor" stroke-width="3"/><line x1="34" y1="58" x2="46" y2="58" stroke="currentColor" stroke-width="1.5"/>
+<text x="12" y="54" font-size="11" fill="currentColor">5 V</text>
+<text x="120" y="16" font-size="11" fill="currentColor">8 Ω</text><text x="226" y="16" font-size="11" fill="currentColor">6 Ω</text>
+<text x="100" y="112" font-size="11" fill="currentColor">V₈ = 5 × 8/14 = 2.86 V</text>
+</svg><p class="cap">Q2 i circuit (book diagram, redrawn). The 8 Ω takes 8/14 of the 5 V supply.</p></div>
+<div class="unit"><span class="utag">ii) Prove J is proportional to the drift speed</span>
+<p>In length L of a wire of cross-section A, with n free electrons per unit volume, the charge is q = nALe. The drift covers L in time t = L/Vd. So</p>
+<p class="f">I = q/t = nAVde → J = I/A = neVd</p>
+<p class="key">Since n and e are constants for a given conductor, J ∝ Vd. The current density is directly proportional to the drift speed.</p>
+</div>
+<h3>Q3 · Answer the following</h3>
+<div class="unit"><span class="utag">i) Ohmic against non-ohmic substances</span>
+<p class="key">Ohmic: the I-V graph is a straight line through the origin, the resistance is constant, and Ohm's law holds. Example: a nichrome or copper wire at a fixed temperature. Non-ohmic: the I-V graph bends, the resistance depends on V or I, and Ohm's law fails. Examples: a junction diode, a vacuum tube, an electrolyte, a thermistor.</p>
+</div>
+<div class="unit"><span class="utag">ii) DC through a metal piece of non-uniform cross-section: what stays constant?</span>
+<p class="key">The current stays constant. Charge cannot pile up anywhere in a steady state, so the same I crosses every section. The current density J = I/A varies with A, and the drift speed Vd = J/(ne) varies with it. Where the piece is thinner, J and Vd are larger.</p>
+</div>
+
+<h3>Q4 · Solve the following problems</h3>
+<div class="ex"><span class="etag">i · Resistance of a railway rail</span>
+<p>Rail 20 km long, cross-section 25 cm², steel with ρ = 6×10⁻⁸ Ω·m at 20 °C.</p>
+<p class="f">R = ρl/A = 6×10⁻⁸ × (20×10³)/(25×10⁻⁴) = 6×10⁻⁸ × 8×10⁶ = <b>0.48 Ω</b> ✓ (matches the book)</p>
+</div>
+<div class="ex"><span class="etag">ii · An old battery</span>
+<p>After long use: ε = 24 V, r = 380 Ω. Maximum current, and can it drive a car's starting motor?</p>
+<p class="f">Imax = ε/r = 24/380 = <b>0.063 A</b> ✓ (matches the book)</p>
+<p>No. A starter motor needs a current of the order of 100 A, and this battery can supply less than a tenth of an ampere.</p>
+</div>
+<div class="ex"><span class="etag">iii · Battery on a resistor</span>
+<p>ε = 12 V, r = 3 Ω, current 0.5 A. a] The resistance. b] The terminal voltage with the circuit closed.</p>
+<p class="f">a] R = ε/I - r = 12/0.5 - 3 = 24 - 3 = <b>21 Ω</b> ✓</p>
+<p class="f">b] V = ε - Ir = 12 - 0.5×3 = <b>10.5 V</b> ✓ (both match the book)</p>
+</div>
+<div class="ex"><span class="etag">iv · Drift velocity from the current density</span>
+<p>J = 500 A/cm² in copper, n = 8.47×10²² free electrons per cm³, e = 1.6×10⁻¹⁹ C.</p>
+<p class="f">Vd = J/(ne) = 500/(8.47×10²² × 1.6×10⁻¹⁹) = 500/(1.355×10⁴) = 0.0369 cm/s</p>
+<p class="f">= <b>3.69×10⁻⁴ m/s</b> ✓ (matches the book)</p>
+</div>
+<div class="ex"><span class="etag">v · 10, 20, 30 Ω in series</span>
+<p>i] Rs = 10 + 20 + 30 = <b>60 Ω</b> ✓</p>
+<p class="f">ii] On 12 V: I = 12/60 = 0.2 A → V = 0.2R → <b>2 V, 4 V, 6 V</b> ✓ (both match the book)</p>
+</div>
+<div class="ex"><span class="etag">vi · 1 kΩ and 2 kΩ in parallel</span>
+<p>i] Rp = 1×2/(1+2) = 2/3 kΩ = <b>0.66 kΩ</b> ✓ (0.667 rounded, matches the book)</p>
+<p class="f">ii] On 9 V: I₁ = 9/1000 = <b>9 mA</b>, I₂ = 9/2000 = <b>4.5 mA</b> ✓ (both match the book)</p>
+</div>
+<div class="ex"><span class="etag">vii · Temperature coefficient of silver</span>
+<p>R = 4.2 Ω at 27 °C and 5.4 Ω at 100 °C.</p>
+<p class="f">α = (R₂ - R₁)/(R₁(T₂ - T₁)) = 1.2/(4.2 × 73) = 1.2/306.6 = <b>3.91×10⁻³ /°C</b> ✓ (matches the book)</p>
+</div>
+<div class="ex"><span class="etag">viii · Resistivity and conductivity of a wire</span>
+<p>l = 6 m, d = 0.5 mm, R = 50 Ω.</p>
+<p class="f">A = π(0.25×10⁻³)² = 1.963×10⁻⁷ m²</p>
+<p class="f">ρ = RA/l = 50 × 1.963×10⁻⁷/6 = <b>1.636×10⁻⁶ Ω·m</b> ✓ (value matches the book)</p>
+<p class="f">σ = 1/ρ = 1/(1.636×10⁻⁶) = <b>6.112×10⁵ (Ω·m)⁻¹ = 6.112×10⁵ S/m</b> ✓ (value matches)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p220, Q4 viii: the printed answer carries the units "<b>Ω/m</b>" and "<b>m/Ω</b>". The values are right but the units are wrong. Resistivity comes out in Ω·m, and conductivity in (Ω·m)⁻¹, that is S/m. Checked on the page image, pdf p230.</p>
+</div>
+<div class="ex"><span class="etag">ix · Colour code to value</span>
+<p class="f">1. Blue Green Red Gold = 6, 5, ×10², ±5% = <b>6.5 kΩ ±5%</b> ✓ (matches the book)</p>
+<p class="f">2. Brown Black Red Silver = 1, 0, ×10², ±10% = <b>1.0 kΩ ±10%</b> ✓ (matches)</p>
+<p class="f">3. Red Red Orange Gold = 2, 2, ×10³, ±5% = <b>22 kΩ ±5%</b> (see slip)</p>
+<p class="f">4. Orange White Red Gold = 3, 9, ×10², ±5% = <b>3.9 kΩ ±5%</b> ✓ (matches)</p>
+<p class="f">5. Yellow Violet Brown Silver = 4, 7, ×10¹, ±10% = <b>470 Ω ±10%</b> (see slip)</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p220, Q4 ix 3: the printed answer is "<b>2.2 kΩ</b> ± 5%". Red Red Orange decodes as 22×10³ = 22 kΩ. A 2.2 kΩ resistor would be Red Red Red. Checked on the page image, pdf p230.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p220, Q4 ix 5: the printed answer is "<b>4.70 kΩ</b> ± 10%". Yellow Violet Brown decodes as 47×10 = 470 Ω. A 4.7 kΩ resistor would be Yellow Violet Red. Checked on the page image, pdf p230.</p>
+</div>
+<div class="ex"><span class="etag">x · Value to colour code (tolerance ±10%, so silver)</span>
+<p class="f">a) 330 Ω = 33×10¹ → <b>Orange Orange Brown Silver</b></p>
+<p class="f">b) 100 Ω = 10×10¹ → <b>Brown Black Brown Silver</b></p>
+<p class="f">c) 47 kΩ = 47×10³ → <b>Yellow Violet Orange Silver</b></p>
+<p class="f">d) 160 Ω = 16×10¹ → <b>Brown Blue Red Silver</b></p>
+<p class="f">e) 1 kΩ = 10×10² → <b>Brown Black Red Silver</b></p>
+</div>
+<div class="ex"><span class="etag">xi · Electrons through a headlight</span>
+<p>I = 4 A for t = 2 h = 7200 s.</p>
+<p class="f">n = It/e = 4 × 7200/(1.6×10⁻¹⁹) = 2.88×10⁴/(1.6×10⁻¹⁹) = <b>1.8×10²³ electrons</b> ✓ (matches the book)</p>
+</div>
+<div class="ex"><span class="etag">xii · Heat from a heating element</span>
+<p>230 V, 5 A, for 1 hour, with 4.2 J per calorie.</p>
+<p class="f">H = VIt = 230 × 5 × 3600 = 4.14×10⁶ J</p>
+<p class="f">H = 4.14×10⁶/4.2 = 9.857×10⁵ cal = <b>985.7 kcal</b> ✓ (matches the book)</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="fc">
+<li>Define electric current, and state the sign convention used to draw it.</li>
+<li>Write the current for a steady flow and for a time-varying flow.</li>
+<li>Starting from q = nALe, derive I = nAVde and J = neVd.</li>
+<li>State Ohm's law, including its condition. Name two non-ohmic devices.</li>
+<li>From Vd = eEτ/m and J = neVd, reach E = ρJ. What goes into ρ?</li>
+<li>Write the three forms of power dissipated in a resistor. What is one "unit" on an electricity bill?</li>
+<li>Decode the bands Red, Violet, Yellow, Gold. Then give the bands for 560 Ω ±5%.</li>
+<li>Series against parallel: which divides the voltage, which divides the current, and how do the equivalents combine?</li>
+<li>Which is a property of the material, R or ρ? Write ρ = ρ₀[1 + α(T - T₀)] and define α.</li>
+<li>A 6 V cell with r = 0.5 Ω drives a 5.5 Ω resistor. Find the current and the terminal voltage.</li>
+<li>When do you choose cells in series, and when in parallel?</li>
+</ol>
+<div class="soln">
+<p>1. Current is the net charge crossing a section per unit time. We draw it in the direction positive charges would move, opposite to the electron flow in a metal.</p>
+<p>2. Steady: I = q/t. Time-varying: I = lim (∆q/∆t) as ∆t → 0.</p>
+<p>3. The charge in length L is q = nALe, and the drift covers L in t = L/Vd. So I = q/t = nALe·Vd/L = nAVde, and J = I/A = neVd.</p>
+<p>4. I ∝ V, provided the physical state of the conductor is unchanged. Non-ohmic: junction diode and vacuum tube (also electrolytes and thermistors).</p>
+<p>5. J = ne(eEτ/m) = (ne²τ/m)E, so E = (m/ne²τ)J = ρJ. ρ = m/(ne²τ): carrier mass, density, charge and the average collision time.</p>
+<p>6. P = VI = I²R = V²/R. One unit = 1 kWh, the energy of 1 kW drawn for 1 hour.</p>
+<p>7. Red Violet Yellow Gold = 2, 7, ×10⁴, ±5% = 270 kΩ ±5%. For 560 Ω ±5%: 56×10¹ → Green Blue Brown Gold.</p>
+<p>8. Series divides the voltage and keeps the current: Rs = R₁ + R₂. Parallel divides the current and keeps the voltage: 1/Rp = 1/R₁ + 1/R₂.</p>
+<p>9. ρ is the material property. R belongs to a particular object. α = (ρ - ρ₀)/(ρ₀(T - T₀)): the fractional rise in resistance per degree, from the reference temperature.</p>
+<p>10. I = ε/(R + r) = 6/6 = 1 A. V = ε - Ir = 6 - 0.5 = 5.5 V.</p>
+<p>11. Series when you need a larger voltage. Parallel when you need the same voltage with more current capacity, or a circuit that survives a dead cell.</p>
+</div>
+<p>Done. You can now read a current as moving charge and tie it to the electron drift. You can run Ohm's law with its limits and price out energy in kWh. You can decode any colour band, combine resistors, correct for temperature, and handle real cells with internal resistance.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write I = q/t, J = neVd, V = IR, P = VI = I²R = V²/R, R = ρl/A, ρ = ρ₀[1 + α(T - T₀)] and V = ε - Ir from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Ex 11.5, Ex 11.8 and Q4 viii without looking. Derive E = ρJ from the collision picture, and the parallel-cell rules 1/req = Σ1/ri, εeq/req = Σεi/ri.</li>
+<li><b>In a week (15 min):</b> redo Q1 and the colour-code problems Q4 ix and x. Explain to a friend why the lamp lights instantly though electrons crawl, and why a real battery reads low under load.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p11');
+  if (!root) return;
+  var KEY = 'kg-phys-ch11';
+  var NODES = {'A': 'current + sign convention', 'B': 'drift + J=neVd', 'C': 'Ohm law + limits', 'D': 'energy + power', 'E': 'colour code', 'F': 'series + parallel', 'G': 'resistivity + temperature', 'H': 'emf + cells'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['C', 'E'], ['C', 'F'], ['C', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p11-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p11-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

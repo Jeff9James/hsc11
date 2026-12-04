@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 3: Motion in a Plane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> how to describe motion. First along a line, then in a plane: projectiles and circular motion.</p>
+<p class="progress">Chapter 3 of 14 · Motion in a Plane</p>
+<h1>Chapter 3 · Motion in a Plane</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Motion is a change of position with time. Along a line, signs do the work of direction. In a plane, vectors do. Displacement is the straight change of position, a vector. Path length is the road actually travelled, a scalar. Velocity is displacement per time. Speed is path length per time. Acceleration is change of velocity per time. Three equations cover constant acceleration along a line. In a plane, every vector equation splits into an x part and a y part, and the two parts run independently. A projectile is two motions at once: steady horizontal drift plus vertical free fall. Its path is a parabola. Circular motion at constant speed still accelerates, toward the centre, because the direction of velocity keeps turning. That centripetal acceleration is ω²r = v²/r.</p>
+<p><b>Five facts carry the chapter.</b> (1) Displacement is a vector, path length a scalar. They match only when the motion never reverses. (2) The three equations: v = u + at, s = ut + ½at², v² = u² + 2as. (3) In a plane, x and y motions are independent: ax runs x, ay runs y. (4) Projectile: range R = u² sin2θ/g, max at θ = 45°, height H = u² sin²θ/2g, time of flight T = 2u sinθ/g. (5) Uniform circular motion: ω = 2π/T = v/r, centripetal acceleration a = ω²r = v²/r toward the centre, centripetal force F = mω²r.</p>
+</div>
+<p><b>Time:</b> about 160 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with rectilinear motion.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">3 Motion in a plane</div><ul class="sm-list">
+<li><span class="sm-key">A</span> rectilinear motion: displacement, velocity, acceleration <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> motion graphs: x-t and v-t <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> equations of motion, free fall <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> vectors in a plane, relative velocity <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> projectile motion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> uniform circular motion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> conical pendulum <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B and C need A. D needs A and Chapter 2's vectors. E needs C and D. F needs D. G needs F.</p>
+
+<div class="kg" id="kg-p3"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="87" y1="59" x2="281" y2="123" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="282" y1="132" x2="215" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="282" y1="132" x2="90" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="147" x2="160" y2="198" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">rectilinear</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">graphs</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">equations</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">plane vectors</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">projectile</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">circular</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">conical pendulum</text></g></svg><div class="kg-status" id="kg-p3-status">Next: A - rectilinear</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">A runner completes one full lap of a 400 m track. Displacement? Path length?</span><br>Answer: displacement 0 (back at the start), path length 400 m.</li>
+<li><span class="q">What is the acceleration of a freely falling body, and which way?</span><br>Answer: g, about 9.8 m/s², straight down.</li>
+<li><span class="q">A projectile's horizontal velocity at the top of its arc: zero or not?</span><br>Answer: not zero. Only the vertical part is zero at the top. ux never changes.</li>
+<li><span class="q">In uniform circular motion the speed is constant. Is the velocity?</span><br>Answer: no. Its direction turns continuously, so the velocity changes and an acceleration exists.</li>
+</ol>
+
+<h3>Can you recall? (the book's opener, with answers)</h3>
+<ol>
+<li><span class="q">What is meant by motion?</span><br>Answer: a change in the position of an object with time.</li>
+<li><span class="q">What is rectilinear motion?</span><br>Answer: motion along one straight line.</li>
+<li><span class="q">Displacement vs distance travelled?</span><br>Answer: displacement is the vector from start to finish. Distance is the full path length, a scalar.</li>
+<li><span class="q">Uniform vs nonuniform motion?</span><br>Answer: uniform = equal displacements in equal times (constant velocity). Nonuniform = velocity changes.</li>
+</ol>
+
+<h2>3.1 Introduction</h2>
+<p>Motion is a change of position with time. It comes in three grades:</p>
+<ul class="nb">
+<li>Rectilinear: along a straight line. A toy car pushed along the floor.</li>
+<li>In a plane: two dimensions. A cricket ball hit for a six.</li>
+<li>In space: three dimensions. An aeroplane between cities.</li>
+</ul>
+<p>In rectilinear motion the force and the velocity lie on the same line, so + and - signs carry the direction. Plane and space motion need vectors, and the equations turn cleaner with them. This chapter recalls rectilinear motion in vector language. Then it does motion in a plane, limited to projectiles. Circular motion starts here. The next standard takes it further.</p>
+
+<h2>3.2 Rectilinear motion</h2>
+<p>The object moves on the x-axis. Its position vectors at times t1 and t2 are <b>x</b>1 and <b>x</b>2. Six quantities describe the motion.</p>
+<div class="unit"><span class="utag">1 · Displacement</span>
+<p>Displacement = change of position vector: <b>s</b> = Δ<b>x</b> = <b>x</b>2 - <b>x</b>1. Vector, along the line of motion, dimensions of length.</p>
+<p>Ex. 1 m covered along +x → displacement 1 m along +x. Same 1 m along +y → same size, new direction: 1 m along +y. Direction is part of the answer.</p>
+</div>
+<div class="unit"><span class="utag">2 · Path length</span>
+<p>Path length = the actual distance run. A scalar, also a length.</p>
+<p>Ex. x = 2 m → x = 5 m: path 3 m, displacement +3 m. They match so far.</p>
+<p>Ex. back to x = 4 m: path 3 + 1 = 4 m, displacement 4 - 2 = +2 m.</p>
+<p>Ex. on to x = 1 m: path 4 + 3 = 7 m, displacement 1 - 2 = -1 m, i.e. 1 m along -x.</p>
+<p>∴ Path length grows with every step. Displacement can shrink, flip sign, or vanish.</p>
+</div>
+<div class="unit"><span class="utag">3 · Average velocity</span>
+<p>Average velocity = displacement ÷ time interval. A vector, [L¹T⁻¹].</p>
+<p><b>v</b>av = (<b>x</b>2 - <b>x</b>1)/(t2 - t1) — Eq. 3.2</p>
+<p>Ex. x = +2 m at t = 0, x = +4 m at t = 1 min → vav = (4 - 2)/(1 - 0) = 2 m/min along +x, written <b>v</b>av = 2 î m/min.</p>
+</div>
+<div class="unit"><span class="utag">4 · Average speed</span>
+<p>Average speed = path length ÷ time interval. A scalar, same dimensions as velocity.</p>
+<p>One direction only → |displacement| = path length → |average velocity| = average speed.</p>
+<p>Any reversal → path length &gt; |displacement| → average speed &gt; |average velocity|.</p>
+</div>
+<div class="unit"><span class="utag">5 · Instantaneous velocity</span>
+<p>Instantaneous velocity = average velocity over a shrinking interval, as Δt → 0:</p>
+<p><b>v</b> = lim<sub>Δt→0</sub> Δ<b>x</b>/Δt = d<b>x</b>/dt — Eq. 3.3, the derivative of position (Chapter 2).</p>
+</div>
+<div class="unit"><span class="utag">6 · Instantaneous speed</span>
+<p>Instantaneous speed = average speed over a shrinking interval, Δt → 0.</p>
+<p>In that limit the path length and |displacement| coincide, so instantaneous speed = |instantaneous velocity|. Always, even with reversals later or earlier.</p>
+</div>
+<div class="win"><span class="wtag">Always remember</span>
+<p>Uniform rectilinear motion (constant velocity):</p>
+<ul>
+<li>average velocity = instantaneous velocity</li>
+<li>average speed = instantaneous speed = |velocity|</li>
+</ul>
+<p>Nonuniform rectilinear motion:</p>
+<ul>
+<li>average and instantaneous velocities differ</li>
+<li>average and instantaneous speeds differ</li>
+<li>average speed ≠ |average velocity|</li>
+</ul>
+</div>
+<div class="ex"><span class="etag">Example 3.1</span>
+<p>A person walks P → Q along a straight road in 10 min, turns back and stops at R, midway between P and Q, 4 min later. PQ = 1 km. Average speed and average velocity from P to R?</p>
+<p>Path length: 1 + 0.5 = 1.5 km. Displacement: 0.5 km (P to R). Time: 14 min.</p>
+<p>Average speed = 1.5/14 = 0.107 km/min = 6.42 km/hr.</p>
+<p>|Average velocity| = 0.5/14 = 0.0357 km/min = 2.142 km/hr.</p>
+<p>∴ the turn-back halves the velocity figure but not the speed figure. ✓ book.</p>
+</div>
+<h2>Graphical study of motion</h2>
+<p>Plot position against time and the shape of the graph tells the story. Fig 3.1 lines up five cases:</p>
+<ul class="nb">
+<li>(a) Object at rest: the x-t graph is flat. Slope zero → velocity zero.</li>
+<li>(b) Constant velocity along +x: a straight line with +ve slope. Displacement grows in proportion to time. Average = instantaneous velocity everywhere; speed = |velocity|.</li>
+<li>(c) Constant velocity along -x: straight line, -ve slope.</li>
+<li>(d) Oscillation at constant speed: the slope flips between +ve and -ve at fixed intervals. The velocity keeps reversing.</li>
+<li>(e) Nonuniform velocity: a curve, not a line. Average velocity over t1 to t4 around t0 = slope of the chord AB. Shrink the interval (chord CD) and the chord slides toward the tangent at t0. Slope of the tangent = instantaneous velocity (Eq. 3.3).</li>
+</ul>
+<div class="unit"><span class="utag">7 · Acceleration</span>
+<p>Acceleration = rate of change of velocity with time. A vector, [L¹T⁻²].</p>
+<p><b>a</b> = (<b>v</b>2 - <b>v</b>1)/(t2 - t1) — Eq. 3.4 (average acceleration)</p>
+<p><b>a</b> = lim<sub>Δt→0</sub> Δ<b>v</b>/Δt = d<b>v</b>/dt — Eq. 3.5 (instantaneous)</p>
+<p>The instantaneous acceleration at a time = slope of the tangent to the v-t curve there. Fig 3.2 lines up four v-t graphs:</p>
+<ul>
+<li>(a) Zero acceleration: flat v-t line at v0. Shaded area under it from t1 to t2 = v0(t2 - t1) = displacement.</li>
+<li>(b) Constant +ve acceleration: velocity grows uniformly.</li>
+<li>(c) Constant -ve acceleration: acceleration opposes velocity, speed falls uniformly.</li>
+<li>(d) Nonuniform acceleration: average acceleration between t1 and t2 is the slope of chord AB, instantaneous at t0 is the slope of tangent CD.</li>
+</ul>
+<p>Area under any v-t curve from t1 to t2 = ∫v dt = ∫(dx/dt) dt = x(t2) - x(t1) = displacement — Eq. 3.6.</p>
+</div>
+<div class="win"><span class="wtag">Always remember</span>
+<p>Uniform acceleration (rectilinear):</p>
+<ul>
+<li>v-t graph is linear</li>
+<li>area under the v-t graph from t1 to t2 = displacement</li>
+<li>slope of the v-t graph = acceleration</li>
+</ul>
+<p>Nonuniform acceleration (rectilinear):</p>
+<ul>
+<li>v-t graph is nonlinear</li>
+<li>area under it from t1 to t2 still = displacement</li>
+<li>instantaneous acceleration = slope of the tangent at that point</li>
+</ul>
+<p>The velocity axis must start at zero for the area trick to read off displacement.</p>
+</div>
+<h2>Equations of motion for uniform acceleration</h2>
+<p>Start at x = 0, t = 0 with velocity u; velocity v at time t. Fig 3.3's v-t graph is a straight line.</p>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Velocity-time graph for uniform acceleration: line from u to v, area under it is the displacement" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="50" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="50" y1="160" x2="50" y2="20" stroke="currentColor"/><text x="346" y="164" font-size="9">t</text><text x="40" y="16" font-size="9">v</text><text x="38" y="166" font-size="9">O</text><line x1="50" y1="100" x2="300" y2="45" stroke="currentColor" stroke-width="2.5"/><line x1="50" y1="100" x2="300" y2="100" stroke="currentColor" stroke-dasharray="3 2"/><line x1="300" y1="45" x2="300" y2="160" stroke="currentColor" stroke-dasharray="3 2"/><line x1="50" y1="100" x2="50" y2="160" stroke="currentColor" stroke-dasharray="3 2"/><rect x="51" y="101" width="248" height="58" fill="currentColor" fill-opacity="0.10"/><circle cx="50" cy="100" r="3" fill="currentColor"/><circle cx="300" cy="45" r="3" fill="currentColor"/><text x="38" y="98" font-size="9">A</text><text x="308" y="44" font-size="9">B</text><text x="308" y="103" font-size="9">C</text><text x="308" y="166" font-size="9">D</text><text x="30" y="86" font-size="9">u</text><text x="316" y="34" font-size="9">v</text><text x="175" y="174" font-size="9">t</text><text x="180" y="190" font-size="9">s = ut + ½(v - u)t = ut + ½at²  ·  slope AB = a</text></g></svg><p class="cap">Fig 3.3 redrawn. Displacement = rectangle OACD (ut) + triangle ABC (½(v-u)t). The slope of AB is the acceleration.</p></div>
+
+<p><b>First equation.</b> Slope of AB: a = (v - u)/(t - 0) → v = u + at — Eq. 3.7.</p>
+<p><b>Second equation.</b> Displacement = area OABD = rectangle OACD + triangle ABC = ut + ½(v - u)t. Using Eq. 3.7: s = ut + ½at² — Eq. 3.8.</p>
+<p><b>Third equation.</b> Constant acceleration → vav = (v + u)/2, so s = vav·t = ((v+u)/2)·((v-u)/a) → v² = u² + 2as — Eq. 3.9. (No vector notation needed. The motion is on a line.)</p>
+<div class="unit"><span class="utag">Free fall</span>
+<p>A body dropped from a height, moving only under gravity, is in free fall. Air resistance is the only other force, and over a few metres it is too small to count. The acceleration is g, constant near the surface, pointing down. Velocity and acceleration share the vertical line, so free fall is uniform rectilinear motion with uniform acceleration.</p>
+</div>
+<div class="win"><span class="wtag">Do you know</span>
+<p>Distances covered in successive equal intervals by an object starting from rest with uniform acceleration run 1 : 3 : 5 : 7...</p>
+<p>Ex. free fall, interval t0. Write ½g = A. First interval: d1 = At0². In 2t0 the fall is A(2t0)², so the second interval adds d2 = A(4t0² - t0²) = 3At0² = 3d1. Third: d3 = A(9t0² - 4t0²) = 5d1. And so on. True for any start-from-rest, uniform-acceleration straight motion.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.2</span>
+<p>A stone is thrown straight up from the ground at 15 m/s. At the same instant a ball is dropped from 30 m directly above it. Where and when do they meet? (g = 10 m/s²)</p>
+<p>Let them meet at t0. Distances (not displacements): s<sub>stone</sub> = 15t0 - ½gt0², s<sub>ball</sub> = ½gt0².</p>
+<p>Meeting: s<sub>stone</sub> + s<sub>ball</sub> = 30 → 15t0 - ½gt0² + ½gt0² = 30 → t0 = 30/15 = 2 s.</p>
+<p>s<sub>stone</sub> = 15(2) - ½(10)(2)² = 30 - 20 = 10 m.</p>
+<p>∴ they meet 2 s later, 10 m above the ground. The g terms cancel, so the meeting time is just 30/15. ✓ book.</p>
+</div>
+<div class="unit"><span class="utag">8 · Relative velocity</span>
+<p>Overtaking trains make this vivid. A faster train passing yours looks slow, because you sense only the difference of the two velocities.</p>
+<p>Velocity of A with respect to B: <b>v</b>AB = <b>v</b>A - <b>v</b>B — Eq. 3.10. Of B with respect to A: <b>v</b>BA = <b>v</b>B - <b>v</b>A — Eq. 3.11.</p>
+<p>If A and B start together at t = 0, the gap between them grows in proportion to the relative velocity.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.3</span>
+<p>Aeroplane A flies at 300 km/hr (relative to Earth). Aeroplane B flies the opposite way at 350 km/hr. (a) Relative velocity of A with respect to B? (b) Aeroplane C flies parallel to A and has relative velocity 100 km/hr with respect to A. What is C's velocity relative to Earth?</p>
+<p>(a) vAB = vA - vB = 300 - (-350) = 650 km/hr. Opposite directions add in the difference.</p>
+<p>(b) vCA = vC - vA = 100 → vC = 100 + 300 = 400 km/hr. ✓ book.</p>
+</div>
+<h2>3.3 Motion in two dimensions: motion in a plane</h2>
+<p>Now force and velocity need not share a line, so velocity and acceleration point different ways and vectors take over. Every definition from 3.2 survives; each quantity simply gains an x and a y component. One change to note: average speed can differ from |average velocity| even without a reversal, because the path bends. Ex. one full circle: displacement zero, path length = circumference.</p>
+<div class="unit"><span class="utag">3.3.1 Average and instantaneous velocities</span>
+<p>Work in the x-y plane. Position at P (time t1): <b>r</b>1 = x1 î + y1 ĵ — Eq. 3.12. At Q (time t2): <b>r</b>2 = x2 î + y2 ĵ — Eq. 3.13.</p>
+<p>Displacement: Δ<b>r</b> = <b>r</b>2 - <b>r</b>1 = (x2 - x1) î + (y2 - y1) ĵ — Eq. 3.14.</p>
+<p>Average velocity: <b>v</b>av = Δ<b>r</b>/Δt = ((x2-x1)/(t2-t1)) î + ((y2-y1)/(t2-t1)) ĵ — Eq. 3.15, with components (vav)x, (vav)y as in Eq. 3.16.</p>
+<p>Direction of <b>v</b>av: along Δ<b>r</b>, the displacement. Size and angle: |vav| = √((vav)x² + (vav)y²), tanθ = (vav)y/(vav)x — Eq. 3.17.</p>
+<p>Instantaneous velocity: <b>v</b> = lim<sub>Δt→0</sub> Δ<b>r</b>/Δt = d<b>r</b>/dt = (dx/dt) î + (dy/dt) ĵ — Eq. 3.18. It points along the tangent to the path.</p>
+<p>Size and angle: v = √((dx/dt)² + (dy/dt)²) — Eq. 3.19; tanθ = (dy/dt)/(dx/dt) = dy/dx — Eq. 3.20, the slope of the tangent to the trajectory at that point.</p>
+</div>
+<div class="unit"><span class="utag">3.3.2 Average and instantaneous acceleration</span>
+<p>Same pattern, one derivative deeper.</p>
+<p><b>a</b>av = (<b>v</b>2 - <b>v</b>1)/(t2 - t1) = ((v2x-v1x)/(t2-t1)) î + ((v2y-v1y)/(t2-t1)) ĵ — Eq. 3.21.</p>
+<p><b>a</b>av = (aav)x î + (aav)y ĵ — Eq. 3.22. Size: aav = √((aav)x² + (aav)y²) — Eq. 3.23. Angle: tanθ = (aav)y/(aav)x — Eq. 3.24.</p>
+<p>Instantaneous: <b>a</b> = d<b>v</b>/dt = (dvx/dt) î + (dvy/dt) ĵ — Eq. 3.25 = (d²x/dt²) î + (d²y/dt²) ĵ — Eq. 3.26.</p>
+<p>Components: ax = d²x/dt², ay = d²y/dt² — Eq. 3.27. Size: a = √((d²x/dt²)² + (d²y/dt²)²) — Eq. 3.28. Angle: tanθ = (dvy/dt)/(dvx/dt) = dvy/dvx — Eq. 3.29, the slope of the tangent on a vy-vs-vx plot.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.4</span>
+<p>Three particles sit at <b>x</b>1 = (5î + 5ĵ) m, <b>x</b>2 = (5t î + 5t ĵ) m, <b>x</b>3 = (5t î + 10t² ĵ) m. Velocity and acceleration of each, in SI units.</p>
+<p>1: <b>v</b>1 = d<b>x</b>1/dt = 0. No t in the position → the particle is at rest.</p>
+<p>2: <b>v</b>2 = d<b>x</b>2/dt = 5î + 5ĵ m/s. Constant → <b>a</b>2 = 0. |v2| = √(5²+5²) = 5√2 m/s, tanθ = 5/5 = 1 → θ = 45° to the horizontal.</p>
+<p>3: <b>v</b>3 = 5î + 20t ĵ. |v3| = √(25 + 400t²) m/s, direction θ = tan⁻¹(20t/5) with the horizontal. <b>a</b>3 = d<b>v</b>3/dt = 20 ĵ m/s²: a steady 20 m/s² pull along +y. ✓ book.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p38 prints the heading "3.3.3 Equations of Motion for an Object <b>travellinging</b> a Plane with Uniform Acceleration". Should be "travelling in a Plane". Checked on the page image, pdf p48. The section itself is correct.</p>
+</div>
+<div class="unit"><span class="utag">3.3.3 Equations of motion in a plane, uniform acceleration</span>
+<p>Same derivation as the line, now with vectors. Initial velocity <b>u</b> at t = 0, velocity <b>v</b> at t, constant <b>a</b>:</p>
+<p><b>a</b> = (<b>v</b> - <b>u</b>)/t → <b>v</b> = <b>u</b> + <b>a</b>t — Eq. 3.30, Eq. 3.7 in vector form.</p>
+<p>Constant acceleration → <b>v</b>av = (<b>u</b>+<b>v</b>)/2, so <b>s</b> = <b>v</b>av·t = <b>u</b>t + ½<b>a</b>t² — Eq. 3.31, Eq. 3.8 in vector form.</p>
+<p>Split into components: vx = ux + ax t — Eq. 3.32; vy = uy + ay t — Eq. 3.33; sx = ux t + ½ax t² — Eq. 3.34; sy = uy t + ½ay t² — Eq. 3.35.</p>
+<p>Eqs. 3.32 and 3.34 mention only x quantities; Eqs. 3.33 and 3.35 only y quantities. The two sets never mix.</p>
+</div>
+<div class="win"><span class="wtag">Always remember</span>
+<p>Motion in two dimensions resolves into two independent motions in mutually perpendicular directions. ax drives the x story alone. ay drives the y story alone.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.5</span>
+<p><b>u</b> = 5î + 10ĵ m/s, constant <b>a</b> = 2î + 3ĵ m/s². Velocity and displacement after 5 s.</p>
+<p><b>v</b> = <b>u</b> + <b>a</b>t = (5î + 10ĵ) + (2î + 3ĵ)(5) = 15î + 25ĵ m/s.</p>
+<p>|v| = √(15² + 25²) = √(225 + 625) = √850 = 29.15 m/s. Direction: tan⁻¹(25/15) = tan⁻¹(1.667) = 59° with the x-axis.</p>
+<p><b>s</b> = <b>u</b>t + ½<b>a</b>t² = (5î + 10ĵ)(5) + ½(2î + 3ĵ)(25) = 50î + 87.5ĵ m.</p>
+<p>|s| = √(50² + 87.5²) = √(2500 + 7656.25) = √10156.25 = 100.78 m, at tan⁻¹(87.5/50) = 60°15′ with the x-axis. ✓ book.</p>
+</div>
+<div class="unit"><span class="utag">3.3.4 Relative velocity in a plane</span>
+<p>Same recipe as the line: <b>v</b>AB = <b>v</b>A - <b>v</b>B — Eq. 3.36; <b>v</b>BA = <b>v</b>B - <b>v</b>A — Eq. 3.37. The two have equal sizes, opposite directions.</p>
+<p>Chained motion: with objects A, B, C, ... Z each moving relative to the next, <b>v</b>AZ = <b>v</b>AB + <b>v</b>BC + <b>v</b>CD + ... + <b>v</b>XY + <b>v</b>YZ. Watch the subscripts chain: A→B→C→...→Z.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.6</span>
+<p>An aeroplane flies north at 300 km/hr relative to Earth. Wind blows east to west at 100 km/hr. Velocity of the aeroplane relative to the wind?</p>
+<p><b>v</b>AW = <b>v</b>AE + <b>v</b>EW = <b>v</b>AE - <b>v</b>WE. North along +y: <b>v</b>AE = 300ĵ, <b>v</b>WE = -100î.</p>
+<p><b>v</b>AW = 100î + 300ĵ km/hr.</p>
+<p>|<b>v</b>AW| = √(10000 + 90000) = 100√10 km/hr. Direction: θ = tan⁻¹(300/100) = 71.6°, north of east. ✓ book.</p>
+</div>
+<h2>3.3.5 Projectile motion</h2>
+<p>A projectile is anything thrown that then flies under gravity alone. Stones at a mango tree, a bowled cricket ball, a basketball at the hoop: all projectiles. Gravity pulls only down, so the horizontal velocity component never changes and the vertical one obeys the y-equations with ay = -g. Air resistance is neglected unless said otherwise.</p>
+<p>Launch: velocity u at angle θ to the horizontal, from the origin, ground as x-axis. ux = u cosθ, uy = u sinθ.</p>
+<div class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Projectile trajectory: parabola from O to Q with peak P, launch angle theta" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="165" x2="345" y2="165" stroke="currentColor"/><line x1="40" y1="165" x2="40" y2="20" stroke="currentColor"/><text x="351" y="169" font-size="9">x</text><text x="32" y="16" font-size="9">y</text><text x="30" y="172" font-size="9">O</text><path d="M 40 165 C 120 40, 240 40, 320 165" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="165" x2="95" y2="165" stroke="currentColor" stroke-width="2"/><text x="72" y="178" font-size="9">ux</text><line x1="40" y1="165" x2="40" y2="110" stroke="currentColor" stroke-width="2"/><text x="24" y="140" font-size="9">uy</text><path d="M 75 165 A 35 35 0 0 0 68 146" fill="none" stroke="currentColor"/><text x="86" y="156" font-size="9">θ</text><circle cx="180" cy="73" r="3" fill="currentColor"/><text x="180" y="62" font-size="9">P (top)</text><line x1="180" y1="73" x2="235" y2="73" stroke="currentColor" stroke-width="2"/><text x="243" y="70" font-size="9">ux</text><circle cx="320" cy="165" r="3" fill="currentColor"/><text x="330" y="180" font-size="9">Q</text><line x1="320" y1="165" x2="320" y2="120" stroke="currentColor" stroke-width="2" transform="rotate(180 320 142.5)"/><text x="336" y="140" font-size="9">vy</text><text x="180" y="186" font-size="9">R = u² sin2θ / g  ·  H = u² sin²θ / 2g  ·  T = 2u sinθ / g</text></g></svg><p class="cap">Fig 3.5 redrawn. ux stays fixed. uy falls to zero at P and returns to its size at Q, pointing down.</p></div>
+
+<p>Velocity at time t: vx = ux = u cosθ — Eq. 3.38; vy = uy - gt = u sinθ - gt — Eq. 3.39. With 0 &lt; θ &lt; 90°, vy starts upward, drains to zero at the top, then grows downward.</p>
+<p>Displacement at time t: sx = u cosθ·t — Eq. 3.40; sy = u sinθ·t - ½gt² — Eq. 3.41. Heading at time t: tanα = vy(t)/vx(t) — Eq. 3.42.</p>
+<p><b>Time of flight.</b> At the peak P (t = t0), vy = 0 → 0 = u sinθ - gt0 → t0 = u sinθ/g — Eq. 3.43. Symmetry gives the same time down: T = 2t0.</p>
+<p><b>Range.</b> R = ux·T = u cosθ·(2u sinθ/g) = 2uxuy/g = u²sin2θ/g — Eq. 3.44. Max range needs sin2θ = 1 → 2θ = 90° → θ = 45°, giving Rmax = u²/g.</p>
+<p><b>Maximum height.</b> H = u sinθ·t0 - ½gt0² = u sinθ·(u sinθ/g) - ½g(u sinθ/g)² = u²sin²θ/2g = uy²/2g — Eq. 3.45.</p>
+<p><b>Trajectory.</b> Eliminate t between Eqs. 3.40 and 3.41: t = x/(u cosθ), so y = (tanθ)x - (g/(2u²cos²θ))x² — Eq. 3.46. This is y = Ax + Bx² — Eq. 3.47, a parabola.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p41, Do-you-know box, prints "time of <b>decent</b> td" — the word is "descent". Same box claims ta &gt; td with air resistance, and that is backwards. Drag slows the rise, since gravity and drag both pull down. It also slows the fall, pushing up against gravity. The fall starts lower and accelerates weakly, so the descent takes longer: td &gt; ta. Check with any ball tossed straight up on a windy day feel, or the standard drag calculation. Checked on the page image, pdf p51. The box's other two claims hold: max-range angle is then above 45°, and the range falls short of u²/g.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.7</span>
+<p>A stone is thrown with initial components 20 m/s vertical, 15 m/s horizontal. Position and velocity after 3 s? Maximum height? Total horizontal distance on landing? (g = 10 m/s²)</p>
+<p>u cosθ = 15, u sinθ = 20.</p>
+<p>At t = 3: vx = 15 m/s; vy = 20 - 10(3) = -10 m/s = 10 m/s downward. v = √(15² + 10²) = √325 = 18.03 m/s, tanα = 10/15 = 2/3 → α = 33°41′ below the horizontal.</p>
+<p>sx = 15×3 = 45 m; sy = 20×3 - 5(3)² = 60 - 45 = 15 m.</p>
+<p>H = (u sinθ)²/2g = 20²/20 = 20 m. R = 2uxuy/g = 2(15)(20)/10 = 60 m. ✓ book.</p>
+</div>
+<h2>3.4 Uniform circular motion</h2>
+<p>An object moving at constant speed along a circle is in uniform circular motion (UCM). The velocity must stay tangential with unchanging size.</p>
+<p>Speed alone cannot stay put unless the direction keeps turning, and turning direction needs acceleration. If that acceleration had any part along the velocity, the speed would change and UCM would break. So the acceleration must be (i) perpendicular to the tangential velocity, (ii) constant in size, (iii) always aimed at the centre. That is centripetal (centre-seeking) acceleration, and the force behind it is the centripetal force.</p>
+<p>∴ circular motion needs two things: tangential velocity, and a centripetal force of the right constant size.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p42 describes the moon "going around the Earth in an <b>early</b> circular orbit". Should be "nearly circular orbit". Checked on the page image, pdf p52. The physics point stands: gravity supplies the constant centre-ward pull.</p>
+</div>
+<div class="unit"><span class="utag">3.4.1 Period, radius vector, angular speed</span>
+<p>Mass m, uniform speed v, circle radius r. Period T = time for one revolution = 2πr/v, so v = 2πr/T — Eq. 3.48.</p>
+<p>The radius vector <b>r</b> runs from the centre to the particle, size r, pointing outward. In UCM it sweeps equal angles in equal times.</p>
+<p>Angular speed ω = angle swept per unit time = 2π/T = 2π/(2πr/v) = v/r — Eq. 3.49. Unit: radian/sec. The analogue of speed, with angle in place of distance.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Particle P on a circle, radius vector r sweeping angle omega t from P0" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="180" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2"/><line x1="180" y1="100" x2="248" y2="48" stroke="currentColor" stroke-width="2"/><circle cx="248" cy="48" r="3.5" fill="currentColor"/><line x1="180" y1="100" x2="260" y2="100" stroke="currentColor" stroke-dasharray="3 2"/><circle cx="260" cy="100" r="3" fill="currentColor"/><line x1="248" y1="48" x2="248" y2="100" stroke="currentColor" stroke-dasharray="2 2"/><path d="M 205 100 A 25 25 0 0 0 199 84" fill="none" stroke="currentColor"/><text x="214" y="90" font-size="9">θ = ωt</text><text x="170" y="104" font-size="9">O</text><text x="258" y="46" font-size="9">P</text><text x="270" y="106" font-size="9">P0</text><text x="206" y="66" font-size="9">r</text><path d="M 120 34 A 86 86 0 0 1 170 21" fill="none" stroke="currentColor" marker-end="none"/><text x="118" y="24" font-size="9">anticlockwise</text><text x="180" y="196" font-size="9">v = rω  ·  a = ω²r = v²/r toward O  ·  F = mω²r</text></g></svg><p class="cap">Fig 3.6 redrawn. The radius vector sweeps equal angles in equal times. ω = 2π/T = v/r, in rad/s.</p></div>
+
+<div class="unit"><span class="utag">3.4.2 Expression for centripetal acceleration</span>
+<p>Circle in the x-y plane, centre O, particle P anticlockwise with angular speed ω, starting at P0 on the +x axis. At time t the radius vector makes θ = ωt with the x-axis, so dθ/dt = ω.</p>
+<p><b>r</b> = (r cosωt) î + (r sinωt) ĵ — Eq. 3.50.</p>
+<p>Differentiate once: <b>v</b> = d<b>r</b>/dt = rω(-sinωt î + cosωt ĵ) — Eq. 3.51.</p>
+<p>Twice: <b>a</b> = d<b>v</b>/dt = -ω²(rcosωt î + rsinωt ĵ) = -ω²<b>r</b> — Eq. 3.52. The minus sign points the acceleration opposite to <b>r</b>: inward, toward the centre. That is the centripetal acceleration.</p>
+<p>Size: a = ω²r = v²/r = ωv — Eq. 3.53 (using v = ωr).</p>
+<p>The force follows: <b>F</b> = m<b>a</b> = -mω²<b>r</b> — Eq. 3.54. Size: F = mω²r = mv²/r = mωv — Eq. 3.55.</p>
+</div>
+<div class="win"><span class="wtag">Do you know</span>
+<p>1. Centripetal force is not an extra force on the object. The real forces on a pendulum bob are tension T and gravity mg. Their resultant is what we call the centripetal force. Flip it around: whenever the resultant force on an object is centripetal, the motion is circular.</p>
+<p>2. In planetary motion the Sun-planet gravitational force plays the centripetal role.</p>
+</div>
+<h2>Conical pendulum</h2>
+<p>A simple pendulum swings along an arc of a vertical circle. Swing the mass in a horizontal circle instead. The string stays at a constant angle to the vertical and sweeps out a cone. That is a conical pendulum (Fig 3.7). Without friction it runs indefinitely.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Conical pendulum: bob m on string l at angle theta to the vertical, circling in a horizontal plane" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="60" y1="25" x2="300" y2="25" stroke="currentColor" stroke-width="2"/><circle cx="200" cy="25" r="3.5" fill="currentColor"/><text x="212" y="20" font-size="9">O (support)</text><line x1="200" y1="25" x2="130" y2="120" stroke="currentColor" stroke-width="2"/><text x="152" y="70" font-size="9">T (l)</text><line x1="200" y1="25" x2="200" y2="145" stroke="currentColor" stroke-dasharray="3 2"/><text x="208" y="90" font-size="9">h = l cosθ</text><path d="M 200 52 A 27 27 0 0 1 188 51" fill="none" stroke="currentColor"/><text x="212" y="50" font-size="9">θ</text><ellipse cx="130" cy="145" rx="70" ry="16" fill="none" stroke="currentColor" stroke-dasharray="4 3"/><circle cx="130" cy="120" r="5" fill="currentColor"/><text x="112" y="114" font-size="9">m</text><line x1="130" y1="125" x2="130" y2="160" stroke="currentColor" stroke-width="2"/><text x="118" y="158" font-size="9">mg</text><line x1="130" y1="120" x2="200" y2="145" stroke="currentColor" stroke-dasharray="2 2"/><text x="176" y="140" font-size="9">r = l sinθ</text><text x="130" y="180" font-size="9">T cosθ = mg · T sinθ = mv²/r · T = 2π√(l cosθ/g) = 2π√(h/g)</text></g></svg><p class="cap">Fig 3.7 redrawn. T cosθ balances mg. T sinθ is the centripetal force.</p></div>
+
+<p>Only two forces act on the bob: gravity mg straight down, and tension T along the string toward the support. For horizontal circular motion the resultant must be centripetal, so the vertical parts must cancel.</p>
+<p>Resolve T. θ = angle of string to the vertical. T cosθ points up and must equal mg → no net vertical force. The leftover T sinθ points at the centre O': the centripetal force.</p>
+<p>T sinθ = mv²/r → tanθ = (mv²/r)/(mg) = v²/rg.</p>
+<p>With v = 2πr/T: tanθ = 4π²r²/(T²rg) → T = 2π√(r/(g tanθ)) = 2π√(l sinθ/(g tanθ)) (since r = l sinθ) → T = 2π√(l cosθ/g) = 2π√(h/g) — Eq. 3.56, where l is the string length and h = l cosθ the height of the support above the circle.</p>
+<div class="ex"><span class="etag">Example 3.8</span>
+<p>Mass 50 g on a circular orbit, angular speed 5 rad/s, linear speed 25 m/s. Radius? Centripetal force?</p>
+<p>v = ωr → r = v/ω = 25/5 = 5 m.</p>
+<p>F = mv²/r = 0.05 × 25²/5 = 6.25 N. ✓ book.</p>
+</div>
+<div class="ex"><span class="etag">Example 3.9</span>
+<p>An object circles horizontally at uniform speed. At t = 0, <b>u</b> = 20î + 35ĵ km/s. One minute later <b>v</b> = -20î - 35ĵ. Magnitude of the acceleration?</p>
+<p>|<b>u</b>| = √(20² + 35²) = √1625 = 40.3 m/s. Velocity reversed in 1 min → half a revolution in 1 min → T = 2 min.</p>
+<p>a = ωu = (2π/T)u = 2×3.14×40.3/(2×60) = 2.11 m/s². ✓ book.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p43, Example 3.9 states the velocities as "20î + 35ĵ <b>km/s</b>" but its own solution treats them as m/s (√1625 = 40.3 m/s, answer 2.11 m/s²). Should be m/s in the question. Checked on the page image, pdf p53.</p>
+</div>
+<div class="win"><span class="wtag">Internet my friend (book's links)</span>
+<ul>
+<li>hyperphysics.phy-astr.gsu.edu/hbase/mot.html#motcon</li>
+<li>www.college-physics.com/book/mechanics</li>
+</ul>
+</div>
+<h2 class="ch">Exercises: every question worked</h2>
+<h3>Q1. Choose the correct option</h3>
+<div class="unit">
+<p><b>i. C. Projectile motion.</b> An object thrown from a moving bus keeps the bus's forward velocity and gains a throw velocity. After release only gravity acts → projectile. The book prints "is <b>on</b> example of" — should be "an example". (Slip, checked on the page image, pdf p53.)</p>
+<p><b>ii. A. Speed.</b> In UCM the speed is constant. Velocity, acceleration and displacement all change direction continuously.</p>
+<p><b>iii. B. Uniform motion in a horizontal circle.</b> The bob of a conical pendulum circles horizontally. (The book prints "under goes" as two words. The answer is unchanged.)</p>
+<p><b>iv. D.</b> "Velocity-time graph is nonlinear" is the false one. For uniform acceleration the v-t graph is linear. Its slope is the acceleration, its area the displacement.</p>
+<p><b>v. C. <b>v</b>A - <b>v</b>B.</b> Relative velocity of A with respect to B is <b>v</b>A - <b>v</b>B (Eq. 3.36).</p>
+</div>
+<h3>Q2. Answer the following</h3>
+<div class="unit">
+<p><b>i.</b> Scalars: speed, work done, power, energy, electric charge. Vectors: velocity, displacement, force, acceleration, angular velocity.</p>
+<p><b>ii.</b> Average velocity = displacement ÷ time interval over the interval. Instantaneous velocity = its limit as the interval shrinks to zero, d<b>x</b>/dt. They are equal when the velocity is constant (uniform motion).</p>
+<p><b>iii.</b> Free fall: motion under gravity alone, starting from rest at a height, air resistance neglected. Acceleration g, downward, constant.</p>
+<p><b>iv.</b> x = f(t): instantaneous velocity v = dx/dt; instantaneous acceleration a = dv/dt = d²x/dt².</p>
+<p><b>v.</b> With <b>u</b> at t = 0 and constant <b>a</b>: <b>a</b> = (<b>v</b>-<b>u</b>)/t gives <b>v</b> = <b>u</b> + <b>a</b>t, and <b>s</b> = <b>v</b>av·t = ((<b>u</b>+<b>v</b>)/2)t gives <b>s</b> = <b>u</b>t + ½<b>a</b>t². In components: vx = ux + axt, vy = uy + ayt; sx = uxt + ½axt², sy = uyt + ½ayt². The x pair uses only x quantities, the y pair only y → two independent rectilinear motions.</p>
+<p><b>vi.</b> Graphically: the v-t graph is a straight line from u to v. Slope = (v-u)/t = a → v = u + at. Area under it = ut + ½(v-u)t → s = ut + ½at². Eliminating t with vav = (u+v)/2 → v² = u² + 2as.</p>
+<p><b>vii.</b> Range and maximum height. At the top vy = 0 → t0 = u sinθ/g, T = 2u sinθ/g. R = u cosθ·T = u²sin2θ/g. H = u sinθ·t0 - ½gt0² = u²sin²θ/2g. (The book prints "at an <b>angel</b> θ" in this question — should be "angle". Slip, checked on the page image, pdf p55.)</p>
+<p><b>viii.</b> Path is a parabola: t = x/(u cosθ) in sy gives y = (tanθ)x - (g/2u²cos²θ)x², the form y = Ax + Bx².</p>
+<p><b>ix.</b> Conical pendulum: a mass on a string revolving in a horizontal circle, the string at constant angle θ to the vertical. T cosθ = mg and T sinθ = mv²/r with v = 2πr/T give T = 2π√(l cosθ/g), l the string length.</p>
+<p><b>x.</b> Angular velocity ω = angle swept per unit time = 2π/T = v/r. Centripetal force: from 3.4.2, <b>a</b> = -ω²<b>r</b>, so <b>F</b> = m<b>a</b> = -mω²<b>r</b>.</p>
+</div>
+<h3>Q3. Solve the following problems</h3>
+<div class="unit">
+<p><b>i.</b> Runway 500 m, rest to take-off in 30 s, constant a. s = ½at² → a = 2×500/900 = 10/9 m/s². v = at = (10/9)(30) = 100/3 m/s = 33.33 m/s = (100/3)×(18/5) = <b>120 km/hr</b>. ✓ book.</p>
+<p><b>ii.</b> 120 km/hr = 100/3 m/s, stops over 100 m. v² = 2as → a = (100/3)²/(2×100) = 10000/1800 = <b>50/9 m/s²</b> (retardation). t = v/a = (100/3)/(50/9) = <b>6 s</b>. ✓ book.</p>
+<p><b>iii.</b> Distances: 50×0.5 = 25 km; 30×0.25 = 7.5 km; 70×0.75 = 52.5 km. Total 85 km in 1.5 hr → average speed = 85/1.5 = 56.667 ≈ <b>56.67 km/hr</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p45 prints this answer as "56.66 km/hr". Exact value: 85/1.5 = 56.6667, which rounds to 56.67. Checked on the page image, pdf p55.</p>
+</div>
+<div class="unit">
+<p><b>iv.</b> Read the v-t graph:</p>
+<div class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Velocity-time graph: rise O to A, flat A to B, fall B to C" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="45" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="45" y1="160" x2="45" y2="20" stroke="currentColor"/><text x="346" y="164" font-size="9">time (s)</text><text x="26" y="16" font-size="9">v m/s</text><line x1="45" y1="160" x2="141" y2="40" stroke="currentColor" stroke-width="2.5"/><line x1="141" y1="40" x2="237" y2="40" stroke="currentColor" stroke-width="2.5"/><line x1="237" y1="40" x2="301" y2="160" stroke="currentColor" stroke-width="2.5"/><line x1="141" y1="40" x2="141" y2="160" stroke="currentColor" stroke-dasharray="2 2"/><line x1="237" y1="40" x2="237" y2="160" stroke="currentColor" stroke-dasharray="2 2"/><line x1="45" y1="40" x2="141" y2="40" stroke="currentColor" stroke-dasharray="2 2"/><text x="77" y="174" font-size="9">1</text><text x="109" y="174" font-size="9">2</text><text x="141" y="174" font-size="9">3</text><text x="173" y="174" font-size="9">4</text><text x="205" y="174" font-size="9">5</text><text x="237" y="174" font-size="9">6</text><text x="269" y="174" font-size="9">7</text><text x="301" y="174" font-size="9">8</text><text x="32" y="166" font-size="9">O</text><text x="24" y="44" font-size="9">20</text><text x="135" y="32" font-size="9">A</text><text x="243" y="32" font-size="9">B</text><text x="307" y="172" font-size="9">C</text><text x="141" y="186" font-size="9">E (3 s)</text><text x="237" y="186" font-size="9">D (6 s)</text></g></svg><p class="cap">Q3 iv graph redrawn. OA: acceleration. AB: constant 20 m/s, zero acceleration. BC: constant retardation to rest at 8 s.</p></div>
+
+<p>(i) Initial speed: <b>0</b> (graph starts at O). (ii) Maximum speed: <b>20 m/s</b> (the flat top). (iii) Zero acceleration: <b>AB</b> (flat, t = 3 to 6 s). (iv) Constant retardation: <b>BC</b> (straight fall, t = 6 to 8 s). (v) Distance in the first 6 s = area OABD = triangle OAE + rectangle ABDE = ½×3×20 + 3×20 = 30 + 60 = <b>90 m</b>. ✓ book.</p>
+<p><b>v.</b> Max horizontal distance 80 m → θ = 45° and R = u²/g → u² = 80g. H = u²sin²45°/2g = (80g)(½)/2g = <b>20 m</b>. ✓ book.</p>
+<p><b>vi.</b> Projectile on an incline at angle φ (φ &lt; θ). Landing on the slope means sy/sx = tanφ:</p>
+<p>v0 sinθ·t - ½gt² = v0 cosθ·t·tanφ → t = 2v0(sinθ - cosθ tanφ)/g = 2v0 sin(θ-φ)/(g cosφ).</p>
+<p>Range along the slope: R = sx/cosφ = v0 cosθ·t/cosφ = <b>2v0² cosθ sin(θ-φ)/(g cos²φ)</b>. ✓ book.</p>
+<p><b>vii.</b> Metro: 72 km/hr = 20 m/s. Leg A→B (4 min = 240 s): 10 s accelerating (average 10 m/s → 100 m), 220 s at 20 m/s (4400 m), 10 s braking (100 m) → AB = 4600 m = <b>4.6 km</b>. Leg B→C (3 min = 180 s): 100 + 160×20 + 100 = 3400 m = <b>3.4 km</b>. The v-t graph is a trapezium for each leg: 10 s rise, flat top, 10 s fall, with a 20 s stop at B between them. ✓ book.</p>
+<p><b>viii.</b> Waiter relative to Earth: 10 + 1.2 = 11.2 m/s east. Fly: 2 m/s north across the tray → fly relative to Earth = √(11.2² + 2²) = √(125.44 + 4) = √129.44 = <b>11.4 m/s</b>, at tan⁻¹(2/11.2) = 10.1° ≈ <b>10° north of east</b>. ✓ book.</p>
+<p><b>ix.</b> v = 50 m/s, T = 40 s. ω = 2π/40; a = vω = 50×2π/40 = 7.854 ≈ <b>7.85 m/s²</b>. ✓ book.</p>
+<p><b>x.</b> a = v²/r = 15²/2 = <b>112.5 m/s²</b>. ✓ book.</p>
+<p><b>xi.</b> R = u²sin2θ/g with θ = 30°, sin60° = 0.866, g = 10. R = 40 → u² = 400/0.866 = 461.9 → u = 21.49 m/s. R = 50 → u² = 577.4 → u = 24.03 m/s. So <b>21.49 ≤ u ≤ 24.03 m/s</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p46 prints this answer "21.49 ≤ u ≤ 24.03 <b>m s-2</b>". u is an initial velocity, so the unit is m/s, not m/s². The numbers are right. Checked on the page image, pdf p56.</p>
+</div>
+<h2 class="ch">Final check</h2>
+<div class="unit">
+<p>1. A walker goes 3 km east, then 3 km west, in 2 hours. Average speed? Average velocity?<br>Answer: speed 6/2 = 3 km/hr; velocity 0 (displacement zero).</p>
+<p>2. v = u + at, s = ut + ½at², v² = u² + 2as — which one has no t?<br>Answer: the third.</p>
+<p>3. A projectile is launched at 30° and another at 60° with the same u. Compare ranges.<br>Answer: equal. sin2θ = sin60° = sin120°.</p>
+<p>4. Why does uniform circular motion count as accelerated motion?<br>Answer: the velocity's direction keeps changing, and any change of velocity is an acceleration: a = v²/r toward the centre.</p>
+<p>5. A conical pendulum's string shortens, θ fixed. What happens to T = 2π√(l cosθ/g)?<br>Answer: it falls. The bob circles faster.</p>
+</div>
+<h2>Spaced review plan</h2>
+<ol class="nb">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the three equations of motion and the four projectile formulas from memory.</li>
+<li><b>After 3 days (10 min):</b> redo Q3 vii (the metro) and Q3 viii (the fly). Recite: ω = 2π/T = v/r, a = ω²r = v²/r.</li>
+<li><b>After a week (10 min):</b> re-derive the conical pendulum period and redo Q3 xi. Check the slips list still reads true to you.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">3 Motion in a plane</div><ul class="sm-list">
+<li><span class="sm-key">A</span> rectilinear motion: displacement, velocity, acceleration <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> motion graphs: x-t and v-t <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> equations of motion, free fall <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> vectors in a plane, relative velocity <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> projectile motion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> uniform circular motion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> conical pendulum <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<div class="done"><span class="dtag">Done</span>
+<p>You finished Chapter 3, every exercise checked against the printed answers. Every printed numerical answer was right except two cosmetic faults (56.66 for 56.67, and an m/s² unit on a velocity), all flagged. Next: Chapter 4, Laws of Motion.</p>
+</div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p3');
+  if (!root) return;
+  var KEY = 'kg-phys-ch3';
+  var NODES = {'A': 'rectilinear', 'B': 'graphs', 'C': 'equations', 'D': 'plane vectors', 'E': 'projectile', 'F': 'circular', 'G': 'conical pendulum'};
+  var EDGES = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['C', 'E'], ['D', 'E'], ['D', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p3-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p3-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

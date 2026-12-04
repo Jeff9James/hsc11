@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 9: Differentiation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the derivative is the speed of change of a function at one point. It is a limit, so you already own the tools.</p>
+<p class="progress">Chapter 9 of 9 · Differentiation</p>
+<h1>Chapter 9 · Differentiation</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>f′(a) = lim(h→0) [f(a + h) − f(a)]/h. It is the slope of the tangent at a. It is also the instant rate of change.</p>
+<p>f′(a) exists ⇔ the left derivative equals the right derivative. Compute each side as a limit.</p>
+<p>Differentiable at a ⇒ continuous at a. The reverse is false. |x| is continuous at 0 and has a corner there.</p>
+<p>Rules: (u ± v)′ = u′ ± v′. (uv)′ = uv′ + vu′. (u/v)′ = (vu′ − uv′)/v².</p>
+<p>Table: xⁿ → nxⁿ⁻¹. sin → cos. cos → −sin. tan → sec². sec → sec tan. log x → 1/x. eˣ → eˣ. aˣ → aˣ log a.</p>
+</div>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">9 Differentiation</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Say what a derivative means</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Differentiate from first principle</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Recall the standard derivatives</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Use the sum, product and quotient rules</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Find constants from given conditions</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Test differentiability with LHD and RHD</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Link differentiable to continuous</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Use the trig, log and exp rows</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+
+<div class="kg" id="kg-m9"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="74" y1="50" x2="100" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="187" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="274" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="48" y1="76" x2="48" y2="185" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="74" y1="220" x2="100" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="220" x2="187" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="73" x2="119" y2="189" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="234" y1="73" x2="293" y2="189" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">idea</text></g><g class="kg-node" data-skill="B" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">limit form</text></g><g class="kg-node" data-skill="C" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">standard</text></g><g class="kg-node" data-skill="D" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">rules</text></g><g class="kg-node" data-skill="E" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">constants</text></g><g class="kg-node" data-skill="F" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">LHD/RHD</text></g><g class="kg-node" data-skill="G" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">continuous</text></g><g class="kg-node" data-skill="H" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">table</text></g></svg><div class="kg-status" id="kg-m9-status">Next: A - what a derivative means</div></div>
+
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. What is the derivative of x⁵? Of 1/x²?</b><br>
+Answer: 5x⁴. And 1/x² = x⁻², so the derivative is −2x⁻³ = −2/x³.</p>
+<p><b>2. f(x) = x² for x &lt; 1 and 2x − 1 for x ≥ 1. Do both pieces have the same slope at 1?</b><br>
+Answer: yes. Left slope = 2(1) = 2. Right slope = 2. They match.</p>
+<p><b>3. Can a function be continuous at a point and still have no derivative there?</b><br>
+Answer: yes. |x| at 0 is the standard case. The graph has a corner.</p>
+</div>
+
+<h2 class="ch">9.1 Derivative of a function</h2>
+<div class="unit"><span class="utag">9.1.1 The idea: speed</span>
+<p>Ex. A car drives from Mumbai to Pune. Distance changes with time.</p>
+<p>Average speed = distance ÷ time over a stretch of road.</p>
+<p>The speedometer shows the speed at one instant. Instant speed = the rate of change of distance at that instant.</p>
+<p>The derivative is that instant rate, for any function.</p>
+</div>
+<h2 class="ch">9.1.2 Definition of the derivative</h2>
+<div class="unit"><span class="utag">Definition</span>
+<p>f has values near x = a. Take a small step δx ≠ 0.</p>
+<p>f′(a) = lim(δx→0) [f(a + δx) − f(a)]/δx, if this limit exists.</p>
+<p>f′(a) is "the derivative of f at a". It is also the rate of change of f at a.</p>
+<p>Name the change in the output δy = f(x + δx) − f(x).</p>
+<p>Then dy/dx = f′(x) = lim(δx→0) δy/δx.</p>
+</div>
+<div class="unit"><span class="utag">Two notes</span>
+<p>(1) lim(δx→0) δy/δx = dy/dx. Read "dy/dx" as one symbol, not as a fraction yet.</p>
+<p>(2) LHD = f′(a⁻) = lim(δx→0⁻) [f(a + δx) − f(a)]/δx. RHD = f′(a⁺) = same limit with δx → 0⁺.</p>
+<p>f′(a) exists ⇔ LHD = RHD. Both must be finite.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 300 190" width="300" role="img" aria-label="Curve y equals x squared with a tangent line and a secant line"><g><line x1="30" y1="150.0" x2="260" y2="150.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="10" x2="30.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="106.7" y1="148.0" x2="106.7" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="106.7" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">1</text><line x1="183.3" y1="148.0" x2="183.3" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="183.3" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="28.0" y1="134.4" x2="32.0" y2="134.4" stroke="currentColor" stroke-width="1"/><text x="21.0" y="137.9" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">1</text><line x1="28.0" y1="87.8" x2="32.0" y2="87.8" stroke="currentColor" stroke-width="1"/><text x="21.0" y="91.3" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">4</text><text x="262" y="154.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="68.3" y1="150.0" x2="229.3" y2="84.7" stroke="currentColor" stroke-width="1.2" opacity="0.8"/><line x1="83.7" y1="148.4" x2="214.0" y2="69.1" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,150.0 31.0,150.0 31.9,150.0 32.9,150.0 33.8,150.0 34.8,149.9 35.8,149.9 36.7,149.9 37.7,149.8 38.6,149.8 39.6,149.8 40.5,149.7 41.5,149.7 42.5,149.6 43.4,149.5 44.4,149.5 45.3,149.4 46.3,149.3 47.2,149.2 48.2,149.1 49.2,149.0 50.1,148.9 51.1,148.8 52.0,148.7 53.0,148.6 54.0,148.5 54.9,148.4 55.9,148.2 56.8,148.1 57.8,148.0 58.8,147.8 59.7,147.7 60.7,147.5 61.6,147.4 62.6,147.2 63.5,147.0 64.5,146.8 65.5,146.7 66.4,146.5 67.4,146.3 68.3,146.1 69.3,145.9 70.2,145.7 71.2,145.5 72.2,145.3 73.1,145.1 74.1,144.9 75.0,144.6 76.0,144.4 77.0,144.2 77.9,143.9 78.9,143.7 79.8,143.4 80.8,143.2 81.8,142.9 82.7,142.6 83.7,142.4 84.6,142.1 85.6,141.8 86.5,141.5 87.5,141.2 88.5,141.0 89.4,140.7 90.4,140.4 91.3,140.0 92.3,139.7 93.2,139.4 94.2,139.1 95.2,138.8 96.1,138.4 97.1,138.1 98.0,137.7 99.0,137.4 100.0,137.0 100.9,136.7 101.9,136.3 102.8,136.0 103.8,135.6 104.8,135.2 105.7,134.8 106.7,134.4 107.6,134.1 108.6,133.7 109.5,133.3 110.5,132.8 111.5,132.4 112.4,132.0 113.4,131.6 114.3,131.2 115.3,130.7 116.2,130.3 117.2,129.9 118.2,129.4 119.1,129.0 120.1,128.5 121.0,128.1 122.0,127.6 123.0,127.1 123.9,126.7 124.9,126.2 125.8,125.7 126.8,125.2 127.8,124.7 128.7,124.2 129.7,123.7 130.6,123.2 131.6,122.7 132.5,122.2 133.5,121.7 134.5,121.1 135.4,120.6 136.4,120.1 137.3,119.5 138.3,119.0 139.2,118.4 140.2,117.9 141.2,117.3 142.1,116.7 143.1,116.2 144.0,115.6 145.0,115.0 146.0,114.4 146.9,113.8 147.9,113.2 148.8,112.6 149.8,112.0 150.8,111.4 151.7,110.8 152.7,110.2 153.6,109.6 154.6,108.9 155.5,108.3 156.5,107.7 157.5,107.0 158.4,106.4 159.4,105.7 160.3,105.0 161.3,104.4 162.3,103.7 163.2,103.0 164.2,102.4 165.1,101.7 166.1,101.0 167.0,100.3 168.0,99.6 169.0,98.9 169.9,98.2 170.9,97.5 171.8,96.8 172.8,96.0 173.8,95.3 174.7,94.6 175.7,93.8 176.6,93.1 177.6,92.4 178.5,91.6 179.5,90.8 180.5,90.1 181.4,89.3 182.4,88.6 183.3,87.8 184.3,87.0 185.2,86.2 186.2,85.4 187.2,84.6 188.1,83.8 189.1,83.0 190.0,82.2 191.0,81.4 192.0,80.6 192.9,79.8 193.9,78.9 194.8,78.1 195.8,77.3 196.8,76.4 197.7,75.6 198.7,74.7 199.6,73.9 200.6,73.0 201.5,72.1 202.5,71.2 203.5,70.4 204.4,69.5 205.4,68.6 206.3,67.7 207.3,66.8 208.2,65.9 209.2,65.0 210.2,64.1 211.1,63.2 212.1,62.3 213.0,61.3 214.0,60.4 215.0,59.5 215.9,58.5 216.9,57.6 217.8,56.6 218.8,55.7 219.8,54.7 220.7,53.7 221.7,52.8 222.6,51.8 223.6,50.8 224.5,49.8 225.5,48.9 226.5,47.9 227.4,46.9 228.4,45.9 229.3,44.8 230.3,43.8 231.2,42.8 232.2,41.8 233.2,40.8 234.1,39.7 235.1,38.7 236.0,37.6 237.0,36.6 238.0,35.5 238.9,34.5 239.9,33.4 240.8,32.4 241.8,31.3 242.7,30.2 243.7,29.1 244.7,28.0 245.6,27.0 246.6,25.9 247.5,24.8 248.5,23.6 249.5,22.5 250.4,21.4 251.4,20.3 252.3,19.2 253.3,18.0 254.2,16.9 255.2,15.8 256.2,14.6 257.1,13.5 258.1,12.3 259.0,11.2 260.0,10.0"/><circle cx="106.7" cy="134.4" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="183.3" cy="87.8" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="145.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Secant (dashed) leans toward the tangent as h → 0</text></g></svg><p class="figcap">Own figure for 9.1. The curve is x². The solid line touches it at x = 1 with slope 2. The dashed secant joins x = 1 and x = 2 with slope 3. As h shrinks the secant turns into the tangent.</p></div>
+<h2 class="ch">9.1.3 First principle</h2>
+<div class="unit"><span class="utag">Formula</span>
+<p>Write h for the step. Then f′(x) = lim(h→0) [f(x + h) − f(x)]/h.</p>
+<p>At a point: f′(a) = lim(h→0) [f(a + h) − f(a)]/h = (dy/dx) at x = a.</p>
+<p>"First principle" = use this limit and no shortcut.</p>
+</div>
+<h2 class="ch">9.1.4 Standard derivatives from first principle</h2>
+<div class="unit"><span class="utag">(1) xⁿ → nxⁿ⁻¹</span>
+<p>f(x) = xⁿ, n a positive integer. [(x + h)ⁿ − xⁿ]/h.</p>
+<p>Binomial: (x + h)ⁿ = xⁿ + nxⁿ⁻¹h + [n(n − 1)/2]xⁿ⁻²h² + … + hⁿ.</p>
+<p>Subtract xⁿ and divide by h: nxⁿ⁻¹ + [n(n − 1)/2]xⁿ⁻²h + … + hⁿ⁻¹.</p>
+<p>Put h → 0. Every term with h dies ∴ f′(x) = nxⁿ⁻¹.</p>
+</div>
+<div class="unit"><span class="utag">(2) sin x → cos x</span>
+<p>[sin(x + h) − sin x]/h = [2 cos(x + h/2) sin(h/2)]/h.</p>
+<p>= cos(x + h/2) · [sin(h/2)/(h/2)].</p>
+<p>h → 0: cos(x + h/2) → cos x. sin(h/2)/(h/2) → 1 ∴ f′(x) = cos x.</p>
+</div>
+<div class="unit"><span class="utag">(3) tan x → sec²x</span>
+<p>tan(x + h) − tan x = sin h/[cos(x + h) cos x]. This is the tan difference identity.</p>
+<p>Divide by h: (sin h/h) · 1/[cos(x + h) cos x].</p>
+<p>h → 0: sin h/h → 1 and cos(x + h) → cos x ∴ f′(x) = 1/cos²x = sec²x.</p>
+</div>
+<div class="unit"><span class="utag">(4) sec x → sec x tan x</span>
+<p>sec(x + h) − sec x = [cos x − cos(x + h)]/[cos(x + h) cos x].</p>
+<p>cos x − cos(x + h) = 2 sin(x + h/2) sin(h/2).</p>
+<p>Divide by h: [sin(h/2)/(h/2)] · sin(x + h/2)/[cos(x + h) cos x].</p>
+<p>h → 0: 1 · sin x/cos²x ∴ f′(x) = sec x tan x.</p>
+</div>
+<div class="unit"><span class="utag">(5) log x → 1/x</span>
+<p>[log(x + h) − log x]/h = (1/h) log(1 + h/x).</p>
+<p>Put t = h/x. Then (1/x) · [log(1 + t)/t].</p>
+<p>t → 0: log(1 + t)/t → 1 ∴ f′(x) = 1/x.</p>
+</div>
+<div class="unit"><span class="utag">(6) aˣ → aˣ log a</span>
+<p>(aˣ⁺ʰ − aˣ)/h = aˣ · (aʰ − 1)/h.</p>
+<p>h → 0: (aʰ − 1)/h → log a ∴ f′(x) = aˣ log a.</p>
+<p>a = e gives log e = 1 ∴ (eˣ)′ = eˣ.</p>
+</div>
+<div class="unit"><span class="utag">Try these yourself (book: "Try the following")</span>
+<p>Show from first principle: (1/xⁿ)′ = −n/xⁿ⁺¹. (cos x)′ = −sin x. (cot x)′ = −cosec²x. (cosec x)′ = −cosec x cot x. (eˣ)′ = eˣ.</p>
+<p>Hint for 1/xⁿ: [1/(x + h)ⁿ − 1/xⁿ]/h = [xⁿ − (x + h)ⁿ]/[h xⁿ(x + h)ⁿ]. Expand with the binomial theorem.</p>
+<p>Hint for cos x: cos(x + h) − cos x = −2 sin(x + h/2) sin(h/2).</p>
+<p>Hint for eˣ: use (6) with a = e.</p>
+</div>
+<div class="unit"><span class="utag">Try these, completed</span>
+<p>(1/xⁿ)′: numerator xⁿ − (x + h)ⁿ = −[nxⁿ⁻¹h + …]. Divide by h. The limit is −nxⁿ⁻¹/(xⁿ · xⁿ) = −n/xⁿ⁺¹.</p>
+<p>(cos x)′: −2 sin(x + h/2) · [sin(h/2)/h] = −sin(x + h/2) · [sin(h/2)/(h/2)] → −sin x.</p>
+<p>(cot x)′: cot(x + h) − cot x = −sin h/[sin(x + h) sin x]. Divide by h → −1/sin²x = −cosec²x.</p>
+<p>(cosec x)′: 1/sin(x + h) − 1/sin x = [sin x − sin(x + h)]/[sin(x + h) sin x]. The top is −2 cos(x + h/2) sin(h/2). The limit is −cos x/sin²x = −cosec x cot x.</p>
+<p>(eˣ)′: eˣ(eʰ − 1)/h → eˣ · 1 = eˣ.</p>
+</div>
+<h2 class="ch">Solved examples: from the definition</h2>
+<div class="unit"><span class="utag">Ex. 1 · differentiate from first principle</span>
+<p>(i) f(x) = √x. [√(x + h) − √x]/h. Multiply top and bottom by √(x + h) + √x. Top becomes h. Result 1/[√(x + h) + √x] → <b>1/(2√x)</b>.</p>
+<p>(ii) f(x) = cos(2x + 3). cos(2x + 2h + 3) − cos(2x + 3) = −2 sin(2x + h + 3) sin h. Divide by h: −2 sin(2x + h + 3) · (sin h/h) → <b>−2 sin(2x + 3)</b>.</p>
+<p>(iii) f(x) = 4ˣ. 4ˣ(4ʰ − 1)/h → <b>4ˣ log 4</b>.</p>
+<p>(iv) f(x) = log(3x − 2). (1/h) log[1 + 3h/(3x − 2)]. Put t = 3h/(3x − 2). Then [3/(3x − 2)] · [log(1 + t)/t] → <b>3/(3x − 2)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 · f(x) = sin x at x = π</span>
+<p>f′(π) = lim [sin(π + h) − sin π]/h = lim (−sin h)/h = <b>−1</b>.</p>
+<p>Because sin(π + h) = −sin h and sin π = 0.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 · f(x) = x² + x + 2 at x = −3</span>
+<p>f(−3) = 9 − 3 + 2 = 8. f(−3 + h) = (h − 3)² + (h − 3) + 2 = h² − 5h + 8.</p>
+<p>[f(−3 + h) − f(−3)]/h = (h² − 5h)/h = h − 5 → <b>−5</b>.</p>
+</div>
+<h2 class="ch">9.1.5 Differentiable ⇒ continuous</h2>
+<div class="unit"><span class="utag">Theorem</span>
+<p>f differentiable at a ⇒ f continuous at a.</p>
+<p>Proof: for h ≠ 0, f(a + h) − f(a) = h · [f(a + h) − f(a)]/h.</p>
+<p>Take h → 0. The bracket → f′(a). So the product → 0 · f′(a) = 0.</p>
+<p>So f(a + h) → f(a) ∴ f is continuous at a.</p>
+<p>Reverse is false. Continuous does not give differentiable.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Graph of absolute value of x"><g><line x1="30" y1="123.8" x2="250" y2="123.8" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="10" x2="140.0" y2="140" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="66.7" y1="121.8" x2="66.7" y2="125.8" stroke="currentColor" stroke-width="1"/><text x="66.7" y="136.8" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">-2</text><line x1="213.3" y1="121.8" x2="213.3" y2="125.8" stroke="currentColor" stroke-width="1"/><text x="213.3" y="136.8" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="138.0" y1="58.8" x2="142.0" y2="58.8" stroke="currentColor" stroke-width="1"/><text x="131.0" y="62.2" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">2</text><text x="252" y="127.8" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="144.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,26.2 30.9,27.1 31.8,27.9 32.8,28.7 33.7,29.5 34.6,30.3 35.5,31.1 36.4,31.9 37.3,32.8 38.2,33.6 39.2,34.4 40.1,35.2 41.0,36.0 41.9,36.8 42.8,37.6 43.8,38.4 44.7,39.2 45.6,40.1 46.5,40.9 47.4,41.7 48.3,42.5 49.2,43.3 50.2,44.1 51.1,44.9 52.0,45.8 52.9,46.6 53.8,47.4 54.7,48.2 55.7,49.0 56.6,49.8 57.5,50.6 58.4,51.4 59.3,52.2 60.3,53.1 61.2,53.9 62.1,54.7 63.0,55.5 63.9,56.3 64.8,57.1 65.8,57.9 66.7,58.8 67.6,59.6 68.5,60.4 69.4,61.2 70.3,62.0 71.2,62.8 72.2,63.6 73.1,64.4 74.0,65.2 74.9,66.1 75.8,66.9 76.8,67.7 77.7,68.5 78.6,69.3 79.5,70.1 80.4,70.9 81.3,71.8 82.2,72.6 83.2,73.4 84.1,74.2 85.0,75.0 85.9,75.8 86.8,76.6 87.8,77.4 88.7,78.2 89.6,79.1 90.5,79.9 91.4,80.7 92.3,81.5 93.2,82.3 94.2,83.1 95.1,83.9 96.0,84.8 96.9,85.6 97.8,86.4 98.8,87.2 99.7,88.0 100.6,88.8 101.5,89.6 102.4,90.4 103.3,91.2 104.2,92.1 105.2,92.9 106.1,93.7 107.0,94.5 107.9,95.3 108.8,96.1 109.8,96.9 110.7,97.8 111.6,98.6 112.5,99.4 113.4,100.2 114.3,101.0 115.2,101.8 116.2,102.6 117.1,103.4 118.0,104.2 118.9,105.1 119.8,105.9 120.8,106.7 121.7,107.5 122.6,108.3 123.5,109.1 124.4,109.9 125.3,110.8 126.2,111.6 127.2,112.4 128.1,113.2 129.0,114.0 129.9,114.8 130.8,115.6 131.8,116.4 132.7,117.2 133.6,118.1 134.5,118.9 135.4,119.7 136.3,120.5 137.2,121.3 138.2,122.1 139.1,122.9 140.0,123.8 140.9,122.9 141.8,122.1 142.8,121.3 143.7,120.5 144.6,119.7 145.5,118.9 146.4,118.1 147.3,117.2 148.2,116.4 149.2,115.6 150.1,114.8 151.0,114.0 151.9,113.2 152.8,112.4 153.8,111.6 154.7,110.8 155.6,109.9 156.5,109.1 157.4,108.3 158.3,107.5 159.2,106.7 160.2,105.9 161.1,105.1 162.0,104.2 162.9,103.4 163.8,102.6 164.7,101.8 165.7,101.0 166.6,100.2 167.5,99.4 168.4,98.6 169.3,97.8 170.3,96.9 171.2,96.1 172.1,95.3 173.0,94.5 173.9,93.7 174.8,92.9 175.8,92.1 176.7,91.2 177.6,90.4 178.5,89.6 179.4,88.8 180.3,88.0 181.2,87.2 182.2,86.4 183.1,85.6 184.0,84.8 184.9,83.9 185.8,83.1 186.8,82.3 187.7,81.5 188.6,80.7 189.5,79.9 190.4,79.1 191.3,78.2 192.2,77.4 193.2,76.6 194.1,75.8 195.0,75.0 195.9,74.2 196.8,73.4 197.8,72.6 198.7,71.8 199.6,70.9 200.5,70.1 201.4,69.3 202.3,68.5 203.2,67.7 204.2,66.9 205.1,66.1 206.0,65.2 206.9,64.4 207.8,63.6 208.8,62.8 209.7,62.0 210.6,61.2 211.5,60.4 212.4,59.6 213.3,58.8 214.2,57.9 215.2,57.1 216.1,56.3 217.0,55.5 217.9,54.7 218.8,53.9 219.7,53.1 220.7,52.2 221.6,51.4 222.5,50.6 223.4,49.8 224.3,49.0 225.3,48.2 226.2,47.4 227.1,46.6 228.0,45.7 228.9,44.9 229.8,44.1 230.8,43.3 231.7,42.5 232.6,41.7 233.5,40.9 234.4,40.1 235.3,39.3 236.2,38.4 237.2,37.6 238.1,36.8 239.0,36.0 239.9,35.2 240.8,34.4 241.8,33.6 242.7,32.8 243.6,31.9 244.5,31.1 245.4,30.3 246.3,29.5 247.2,28.7 248.2,27.9 249.1,27.1 250.0,26.2"/><circle cx="140.0" cy="123.8" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="33.7" y="114.0" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">slope −1</text><text x="191.3" y="114.0" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">slope +1</text><text x="140.0" y="167" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">y = |x|: continuous, but a corner at 0</text></g></svg><p class="figcap">Own figure for 9.1.5. The left arm has slope −1. The right arm has slope 1. The two slopes differ at 0, so no single tangent exists there.</p></div>
+<div class="unit"><span class="utag">Counter-example: |x| at 0</span>
+<p>f(0) = 0. lim(x→0) |x| = 0 ∴ continuous.</p>
+<p>LHD = lim(h→0⁻) (|h| − 0)/h = (−h)/h = −1.</p>
+<p>RHD = lim(h→0⁺) h/h = 1.</p>
+<p>−1 ≠ 1 ⇒ not differentiable at 0. The graph has a corner.</p>
+</div>
+<h2 class="ch">Solved examples: differentiability</h2>
+<div class="unit"><span class="utag">Ex. 1 · f(x) = (3x − 2)^(2/5) at x = 2/3</span>
+<p>f(2/3) = 0. [f(2/3 + h) − f(2/3)]/h = (3h)^(2/5)/h = 3^(2/5) · h^(2/5 − 1) = 3^(2/5)/h^(3/5).</p>
+<p>As h → 0 this blows up ∴ the limit does not exist ⇒ <b>not differentiable at 2/3</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 · f(x) = (x − 2)|x − 2| at x = 2</span>
+<p>f(2) = 0. Right (h &gt; 0): h · h/h = h → 0. Left (h &lt; 0): h · (−h)/h = −h → 0.</p>
+<p>LHD = RHD = 0 ⇒ <b>differentiable at 2, f′(2) = 0</b>.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 300 190" width="300" role="img" aria-label="Piecewise graph 2x plus 1 then 16 minus x squared"><g><line x1="30" y1="150.0" x2="260" y2="150.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="10" x2="30.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="168.0" y1="148.0" x2="168.0" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="168.0" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">3</text><line x1="28.0" y1="88.8" x2="32.0" y2="88.8" stroke="currentColor" stroke-width="1"/><text x="21.0" y="92.2" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">7</text><text x="262" y="154.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,141.2 30.6,141.0 31.1,140.8 31.7,140.6 32.3,140.4 32.9,140.2 33.5,139.9 34.0,139.7 34.6,139.5 35.2,139.3 35.8,139.1 36.3,138.8 36.9,138.6 37.5,138.4 38.0,138.2 38.6,138.0 39.2,137.8 39.8,137.5 40.4,137.3 40.9,137.1 41.5,136.9 42.1,136.7 42.7,136.4 43.2,136.2 43.8,136.0 44.4,135.8 45.0,135.6 45.5,135.3 46.1,135.1 46.7,134.9 47.2,134.7 47.8,134.5 48.4,134.2 49.0,134.0 49.5,133.8 50.1,133.6 50.7,133.4 51.3,133.2 51.9,132.9 52.4,132.7 53.0,132.5 53.6,132.3 54.2,132.1 54.7,131.8 55.3,131.6 55.9,131.4 56.5,131.2 57.0,131.0 57.6,130.8 58.2,130.5 58.8,130.3 59.3,130.1 59.9,129.9 60.5,129.7 61.0,129.4 61.6,129.2 62.2,129.0 62.8,128.8 63.3,128.6 63.9,128.3 64.5,128.1 65.1,127.9 65.7,127.7 66.2,127.5 66.8,127.2 67.4,127.0 67.9,126.8 68.5,126.6 69.1,126.4 69.7,126.2 70.2,125.9 70.8,125.7 71.4,125.5 72.0,125.3 72.5,125.1 73.1,124.8 73.7,124.6 74.3,124.4 74.8,124.2 75.4,124.0 76.0,123.8 76.6,123.5 77.2,123.3 77.7,123.1 78.3,122.9 78.9,122.7 79.4,122.4 80.0,122.2 80.6,122.0 81.2,121.8 81.8,121.6 82.3,121.3 82.9,121.1 83.5,120.9 84.1,120.7 84.6,120.5 85.2,120.2 85.8,120.0 86.4,119.8 86.9,119.6 87.5,119.4 88.1,119.2 88.7,118.9 89.2,118.7 89.8,118.5 90.4,118.3 91.0,118.1 91.5,117.8 92.1,117.6 92.7,117.4 93.2,117.2 93.8,117.0 94.4,116.8 95.0,116.5 95.6,116.3 96.1,116.1 96.7,115.9 97.3,115.7 97.9,115.4 98.4,115.2 99.0,115.0 99.6,114.8 100.1,114.6 100.7,114.3 101.3,114.1 101.9,113.9 102.5,113.7 103.0,113.5 103.6,113.2 104.2,113.0 104.8,112.8 105.3,112.6 105.9,112.4 106.5,112.2 107.1,111.9 107.6,111.7 108.2,111.5 108.8,111.3 109.4,111.1 109.9,110.8 110.5,110.6 111.1,110.4 111.6,110.2 112.2,110.0 112.8,109.8 113.4,109.5 114.0,109.3 114.5,109.1 115.1,108.9 115.7,108.7 116.2,108.4 116.8,108.2 117.4,108.0 118.0,107.8 118.5,107.6 119.1,107.3 119.7,107.1 120.3,106.9 120.9,106.7 121.4,106.5 122.0,106.2 122.6,106.0 123.1,105.8 123.7,105.6 124.3,105.4 124.9,105.2 125.5,104.9 126.0,104.7 126.6,104.5 127.2,104.3 127.8,104.1 128.3,103.8 128.9,103.6 129.5,103.4 130.0,103.2 130.6,103.0 131.2,102.8 131.8,102.5 132.4,102.3 132.9,102.1 133.5,101.9 134.1,101.7 134.6,101.4 135.2,101.2 135.8,101.0 136.4,100.8 136.9,100.6 137.5,100.3 138.1,100.1 138.7,99.9 139.2,99.7 139.8,99.5 140.4,99.2 141.0,99.0 141.6,98.8 142.1,98.6 142.7,98.4 143.3,98.2 143.8,97.9 144.4,97.7 145.0,97.5 145.6,97.3 146.2,97.1 146.7,96.8 147.3,96.6 147.9,96.4 148.4,96.2 149.0,96.0 149.6,95.8 150.2,95.5 150.8,95.3 151.3,95.1 151.9,94.9 152.5,94.7 153.0,94.4 153.6,94.2 154.2,94.0 154.8,93.8 155.4,93.6 155.9,93.3 156.5,93.1 157.1,92.9 157.6,92.7 158.2,92.5 158.8,92.2 159.4,92.0 160.0,91.8 160.5,91.6 161.1,91.4 161.7,91.2 162.2,90.9 162.8,90.7 163.4,90.5 164.0,90.3 164.5,90.1 165.1,89.8 165.7,89.6 166.3,89.4 166.8,89.2 167.4,89.0 168.0,88.8"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="168.0,88.8 168.4,89.2 168.8,89.6 169.2,90.1 169.5,90.5 169.9,91.0 170.3,91.4 170.7,91.8 171.1,92.3 171.4,92.7 171.8,93.2 172.2,93.6 172.6,94.1 173.0,94.5 173.4,95.0 173.8,95.4 174.1,95.9 174.5,96.4 174.9,96.8 175.3,97.3 175.7,97.7 176.1,98.2 176.4,98.7 176.8,99.1 177.2,99.6 177.6,100.1 178.0,100.5 178.3,101.0 178.7,101.5 179.1,101.9 179.5,102.4 179.9,102.9 180.3,103.4 180.7,103.8 181.0,104.3 181.4,104.8 181.8,105.3 182.2,105.8 182.6,106.3 183.0,106.7 183.3,107.2 183.7,107.7 184.1,108.2 184.5,108.7 184.9,109.2 185.2,109.7 185.6,110.2 186.0,110.7 186.4,111.1 186.8,111.6 187.2,112.1 187.5,112.6 187.9,113.1 188.3,113.6 188.7,114.1 189.1,114.7 189.5,115.2 189.9,115.7 190.2,116.2 190.6,116.7 191.0,117.2 191.4,117.7 191.8,118.2 192.1,118.7 192.5,119.2 192.9,119.8 193.3,120.3 193.7,120.8 194.1,121.3 194.5,121.8 194.8,122.4 195.2,122.9 195.6,123.4 196.0,123.9 196.4,124.5 196.8,125.0 197.1,125.5 197.5,126.0 197.9,126.6 198.3,127.1 198.7,127.6 199.0,128.2 199.4,128.7 199.8,129.2 200.2,129.8 200.6,130.3 201.0,130.9 201.3,131.4 201.7,132.0 202.1,132.5 202.5,133.0 202.9,133.6 203.3,134.1 203.7,134.7 204.0,135.2 204.4,135.8 204.8,136.3 205.2,136.9 205.6,137.5 206.0,138.0 206.3,138.6 206.7,139.1 207.1,139.7 207.5,140.3 207.9,140.8 208.2,141.4 208.6,142.0 209.0,142.5 209.4,143.1 209.8,143.7 210.2,144.2 210.5,144.8 210.9,145.4 211.3,145.9 211.7,146.5 212.1,147.1 212.5,147.7 212.9,148.3 213.2,148.8 213.6,149.4 214.0,150.0 214.4,150.6 214.8,151.2 215.2,151.8 215.5,152.3"/><circle cx="168.0" cy="88.8" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="76.0" y="101.9" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">slope 2</text><text x="200.2" y="101.9" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">slope −6</text><text x="145.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Ex. 3: no gap at 3, but a corner</text></g></svg><p class="figcap">Own figure for Solved Example 3 in 9.1.5. Both pieces give 7 at x = 3. The left slope is 2 and the right slope is −6, so there is a corner.</p></div>
+<div class="unit"><span class="utag">Ex. 3 · 2x + 1 (x ≤ 3), 16 − x² (x &gt; 3), at x = 3</span>
+<p>f(3) = 7. Left limit = 6 + 1 = 7. Right limit = 16 − 9 = 7 ⇒ continuous at 3.</p>
+<p>LHD: (2x + 1 − 7)/(x − 3) = 2(x − 3)/(x − 3) = 2.</p>
+<p>RHD: (16 − x² − 7)/(x − 3) = (9 − x²)/(x − 3) = −(x + 3) → −6.</p>
+<p>2 ≠ −6 ⇒ <b>not differentiable at 3</b>. Continuous, with a corner.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 4 · f(x) = x² + 2, find f′(−3)</span>
+<p>[f(−3 + h) − f(−3)]/h = [(h − 3)² + 2 − 11]/h = (h² − 6h)/h = h − 6 → <b>−6</b>.</p>
+</div>
+
+<h2 class="ch">9.2 Rules of differentiation</h2>
+<p>Setup for every proof. u and v are differentiable functions of x. Give x a small step δx ≠ 0. Then u → u + δu, v → v + δv and y → y + δy. As δx → 0, δu → 0 and δv → 0, because differentiable ⇒ continuous.</p>
+<div class="unit"><span class="utag">9.2.1 Theorem 1 · sum rule</span>
+<p>y = u + v ⇒ dy/dx = du/dx + dv/dx.</p>
+<p>y + δy = (u + δu) + (v + δv). Subtract y = u + v: δy = δu + δv.</p>
+<p>Divide by δx: δy/δx = δu/δx + δv/δx.</p>
+<p>Take δx → 0. Each limit exists ∴ dy/dx = du/dx + dv/dx.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 188, this proof says "dividing throughout by x". It must be δx. Every fraction on the next line has δx underneath. I wrote δx.</p></div>
+<div class="unit"><span class="utag">9.2.2 Theorem 2 · difference rule (left to students)</span>
+<p>y = u − v ⇒ dy/dx = du/dx − dv/dx.</p>
+<p>My proof. δy = (u + δu) − (v + δv) − (u − v) = δu − δv.</p>
+<p>Divide by δx: δy/δx = δu/δx − δv/δx. Take δx → 0 ∴ dy/dx = du/dx − dv/dx.</p>
+</div>
+<div class="unit"><span class="utag">Corollary · constant multiples and many terms</span>
+<p>y = k₁u ± k₂v ± k₃w ± … ⇒ dy/dx = k₁ du/dx ± k₂ dv/dx ± k₃ dw/dx ± …</p>
+<p>Repeat Theorems 1 and 2 term by term. A constant factor stays outside.</p>
+</div>
+<div class="unit"><span class="utag">9.2.3 Theorem 3 · product rule</span>
+<p>y = uv ⇒ dy/dx = u dv/dx + v du/dx.</p>
+<p>y + δy = (u + δu)(v + δv). Expand and subtract uv: δy = uδv + vδu + δuδv.</p>
+<p>Divide by δx: δy/δx = u δv/δx + v δu/δx + (δu/δx) δv.</p>
+<p>Take δx → 0. δv → 0 so the last term → (du/dx) · 0 = 0.</p>
+<p>∴ dy/dx = u dv/dx + v du/dx.</p>
+</div>
+<div class="unit"><span class="utag">Corollary · three factors</span>
+<p>y = uvw ⇒ dy/dx = uv dw/dx + uw dv/dx + vw du/dx.</p>
+<p>Group it as (uv)w. Apply the product rule twice.</p>
+</div>
+<div class="unit"><span class="utag">9.2.4 Theorem 4 · quotient rule</span>
+<p>y = u/v, v ≠ 0 ⇒ dy/dx = [v du/dx − u dv/dx]/v².</p>
+<p>y + δy = (u + δu)/(v + δv). So δy = (u + δu)/(v + δv) − u/v.</p>
+<p>Common bottom v(v + δv). Top: v(u + δu) − u(v + δv) = vδu − uδv.</p>
+<p>δy = (vδu − uδv)/[v(v + δv)].</p>
+<p>Divide by δx: δy/δx = [v δu/δx − u δv/δx]/[v² + vδv].</p>
+<p>Take δx → 0. δv → 0 so vδv → 0 ∴ dy/dx = [v du/dx − u dv/dx]/v².</p>
+</div>
+<h2 class="ch">Solved examples: rules</h2>
+<div class="unit"><span class="utag">Ex. 1 · find the derivative</span>
+<p>(1) y = x^(3/2) + log x − cos x. Sum rule, term by term: dy/dx = (3/2)x^(1/2) + 1/x + sin x = <b>(3/2)√x + 1/x + sin x</b>.</p>
+<p>(2) f(x) = x⁵ cosec x + √x tan x. Product rule on each term.</p>
+<p>First: x⁵(−cosec x cot x) + cosec x (5x⁴). Second: √x sec²x + tan x · 1/(2√x).</p>
+<p><b>f′(x) = −x⁵ cosec x cot x + 5x⁴ cosec x + √x sec²x + tan x/(2√x)</b>.</p>
+<p>(3) y = (eˣ − 5)/(eˣ + 5). Top′ = eˣ. Bottom′ = eˣ.</p>
+<p>[(eˣ + 5)eˣ − (eˣ − 5)eˣ]/(eˣ + 5)² = 10eˣ/(eˣ + 5)². <b>dy/dx = 10eˣ/(eˣ + 5)²</b>.</p>
+<p>(4) y = x sin x/(x + sin x). Top′ = x cos x + sin x. Bottom′ = 1 + cos x.</p>
+<p>Top of the quotient: (x + sin x)(x cos x + sin x) − x sin x(1 + cos x).</p>
+<p>Expand: x² cos x + x sin x + x sin x cos x + sin²x − x sin x − x sin x cos x = x² cos x + sin²x.</p>
+<p><b>dy/dx = (x² cos x + sin²x)/(x + sin x)²</b>.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 · f(x) = p tan x + q sin x + r, with f(0) = −4√3, f(π/3) = −7√3, f′(π/3) = 3</span>
+<p>f′(x) = p sec²x + q cos x.</p>
+<p>f(0) = r = −4√3.</p>
+<p>f(π/3) = p√3 + q(√3/2) − 4√3 = −7√3 ⇒ p + q/2 = −3 ⇒ 2p + q = −6. Call it (3).</p>
+<p>f′(π/3) = 4p + q/2 = 3 ⇒ 8p + q = 6. Call it (4).</p>
+<p>(4) − (3): 6p = 12 ⇒ p = 2. Then q = −6 − 4 = −10.</p>
+<p><b>p = 2, q = −10, r = −4√3.</b></p>
+</div>
+<h2 class="ch">9.2.5 to 9.2.7 Derivative tables</h2>
+<table class="lk"><tr><th>Algebraic f(x)</th><th>f′(x)</th></tr>
+<tr><td>c (constant)</td><td>0</td></tr>
+<tr><td>xⁿ</td><td>nxⁿ⁻¹</td></tr>
+<tr><td>1/xⁿ</td><td>−n/xⁿ⁺¹</td></tr>
+<tr><td>√x</td><td>1/(2√x)</td></tr></table>
+<table class="lk"><tr><th>Trig y = f(x)</th><th>dy/dx</th></tr>
+<tr><td>sin x</td><td>cos x</td></tr>
+<tr><td>cos x</td><td>−sin x</td></tr>
+<tr><td>tan x</td><td>sec²x</td></tr>
+<tr><td>cot x</td><td>−cosec²x</td></tr>
+<tr><td>sec x</td><td>sec x tan x</td></tr>
+<tr><td>cosec x</td><td>−cosec x cot x</td></tr></table>
+<table class="lk"><tr><th>Log and exp y = f(x)</th><th>dy/dx</th></tr>
+<tr><td>log x</td><td>1/x</td></tr>
+<tr><td>eˣ</td><td>eˣ</td></tr>
+<tr><td>aˣ</td><td>aˣ log a</td></tr>
+<tr><td>logₐ x (Let's Remember)</td><td>1/(x log a)</td></tr></table>
+<p>Rules row (Let's Remember): (u ± v)′ = u′ ± v′. (uv)′ = uv′ + u′v. (u/v)′ = (vu′ − uv′)/v².</p>
+<h2 class="ch">Activity problems, completed (Exercise 9.2 part VI)</h2>
+<div class="unit"><span class="utag">The book gives blank boxes. These are the filled lines.</span>
+<p>(1) y = eˣ tan x. dy/dx = eˣ d/dx(tan x) + tan x d/dx(eˣ) = eˣ sec²x + tan x · eˣ = <b>eˣ(sec²x + tan x)</b>.</p>
+<p>(2) y = sin x/(x² + 2). dy/dx = [(x² + 2) d/dx(sin x) − sin x d/dx(x² + 2)]/(x² + 2)² = [(x² + 2)cos x − sin x · 2x]/(x² + 2)² = <b>[(x² + 2)cos x − 2x sin x]/(x² + 2)²</b>.</p>
+<p>(3) y = (3x² + 5) cos x. dy/dx = (3x² + 5) d/dx(cos x) + cos x d/dx(3x² + 5) = (3x² + 5)(−sin x) + cos x(6x) = <b>−(3x² + 5) sin x + 6x cos x</b>.</p>
+<p>(4) tan x = sin x/cos x, quotient rule: (cos x · cos x − sin x · (−sin x))/cos²x = 1/cos²x = <b>sec²x</b>.</p>
+<p>sec x = 1/cos x, rule for 1/v: −v′/v² = sin x/cos²x = <b>sec x tan x</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 193, activity (3) ends with "dx/dy = (3x² + 5)[ ] + [ ] cos x". It must be dy/dx. The left side of every other line is dy/dx. I wrote dy/dx.</p></div>
+<h2 class="ch">Brief idea of L'Hôpital's rule</h2>
+<div class="unit"><span class="utag">The rule</span>
+<p>f and g with lim(x→a) f = 0 and lim(x→a) g = 0.</p>
+<p>If lim f′ = p and lim g′ = q, with q ≠ 0, then lim f/g = lim f′/g′ = p/q.</p>
+<p>If lim g′ = 0, check lim f′ first. If it is also 0, you may study lim f′/g′ with the same rule.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 1 · lim(x→0) (sin x)/x²</span>
+<p>f = sin x, f′ = cos x → 1 ≠ 0. g = x², g′ = 2x → 0.</p>
+<p>g′ → 0 while f′ → 1, so the rule cannot be applied. (The bottom shrinks faster than the top. The quotient grows without bound.)</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 · lim(x→2) (x² − 7x + 10)/(x² + 2x − 8)</span>
+<p>f(2) = 4 − 14 + 10 = 0. g(2) = 4 + 4 − 8 = 0. Both go to 0.</p>
+<p>f′ = 2x − 7 → −3 ≠ 0. g′ = 2x + 2 → 6 ≠ 0 ∴ the rule applies.</p>
+<p>Limit = (2x − 7)/(2x + 2) at 2 = −3/6 = <b>−1/2</b>.</p>
+<p>Check by factoring: (x − 2)(x − 5)/[(x − 2)(x + 4)] = (x − 5)/(x + 4) → −3/6.</p>
+</div>
+<h2 class="ch">Let's Remember</h2>
+<table class="lk"><tr><th>Item</th><th>Statement</th></tr>
+<tr><td>Differentiable at a</td><td>Lf′(a) = Rf′(a)</td></tr>
+<tr><td>First principle</td><td>f′(x) = lim(h→0) [f(x + h) − f(x)]/h</td></tr>
+<tr><td>Differentiable ⇒</td><td>continuous (reverse false)</td></tr>
+<tr><td>Constant</td><td>0</td></tr>
+<tr><td>xⁿ, 1/xⁿ, √x</td><td>nxⁿ⁻¹, −n/xⁿ⁺¹, 1/(2√x)</td></tr>
+<tr><td>Trig</td><td>cos, −sin, sec², −cosec², sec tan, −cosec cot</td></tr>
+<tr><td>Log and exp</td><td>1/x, 1/(x log a), eˣ, aˣ log a</td></tr></table>
+
+<h2 class="ch">Exercise 9.1, solved</h2>
+<p><i>The book prints an answer key at the back (page 211). My workings match it for Q1, Q2 and Q5 to Q9. The key has no entry for Q3 and Q4. I also checked every derivative by computing slopes numerically.</i></p>
+<div class="unit"><span class="utag">Q1 — first principle</span>
+<p>(a) x² + 3x − 1. f(x + h) − f(x) = 2xh + h² + 3h. Divide by h: 2x + h + 3 → <b>2x + 3</b>.</p>
+<p>(b) sin 3x. sin(3x + 3h) − sin 3x = 2 cos(3x + 3h/2) sin(3h/2). Divide by h: 3 cos(3x + 3h/2) · [sin(3h/2)/(3h/2)] → <b>3 cos 3x</b>.</p>
+<p>(c) e^(2x+1). e^(2x+1)(e^(2h) − 1)/h = 2e^(2x+1) · [(e^(2h) − 1)/(2h)] → <b>2e^(2x+1)</b>.</p>
+<p>(d) 3ˣ. 3ˣ(3ʰ − 1)/h → <b>3ˣ log 3</b>.</p>
+<p>(e) log(2x + 5). (1/h) log[1 + 2h/(2x + 5)]. Put t = 2h/(2x + 5): [2/(2x + 5)] · [log(1 + t)/t] → <b>2/(2x + 5)</b>.</p>
+<p>(f) tan(2x + 3). tan(A + 2h) − tan A = sin 2h/[cos(A + 2h) cos A]. Divide by h: 2 · (sin 2h/2h) · 1/[cos(A + 2h) cos A] → 2/cos²A = <b>2 sec²(2x + 3)</b>.</p>
+<p>(g) sec(5x − 2). Let A = 5x − 2. sec(A + 5h) − sec A = [cos A − cos(A + 5h)]/[cos(A + 5h) cos A] = 2 sin(A + 5h/2) sin(5h/2)/[…]. Divide by h: 5 · [sin(5h/2)/(5h/2)] · sin(A + 5h/2)/[cos(A + 5h) cos A] → <b>5 sec A tan A = 5 sec(5x − 2) tan(5x − 2)</b>.</p>
+<p>(h) x√x = x^(3/2). Multiply top and bottom by (x + h)^(3/2) + x^(3/2). Top: (x + h)³ − x³ = h(3x² + 3xh + h²). Divide by h: (3x² + 3xh + h²)/[(x + h)^(3/2) + x^(3/2)] → 3x²/(2x^(3/2)) = <b>(3/2)√x</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q2 — derivative at a point</span>
+<p>(a) √(2x + 5) at 2. f′ = 1/√(2x + 5). At 2: 1/√9 = <b>1/3</b>.</p>
+<p>(b) tan x at π/4. f′ = sec²x. sec²(π/4) = (√2)² = <b>2</b>.</p>
+<p>(c) 2^(3x+1) at 2. f′ = 3 · 2^(3x+1) log 2. At 2: 3 · 2⁷ log 2 = 3 · 128 log 2 = <b>384 log 2</b>.</p>
+<p>(d) log(2x + 1) at 2. f′ = 2/(2x + 1). At 2: <b>2/5</b>.</p>
+<p>(e) e^(3x−4) at 2. f′ = 3e^(3x−4). At 2: 3e² = <b>3e²</b>.</p>
+<p>(f) cos x at 5π/4. f′ = −sin x. sin(5π/4) = −√2/2. So f′ = <b>√2/2 = 1/√2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q3 — x² + 2 (x &lt; −3), 2 − 3x (x ≥ −3): not differentiable at −3</span>
+<p>f(−3) = 2 + 9 = 11. Left limit = 9 + 2 = 11 ∴ continuous.</p>
+<p>LHD: (x² + 2 − 11)/(x + 3) = (x² − 9)/(x + 3) = x − 3 → −6.</p>
+<p>RHD: (2 − 3x − 11)/(x + 3) = −3(x + 3)/(x + 3) = −3.</p>
+<p>−6 ≠ −3 ⇒ <b>not differentiable at −3</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q4 — f(x) = x² at 0</span>
+<p>Continuous: lim x² = 0 = f(0).</p>
+<p>Derivative: (h² − 0)/h = h → 0. The limit exists ⇒ <b>continuous and differentiable at 0</b>, f′(0) = 0.</p>
+</div>
+<div class="unit"><span class="utag">Q5 — continuity and differentiability</span>
+<p>(i) x|x| at 0. f(0) = 0. |x · |x|| = x² → 0 ⇒ continuous. (h|h| − 0)/h = |h| → 0 from both sides. <b>Continuous and differentiable, f′(0) = 0.</b></p>
+<p>(ii) (2x + 3)|2x + 3| at −3/2. f(−3/2) = 0. Put x = −3/2 + h: 2x + 3 = 2h. f = 2h|2h|. Continuous (→ 0). Divide by h: 2|2h| → 0 both sides. <b>Continuous and differentiable, f′ = 0.</b></p>
+</div>
+<div class="unit"><span class="utag">Q6 — [x] on [0, 4) at x = 2</span>
+<p>f(2) = 2. Left limit = 1. Right limit = 2. 1 ≠ 2 ⇒ not continuous at 2.</p>
+<p>Not continuous ⇒ not differentiable (a differentiable function is continuous). <b>Neither continuous nor differentiable at 2.</b></p>
+</div>
+<div class="unit"><span class="utag">Q7 — 3x + 2 (x &gt; 2), 12 − x² (x ≤ 2), at 2</span>
+<p>f(2) = 12 − 4 = 8. Right limit = 6 + 2 = 8 ⇒ continuous.</p>
+<p>LHD: (12 − x² − 8)/(x − 2) = (4 − x²)/(x − 2) = −(x + 2) → −4.</p>
+<p>RHD: (3x + 2 − 8)/(x − 2) = 3. −4 ≠ 3 ⇒ <b>continuous but not differentiable at 2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q8 — sin x − cos x (x ≤ π/2), 2x − π + 1 (x &gt; π/2), at π/2</span>
+<p>f(π/2) = 1 − 0 = 1. Right limit = π − π + 1 = 1 ⇒ continuous.</p>
+<p>LHD = derivative of sin x − cos x at π/2 = cos x + sin x = 0 + 1 = 1.</p>
+<p>RHD = derivative of 2x − π + 1 = 2. 1 ≠ 2 ⇒ <b>continuous but not differentiable at π/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q9 — x² cos(1/x) (x ≠ 0), 0 (x = 0), at 0</span>
+<p>Continuity: |x² cos(1/x)| ≤ x² → 0 (sandwich) = f(0) ⇒ continuous.</p>
+<p>Derivative: [h² cos(1/h) − 0]/h = h cos(1/h). |h cos(1/h)| ≤ |h| → 0.</p>
+<p>The limit is 0 on both sides ⇒ <b>continuous and differentiable at 0</b>, f′(0) = 0.</p>
+</div>
+
+<h2 class="ch">Exercise 9.2, solved</h2>
+<p><i>Every answer below matches the book's key (page 212). I also checked each by computing slopes numerically.</i></p>
+<div class="unit"><span class="utag">Part I — sums and differences</span>
+<p>1. x^(4/3) + eˣ − sin x → <b>(4/3)x^(1/3) + eˣ − cos x</b>.</p>
+<p>2. √x + tan x − x³ → <b>1/(2√x) + sec²x − 3x²</b>.</p>
+<p>3. log x − cosec x + 5ˣ − 3/x^(3/2). Write the last term as −3x^(−3/2). Its derivative is +(9/2)x^(−5/2). Total: <b>1/x + cosec x cot x + 5ˣ log 5 + 9/(2x^(5/2))</b>.</p>
+<p>4. x^(7/3) + 5x^(4/5) − 5/x^(2/5) = x^(7/3) + 5x^(4/5) − 5x^(−2/5). Derivative: <b>(7/3)x^(4/3) + 4/x^(1/5) + 2/x^(7/5)</b>.</p>
+<p>5. 7ˣ + x⁷ − (2/3)x√x − log x + 7⁷. 7⁷ is a constant → 0. (2/3)x^(3/2) → (2/3)(3/2)x^(1/2) = √x. Total: <b>7ˣ log 7 + 7x⁶ − √x − 1/x</b>.</p>
+<p>6. 3 cot x − 5eˣ + 3 log x − 4/x^(3/4). Last term −4x^(−3/4) → +3x^(−7/4). Total: <b>−3 cosec²x − 5eˣ + 3/x + 3/x^(7/4)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — products</span>
+<p>1. x⁵ tan x → x⁵ sec²x + 5x⁴ tan x = <b>x⁴(x sec²x + 5 tan x)</b>.</p>
+<p>2. x³ log x → x³(1/x) + 3x² log x = <b>x²(1 + 3 log x)</b>.</p>
+<p>3. (x² + 2)² sin x → (x² + 2)² cos x + 2(x² + 2)(2x) sin x = <b>(x² + 2)[(x² + 2) cos x + 4x sin x]</b>.</p>
+<p>4. eˣ log x → eˣ/x + eˣ log x = <b>eˣ(1/x + log x)</b>.</p>
+<p>5. x^(3/2) eˣ log x. Three factors. Terms: x^(3/2) eˣ (1/x) + x^(3/2) eˣ log x + (3/2)x^(1/2) eˣ log x. Factor √x eˣ: <b>√x eˣ[1 + x log x + (3/2) log x]</b>.</p>
+<p>6. log(e^(x³)) · log(x³). log(e^(x³)) = x³. log(x³) = 3 log x. Product = 3x³ log x. Derivative: 3x³(1/x) + 9x² log x = <b>3x²(1 + 3 log x)</b>.</p>
+<p>Reading for Q6: the book prints "log e^(x³) log x³". I read it as log(e^(x³)) × log(x³). The key agrees.</p>
+</div>
+<div class="unit"><span class="utag">Part III — mixed</span>
+<p>1. x²√x + x⁴ log x = x^(5/2) + x⁴ log x → (5/2)x^(3/2) + x³ + 4x³ log x = <b>(5/2)x^(3/2) + x³(1 + 4 log x)</b>.</p>
+<p>2. eˣ sec x − x^(5/3) log x. First: eˣ sec x + eˣ sec x tan x = eˣ sec x(1 + tan x). Second: x^(5/3)/x + (5/3)x^(2/3) log x = x^(2/3)(1 + (5/3) log x). Answer: <b>eˣ sec x(tan x + 1) − x^(2/3)(1 + (5/3) log x)</b>.</p>
+<p>3. x⁴ + x√x cos x − x²eˣ. Terms: 4x³. Then x^(3/2)(−sin x) + (3/2)x^(1/2) cos x. Then −(x²eˣ + 2xeˣ) = −xeˣ(x + 2). Answer: <b>4x³ − x^(3/2) sin x + (3/2)√x cos x − xeˣ(x + 2)</b>.</p>
+<p>4. (x³ − 2) tan x − x cos x + 7ˣ x⁷. Terms: (x³ − 2) sec²x + 3x² tan x. Then −(−x sin x + cos x) = x sin x − cos x. Then 7ˣ · 7x⁶ + x⁷ · 7ˣ log 7 = x⁶ 7ˣ(7 + x log 7). Answer: <b>(x³ − 2) sec²x + 3x² tan x + x sin x − cos x + x⁶ 7ˣ(7 + x log 7)</b>.</p>
+<p>5. sin x log x + eˣ cos x − eˣ√x. Terms: sin x/x + cos x log x. Then eˣ(−sin x) + eˣ cos x. Then −[eˣ√x + eˣ/(2√x)] = −eˣ(1 + 2x)/(2√x). Answer: <b>sin x/x + cos x log x + eˣ(cos x − sin x) − eˣ(1 + 2x)/(2√x)</b>.</p>
+<p>6. eˣ tan x + cos x log x − √x 5ˣ. Terms: eˣ(sec²x + tan x). Then cos x/x − sin x log x. Then −[√x 5ˣ log 5 + 5ˣ/(2√x)] = −5ˣ(2x log 5 + 1)/(2√x). Answer: <b>eˣ(sec²x + tan x) + cos x/x − sin x log x − 5ˣ(2x log 5 + 1)/(2√x)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part IV — quotients</span>
+<p>1. (x² + 3)/(x² − 5). Top′ = 2x. Bottom′ = 2x. [(x² − 5)(2x) − (x² + 3)(2x)]/(x² − 5)² = 2x(−8)/(x² − 5)² = <b>−16x/(x² − 5)²</b>.</p>
+<p>2. (√x + 5)/(√x − 5). Both derivatives are 1/(2√x). Top: (√x − 5)/(2√x) − (√x + 5)/(2√x) = −10/(2√x) = −5/√x. <b>dy/dx = −5/[√x(√x − 5)²]</b>.</p>
+<p>3. xeˣ/(x + eˣ). Top′ = eˣ + xeˣ. Bottom′ = 1 + eˣ. Top: (x + eˣ)(eˣ + xeˣ) − xeˣ(1 + eˣ) = xeˣ + x²eˣ + e²ˣ + xe²ˣ − xeˣ − xe²ˣ = x²eˣ + e²ˣ. <b>dy/dx = eˣ(x² + eˣ)/(x + eˣ)²</b>.</p>
+<p>4. x log x/(x + log x). Top′ = log x + 1. Bottom′ = 1 + 1/x. Top: (x + log x)(log x + 1) − x log x(1 + 1/x) = x log x + x + log²x + log x − x log x − log x = x + (log x)². <b>dy/dx = [x + (log x)²]/(x + log x)²</b>.</p>
+<p>5. x² sin x/(x + cos x). Top′ = x² cos x + 2x sin x. Bottom′ = 1 − sin x. Top: (x + cos x)(x² cos x + 2x sin x) − x² sin x(1 − sin x). Expand: x³ cos x + 2x² sin x + x² cos²x + 2x sin x cos x − x² sin x + x² sin²x. Use cos²x + sin²x = 1: x³ cos x + x² sin x + x² + x sin 2x. So <b>dy/dx = [x²(1 + sin x + x cos x) + x sin 2x]/(x + cos x)²</b>.</p>
+<p>6. (5eˣ − 4)/(3eˣ − 2). Top: 5eˣ(3eˣ − 2) − 3eˣ(5eˣ − 4) = −10eˣ + 12eˣ = 2eˣ. <b>dy/dx = 2eˣ/(3eˣ − 2)²</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part V — find the function</span>
+<p>1. f quadratic: f(x) = ax² + bx + c. f(0) = 3 ⇒ c = 3. f′(x) = 2ax + b.</p>
+<p>f′(2) = 4a + b = 2. f′(3) = 6a + b = 12. Subtract: 2a = 10 ⇒ a = 5. b = 2 − 20 = −18.</p>
+<p><b>f(x) = 5x² − 18x + 3.</b></p>
+<p>2. f = a sin x − b cos x ⇒ f′ = a cos x + b sin x.</p>
+<p>f′(π/4) = (a + b)/√2 = √2 ⇒ a + b = 2. f′(π/6) = a√3/2 + b/2 = 2 ⇒ √3a + b = 4.</p>
+<p>Subtract: a(√3 − 1) = 2 ⇒ a = 2/(√3 − 1) = √3 + 1. b = 2 − a = 1 − √3.</p>
+<p>f = a sin x − b cos x = (√3 + 1) sin x − (1 − √3) cos x = <b>(√3 + 1) sin x + (√3 − 1) cos x</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part VI — fill in the blanks</span>
+<p>The filled lines sit in "Activity problems, completed" in 9.2. Answers: (1) <b>eˣ(sec²x + tan x)</b>. (2) <b>[(x² + 2) cos x − 2x sin x]/(x² + 2)²</b>. (3) <b>−(3x² + 5) sin x + 6x cos x</b>. (4) <b>(tan x)′ = sec²x</b> and <b>(sec x)′ = sec x tan x</b>.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 9, solved</h2>
+<p><i>The book's key (page 212) agrees with every answer here. Two printing slips are flagged in red.</i></p>
+<div class="unit"><span class="utag">Part I — multiple choice</span>
+<p>1. y = (x − 4)/(√x + 2). Write x − 4 = (√x − 2)(√x + 2). Then y = √x − 2 ∴ dy/dx = 1/(2√x). <b>(C)</b>.</p>
+<p>2. y = (ax + b)/(cx + d). Quotient rule: [a(cx + d) − c(ax + b)]/(cx + d)² = (ad − bc)/(cx + d)². <b>(D)</b>.</p>
+<p>3. y = (3x + 5)/(4x + 5). (3 · 5 − 5 · 4)/(4x + 5)² = −5/(4x + 5)². <b>(C)</b>.</p>
+<p>4. y = (5 sin x − 2)/(4 sin x + 3). Top: 5 cos x(4 sin x + 3) − 4 cos x(5 sin x − 2) = 15 cos x + 8 cos x = 23 cos x. <b>(B)</b> 23 cos x/(4 sin x + 3)².</p>
+<p>5. f is the derivative of g and g is the derivative of h. So g = h′ and f = g′ = h″. h = a sin x + b cos x + c. h′ = a cos x − b sin x. h″ = −a sin x − b cos x. f + h = c. <b>(B) c</b>.</p>
+<p>6. f = 2x + 6 on [0, 2], ax² + bx on (2, 4]. Continuous at 2: 4a + 2b = 10. Left slope 2. Right slope 4a + b = 2. Subtract: b = 8. Then 4a = −6 ⇒ a = −3/2. <b>(D) a = −3/2, b = 8</b>.</p>
+<p>7. Left side (x ≤ 0): f(0) = 1. Right side (x² − 2x + 1): value 1 ⇒ continuous. Left slope: 2x + cos x = 1. Right slope: 2x − 2 = −2. Different ⇒ <b>(A) continuous, not differentiable</b>.</p>
+<p>8. f′(x) = x⁴⁹ + x⁴⁸ + … + x + 1. That is 50 terms. At x = 1 each is 1. <b>(C) 50</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 194, Part I Q1. The bar of the root sign covers all of "x + 2". Options B and D, and the key (C), only work for (x − 4)/(√x + 2) with the root on x alone. Printed as √(x + 2), the derivative is (x + 8)/[2(x + 2)^(3/2)]. No option matches. I used (x − 4)/(√x + 2).</p></div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 195, Part I Q7. Both rows are marked "x ≤ 0". The second row must read "x &gt; 0". Otherwise 0 sits in both rows. The key (A) fits the "x &gt; 0" reading.</p></div>
+<div class="unit"><span class="utag">Part II — long questions</span>
+<p>1. x² + 2 (x ≥ 3), 6x − 7 (x &lt; 3), at 3. f(3) = 11. Left limit = 18 − 7 = 11 ⇒ continuous. RHD = 2x = 6. LHD = 6. <b>Differentiable at 3.</b></p>
+<p>2. 3 − x (x &lt; 1), px² + qx (x ≥ 1). Continuous at 1: p + q = 2. Slopes: −1 = 2p + q. Subtract: p = −3. q = 5. <b>p = −3, q = 5.</b></p>
+<p>3. px³ (x &lt; 2), x² + q (x ≥ 2). Continuous at 2: 8p = 4 + q. Slopes: 12p = 4 ⇒ p = 1/3. q = 8/3 − 4 = −4/3. <b>p = 1/3, q = −4/3.</b></p>
+<p>4. px + q (x ≤ 1), tan(πx/4) (1 &lt; x &lt; 2). Continuous at 1: p + q = tan(π/4) = 1. Right slope: (π/4) sec²(π/4) = (π/4)(2) = π/2. So p = π/2. q = 1 − π/2. <b>p = π/2, q = (2 − π)/2.</b></p>
+<p>5. f(x) = |x + 1| + |x − 1|. At x = −1: left slope −2, right slope 0. At x = 1: left slope 0, right slope 2. Slopes differ at both points ⇒ <b>not differentiable at x = −1 and x = 1</b>, so not differentiable for all x in R. It is differentiable everywhere else.</p>
+<p>6. 2x − 3 (x ≥ 2), x − 1 (x &lt; 2), at 2. f(2) = 1. Left limit = 1 ⇒ continuous. RHD = 2. LHD = 1. <b>Not differentiable at 2.</b></p>
+<p>7. x² + 1 (x ≥ 2), 2x + 1 (x &lt; 2), at 2. f(2) = 5. Left limit = 5 ⇒ continuous. RHD = 2x = 4. LHD = 2. <b>Not differentiable at 2.</b></p>
+<p>8. 5x − 3x² (x ≥ 1), 3 − x (x &lt; 1), at 1. f(1) = 2. Left limit = 2 ⇒ continuous. RHD = 5 − 6x = −1. LHD = −1. <b>Differentiable at 1.</b></p>
+<p>9. f(2) = 4, f′(2) = 1. Find lim(x→2) [x f(2) − 2 f(x)]/(x − 2). Add and subtract 2f(2) on top: x f(2) − 2f(2) + 2f(2) − 2f(x) = (x − 2)f(2) − 2[f(x) − f(2)]. Divide by (x − 2): f(2) − 2 · [f(x) − f(2)]/(x − 2) → f(2) − 2f′(2) = 4 − 2 = <b>2</b>.</p>
+<p>10. y = eˣ/√x. dy/dx = [√x eˣ − eˣ/(2√x)]/x = eˣ(2x − 1)/(2x^(3/2)). At x = 1: e(1)/2 = <b>e/2</b>.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>Differentiate from first principle: f(x) = x² − 4x.</li>
+<li>Find d/dx of 5x³ − 2√x + 3 cos x − 7ˣ.</li>
+<li>Differentiate y = x² log x.</li>
+<li>Differentiate y = (x + 1)/(x − 1).</li>
+<li>f(x) = x² (x ≤ 1), 2x − 1 (x &gt; 1). Is f differentiable at 1?</li>
+<li>f(x) = x² + 1 (x ≤ 2), ax + b (x &gt; 2). Find a and b so f is differentiable at 2.</li>
+<li>True or false: f is continuous at a ⇒ f is differentiable at a. Give an example.</li>
+<li>Differentiate y = eˣ sin x/(1 + x).</li>
+<li>Find f′(π/4) for f(x) = tan x + sec x.</li>
+</ol>
+<div class="soln">
+<p>1. [(x + h)² − 4(x + h) − x² + 4x]/h = (2xh + h² − 4h)/h = 2x + h − 4 → <b>2x − 4</b>.</p>
+<p>2. <b>15x² − 1/√x − 3 sin x − 7ˣ log 7</b>.</p>
+<p>3. x² · 1/x + 2x log x = <b>x(1 + 2 log x)</b>.</p>
+<p>4. [(x − 1) − (x + 1)]/(x − 1)² = <b>−2/(x − 1)²</b>.</p>
+<p>5. f(1) = 1. Right limit = 1 ⇒ continuous. LHD = 2. RHD = 2. <b>Yes, differentiable. f′(1) = 2.</b></p>
+<p>6. Continuous at 2: 5 = 2a + b. Slopes: 2x = 4 = a. Then b = 5 − 8 = −3. <b>a = 4, b = −3.</b></p>
+<p>7. <b>False.</b> |x| is continuous at 0. LHD = −1, RHD = 1. Not differentiable.</p>
+<p>8. Let u = eˣ sin x, v = 1 + x. u′ = eˣ(sin x + cos x). dy/dx = [(1 + x)eˣ(sin x + cos x) − eˣ sin x]/(1 + x)² = <b>eˣ[(1 + x)(sin x + cos x) − sin x]/(1 + x)²</b>.</p>
+<p>9. sec²(π/4) + sec(π/4) tan(π/4) = 2 + √2 · 1 = <b>2 + √2</b>.</p>
+</div>
+<p>Done. You can read a derivative as a limit, a slope and a rate. You can differentiate from first principle. You can use the table and the sum, product and quotient rules. You can find constants from conditions. You can test a join with LHD and RHD, and you know differentiable ⇒ continuous. That covers every section and exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Recite the derivative table and the three rules from memory.</li>
+<li><b>In 3 days (15 min):</b> redo Ex. 2 of the rules (find p, q, r). Then Exercise 9.2 Part IV Q5 and Part V Q2 without looking.</li>
+<li><b>In a week (15 min):</b> redo Exercise 9.1 Q7 and Q9, then Misc 9 Part II Q4 and Q9. Explain to a friend why |x| is continuous at 0 but has no derivative there.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m9');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch9';
+  var NODES = {'A': 'what a derivative means', 'B': 'first principle', 'C': 'standard derivatives', 'D': 'sum, product, quotient rules', 'E': 'find constants', 'F': 'LHD and RHD', 'G': 'differentiable gives continuous', 'H': 'trig, log, exp rows'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m9-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m9-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

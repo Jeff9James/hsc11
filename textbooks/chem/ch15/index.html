@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 15: Hydrocarbons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the four hydrocarbon families (alkanes, alkenes, alkynes, aromatics). How each is built, made and reacts, and why benzene behaves like nothing else.</p>
+<p class="progress">Chapter 15 of 16 · Hydrocarbons</p>
+<h1>Chapter 15 · Hydrocarbons</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Hydrocarbons contain only C and H. Saturated = alkanes (single bonds, C<sub>n</sub>H<sub>2n+2</sub>). Unsaturated = alkenes (one C=C, C<sub>n</sub>H<sub>2n</sub>) and alkynes (one C≡C, C<sub>n</sub>H<sub>2n-2</sub>). Aromatic = benzene-like rings with delocalised π electrons.</p>
+<p><b>Five facts carry the chapter.</b> (1) Alkanes react by free radicals: halogenation needs UV light. (2) Alkenes and alkynes add reagents across the π bond. Markovnikov says where H goes. (3) Peroxide flips HBr to anti-Markovnikov, and only HBr. (4) A terminal alkyne H is weakly acidic: it reacts with Na, NaNH<sub>2</sub>, Ag<sup>+</sup>, Cu<sup>+</sup>. (5) Benzene has 6 delocalised π electrons (4n+2, n=1), so it does substitution, not addition.</p>
+</div>
+<p><b>Time:</b> about 240 minutes for the core, plus 120 minutes for the exercises. <b>Next:</b> rate yourself, then start with the families.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">15 Hydrocarbons</div><ul class="sm-list">
+<li><span class="sm-key">A</span> alkanes and conformations <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> alkane reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> alkene prep and isomerism <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> alkene reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> alkynes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> benzene structure, aromaticity <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> benzene reactions, directing <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C and D need B. E needs D. F needs E. G needs F.</p>
+
+<div class="kg" id="kg-ch15"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="282" y1="132" x2="215" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="157" y1="132" x2="90" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="147" x2="160" y2="198" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">alkanes</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">alkane rxns</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">alkene prep</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">alkene rxns</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">alkynes</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">benzene</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">directing</text></g></svg><div class="kg-status" id="kg-ch15-status">Next: A - alkanes</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">What is the general formula of an alkane?</span><br>Answer: C<sub>n</sub>H<sub>2n+2</sub>.</li>
+<li><span class="q">What is the hybridisation of carbon in ethene?</span><br>Answer: sp<sup>2</sup>.</li>
+<li><span class="q">Which holds electrons more tightly, an sp or an sp<sup>3</sup> carbon?</span><br>Answer: sp (more s-character).</li>
+<li><span class="q">What is a π bond?</span><br>Answer: sideways overlap of p orbitals, above and below the bond axis.</li>
+</ol>
+
+<h2>The four families (Fig 15.1)</h2>
+<div class="nb"><h4>Classification of hydrocarbons</h4>
+<div class="fig"><svg viewBox="0 0 370 172" role="img" aria-label="Classification tree of hydrocarbons" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="120" y="6" width="120" height="24" rx="3" fill="none" stroke="currentColor"/><text x="180.0" y="21.5">Hydrocarbons (C, H)</text><line x1="180" y1="30" x2="180" y2="42" stroke="currentColor"/><line x1="70" y1="42" x2="300" y2="42" stroke="currentColor"/><line x1="70" y1="42" x2="70" y2="54" stroke="currentColor"/><line x1="180" y1="42" x2="180" y2="54" stroke="currentColor"/><line x1="300" y1="42" x2="300" y2="54" stroke="currentColor"/><rect x="10" y="54" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="65.0" y="69.5">Saturated</text><rect x="130" y="54" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="185.0" y="69.5">Unsaturated</text><rect x="250" y="54" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="305.0" y="69.5">Aromatic</text><line x1="65" y1="78" x2="65" y2="90" stroke="currentColor"/><rect x="10" y="90" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="65.0" y="105.5">Alkanes</text><text x="65" y="128" font-size="9">CH&#8324; .. C&#8345;H&#8322;&#8345;&#8330;&#8322;, fuels</text><text x="65" y="140" font-size="9">+ cycloalkanes (rings)</text><line x1="185" y1="78" x2="185" y2="90" stroke="currentColor"/><rect x="130" y="90" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="185.0" y="105.5">Alkenes</text><line x1="185" y1="114" x2="185" y2="124" stroke="currentColor"/><rect x="130" y="124" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="185.0" y="139.5">Alkynes</text><text x="185" y="162" font-size="9">addition reactions</text><line x1="305" y1="78" x2="305" y2="90" stroke="currentColor"/><rect x="250" y="90" width="110" height="24" rx="3" fill="none" stroke="currentColor"/><text x="305.0" y="105.5">Benzene family</text><text x="305" y="128" font-size="9">delocalised pi cloud:</text><text x="305" y="140" font-size="9">substitution instead</text></g></svg><p class="cap">Fig 15.1 redrawn (simplified). Aromatic rings look unsaturated but behave like saturated compounds.</p></div>
+
+<p class="l"><b>Saturated:</b> alkanes. All single bonds. Open chain or cyclic (cycloalkanes).</p>
+<p class="l"><b>Unsaturated:</b> alkenes (C=C) and alkynes (C≡C).</p>
+<p class="l"><b>Aromatic:</b> benzene and its relatives. Looks unsaturated, reacts like a saturated compound (substitution, not addition). Why: delocalised π electrons. Section 15.4.</p>
+<p class="l">Sources: petroleum and natural gas. Petroleum refining = fractional distillation into fractions (petrol, kerosene, diesel, wax).</p></div>
+
+<h2>15.1 Alkanes</h2>
+<div class="nb"><h4>Isomerism (15.1.1)</h4>
+<p class="l">Same molecular formula, different structure = structural isomers. Alkanes show chain isomerism only.</p>
+<p class="l">C<sub>4</sub>H<sub>10</sub>: 2 isomers (butane, 2-methylpropane). C<sub>5</sub>H<sub>12</sub>: 3 (pentane, 2-methylbutane, 2,2-dimethylpropane). C<sub>6</sub>H<sub>14</sub>: 5. The count climbs fast with n.</p>
+<p class="l">More branching → lower b.p., because the molecule gets rounder, less surface contact, weaker van der Waals. Ex. b.p. pentane 309.1 K &gt; 2-methylbutane 300.9 K &gt; 2,2-dimethylpropane 282.5 K.</p></div>
+<div class="nb"><h4>Conformations of ethane (15.1.2)</h4>
+<p class="l">Rotation about a C-C σ bond is nearly free. The shapes during one rotation = conformations (conformers).</p>
+<p class="l"><b>Staggered:</b> C-H bonds of the two carbons sit as far apart as possible (dihedral angle 60°). <b>Eclipsed:</b> C-H bonds line up (dihedral angle 0°).</p>
+<p class="l">Staggered is more stable by 12.55 kJ mol<sup>-1</sup>, because eclipsed H-H repulsion (torsional strain) is gone. The barrier is small, so rotation still happens at room temperature. The two forms cannot be separated.</p>
+<p class="l"><b>Sawhorse:</b> C-C bond as a long slant line, 3 bonds radiating off each carbon. <b>Newman:</b> look straight down the C-C bond. Front C = point with 3 bonds, rear C = circle with 3 bonds from the edge.</p></div>
+<div class="nb"><h4>Preparation (15.1.3)</h4>
+<p class="l"><b>1. Hydrogenation of alkenes or alkynes:</b> add H<sub>2</sub> across the π bond. Pt or Pd works at room temperature. Ni needs heat (Ni is less active, cheaper, so it is the industrial choice). Alkene + H<sub>2</sub> → alkane.</p>
+<p class="l"><b>2. Reduction of alkyl halides:</b> RX + 2[H] → RH + HX. Zn + HCl gives the nascent (newly born) hydrogen.</p>
+<p class="l"><b>3. Wurtz reaction:</b> 2 alkyl halides join with Na in dry ether. 2CH<sub>3</sub>Br + 2Na → CH<sub>3</sub>-CH<sub>3</sub> + 2NaBr. Builds a symmetric alkane with double the carbons. Dry ether, because Na reacts with water.</p>
+<p class="l"><b>4. Grignard reagent + water:</b> R-Mg-X + H<sub>2</sub>O → RH + Mg(OH)X. The Mg part grabs the OH, the R grabs the H.</p></div>
+<div class="nb"><h4>Physical properties (15.1.4)</h4>
+<p class="l">Non-polar C-C and C-H → alkanes are insoluble in water, soluble in non-polar solvents.</p>
+<p class="l">m.p. and b.p. rise with molecular mass (more electrons, stronger van der Waals). Table 15.2: CH<sub>4</sub> b.p. 111.7 K, C<sub>2</sub>H<sub>6</sub> 184.5 K, C<sub>3</sub>H<sub>8</sub> 231 K, C<sub>4</sub>H<sub>10</sub> 272.4 K.</p>
+<p class="l">Same mass, more branching → smaller surface area (Fig 15.4) → weaker attractions → lower b.p. Ball vs rod.</p></div>
+<div class="nb"><h4>Halogenation (15.1.5, first reaction)</h4>
+<p class="l">CH<sub>4</sub> + Cl<sub>2</sub> --UV light or 573-773 K--> CH<sub>3</sub>Cl, then CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub>, CCl<sub>4</sub>. A chain of substitutions. Each H can be replaced.</p>
+<p class="l">Propane + Cl<sub>2</sub>: 1-chloropropane 45%, 2-chloropropane 55%. 2-methylpropane + Cl<sub>2</sub>: 1-chloro-2-methylpropane 36%, 2-chloro-2-methylpropane 64%. The 2° or 3° H is replaced more than its share, because the 2°/3° radical is more stable (3° &gt; 2° &gt; 1°).</p>
+<p class="l">Bromination is far pickier. Propane + Br<sub>2</sub>: 1-bromo 3%, 2-bromo 97%. Butane + Br<sub>2</sub>: 2%, 98%. 2-methylpropane + Br<sub>2</sub>: 3° product &gt;99%. Br is less reactive, so it waits for the H whose radical is most stable.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p237: the bromination of 2-methylpropane prints the minor product name as "1-Bromo-2-methylbutane (trace)". Impossible: 2-methylpropane has 4 carbons, so its bromination product must be 1-bromo-2-methylpropane. The drawing on the same page shows 1-bromo-2-methylpropane correctly. (Checked on the page image, pdf p247.)</p></div>
+<p class="l"><b>Free-radical mechanism.</b> Initiation: Cl<sub>2</sub> --UV--> 2Cl· (homolysis, each atom keeps one electron). Propagation: Cl· + CH<sub>4</sub> → CH<sub>3</sub>· + HCl; CH<sub>3</sub>· + Cl<sub>2</sub> → CH<sub>3</sub>Cl + Cl·. The Cl· is regenerated, so the chain runs on. Termination: two radicals meet (Cl·+Cl·, CH<sub>3</sub>·+Cl·, CH<sub>3</sub>·+CH<sub>3</sub>·) and the chain dies.</p></div>
+<div class="nb"><h4>Combustion, pyrolysis, aromatization (15.1.5)</h4>
+<p class="l"><b>Combustion:</b> alkane + O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O + heat. CH<sub>4</sub>: ΔH = -890 kJ mol<sup>-1</sup>. C<sub>4</sub>H<sub>10</sub>: -2875.84 kJ mol<sup>-1</sup>. This heat is why alkanes are fuels.</p>
+<p class="l"><b>Pyrolysis (cracking):</b> high heat (≈773 K) breaks a big alkane into a smaller alkane + smaller alkene + H<sub>2</sub>. Ex. butane → methane + propene, or ethane + ethene, or butenes + H<sub>2</sub>. Makes petrol-range molecules from heavy fractions.</p>
+<p class="l"><b>Aromatization (reforming):</b> n-hexane --V<sub>2</sub>O<sub>5</sub> (or Cr<sub>2</sub>O<sub>3</sub>/Mo<sub>2</sub>O<sub>3</sub>), 773 K, 10-20 atm--> benzene + 4H<sub>2</sub>. A straight chain closes into a ring.</p></div>
+<div class="nb"><h4>Uses (15.1.6)</h4>
+<p class="l">Fuels (LPG, petrol, CNG). Solvents. Waxes and Vaseline (high-mass alkanes). Feedstock for cracking.</p></div>
+<h2>15.2 Alkenes</h2>
+<div class="nb"><h4>Structural and geometrical isomerism (15.2.1)</h4>
+<p class="l">C<sub>4</sub>H<sub>8</sub> has 3 structural isomers: but-1-ene, but-2-ene, 2-methylpropene (chain + position isomerism).</p>
+<p class="l">Rotation about C=C is blocked (the π bond would have to break, ≈270 kJ mol<sup>-1</sup>). So but-2-ene exists in two frozen shapes = geometrical isomers.</p>
+<p class="l"><b>cis</b>: same groups on the same side, b.p. 277 K. <b>trans</b>: groups on opposite sides, b.p. 274 K.</p>
+<p class="l">cis is polar, trans is not. So cis has the higher b.p.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p239: isoprene's structure is captioned "Methylbuta-1,3-diene" with no locant. The drawing shows CH<sub>2</sub>=C(CH<sub>3</sub>)-CH=CH<sub>2</sub>, which is 2-methylbuta-1,3-diene. (Checked on the page image, pdf p249.) β-Phellandrene on the same page prints correctly.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p242: the text prints "Alkenes are more reactive than alkene". It should read "than alkanes" (the point is that the π bond makes alkenes more reactive than alkanes). Also Table 15.3's header prints "Fornula" for "Formula". (Checked on the page image, pdf p252.)</p></div>
+</div>
+<div class="nb"><h4>Preparation (15.2.2)</h4>
+<p class="l"><b>1. Dehydrohalogenation (alc. KOH, 1,2-elimination):</b> 2-chlorobutane → but-1-ene (20%) + but-2-ene (80%). <b>Saytzeff rule:</b> the alkene with more alkyl groups on the double bond forms more, because it is more stable. Ease of elimination: 3° &gt; 2° &gt; 1° halide.</p>
+<p class="l"><b>2. Dehydration of alcohols (acid catalyst, heat):</b> butan-1-ol (75% H<sub>2</sub>SO<sub>4</sub>, 413 K) → but-1-ene (main). Butan-2-ol (60%, 373 K) → but-2-ene (major, Saytzeff). 2-methylpropan-2-ol (20%, 363 K) → 2-methylprop-1-ene. Less acid, lower temperature as the alcohol gets more substituted.</p>
+<p class="l"><b>3. Dehalogenation of vicinal dihalides:</b> Zn dust in alcohol removes two Br from neighbouring carbons → alkene.</p>
+<p class="l"><b>4. Partial reduction of alkynes:</b> Lindlar catalyst (Pd-C poisoned with quinoline) gives the <b>cis</b> alkene (both H added on the same face of the surface). Na in liquid NH<sub>3</sub> gives the <b>trans</b> alkene.</p></div>
+<div class="nb"><h4>Physical properties (15.2.3)</h4>
+<p class="l">Like alkanes: insoluble in water, non-polar to weakly polar. Table 15.3: ethene b.p. 169.3 K, propene 225.6 K, cis-but-2-ene 277 K, trans-but-2-ene 274 K. cis has the higher b.p. (net dipole).</p></div>
+<div class="nb"><h4>Addition reactions: the pattern (15.2.4)</h4>
+<p class="l">The π electrons are exposed, so electron-loving reagents (electrophiles) attack first. Every addition: π bond breaks, two new σ bonds form.</p>
+<p class="l"><b>Hydrogenation:</b> + H<sub>2</sub> (Pt/Pd/Ni) → alkane.</p>
+<p class="l"><b>Halogen addition:</b> + Br<sub>2</sub> in CCl<sub>4</sub> → vicinal dibromide. The red-brown bromine colour disappears = the test for unsaturation.</p>
+<p class="l"><b>HX addition, Markovnikov rule (1869):</b> the H of HX goes to the carbon that already has more H.</p>
+<p class="l">The reason: the carbocation formed is more stable that way (3° &gt; 2° &gt; 1°). Reactivity: HI &gt; HBr &gt; HCl.</p>
+<p class="l"><b>Anti-Markovnikov (peroxide effect, Kharasch-Mayo 1933):</b> HBr + peroxide → the Br goes to the less substituted carbon. Free-radical mechanism, so only HBr does it. HCl and HI never show the effect (their radical steps are energetically wrong).</p>
+<div class="fig"><svg viewBox="0 0 370 166" role="img" aria-label="Markovnikov versus anti-Markovnikov addition of HBr to propene" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="110" y="6" width="140" height="24" rx="3" fill="none" stroke="currentColor"/><text x="180.0" y="21.5">Propene + HBr</text><line x1="140" y1="30" x2="140" y2="44" stroke="currentColor"/><line x1="220" y1="30" x2="220" y2="44" stroke="currentColor"/><rect x="20" y="44" width="168" height="24" rx="3" fill="none" stroke="currentColor"/><text x="104.0" y="59.5">No peroxide: ionic</text><rect x="192" y="44" width="168" height="24" rx="3" fill="none" stroke="currentColor"/><text x="276.0" y="59.5">Peroxide: free radical</text><line x1="104" y1="68" x2="104" y2="80" stroke="currentColor"/><line x1="276" y1="68" x2="276" y2="80" stroke="currentColor"/><rect x="15" y="80" width="168" height="24" rx="3" fill="none" stroke="currentColor"/><text x="99.0" y="95.5">Br on C2 (more subst.)</text><rect x="187" y="80" width="168" height="24" rx="3" fill="none" stroke="currentColor"/><text x="271.0" y="95.5">Br on C1 (less subst.)</text><text x="99" y="124" font-size="9">2-bromopropane</text><text x="99" y="136" font-size="9">Markovnikov: via 2&#176; carbocation</text><text x="271" y="124" font-size="9">1-bromopropane</text><text x="271" y="136" font-size="9">anti-Markovnikov: via 2&#176; radical</text><text x="185" y="156" font-size="9">Only HBr shows the peroxide effect (Kharasch-Mayo, 1933).</text></g></svg><p class="cap">HBr to propene, both routes. Same reactants, different mechanism, different product.</p></div>
+
+<p class="l"><b>H<sub>2</sub>SO<sub>4</sub> addition, then water (hydration):</b> cold conc. H<sub>2</sub>SO<sub>4</sub> adds across C=C (Markovnikov); diluting and heating with water gives the alcohol. Propene → propan-2-ol.</p></div>
+<div class="nb"><h4>Oxidation reactions (15.2.4)</h4>
+<p class="l"><b>Ozonolysis:</b> O<sub>3</sub>/CCl<sub>4</sub> then Zn/H<sub>2</sub>O. The C=C is cut in two; each side becomes a C=O. Ethene → 2 HCHO. Propene → acetaldehyde + formaldehyde. Zn destroys the H<sub>2</sub>O<sub>2</sub> byproduct, which would otherwise oxidise the aldehydes further to acids.</p>
+<p class="l"><b>Hydroboration-oxidation:</b> 1. BH<sub>3</sub>/THF, 2. H<sub>2</sub>O<sub>2</sub>/NaOH. Net result: water added anti-Markovnikov → the <b>less</b> substituted alcohol. Propene → propan-1-ol.</p>
+<p class="l"><b>Hydroxylation (Baeyer's test):</b> cold dilute alkaline KMnO<sub>4</sub> → vicinal glycol, and the purple colour fades. Propene → propane-1,2-diol. Second test for unsaturation.</p>
+<p class="l"><b>Strong oxidation (acidic KMnO<sub>4</sub>):</b> the double bond breaks. =CH<sub>2</sub> end → CO<sub>2</sub> + H<sub>2</sub>O. =CHR → carboxylic acid. =CR<sub>2</sub> → ketone. Ex. propene → ethanoic acid + CO<sub>2</sub> + H<sub>2</sub>O. 2-methylbut-2-ene → propan-2-one + ethanoic acid. The products tell you where the double bond was.</p>
+<p class="l"><b>Polymerization:</b> many alkene molecules add to each other. n CH<sub>2</sub>=CH<sub>2</sub> → polyethene.</p></div>
+<div class="nb"><h4>Uses (15.2.5)</h4>
+<p class="l">Making polymers (polythene, PVC via vinyl chloride), solvents, ripening fruit (ethene), antifreeze (via glycol), starting material for alcohols.</p></div>
+<h2>15.3 Alkynes</h2>
+<div class="nb"><h4>Structure and isomerism (15.3.1)</h4>
+<p class="l">One C≡C: two sp carbons, linear. General formula C<sub>n</sub>H<sub>2n-2</sub>. Table 15.4 lists the lower alkynes (ethyne b.p. 198 K, propyne 250 K).</p>
+<p class="l">Position isomerism only (the triple bond can sit at different places). No geometrical isomerism. The triple bond is linear, so each end holds one group and there is no same-side / opposite-side pair.</p></div>
+<div class="nb"><h4>Preparation (15.3.2)</h4>
+<p class="l"><b>1. From calcium carbide:</b> CaC<sub>2</sub> + 2H<sub>2</sub>O → C<sub>2</sub>H<sub>2</sub> + Ca(OH)<sub>2</sub>. CaC<sub>2</sub> is made from CaO + coke at ≈2273 K.</p>
+<p class="l"><b>2. Partial oxidation of methane:</b> 6CH<sub>4</sub> + 2O<sub>2</sub> --1773 K--> 2HC≡CH + 2CO<sub>2</sub> + 10H<sub>2</sub>. High heat cracks methane partway to ethyne.</p>
+<p class="l"><b>3. Dehydrohalogenation of vicinal dihalides:</b> alc. KOH removes one HX (→ vinyl halide), then NaNH<sub>2</sub> removes the second HX (→ alkyne). <b>Can you tell:</b> why sodamide in step 2? The vinyl halide C-X bond is stronger (partial double-bond character), so a stronger base than alc. KOH is needed.</p>
+<p class="l"><b>4. Building higher alkynes:</b> terminal alkyne + LiNH<sub>2</sub> → alkyn-1-yl lithium; + R-X → longer alkyne. Ex. ethyne → but-1-yne (with CH<sub>3</sub>CH<sub>2</sub>Cl); propyne → pent-2-yne. The acidic terminal H is what makes this possible.</p></div>
+<div class="nb"><h4>Physical properties (15.3.3)</h4>
+<p class="l">Like the other families: insoluble in water, b.p. rises with mass. Table 15.5 lists formulae and b.p.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p248 (Table 15.5) header prints "Fornula" for "Formula". Same page: the text prints "1,2-Bibromoethene" (should be 1,2-Dibromoethene) and "1,1,2,2-Tetrahalokane" (should be Tetrahaloalkane). (Checked on the page image, pdf p258.)</p></div>
+</div>
+<div class="nb"><h4>Acidity of terminal alkynes (15.3.4)</h4>
+<p class="l">An sp carbon has 50% s-character, so it holds its electrons tighter and pulls the C-H bonding pair toward itself. The terminal H can leave as H<sup>+</sup>. Acidity order: HC≡CH &gt; H<sub>2</sub>C=CH<sub>2</sub> &gt; CH<sub>3</sub>-CH<sub>3</sub>.</p>
+<p class="l">Consequence: terminal alkynes react with Na, NaNH<sub>2</sub>, and heavy-metal ions. With Ag<sup>+</sup> (ammoniacal AgNO<sub>3</sub>): white silver acetylide precipitate. With Cu<sup>+</sup> (ammoniacal Cu<sub>2</sub>Cl<sub>2</sub>): red copper acetylide. This is the test for a terminal alkyne (internal alkynes stay quiet).</p></div>
+<div class="nb"><h4>Addition reactions (15.3.4)</h4>
+<p class="l"><b>+ H<sub>2</sub>:</b> two steps, alkyne → alkene → alkane. Stop at the alkene with Lindlar (cis) or Na/liq. NH<sub>3</sub> (trans).</p>
+<p class="l"><b>+ halogen:</b> ethyne + 2Br<sub>2</sub> → 1,1,2,2-tetrabromoethane. The bromine colour disappears, so this is also a test for unsaturation.</p>
+<p class="l"><b>+ HX (two steps, both Markovnikov):</b> both halogens land on the same carbon → geminal dihalide. Ethyne + 2HBr → 1,1-dibromoethane. Propyne + 2HBr → 2,2-dibromopropane.</p>
+<p class="l"><b>+ water (hydration):</b> 40% H<sub>2</sub>SO<sub>4</sub> + 1% HgSO<sub>4</sub>. First an unstable vinyl alcohol (enol) forms. It tautomerises (H jumps, double bond shifts) to the carbonyl. Ethyne → ethanal. Propyne → propanone (Markovnikov). This is the industrial route to acetaldehyde.</p></div>
+<div class="nb"><h4>Uses (15.3.5)</h4>
+<p class="l">Oxy-acetylene welding and cutting (very hot flame). Ripening agent. Starting material for ethanal, plastics (PVC), synthetic rubber.</p></div>
+
+<h2>15.4 Aromatic hydrocarbons</h2>
+<div class="nb"><h4>Benzene, C<sub>6</sub>H<sub>6</sub> (15.4.1)</h4>
+<p class="l">Sources: coal-tar and petroleum. Berthelot first made benzene from acetylene in 1870. b.p. 353 K. The -C<sub>6</sub>H<sub>5</sub> group has the name phenyl.</p>
+<p class="l">Table 15.6 (aromatic vs aliphatic): aromatic burns with a sooty flame, resists addition, prefers substitution. Aliphatic burns cleaner and adds reagents across π bonds.</p></div>
+<div class="nb"><h4>Why benzene is not an open chain (15.4.2)</h4>
+<p class="l">An open-chain C<sub>6</sub>H<sub>6</sub> with double and triple bonds would decolourise Br<sub>2</sub> and alkaline KMnO<sub>4</sub> and give addition products. Benzene does none of that. Table 15.7 compares: benzene behaves like a saturated compound (substitution), though its formula is highly unsaturated.</p>
+<p class="l">Benzene gives only ONE monosubstituted product, C<sub>6</sub>H<sub>5</sub>X → all 6 H are identical. Hydrogenation gives cyclohexane → the 6 carbons form a ring.</p>
+<p class="l"><b>Kekulé (1865):</b> a ring with alternating single and double bonds. Problem: two Kekulé structures should give two different ortho-disubstituted products. Only one exists. Fix: the two forms oscillate so fast the ring is an average.</p>
+<p class="l"><b>Resonance view:</b> benzene is a hybrid of the two Kekulé structures, drawn as a hexagon with a circle. The hybrid is more stable than either form (resonance energy).</p>
+<div class="fig"><svg viewBox="0 0 360 210" role="img" aria-label="Benzene resonance hybrid hexagon with circle" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><polygon points="180,185 102,140 102,50 180,5 258,50 258,140" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="95" r="62" fill="none" stroke="currentColor" stroke-width="2"/><text x="180" y="99">6 pi e-</text><text x="180" y="200" font-size="9">all C-C bonds equal: 139 pm (between 154 single and 133 double)</text></g></svg><p class="cap">Benzene as the resonance hybrid: a hexagon with a circle for the delocalised pi cloud (my sketch of Figs 15.5-15.6 in words).</p></div>
+
+<p class="l"><b>Orbital view (Fig 15.5, 15.6):</b> every C is sp<sup>2</sup>, planar, 120°. Each C is sp<sup>2</sup> with one unhybridised p orbital. The six p orbitals overlap sideways all round the ring. That makes a continuous π cloud above and below the plane: six delocalised π electrons. Result: all six C-C bonds are equal, 139 pm, between single (154 pm) and double (133 pm). Delocalisation = extra stability.</p></div>
+<div class="nb"><h4>Huckel rule (15.4.3)</h4>
+<p class="l">Aromatic if: (1) cyclic and planar, (2) a p orbital on every ring atom, (3) 4n+2 π electrons (n = 0, 1, 2, ...).</p>
+<p class="l">Benzene: 6 π e<sup>-</sup>, n=1 → aromatic. Naphthalene: 10 π e<sup>-</sup>, n=2 → aromatic. Pyridine: 6 π e<sup>-</sup>, n=1 → aromatic (the N lone pair sits in an sp<sup>2</sup> orbital in the plane, NOT in the π system).</p>
+<p class="l">Cycloheptatriene: one ring carbon is sp<sup>3</sup>, so the p-orbital loop is broken → NOT aromatic.</p></div>
+<div class="nb"><h4>Preparation of benzene (15.4.4)</h4>
+<p class="l"><b>1. Trimerization of ethyne:</b> 3C<sub>2</sub>H<sub>2</sub> --red-hot Fe tube, 873 K--> C<sub>6</sub>H<sub>6</sub>. Three molecules join into a ring.</p>
+<p class="l"><b>2. Decarboxylation:</b> sodium benzoate + soda-lime (NaOH + CaO), heat → benzene + Na<sub>2</sub>CO<sub>3</sub>. The -COONa group leaves as carbonate.</p>
+<p class="l"><b>3. From phenol:</b> phenol + Zn dust, heat → benzene + ZnO. Zn strips the oxygen.</p></div>
+<div class="nb"><h4>Physical properties (15.4.5)</h4>
+<p class="l">Colourless liquid, characteristic smell, insoluble in water, lighter than water, good solvent for non-polar compounds. Toxic and carcinogenic with long exposure.</p></div>
+<div class="nb"><h4>Addition reactions of benzene (15.4.6)</h4>
+<p class="l">Rare and forced, because addition would destroy the stable π cloud.</p>
+<p class="l">+ 3Cl<sub>2</sub> (UV light) → benzene hexachloride (BHC). Its γ-isomer is the insecticide gammexane (lindane).</p>
+<p class="l">+ 3H<sub>2</sub> (Ni, 453-473 K, pressure) → cyclohexane.</p>
+<p class="l">+ 3O<sub>3</sub> then Zn/H<sub>2</sub>O → 3 molecules of glyoxal (OHC-CHO) + 3H<sub>2</sub>O<sub>2</sub>.</p></div>
+<div class="nb"><h4>Electrophilic substitution: the benzene reactions (15.4.6)</h4>
+<p class="l">Benzene's π cloud attracts electrophiles, but the ring keeps its aromaticity by substituting, not adding. Pattern: E<sup>+</sup> replaces one H.</p>
+<p class="l"><b>Chlorination:</b> Cl<sub>2</sub> + Fe/FeCl<sub>3</sub>/AlCl<sub>3</sub>/red P in the dark → chlorobenzene. Electrophile: Cl<sup>+</sup> (from Cl<sub>2</sub> + FeCl<sub>3</sub> → Cl<sup>+</sup> + FeCl<sub>4</sub><sup>-</sup>).</p>
+<p class="l"><b>Bromination:</b> Br<sub>2</sub> + FeBr<sub>3</sub> → bromobenzene. Electrophile: Br<sup>+</sup>. <b>Iodination is not possible</b> directly, because the HI formed is a reducing agent and drives the reaction back.</p>
+<p class="l">Excess Cl<sub>2</sub> → all six H replaced → hexachlorobenzene.</p>
+<p class="l"><b>Nitration:</b> conc. HNO<sub>3</sub> + conc. H<sub>2</sub>SO<sub>4</sub>, 313-333 K → nitrobenzene. Electrophile: NO<sub>2</sub><sup>+</sup> (nitronium), made by HNO<sub>3</sub> + 2H<sub>2</sub>SO<sub>4</sub> → NO<sub>2</sub><sup>+</sup> + H<sub>3</sub>O<sup>+</sup> + 2HSO<sub>4</sub><sup>-</sup>.</p>
+<p class="l"><b>Sulfonation:</b> fuming H<sub>2</sub>SO<sub>4</sub> (oleum), 373 K → benzenesulfonic acid. Electrophile: SO<sub>3</sub>.</p>
+<p class="l"><b>Friedel-Crafts alkylation:</b> CH<sub>3</sub>Cl + anhydrous AlCl<sub>3</sub> → toluene. Electrophile: CH<sub>3</sub><sup>+</sup> (R<sup>+</sup> in general).</p>
+<p class="l"><b>Friedel-Crafts acylation:</b> acetyl chloride (or acetic anhydride) + anhydrous AlCl<sub>3</sub> → acetophenone. Electrophile: the acylium ion, CH<sub>3</sub>-C<sup>+</sup>=O.</p>
+<p class="l"><b>Combustion:</b> C<sub>x</sub>H<sub>y</sub> + (x + y/4)O<sub>2</sub> → xCO<sub>2</sub> + (y/2)H<sub>2</sub>O. Benzene burns with a sooty flame (high C:H ratio).</p></div>
+<div class="nb"><h4>Directive influence of substituents (15.4.7)</h4>
+<p class="l">A group already on the ring decides where the next group lands: ortho (positions 2, 6), meta (3, 5) or para (4).</p>
+<p class="l"><b>o/p directors:</b> the key atom has a lone pair to donate into the ring: -OH, -NH<sub>2</sub>, halogens. Alkyl groups are the exception: no lone pair, but they direct o/p through hyperconjugation. Halogens are a special case: they deactivate the ring yet still direct o/p.</p>
+<p class="l"><b>Meta directors:</b> the key atom carries + or δ+ and pulls electrons out: -NO<sub>2</sub>, -CN, -CHO, -COR, -SO<sub>3</sub>H.</p>
+<p class="l">Resonance picture: for -OH, the lone pair pushes into the ring and puts δ- at o and p positions → the electrophile is welcomed there. For -NO<sub>2</sub>, the ring loses electron density at o and p → the electrophile goes meta.</p></div>
+<div class="nb"><h4>Carcinogenicity (15.4.8)</h4>
+<p class="l">Polynuclear aromatics like benzopyrene are carcinogenic. In the body they are oxidised to epoxides, which react with DNA and can trigger cancer. Benzene itself is toxic. Handle it with care.</p></div>
+<h2 class="ch">Exercises: every question worked</h2>
+<h3>Q1. Choose correct options</h3>
+<p><b>A.</b> <b>a. n-pentane (b.p. 309.1 K).</b> All four are small alkanes. The least branched chain has the largest surface, so the strongest van der Waals. Boiling points: n-pentane 309.1 K, neopentane 282.5 K, butane 272.4 K, isobutane 261 K.</p>
+<p><b>B.</b> <b>a. Acetylene.</b> Only the sp C-H of a terminal alkyne is acidic enough to react with Na.</p>
+<p><b>C.</b> <b>a. KMnO<sub>4</sub>/H<sup>+</sup>.</b> The substrate is 2-methylpropene, (CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub>. Acidic KMnO<sub>4</sub> splits C=C: the =C(CH<sub>3</sub>)<sub>2</sub> half becomes propanone, the =CH<sub>2</sub> half becomes CO<sub>2</sub> + H<sub>2</sub>O. The printed products (propanone + CO<sub>2</sub> + H<sub>2</sub>O) match only this reagent.</p>
+<p><b>D.</b> <b>b. p-chloroethylbenzene (major).</b> The ethyl group is an o/p director. The para product is major because ortho attack is more crowded.</p>
+<p><b>E.</b> <b>b. Propene.</b> 1-chloropropane + alc. KOH removes HCl from C1 and C2 → only propene.</p>
+<h3>Q2. Name or short answer</h3>
+<p><b>A.</b> Waxes (high-molecular-mass alkanes) used as lubricants. <b>B.</b> Ethene. <b>C.</b> Benzene. <b>D.</b> Crude petroleum and natural gas.</p>
+<p><b>E.</b> b.p. order: 2,2-dimethylpropane (282.5 K) &lt; 2-methylbutane (300.9 K) &lt; pentane (309.1 K). Same C<sub>5</sub>H<sub>12</sub>; more branching → lower b.p.</p>
+<p><b>F.</b> Propene → propan-2-ol. But-1-ene → butan-2-ol. (Markovnikov hydration: OH on the more substituted carbon.)</p>
+<p><b>G.</b> CH<sub>3</sub>CH<sub>2</sub>Br + 2[H] --Zn/HCl--> CH<sub>3</sub>-CH<sub>3</sub> + HBr. CH<sub>3</sub>CH<sub>2</sub>MgI + H<sub>2</sub>O → CH<sub>3</sub>-CH<sub>3</sub> + Mg(OH)I.</p>
+<p><b>H.</b> Monochlorination products: 2-methylpropane → 2 (1-chloro-2-methylpropane, 2-chloro-2-methylpropane). 2-methylbutane → 4 (1-chloro-2-methylbutane, 2-chloro-2-methylbutane, 2-chloro-3-methylbutane, 1-chloro-3-methylbutane).</p>
+<p><b>I.</b> Pyrolysis of butane: CH<sub>4</sub> + propene; C<sub>2</sub>H<sub>6</sub> + ethene; H<sub>2</sub> + butenes. The C-C bonds crack at different points.</p>
+<p><b>J.</b> Geometrical isomerism: groups locked on the same side (cis) or opposite sides (trans) of a C=C, because rotation about a π bond is blocked. Ex. cis- and trans-but-2-ene.</p>
+<p><b>K.</b> Ethyl iodide + alc. KOH → ethene + KI + H<sub>2</sub>O (elimination). Ethyl iodide + Zn/HCl → ethane + HI (reduction).</p>
+<p><b>L.</b> Ozonolysis of A gives 2 moles of ethanal → A = but-2-ene, CH<sub>3</sub>-CH=CH-CH<sub>3</sub> (each half of the double bond is CH<sub>3</sub>-CH=, which becomes CH<sub>3</sub>CHO).</p>
+<p><b>M.</b> Ozonolysis gives propan-2-one + acetaldehyde → the alkene is 2-methylbut-2-ene, (CH<sub>3</sub>)<sub>2</sub>C=CH-CH<sub>3</sub>.</p>
+<p><b>N.</b> Propene → n-propyl alcohol: hydroboration-oxidation (1. (BH<sub>3</sub>)<sub>2</sub>/THF, 2. H<sub>2</sub>O<sub>2</sub>/NaOH), anti-Markovnikov. Propene → isopropyl alcohol: cold conc. H<sub>2</sub>SO<sub>4</sub>, then H<sub>2</sub>O/heat (Markovnikov).</p>
+<p><b>O.</b> But-2-ene + cold dil. alkaline KMnO<sub>4</sub> → butane-2,3-diol. But-2-ene + acidic KMnO<sub>4</sub> → 2 × ethanoic acid.</p>
+<p><b>P.</b> HC≡CH --LiNH<sub>2</sub>--> A = lithium ethynide (HC≡C-Li) --CH<sub>3</sub>CH<sub>2</sub>Cl--> B = but-1-yne (CH<sub>3</sub>CH<sub>2</sub>C≡CH) --HBr--> C = 2-bromobut-1-ene (CH<sub>3</sub>CH<sub>2</sub>CBr=CH<sub>2</sub>, Markovnikov). B is a terminal alkyne, so its ≡C-H is weakly acidic (it reacted with LiNH<sub>2</sub> at the start).</p>
+<p><b>Q.</b> Benzene from sodium benzoate: heat with soda-lime (NaOH + CaO) → benzene + Na<sub>2</sub>CO<sub>3</sub>. From phenol: heat with Zn dust → benzene + ZnO.</p>
+<p><b>R.</b> Chlorination of nitrobenzene → m-chloronitrobenzene (NO<sub>2</sub> directs meta). Sulfonation of chlorobenzene → p-chlorobenzenesulfonic acid (major) + ortho isomer (Cl directs o/p). Bromination of phenol → p-bromophenol (major) + ortho isomer (OH directs o/p). Nitration of toluene → p-nitrotoluene (major) + ortho isomer (CH<sub>3</sub> directs o/p).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Q1D option a prints "m-chlorethyl benzene" (should be m-chloroethylbenzene). Q2E prints "malecular formula" (molecular). Q2F prints "but-l-ene" with the letter l (but-1-ene). Q2J prints "geometical isomerism" (geometrical). Q2N prints "nypropylalcohol" and "isoproyl alcohol" (n-propyl alcohol, isopropyl alcohol). All checked on the page image, pdf p269.</p></div>
+<h3>Q3. Main product</h3>
+<p><b>a.</b> Propane + O<sub>2</sub>/∆ → combustion: C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O.</p>
+<p><b>b.</b> Propan-2-ol + 60% H<sub>2</sub>SO<sub>4</sub>, 373 K → propene + H<sub>2</sub>O (dehydration).</p>
+<p><b>c.</b> Propyne + H<sub>2</sub>, Pd-C/quinoline (Lindlar) → propene (cis addition; for a terminal alkyne there is no cis/trans pair, the product is simply prop-1-ene).</p>
+<p><b>d.</b> 40% H<sub>2</sub>SO<sub>4</sub> + 1% HgSO<sub>4</sub> are the alkyne hydration conditions, so the intended substrate is ethyne: HC≡CH + H<sub>2</sub>O → ethanal (via vinyl alcohol, which tautomerises).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Q3d prints the substrate as "H-C-H" with no triple bond. With 40% H<sub>2</sub>SO<sub>4</sub>/1% HgSO<sub>4</sub> as the reagents, the substrate must be ethyne, HC≡CH. The ≡C is missing from the print. (Checked on the page image, pdf p270.)</p></div>
+<h3>Q4. 2-methylpropene + HBr/benzoyl peroxide</h3>
+<p>Product: (CH<sub>3</sub>)<sub>2</sub>CH-CH<sub>2</sub>Br. <b>a.</b> IUPAC name: 1-bromo-2-methylpropane. <b>b.</b> Rule: anti-Markovnikov addition, the peroxide effect (Kharasch-Mayo). Peroxide makes Br· radicals, Br adds first to the less substituted carbon (more stable 3° radical), so H ends up on the more substituted carbon. Only HBr shows this effect.</p>
+<h3>Q5. Identify A, B, C</h3>
+<p>Propene --Br<sub>2</sub>/CCl<sub>4</sub>--> A = 1,2-dibromopropane (addition across C=C). A --Zn--> B = propene (dehalogenation restores the double bond). B --cold dil. alkaline KMnO<sub>4</sub>--> C = propane-1,2-diol (hydroxylation). B = the starting propene: the sequence adds Br<sub>2</sub> and then takes it away.</p>
+<h3>Q6. Aromatic or not</h3>
+<p><b>A</b> (cyclopentadiene, 5-ring with 2 double bonds and one sp<sup>3</sup> CH<sub>2</sub>): NOT aromatic. One ring carbon has no p orbital, so the loop is broken. <b>B</b> (cyclobutadiene, square with 2 double bonds): NOT aromatic. 4 π electrons = 4n, not 4n+2. <b>C</b> (benzene): aromatic, 6 π e<sup>-</sup>, n=1. <b>D</b> (pyridine): aromatic, 6 π e<sup>-</sup>, n=1; the N lone pair is in the ring plane, outside the π system.</p>
+<h3>Q7. Two Friedel-Crafts acylation reagents</h3>
+<p>Acetyl chloride CH<sub>3</sub>COCl and acetic anhydride (CH<sub>3</sub>CO)<sub>2</sub>O. Both with anhydrous AlCl<sub>3</sub>, and both generate the acylium ion CH<sub>3</sub>-C<sup>+</sup>=O.</p>
+<h3>Q8. Benzene + CH<sub>3</sub>Cl/anhydrous AlCl<sub>3</sub></h3>
+<p>Product: toluene + HCl. <b>A.</b> Reaction: Friedel-Crafts alkylation. <b>B.</b> Electrophile: CH<sub>3</sub><sup>+</sup> (methyl carbocation, R<sup>+</sup> type). <b>C.</b> How it forms: CH<sub>3</sub>Cl + AlCl<sub>3</sub> → CH<sub>3</sub><sup>+</sup> + AlCl<sub>4</sub><sup>-</sup>.</p>
+<p>Activities (Try this, Can you tell) were answered in the notes above.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">Which catalyst stops alkyne hydrogenation at the cis-alkene?</span><br>Answer: Lindlar catalyst (Pd-C poisoned with quinoline).</li>
+<li><span class="q">Name the product of propene + cold dil. alkaline KMnO<sub>4</sub>.</span><br>Answer: propane-1,2-diol (a vicinal glycol. The purple colour fades = Baeyer's test).</li>
+<li><span class="q">Which rule predicts 2-bromopropane from propene + HBr?</span><br>Answer: Markovnikov's rule.</li>
+<li><span class="q">How many π electrons does benzene delocalise, and which n in 4n+2?</span><br>Answer: 6 π electrons, n = 1.</li>
+<li><span class="q">Where does -NO<sub>2</sub> direct the next substituent?</span><br>Answer: meta.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write Markovnikov and anti-Markovnikov addition of HBr to propene from memory.</li>
+<li><b>After 3 days (10 min):</b> list the four tests for unsaturation (Br<sub>2</sub>/CCl<sub>4</sub>, Baeyer's, Ag<sup>+</sup> for terminal alkynes, Cu<sup>+</sup>) and what you would see.</li>
+<li><b>After a week (10 min):</b> list the five electrophilic substitutions of benzene with their electrophiles. Redo Q5 and Q6.</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">15 Hydrocarbons</div><ul class="sm-list"><li><span class="sm-key">A</span> alkanes, conformations <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> alkane reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> alkene prep, isomerism <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> alkene reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> alkynes <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> benzene structure <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">G</span> benzene reactions <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 15, every exercise answered. The book prints no answers, so each one was worked from the chapter.</p></div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch15');
+  if (!root) return;
+  var KEY = 'kg-chem-ch15';
+  var NODES = {'A': 'alkanes', 'B': 'alkane rxns', 'C': 'alkene prep', 'D': 'alkene rxns', 'E': 'alkynes', 'F': 'benzene', 'G': 'directing'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch15-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch15-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

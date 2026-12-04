@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 5: Gravitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the one pull that runs the sky. Gravity between masses, the orbits it allows, and the energy bookkeeping of anything that flies or falls.</p>
+<p class="progress">Chapter 5 of 14 · Gravitation</p>
+<h1>Chapter 5 · Gravitation</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Every mass pulls every other mass with F = Gm1m2/r², along the line joining them. Kepler's three laws describe the orbits that result: ellipses, equal areas in equal times, T² ∝ r³. The area law is just angular momentum conservation. Cavendish weighed the pull between lead balls and got G = 6.67×10⁻¹¹ N m²/kg². On the surface g = GM/R². Above, g falls as 1/r². Below, g falls linearly to zero at the centre. Rotation and the equatorial bulge make g smallest at the equator. Potential energy of the Earth-mass system is U = -GMm/r. Escape means total energy zero, so ve = √(2GM/R) = 11.2 km/s. A satellite orbits when a second rocket stage gives it the sideways critical velocity vc = √(GM/r). In orbit everything falls together, so the astronaut feels weightless. Period T = 2π√(r³/GM). The orbit's total energy is -GMm/2r, and the binding energy that frees the satellite is +GMm/2r.</p>
+<p><b>Five facts carry the chapter.</b> (1) F = Gm1m2/r² with G = 6.67×10⁻¹¹ N m²/kg², dimensions [L³M⁻¹T⁻²]. It is always attractive, always on the joining line. (2) T² ∝ r³. Gravity supplies the centripetal force, so GMm/r² = m·4π²r/T² and the period law falls out. (3) g is maximum at the surface. Above: g(1 - 2h/R). Below: g(1 - d/R). Rotation cuts it further by Rω²cos²θ. (4) Escape speed ve = √(2GM/R) = 11.2 km/s. Critical speed near the surface vc = √(gR) = 7.92 km/s. Always ve = √2·vc at the same point. (5) In a circular orbit KE = +GMm/2r, PE = -GMm/r, TE = -GMm/2r. Negative total means bound.</p>
+</div>
+<p><b>Time:</b> about 190 minutes for the core, plus 70 minutes for the exercises. <b>Next:</b> rate yourself, then start with Kepler's laws.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">5 Gravitation</div><ul class="sm-list">
+<li><span class="sm-key">A</span> Kepler's three laws <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> universal law, vector form, G <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> Cavendish, g at the surface <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> variation of g: altitude, depth, latitude <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> potential, PE, escape velocity <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> satellites, critical velocity, orbits <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> weightlessness, time period <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">H</span> binding energy <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A's vocabulary. C and D need B. E needs B. F needs D and E. G needs F. H needs F.</p>
+
+<div class="kg" id="kg-p5"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="185" y1="78" x2="185" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="65" x2="285" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="162" y1="147" x2="85" y2="198" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="283" y1="141" x2="89" y2="205" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="155" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="214" x2="280" y2="214" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">Kepler</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">universal law</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">Cavendish + g</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">g variation</text></g><g class="kg-node" data-skill="E" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">potential + escape</text></g><g class="kg-node" data-skill="F" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">satellites + vc</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">weightless + T</text></g><g class="kg-node" data-skill="H" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">binding energy</text></g></svg><div class="kg-status" id="kg-p5-status">Next: A - Kepler</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<div class="q">
+<p><b>1. The Moon does not fall straight down onto the Earth. Why not?</b><br>
+Answer: it has a sideways (tangential) velocity. Gravity bends that path into a circle by supplying the centripetal force. The Moon is always falling, and always missing.</p>
+<p><b>2. An astronaut drops a hammer and a feather on the Moon. Which lands first?</b><br>
+Answer: both together. No air on the Moon, so nothing holds the feather back. g does not depend on the falling mass, exactly as Galileo found.</p>
+<p><b>3. Where do you weigh the most: equator, poles, or a deep mine?</b><br>
+Answer: at the poles. No rotational cut there (cos 90° = 0), and the polar radius is smaller. The mine loses too: g falls linearly with depth.</p>
+<p><b>4. A satellite fires its rocket and gains speed. Does its orbit shrink or grow?</b><br>
+Answer: it grows. Added energy lifts the orbit, and the higher orbit is slower. Faster input, slower final speed. That surprises everyone the first time.</p>
+</div>
+<h2>5.1 Introduction</h2>
+<div class="unit"><span class="utag">Who saw what</span>
+<p>All bodies fall toward the Earth with the same constant acceleration. Galileo showed it, dropping two different masses from the leaning tower of Pisa. They landed together.</p>
+<p>Aryabhatta (476-550 A.D.), in the Aryabhatiya: the Earth spins on its own axis and circles the Sun, the Moon circles the Earth. A thousand years early.</p>
+<p>Tycho Brahe (1546-1601) collected years of planetary data. Kepler (1571-1630) mined it and found three laws.</p>
+</div>
+
+<h2>5.2 Kepler's laws</h2>
+<div class="unit"><span class="utag">The three laws, one line each</span>
+<p><b>1. Law of orbits:</b> every planet moves in an ellipse with the Sun at one focus.</p>
+<p><b>2. Law of areas:</b> the line from the Sun to a planet sweeps equal areas in equal times.</p>
+<p><b>3. Law of periods:</b> T² ∝ r³, with r the semi-major axis. First two published 1609, the third in 1619.</p>
+<p>Kepler found these from data. He never derived them. Newton later showed all three follow from F = Gm1m2/r².</p>
+</div>
+<div class="unit"><span class="utag">Orbit vocabulary (Fig 5.1)</span>
+<p>Perihelion P: the closest point to the Sun. Aphelion A: the farthest.</p>
+<p>Major axis PA = 2a. Semi-major axis = a. Minor axis = 2b, semi-minor = b.</p>
+<p>Do you know? An ellipse is the set of points whose two distances to the two foci add to a constant. Two tacks, a thread loop and a pencil draw one.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Elliptical orbit with the Sun at one focus, perihelion and aphelion, two equal shaded areas swept in equal times" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><ellipse cx="180" cy="95" rx="120" ry="62" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="82" cy="95" r="7" fill="currentColor"/><text x="106" y="112" font-size="9">S (Sun, focus)</text><circle cx="278" cy="95" r="2.5" fill="currentColor"/><text x="283" y="112" font-size="9">S&#8242;</text><circle cx="60" cy="95" r="3" fill="currentColor"/><text x="42" y="86" font-size="9">P</text><circle cx="300" cy="95" r="3" fill="currentColor"/><text x="312" y="90" font-size="9">A</text><text x="36" y="112" font-size="8">perihelion</text><text x="318" y="103" font-size="8">aphelion</text><path d="M 82 95 L 67 74 L 103 48 Z" fill="currentColor" fill-opacity="0.25"/><path d="M 82 95 L 299.5 89.6 L 299.9 97.2 Z" fill="currentColor" fill-opacity="0.25"/><circle cx="82" cy="59" r="2.5" fill="currentColor"/><circle cx="299.9" cy="92.8" r="2.5" fill="currentColor"/><text x="122" y="24" font-size="8">fast here: long arc</text><text x="258" y="72" font-size="8">slow here: short arc</text><line x1="180" y1="95" x2="180" y2="33" stroke="currentColor" stroke-dasharray="3 2"/><text x="168" y="66" font-size="8">b</text><line x1="180" y1="95" x2="300" y2="95" stroke="currentColor" stroke-dasharray="3 2"/><text x="245" y="88" font-size="8">a (semi-major)</text><text x="180" y="180" font-size="9">shaded areas equal &#8757; swept in equal times &#183; &#916;A/&#916;t = L/2m = const</text></g></svg><p class="cap">Figs 5.1 and 5.2 redrawn. Orbit law: ellipse, Sun at focus S. Area law: equal shaded areas in equal times, because angular momentum L is conserved for a central force.</p></div>
+
+<div class="unit"><span class="utag">Why the area law holds</span>
+<p>Gravity on a planet points along the line to the Sun. That is a central force, and central forces conserve angular momentum L.</p>
+<p>Area swept in Δt: ΔA = ½(r × v Δt). So ΔA/Δt = ½(r × v) = ½(r × p/m) = L/2m.</p>
+<p>L is constant ∴ ΔA/Δt is constant ∴ equal areas in equal times. ∎</p>
+<p>Planet moves faster near the Sun, slower far away. That is the area law at work.</p>
+</div>
+<div class="unit"><span class="utag">Table 5.1 · Period law, checked on nine bodies</span>
+<p>T²/r³ in units of 10⁻³⁴ y²m⁻³, semi-major axis in 10¹⁰ m:</p>
+<p>Mercury 5.79, 0.24 y, 2.95 · Venus 10.8, 0.615, 3.00 · Earth 15.0, 1, 2.96 · Mars 22.8, 1.88, 2.98 · Jupiter 77.8, 11.9, 3.01 · Saturn 143, 29.5, 2.98 · Uranus 287, 84, 2.98 · Neptune 450, 165, 2.99 · Pluto 590, 248, 2.99.</p>
+<p>Every value lands on ≈ 3.0. The constant really is constant.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.1 · Year length at other distances (worked)</span>
+<p>Present: T1 = 365 days at r1. Period law: T2 = T1(r2/r1)³ᐟ².</p>
+<p>(A) r2 = 3r1 → T2 = 365 × 3³ᐟ² = 365 × √27 = <b>1897 days</b>. ✓ book.</p>
+<p>(B) r2 = 2r1 → T2 = 365 × 2³ᐟ² = 365 × √8 = <b>1032 days</b>. ✓ book.</p>
+</div>
+
+<h2>5.3 Universal law of gravitation</h2>
+<div class="unit"><span class="utag">Newton's Moon test</span>
+<p>1665. The Moon circles the Earth in T = 27.3 days at r = 3.85×10⁵ km. Circular motion needs a centripetal force F = mrω².</p>
+<p>Its acceleration: a = r(2π/T)² = 3.85×10⁸ × (2π/(27.3×86400))² = <b>0.0027 m/s²</b>, toward the Earth.</p>
+<p>Compare with the surface: a_object/a_moon = 9.8/0.0027 ≈ 3600. And distance ratio: 3.85×10⁵ km / 6378 km ≈ 60. Note 3600 = 60².</p>
+<p>∴ a_object/a_moon = (distance of moon / distance of object)². Acceleration falls with the SQUARE of the distance. Eq (5.11).</p>
+<p>Newton's leap: the same law rules falling apples and the circling Moon. Terrestrial gravity and celestial gravity are one force.</p>
+</div>
+<div class="unit"><span class="utag">The law itself</span>
+<p>Every particle attracts every other particle. The force is proportional to the product of the masses and inversely proportional to the square of the distance between them.</p>
+<p>F = Gm1m2/r² — Eq (5.12). It applies to all matter, hence universal.</p>
+<p>G = 6.67×10⁻¹¹ N m²/kg², the universal gravitational constant. Dimensions [G] = [L³M⁻¹T⁻²].</p>
+<p>The force is attractive and acts along the joining line. The two forces form an action-reaction pair: equal magnitudes, opposite directions.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Two point masses with position vectors from origin O and equal opposite gravitational forces along the joining line" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="60" cy="170" r="3" fill="currentColor"/><text x="50" y="184" font-size="9">O</text><line x1="60" y1="170" x2="130" y2="70" stroke="currentColor" stroke-width="1.5"/><path d="M 130 70 l -9 1 l 5 8 z" fill="currentColor"/><text x="78" y="112" font-size="9">r&#8321;</text><line x1="60" y1="170" x2="280" y2="120" stroke="currentColor" stroke-width="1.5"/><path d="M 280 120 l -10 -1 l 6 7 z" fill="currentColor"/><text x="170" y="158" font-size="9">r&#8322;</text><circle cx="135" cy="64" r="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="118" y="48" font-size="9">m&#8321;</text><circle cx="286" cy="118" r="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="286" y="104" font-size="9">m&#8322;</text><line x1="143" y1="68" x2="272" y2="114" stroke="currentColor" stroke-dasharray="4 2"/><text x="200" y="62" font-size="9">r&#8322;&#8321; = r&#8322; - r&#8321;</text><line x1="278" y1="122" x2="216" y2="100" stroke="currentColor" stroke-width="2.5"/><path d="M 216 100 l 10 -1 l -6 -7 z" fill="currentColor"/><text x="252" y="152" font-size="9">F&#8322;&#8321; (on m&#8322;, toward m&#8321;)</text><line x1="143" y1="60" x2="196" y2="80" stroke="currentColor" stroke-width="2.5"/><path d="M 196 80 l -10 1 l 6 7 z" fill="currentColor"/><text x="182" y="44" font-size="9">F&#8321;&#8322; (on m&#8321;, toward m&#8322;)</text><text x="180" y="196" font-size="9">F&#8321;&#8322; = -F&#8322;&#8321;  &#183;  action-reaction pair, equal and opposite</text></g></svg><p class="cap">Fig 5.3 redrawn. The force sits on the line joining the masses. Bold letters stand for the book&#8217;s arrow vectors.</p></div>
+
+<div class="unit"><span class="utag">Vector form</span>
+<p>m1 at r1, m2 at r2, origin O. Then r21 = r2 - r1 and r12 = -r21, with |r12| = |r21| = r.</p>
+<p>Force on m2 due to m1: F21 = G(m1m2/r²)(-r̂21) — Eq (5.13). It points from m2 toward m1.</p>
+<p>Force on m1 due to m2: F12 = G(m1m2/r²)(-r̂12) — Eq (5.14).</p>
+<p>∴ F12 = -F21 — Eq (5.15). Bold letters stand for the book's arrow vectors.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.2 · Doubling the distance (worked)</span>
+<p>F1 = Gm1m2/r² = 1 N. Double r → F2 = Gm1m2/(2r)² = Gm1m2/4r².</p>
+<p>F1/F2 = 4 → F2 = F1/4 = <b>0.25 N</b>. ✓ book.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p82 closes Ex. 5.2 with "Force become one forth (0.25 N)". Should be "one fourth". Checked on the page image, pdf p92.</p>
+</div>
+<div class="unit"><span class="utag">Collections of masses, and the shell theorems</span>
+<p>For n point masses, the force on the ith mass is the vector sum Fi = Σj≠i Fij. Each pair pulls independently, the forces add as vectors.</p>
+<p><b>Shell theorem 1:</b> a uniform hollow thin shell exerts ZERO net force on a point mass anywhere inside it. At the centre, opposite patches cancel by symmetry. Off-centre, the nearer patch is smaller but stronger, and the maths still cancels. True inside any hollow closed shape.</p>
+<p><b>Shell theorem 2:</b> outside a uniform shell or solid sphere, the force is as if ALL the mass sat at the centre. Perpendicular components cancel, only the radial ones add.</p>
+<p>Case 2 is why we may treat the Earth as a point mass at its centre, for anything outside it.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.3 · Three in a row, one above (worked)</span>
+<p>A, B, C each of mass m in a line, AB = BC = l. D on the perpendicular bisector of AC at distance l from B. Force on D?</p>
+<p>CD = AD = √(AB² + BD²) = √2 l. Forces on D: from A, Gm²/2l² along DA. From C, Gm²/2l² along DC. From B, Gm²/l² along DB.</p>
+<p>Horizontal: (Gm²/2l²)cos45°(-î) + (Gm²/l²)cos90°(î) + (Gm²/2l²)cos45°(î) = -Gm²/(2√2 l²) + Gm²/(2√2 l²) = <b>0</b>.</p>
+<p>Vertical: (Gm²/2l²)cos45°(-ĵ) + (Gm²/l²)(-ĵ) + (Gm²/2l²)cos45°(-ĵ) = -(Gm²/l²)(1/√2 + 1) ĵ.</p>
+<p>Net force = <b>(Gm²/l²)(1/√2 + 1) along DB</b> (toward B). ✓ book.</p>
+</div>
+<h2>5.4 Measurement of the gravitational constant (G)</h2>
+<div class="unit"><span class="utag">The Cavendish balance</span>
+<p>Goal: measure the tiny pull between two known masses at a known gap, then G falls out of F = Gm1m2/r².</p>
+<p>Setup: a light rigid rod hangs at its centre from a fine metal fibre about 100 cm long. Two small lead spheres s1, s2 (mass m each, diameter ≈ 5 cm) sit at its ends. A small mirror M is fixed to the fibre.</p>
+<p>The mirror reflects a light beam onto a scale, so the fibre's twist angle can be read off.</p>
+<p>Two large lead spheres L1, L2 (mass M each, diameter ≈ 20 cm) come close to the small ones on opposite sides. Each big sphere pulls its neighbour with F = GmM/r² (centre-to-centre gap r).</p>
+<p>The two pulls make a torque τ = FL = G(mM/r²)L, with L the rod length — Eq (5.16). No net force on the rod, only a twist.</p>
+<p>The rod turns until the fibre's restoring torque balances it: G(mM/r²)L = Kθ — Eq (5.17). K is the restoring torque per unit angle, found beforehand from a known torque τ1 and its twist α: K = τ1/α.</p>
+<p>Measure θ, plug in K, m, M, r, L → G = 6.67×10⁻¹¹ N m²/kg².</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 198" role="img" aria-label="Cavendish balance: rod with two small lead spheres hung from a fibre with a mirror, two large spheres attract them and twist the fibre" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="180" y1="10" x2="180" y2="60" stroke="currentColor" stroke-width="1.5"/><text x="222" y="30" font-size="8">fine fibre ~100 cm</text><rect x="172" y="56" width="16" height="10" fill="none" stroke="currentColor"/><text x="226" y="52" font-size="8">mirror M + lamp + scale</text><line x1="80" y1="100" x2="280" y2="66" stroke="currentColor" stroke-width="3"/><text x="180" y="112" font-size="8">light rigid rod, length L</text><circle cx="80" cy="100" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="80" y="104" font-size="8">s&#8321;</text><text x="52" y="92" font-size="8">m</text><circle cx="280" cy="66" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="280" y="70" font-size="8">s&#8322;</text><text x="306" y="58" font-size="8">m</text><circle cx="48" cy="126" r="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="48" y="130" font-size="8">L&#8321;</text><text x="26" y="142" font-size="8">M</text><circle cx="312" cy="92" r="14" fill="none" stroke="currentColor" stroke-width="2"/><text x="312" y="96" font-size="8">L&#8322;</text><text x="334" y="80" font-size="8">M</text><line x1="63" y1="116" x2="71" y2="109" stroke="currentColor" stroke-dasharray="2 2"/><text x="40" y="104" font-size="8">F, gap r</text><line x1="297" y1="82" x2="289" y2="75" stroke="currentColor" stroke-dasharray="2 2"/><text x="322" y="112" font-size="8">F</text><path d="M 150 150 A 40 40 0 0 1 210 150" fill="none" stroke="currentColor"/><path d="M 210 150 l -8 -5 l 1 9 z" fill="currentColor"/><text x="180" y="166" font-size="8">twist &#952;</text><text x="180" y="190" font-size="9">torque G(mM/r&#178;)L = K&#952;  &#8757;  measure &#952;, get G = 6.67&#215;10&#8315;&#185;&#185; N m&#178;/kg&#178;</text></g></svg><p class="cap">Fig 5.5 redrawn. The big spheres pull the small ones into a torque G(mM/r&#178;)L. The fibre fights back with K&#952;. Balance them and G falls out.</p></div>
+
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p84 says the mirror can "measure the angel through which the wire will be twisted". Should be "angle". Checked on the page image, pdf p94.</p>
+</div>
+
+<h2>5.5 Acceleration due to gravity</h2>
+<div class="unit"><span class="utag">From force to g</span>
+<p>By shell theorem 2, the Earth's pull on a mass m at distance r from its centre is F = GMm/r².</p>
+<p>Newton's second law gives the acceleration: F = ma → a = GMm/r² × 1/m = <b>GM/r²</b> — Eq (5.18). This is g, the acceleration due to gravity.</p>
+<p>Close to the surface r ≈ R: g_surface = <b>GM/R²</b> — Eq (5.19).</p>
+<p>g depends only on the Earth's M and R, never on the falling mass. That is Galileo's result, explained.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p85: "its entire mass can be assumed to be concentrated at is centre". Should be "at its centre". Checked on the page image, pdf p95.</p>
+</div>
+<div class="unit"><span class="utag">Do you know? The Earth falls too (in principle)</span>
+<p>The Earth is pulled toward the falling mass m with the same force. Its acceleration: a_Earth = (GMm/r²)/M = Gm/r², so a_Earth/g = m/M.</p>
+<p>With m ≪ M, a_Earth ≈ 0. Only the mass m visibly moves.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.4 · Mass of the Earth (worked)</span>
+<p>g = 9.81 m/s², R_E = 6.37×10⁶ m, G = 6.67×10⁻¹¹.</p>
+<p>M_E = gR_E²/G = 9.81 × (6.37×10⁶)² / 6.67×10⁻¹¹ = <b>5.97×10²⁴ kg</b>. ✓ book. This is why Cavendish is said to have weighed the Earth.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.5 · g on the Moon (worked)</span>
+<p>M_moon = M/80, R_moon = R/4.</p>
+<p>g_moon/g = (M_moon/M) × (R/R_moon)² = (1/80) × 16 = 1/5.</p>
+<p>g_moon = 9.8/5 = <b>1.96 m/s²</b>. ✓ book.</p>
+</div>
+<h2>5.6 Variation in g: altitude, depth, latitude, shape</h2>
+<div class="unit"><span class="utag">(A) Altitude</span>
+<p>At height h: gh = GM/(R+h)². Divide by g = GM/R²: gh = gR²/(R+h)² = g/(1 + h/R)² — Eq (5.20).</p>
+<p>Small heights (h ≪ R): binomial gives gh ≈ <b>g(1 - 2h/R)</b> — Eq (5.21). Every R/2 of height costs one full g.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.6 · A heavier, wider planet (worked)</span>
+<p>Mp = 10 M_E, Rp = 20 R_E.</p>
+<p>gp = G(10 M_E)/(20 R_E)² = (10/400) × GM_E/R_E² = g/40 = <b>0.245 m/s²</b>. ✓ book.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.7 · Where is g down 10%? (worked)</span>
+<p>gh = 0.9 g, small height: 1 - 2h/R = 0.9 → 2h/R = 0.1 → h = R/20 = 6400/20 = <b>320 km</b>. ✓ book.</p>
+</div>
+<div class="unit"><span class="utag">(B) Depth</span>
+<p>Think of the Earth as nested uniform shells. At depth d, the shells outside radius (R - d) pull equally in all directions and cancel (shell theorem 1). Only the inner sphere of radius (R - d) pulls.</p>
+<p>Uniform density ρ: M = (4/3)πR³ρ, so g = (4/3)πGRρ — Eq (5.22).</p>
+<p>At depth d, M' = (4/3)π(R-d)³ρ → gd = GM'/(R-d)² = (4/3)πGρ(R-d) — Eq (5.23).</p>
+<p>Divide: gd/g = (R-d)/R → gd = <b>g(1 - d/R)</b> — Eq (5.24). g falls linearly with depth.</p>
+<p>Special case: d = R at the centre → gd = 0. Everything pulls symmetrically, nothing wins.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Graph of g against distance from Earth centre: straight line from zero at centre to g at surface, then inverse-square fall" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="50" y1="160" x2="345" y2="160" stroke="currentColor"/><line x1="50" y1="160" x2="50" y2="15" stroke="currentColor"/><text x="345" y="174" font-size="9" text-anchor="end">r (from centre)</text><text x="30" y="18" font-size="9">g</text><line x1="50" y1="160" x2="140" y2="60" stroke="currentColor" stroke-width="2.5"/><path d="M 140 60 Q 190 95 230 118 T 340 145" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="140" y1="60" x2="140" y2="160" stroke="currentColor" stroke-dasharray="3 2"/><text x="140" y="174" font-size="9">R (surface)</text><text x="44" y="174" font-size="9">0</text><line x1="50" y1="60" x2="140" y2="60" stroke="currentColor" stroke-dasharray="3 2"/><text x="26" y="63" font-size="9">g</text><text x="100" y="122" font-size="8" text-anchor="middle" transform="rotate(-48 100 122)">inside: g(r) = g r/R, 0 at centre</text><text x="255" y="90" font-size="8">outside: g(r) = g R&#178;/r&#178;</text><text x="255" y="102" font-size="8">falls as 1/r&#178;</text><text x="180" y="196" font-size="9">g is MAXIMUM at the surface &#183; down with depth, down with altitude</text></g></svg><p class="cap">Fig 5.8 redrawn. Inside: g(r) = g r/R, linear to zero at the centre. Outside: g(r) = gR&#178;/r&#178;. The surface wins.</p></div>
+
+<div class="unit"><span class="utag">The combined picture (Fig 5.8)</span>
+<p>Write r = R - d inside, r = R + h outside. Then g(r) = g r/R for r &lt; R (straight line through the origin) and g(r) = gR²/r² for r &gt; R.</p>
+<p>∴ g is maximum AT the surface. It falls with depth (linearly) and with altitude (as 1/r²).</p>
+</div>
+<div class="unit"><span class="utag">(C) Latitude and rotation</span>
+<p>Latitude θ: the angle the radius to a point makes with the equatorial plane. 0° at the equator, 90° at the poles.</p>
+<p>The Earth spins west to east at angular speed ω. A mass m at latitude θ circles the axis in a circle of radius r = R cosθ about O′, with centripetal acceleration a = rω² = Rω²cosθ along PO′.</p>
+<p>Only the component toward the Earth's centre comes out of gravity: ar = Rω²cosθ·cosθ = Rω²cos²θ.</p>
+<p>∴ effective g′ = <b>g - Rω²cos²θ</b> — Eq (5.25). g′ grows from equator to poles.</p>
+<p>At the equator (θ = 0): the cut is full, Rω². Numbers: ω = 2π/(24×3600) = 7.275×10⁻⁵ s⁻¹, so g - g′ = Rω² = 6.4×10⁶ × (7.275×10⁻⁵)² = <b>0.03386 m/s²</b>. ✓ book.</p>
+<p>At the poles (θ = 90°): cos θ = 0, no cut at all. The poles sit on the axis and do not revolve.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Earth with a point P at latitude theta moving in a circle of radius R cos theta about the rotation axis" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="140" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="2"/><line x1="70" y1="100" x2="210" y2="100" stroke="currentColor" stroke-dasharray="4 2"/><text x="238" y="103" font-size="8">equator</text><circle cx="140" cy="100" r="3" fill="currentColor"/><text x="128" y="114" font-size="9">O</text><circle cx="194" cy="55" r="3.5" fill="currentColor"/><text x="208" y="57" font-size="9">P</text><line x1="140" y1="100" x2="194" y2="55" stroke="currentColor" stroke-width="1.5"/><text x="120" y="72" font-size="8">R</text><path d="M 175 100 A 35 35 0 0 0 164 84" fill="none" stroke="currentColor"/><text x="182" y="90" font-size="9">&#952;</text><ellipse cx="140" cy="55" rx="54" ry="8" fill="none" stroke="currentColor" stroke-dasharray="3 2"/><line x1="140" y1="55" x2="194" y2="55" stroke="currentColor" stroke-width="1.5"/><text x="182" y="80" font-size="8" text-anchor="start">r = R cos&#952;</text><circle cx="140" cy="55" r="2" fill="currentColor"/><text x="140" y="71" font-size="8">O&#8242;</text><path d="M 120 22 A 80 80 0 0 1 165 24" fill="none" stroke="currentColor"/><path d="M 165 24 l -8 -4 l 2 9 z" fill="currentColor"/><text x="142" y="14" font-size="8">&#969;</text><text x="180" y="186" font-size="9">g&#8242; = g - R&#969;&#178;cos&#178;&#952;  &#183;  biggest cut at equator, zero cut at poles</text></g></svg><p class="cap">Fig 5.9 redrawn. Rotation eats R&#969;&#178;cos&#178;&#952; of g. Add the equatorial bulge and g runs 9.7804 (equator) to 9.8322 (poles).</p></div>
+
+<div class="unit"><span class="utag">Table 5.2 · g by latitude at sea level</span>
+<p>0° 9.7804 · 10° 9.7819 · 20° 9.7864 · 30° 9.7933 · 40° 9.8017 · 50° 9.8107 · 60° 9.8192 · 70° 9.8261 · 80° 9.8306 · 90° 9.8322 (m/s²).</p>
+</div>
+<div class="unit"><span class="utag">The shape effect</span>
+<p>The Earth is not a sphere but an ellipsoid, bulged at the equator. Equatorial radius 6378 km &gt; polar radius 6356 km.</p>
+<p>At the equator, greater radius AND rotation both cut g. Result: g_equator = 9.7804 m/s², g_poles = 9.8322 m/s².</p>
+<p>Weight w = mg tracks g: minimum at the equator, falls with height, falls with depth.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p89: "However, it is actually on ellipsoid" should be "an ellipsoid". Same page: "increasing depth below the its surface" carries a stray "the". Checked on the page image, pdf p99.</p>
+</div>
+<h2>5.7 Gravitational potential and potential energy</h2>
+<div class="unit"><span class="utag">The minimum-PE principle</span>
+<p>Potential energy is the work done against a conservative force to reach a configuration. It belongs to the SYSTEM, never to one object alone.</p>
+<p>Universal principle: every system configures itself to MINIMIZE its potential energy. Changing the configuration costs work.</p>
+<p>Spring at natural length: minimum PE. Stretch or compress it → work in, PE up. Release → back to minimum.</p>
+<p>Object lying on the Earth: the Earth-object system is at minimum PE. Lift it → your work against gravity becomes PE. Let go → it falls back to minimum.</p>
+<p>Work done against a conservative force = increase in PE: -F·dx = dU. An isolated object in gravity-free space has no PE at all. There is nothing to configure.</p>
+</div>
+<div class="unit"><span class="utag">5.7.1 · The expression</span>
+<p>Work against gravity over dr: dU = -Fg·dr, with Fg = -(GMm/r²)r̂ (toward the centre, r outward).</p>
+<p>Integrate from ri to rf: ΔU = ∫ GMm/r² dr = -GMm(1/rf - 1/ri) — Eq (5.26).</p>
+<p>Only CHANGES in PE carry meaning, so fix a zero. The natural choice: zero PE where the force is zero, ri = ∞.</p>
+<p>Then U(r) = <b>-GMm/r</b> — Eq (5.27). Negative, because gravity pulls you back to lower energy as r shrinks. Escaping to ∞ means climbing to zero.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.8 · Raising a body from R_E to 5R_E/2 (worked)</span>
+<p>ri = R_E + R_E = 2R_E. rf = R_E + (5/2)R_E = (7/2)R_E = 3.5R_E.</p>
+<p>ΔU = GmM_E(1/ri - 1/rf) = GmM_E(1/2R_E - 1/3.5R_E) = (GmM_E/R_E) × (1.5/(2×3.5)) = <b>0.214 GmM_E/R_E</b>. Positive: you put energy in.</p>
+</div>
+<div class="unit"><span class="utag">5.7.2 · Where mgh comes from</span>
+<p>Surface: U1 = -GMm/R. Lifted to h: U2 = -GMm/(R+h).</p>
+<p>ΔU = U2 - U1 = GMm[1/R - 1/(R+h)] = GMmh/[R(R+h)] — Eq (5.28). Exact, any h.</p>
+<p>For h ≪ R, R + h ≈ R and GM = gR²: ΔU ≈ GMmh/R² = gR²·mh/R² = <b>mgh</b> — Eq (5.29). The school formula is the near-surface limit, good to a few kilometres.</p>
+</div>
+<div class="unit"><span class="utag">5.7.3 · Potential: PE per unit mass</span>
+<p>Factor U: U = -GMm/r = (-GM/r) × m. The bracket depends only on the Earth and the location, not on m.</p>
+<p>Define V_E(r) = -GM/r, the gravitational potential. Then U = V_E × m — Eq (5.30). Potential = PE per unit mass. Works for any conservative field.</p>
+<p>Potential difference between two points: V2 - V1 = (U2 - U1)/m = dW/m — Eq (5.31), work per unit mass.</p>
+<p>For any pair m1, m2 at separation r: U = -Gm1m2/r = -V1m2 = -V2m1 — Eq (5.32).</p>
+</div>
+<div class="unit"><span class="utag">5.7.4 · Escape velocity</span>
+<p>Throw a body up harder and it reaches higher before falling back. One special speed lets it reach infinity and never return: the escape velocity ve.</p>
+<p>At the surface: KE = ½mve², PE = -GMm/R. Total = ½mve² - GMm/R — Eq (5.33).</p>
+<p>At infinity: KE = 0 (all spent), PE = -GMm/∞ = 0. Total = 0.</p>
+<p>Energy conservation: ½mve² - GMm/R = 0 → ve = <b>√(2GM/R)</b> — Eq (5.34). With G, M, R for the Earth: ve = <b>11.2 km/s</b>.</p>
+<p>Note ve = √(2GM/R) = √(2gR). Compare with the critical velocity to come: vc = √(gR), so ve = √2·vc at the same point.</p>
+</div>
+<h2>5.8 Earth satellites</h2>
+<div class="unit"><span class="utag">Natural and artificial</span>
+<p>Anything revolving around the Earth is an Earth satellite. The Moon is the only natural one, period ≈ 27.3 days, nearly circular orbit.</p>
+<p>Artificial satellites serve navigation, surveillance, communication, space observation, weather. India among the launchers.</p>
+<p><b>Communication satellites:</b> geostationary. Equatorial plane, same rotation sense as the Earth, period 24 hours → they hang fixed over one spot. Used for communication, TV, telephones, radio signals. Example: India's INSAT group. Also called geosynchronous.</p>
+<p><b>Polar satellites:</b> low polar orbits, 500-800 km up. Weather forecasting, meteorology, astronomy, solar radiation studies. Period ≈ 85 minutes, so about 16 orbits a day. The camera strips the whole Earth in a day while the Earth turns under the orbit.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p92: "so it can orbit the Earth16 time per day". Should read "the Earth 16 times per day". Checked on the page image, pdf p102.</p>
+</div>
+<div class="unit"><span class="utag">5.8.1 · Why two stages</span>
+<p>A single stage can only throw the satellite straight up. Vertical speed below ve → it falls back. At or above ve → it escapes to infinity. Either way, no orbit.</p>
+<p>Stage 1 lifts the satellite to the chosen height, then detaches as the launcher turns 90° by remote control. Stage 2 fires and gives the horizontal velocity vh.</p>
+<p>The exact horizontal speed for a circular orbit at that height is the <b>critical velocity</b> (orbital velocity) vc.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p93: "If this vertical velocity is less that the escape velocity" should be "less than". Same page says "Four different possible cases are shown in Fig. 5.10", then lists FIVE cases (I to V). Also "transversing a hyperbolic path" should be "traversing". Checked on the page image, pdf p103.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Two-stage rocket: first stage lifts the satellite vertically, detaches, second stage gives the horizontal critical velocity for a circular orbit" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="90" cy="150" r="34" fill="currentColor" fill-opacity="0.85"/><text x="90" y="196" font-size="8">Earth</text><path d="M 108 122 Q 150 80 210 66" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/><text x="120" y="84" font-size="8">stage 1: rise vertically</text><circle cx="212" cy="65" r="3" fill="currentColor"/><text x="206" y="50" font-size="8" text-anchor="end">stage 1 drops, launcher turns 90&#176;</text><path d="M 215 64 Q 245 60 268 62" fill="none" stroke="currentColor" stroke-width="2"/><path d="M 268 62 l -9 -3 l 2 8 z" fill="currentColor"/><text x="222" y="50" font-size="8" text-anchor="start">stage 2: horizontal push v_h</text><ellipse cx="180" cy="110" rx="105" ry="52" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="180" y="172" font-size="8">v_h = v_c: closed circular orbit</text><text x="90" y="126" font-size="8">R</text><line x1="90" y1="132" x2="90" y2="116" stroke="currentColor"/><line x1="94" y1="118" x2="206" y2="68" stroke="currentColor" stroke-dasharray="3 2"/><text x="150" y="108" font-size="8">R + h</text></g></svg><p class="cap">Own figure for 5.8.1. One stage can only throw it up and watch it fall (or escape). Orbit needs the sideways kick v_h = v_c from a second stage.</p></div>
+
+<div class="unit"><span class="utag">The five cases of projection (Fig 5.10)</span>
+<p><b>Case I, vh &lt; vc:</b> ellipse, point of projection is the apogee, Earth at one focus. If the path dips into the atmosphere, drag drains energy → the satellite spirals down.</p>
+<p><b>Case II, vh = vc:</b> stable circular orbit.</p>
+<p><b>Case III, vc &lt; vh &lt; ve:</b> ellipse again, but now the point of projection is the perigee.</p>
+<p><b>Case IV, vh = ve:</b> parabola. Never returns, speed zero at infinity.</p>
+<p><b>Case V, vh &gt; ve:</b> hyperbola. Escapes the Earth for good.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Five trajectories of a satellite from one projection point for increasing tangential speed: small ellipse, circle, big ellipse, parabola, hyperbola" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><circle cx="150" cy="105" r="16" fill="currentColor" fill-opacity="0.8"/><text x="150" y="134" font-size="8">Earth</text><circle cx="150" cy="60" r="3" fill="currentColor"/><text x="205" y="50" font-size="8" text-anchor="start">point of projection P</text><line x1="153" y1="60" x2="196" y2="60" stroke="currentColor" stroke-width="2"/><path d="M 196 60 l -8 -4 l 0 8 z" fill="currentColor"/><text x="215" y="64" font-size="8">v_h</text><circle cx="150" cy="105" r="45" fill="none" stroke="currentColor" stroke-width="2"/><text x="96" y="152" font-size="8">v_h = v_c: circle</text><ellipse cx="150" cy="88" rx="55" ry="28" fill="none" stroke="currentColor" stroke-dasharray="5 3"/><text x="8" y="52" font-size="8" text-anchor="start">v_h &lt; v_c: ellipse, apogee at P, spirals in</text><ellipse cx="105" cy="60" rx="160" ry="42" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="8" y="12" font-size="8" text-anchor="start">v_c &lt; v_h &lt; v_e: ellipse, perigee at P</text><path d="M 150 60 Q 190 90 240 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="7 3"/><text x="276" y="176" font-size="8">v_h = v_e: parabola</text><path d="M 150 60 Q 210 80 320 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/><text x="235" y="138" font-size="8" text-anchor="start">v_h &gt; v_e: hyperbola</text></g></svg><p class="cap">Fig 5.10 redrawn. One projection point, five fates. Only v_h = v_c closes a circle. At v_e and beyond, the satellite never comes back.</p></div>
+
+<div class="unit"><span class="utag">Expression for critical speed</span>
+<p>Satellite mass m, orbit radius r = R + h. Gravity supplies the centripetal force:</p>
+<p>mvc²/r = GMm/r² → vc² = GM/r → vc = <b>√(GM/(R+h))</b> = √(gh(R+h)) — Eq (5.35).</p>
+<p>vc does not depend on the satellite's mass. It depends on M and h (or gh). Higher orbit → smaller vc.</p>
+<p>Special case, h ≪ R: vc = √(GM/R) = √(gR²/R) = √(gR) = <b>7.92 km/s</b>. Maximum possible critical speed, about 25 times the fastest passenger aeroplane.</p>
+<p>Near the surface, air friction disturbs the motion. The derivation ignores it.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.9 · Critical velocity from density (worked)</span>
+<p>Body orbiting very close to a planet of radius R and mean density ρ. Show vc = 2R√(Gπρ/3).</p>
+<p>h = 0 → vc = √(GM/R). M = ρV = ρ(4/3)πR³.</p>
+<p>vc = √(G(4/3)πR³ρ/R) = √((4/3)πGρR²) = <b>2R√(Gπρ/3)</b>. ∎ ✓ book.</p>
+</div>
+<h2>5.8.2 Weightlessness in a satellite</h2>
+<div class="unit"><span class="utag">What a scale actually reads</span>
+<p>Newton's second law: F = ma, F the net force. Watch a passenger in a lift from an inertial frame.</p>
+<p>Two forces on the passenger, always: gravity mg down (toward the Earth's centre) and the floor's normal reaction N up. Opposite directions, so the net force downward is F = mg - N.</p>
+<p>You never feel gravity itself. You feel N, the floor pushing back. A weighing machine in the lift reads exactly N.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p94 prints the net force as "F = ma - N". The gravitational force is mg, so it should read F = mg - N. Checked on the page image, pdf p104.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 204" role="img" aria-label="Three lifts with a passenger: normal reaction equals mg at rest, exceeds mg accelerating up, zero in free fall" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><rect x="38" y="50" width="64" height="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="86" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="70" y1="93" x2="70" y2="118" stroke="currentColor" stroke-width="2"/><line x1="60" y1="102" x2="80" y2="102" stroke="currentColor" stroke-width="2"/><line x1="70" y1="118" x2="61" y2="138" stroke="currentColor" stroke-width="2"/><line x1="70" y1="118" x2="79" y2="138" stroke="currentColor" stroke-width="2"/><line x1="84" y1="120" x2="84" y2="140" stroke="currentColor" stroke-width="2"/><path d="M 84 140 l -4 -7 l 8 0 z" fill="currentColor"/><text x="100" y="136" font-size="8">mg</text><line x1="56" y1="120" x2="56" y2="98" stroke="currentColor" stroke-width="2"/><path d="M 56 98 l -4 7 l 8 0 z" fill="currentColor"/><text x="44" y="94" font-size="8">N</text><text x="70" y="162" font-size="9">N = mg</text><text x="70" y="176" font-size="8">rest / steady</text><rect x="148" y="50" width="64" height="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="86" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="180" y1="93" x2="180" y2="118" stroke="currentColor" stroke-width="2"/><line x1="170" y1="102" x2="190" y2="102" stroke="currentColor" stroke-width="2"/><line x1="180" y1="118" x2="171" y2="138" stroke="currentColor" stroke-width="2"/><line x1="180" y1="118" x2="189" y2="138" stroke="currentColor" stroke-width="2"/><line x1="194" y1="120" x2="194" y2="140" stroke="currentColor" stroke-width="2"/><path d="M 194 140 l -4 -7 l 8 0 z" fill="currentColor"/><text x="210" y="136" font-size="8">mg</text><line x1="166" y1="120" x2="166" y2="98" stroke="currentColor" stroke-width="2"/><path d="M 166 98 l -4 7 l 8 0 z" fill="currentColor"/><text x="154" y="94" font-size="8">N</text><text x="180" y="162" font-size="9">N &gt; mg</text><text x="180" y="176" font-size="8">accel up</text><rect x="258" y="50" width="64" height="95" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="290" cy="86" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="290" y1="93" x2="290" y2="118" stroke="currentColor" stroke-width="2"/><line x1="280" y1="102" x2="300" y2="102" stroke="currentColor" stroke-width="2"/><line x1="290" y1="118" x2="281" y2="138" stroke="currentColor" stroke-width="2"/><line x1="290" y1="118" x2="299" y2="138" stroke="currentColor" stroke-width="2"/><line x1="304" y1="120" x2="304" y2="140" stroke="currentColor" stroke-width="2"/><path d="M 304 140 l -4 -7 l 8 0 z" fill="currentColor"/><text x="320" y="136" font-size="8">mg</text><line x1="276" y1="120" x2="276" y2="98" stroke="currentColor" stroke-width="2"/><path d="M 276 98 l -4 7 l 8 0 z" fill="currentColor"/><text x="264" y="94" font-size="8">N</text><text x="290" y="162" font-size="9">N = 0</text><text x="290" y="176" font-size="8">free fall a = g</text><text x="180" y="196" font-size="9">the scale reads N, not mg  &#183;  a falling lift reads zero: total weightlessness</text></g></svg><p class="cap">Fig for 5.8.2, own drawing. Weight you FEEL is the normal reaction N. Cut the cable and N = 0. That is the astronaut's state in orbit: permanent free fall.</p></div>
+
+<div class="unit"><span class="utag">The four lift cases</span>
+<p><b>Case I, zero acceleration</b> (at rest or steady velocity, either way): F = 0 = mg - N → N = mg. You feel your normal weight.</p>
+<p><b>Case II, upward acceleration au</b> (starting up, or stopping while moving down): N - mg = mau → N = mg + mau &gt; mg. You feel heavier. The scale really reads more, it is not an illusion.</p>
+<p><b>Case III(a), downward acceleration ad</b> (starting down, or stopping while moving up): mg - N = mad → N = mg - mad &lt; mg. You feel lighter. The scale really reads less.</p>
+<p><b>Case III(b), free fall:</b> cables cut, ad = g → N = mg - mg = 0. Total weightlessness. The scale reads zero.</p>
+</div>
+<div class="unit"><span class="utag">Back to the satellite</span>
+<p>The satellite's centripetal acceleration IS the local gravitational acceleration g. Satellite plus astronaut are in continuous free fall together.</p>
+<p>∴ apparent weight = 0. Astronauts float. Changing position inside is genuinely hard.</p>
+<p>Why doesn't the satellite fall to the ground? Its tangential velocity keeps it circling. It falls around the Earth forever.</p>
+</div>
+
+<h2>5.8.3 Time period of a satellite</h2>
+<div class="unit"><span class="utag">From speed to period</span>
+<p>Circular orbit radius r = R + h. One revolution covers 2πr at speed vc, so vc = 2πr/T.</p>
+<p>Square it and use vc² = GM/r: GM/r = 4π²r²/T² → T² = 4π²r³/GM.</p>
+<p>∴ T = <b>2π√(r³/GM)</b> = 2π√((R+h)³/GM) — Eq (5.36). Note T² ∝ r³: Kepler's third law, derived for satellites.</p>
+<p>T ignores the satellite's mass. It depends on M, R and h. Higher projection → longer period.</p>
+<p>In terms of gh, since GM = gh(R+h)²: T = 2π√((R+h)/gh) = 2π√(r/gh) — Eq (5.37).</p>
+<p>Special case, h ≈ 0 and gh ≈ g: minimum period Tmin = <b>2π√(R/g)</b> — Eq (5.38).</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.10 · Polar satellite period (worked; printed as a second "Example 5.9")</span>
+<p>R = 6400 km = 6.4×10⁶ m, g = 9.8 m/s², orbit close to the surface.</p>
+<p>T = 2π√(R/g) = 2 × 3.14 × √(6.4×10⁶/9.8) = <b>5.075×10³ s ≈ 85 minutes</b>. ✓ book. This is why polar satellites manage about 16 orbits a day.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 5.11 · Period from the planet's density (worked, printed as "Example 5.10")</span>
+<p>Satellite close to the surface of a planet, so R + h ≈ R. Start: T = 2π√(R³/GM).</p>
+<p>M = ρV = (4/3)πR³ρ. Substitute: T = 2π√(R³/(G(4/3)πR³ρ)) = <b>√(3π/Gρ)</b>. The radius cancels: density alone sets the period. ✓ book.</p>
+</div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p94 prints "Example 5.9" for the critical-velocity example, and book p96 prints "Example 5.9" AGAIN for the polar-satellite period. The second should be Example 5.10, and the density example (printed "Example 5.10") should be Example 5.11. This companion numbers them 5.10 and 5.11. Checked on the page images, pdf p104 and p106.</p>
+</div>
+
+<h2>5.8.4 Binding energy of an orbiting satellite</h2>
+<div class="unit"><span class="utag">Energy accounts of a circular orbit</span>
+<p>Definition: the minimum energy a satellite needs to escape the Earth's pull is its binding energy.</p>
+<p>Kinetic energy: KE = ½mvc² = ½ × GMm/r = <b>+GMm/2r</b> — Eq (5.39), using vc² = GM/r.</p>
+<p>Potential energy: PE = potential × mass = (-GM/r) × m = <b>-GMm/r</b> — Eq (5.40).</p>
+<p>Total: TE = KE + PE = GMm/2r - GMm/r = <b>-GMm/2r</b> — Eq (5.41).</p>
+<p>TE is negative → the satellite is bound. Free means TE ≥ 0, so supply +GMm/2r. That is the binding energy.</p>
+</div>
+<div class="fig"><svg viewBox="0 0 360 256" role="img" aria-label="Energy curves for a circular orbit: kinetic positive, potential twice as deep negative, total exactly half negative" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="50" y1="110" x2="345" y2="110" stroke="currentColor"/><text x="336" y="124" font-size="9">r</text><line x1="50" y1="110" x2="50" y2="15" stroke="currentColor"/><text x="34" y="20" font-size="9">E</text><text x="70" y="106" font-size="8">0</text><path d="M 80 45 Q 140 85 200 98 T 340 108" fill="none" stroke="currentColor" stroke-width="2"/><text x="150" y="62" font-size="8">KE = +GMm/2r</text><path d="M 80 175 Q 140 135 200 122 T 340 112" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 3"/><text x="250" y="141" font-size="8">TE = -GMm/2r</text><path d="M 80 235 Q 150 165 220 138 T 340 116" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><text x="288" y="150" font-size="8">PE = -GMm/r</text><line x1="80" y1="45" x2="80" y2="235" stroke="currentColor" stroke-dasharray="3 2"/><text x="180" y="248" font-size="9">TE = KE + PE = -KE  &#183;  negative TE = bound  &#183;  binding energy = +GMm/2r</text></g></svg><p class="cap">Own figure for 5.8.4. PE sits twice as deep as KE is high, so the total lands at -GMm/2r. Give the satellite +GMm/2r and it is free.</p></div>
+
+<div class="unit"><span class="utag">Also: binding energy of a body resting on the surface</span>
+<p>Body at rest on the Earth: KE = 0, PE = -GMm/R, TE = -GMm/R.</p>
+<p>To free it, supply +GMm/R = mgR. This is Q3(v) in the exercises, solved there too.</p>
+</div>
+<h2>Exercises</h2>
+<h3>Q1. Choose the correct option</h3>
+<p><b>i. (C) the pole of the Earth.</b> g falls with altitude, so D is out. It falls with depth, so B is out. Rotation and the bulge cut it most at the equator, so A is out. Maximum at the poles.</p>
+<p><b>ii. (B) zero.</b> At the centre gd = g(1 - R/R) = 0, so weight mg = 0. Mass stays put, weight vanishes.</p>
+<p><b>iii. (A) the centre of the Earth.</b> Potential outside: V = -GM/r, rising toward zero at infinity. Inside, V keeps falling to -3GM/2R at the centre, its lowest value.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p97 prints option (C) of Q1(iii) as "a points inside the Earth but not at its centre". Should be "a point". Checked on the page image, pdf p107.</p>
+</div>
+<p><b>iv. (D) 3×10⁹ J.</b> Binding energy = |TE| = GMm/2r = KE. So KE = <b>3×10⁹ J</b>, positive. The negative options are traps: KE is never negative.</p>
+
+<h3>Q2. Answer the following questions</h3>
+<p><b>i. Kepler's law of equal areas:</b> the line joining a planet to the Sun sweeps equal areas in equal intervals of time. Cause: angular momentum conservation under a central force.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p97 prints "State Kepler's law equal of area". Should read "law of equal areas". Checked on the page image, pdf p107.</p>
+</div>
+<p><b>ii. Kepler's law of periods:</b> the square of a planet's period is proportional to the cube of the semi-major axis of its orbit. T² ∝ r³.</p>
+<p><b>iii. Dimensions of G:</b> from G = Fr²/(m1m2): [G] = [MLT⁻²][L²]/[M²] = [L³M⁻¹T⁻²].</p>
+<p><b>iv. Binding energy of a satellite:</b> the minimum energy that must be supplied to the satellite to free it from the Earth's gravitational influence. It lifts the total energy from -GMm/2r to zero.</p>
+<p><b>v. Geostationary satellite:</b> one revolving in the equatorial plane, in the Earth's rotation sense, with period 24 hours. It appears fixed over one spot. Used for communication.</p>
+<p><b>vi. Newton's law of gravitation:</b> every particle attracts every other particle. The force is proportional to the product of their masses. It is inversely proportional to the square of the distance between them. F = Gm1m2/r².</p>
+<p><b>vii. Escape velocity:</b> the minimum vertical speed from the surface that lets a body reach infinity. At that speed it never returns. ve = √(2GM/R) = 11.2 km/s for the Earth.</p>
+<p><b>viii. Variation of g with altitude:</b> gh = gR²/(R+h)², falling as 1/(R+h)². For h ≪ R: gh ≈ g(1 - 2h/R), a linear drop.</p>
+<p><b>ix. Escape speed depends on:</b> the planet's mass M and radius R only, through ve = √(2GM/R). Never on the body's own mass or on the launch direction (ignoring air).</p>
+<p><b>x. Planet to planet:</b> mass m never changes, it is the body's own property. Weight mg changes with the new planet's g.</p>
+<p><b>xi. Period of a geostationary satellite:</b> 24 hours, matching the Earth's rotation.</p>
+<p><b>xii. Law of gravitation in vector form:</b> F21 = G(m1m2/r²)(-r̂21) on m2 due to m1, and F12 = -F21. The minus sign carries the attraction: the force points from each mass toward the other.</p>
+<p><b>xiii. Gravitational constant:</b> G is the proportionality constant in F = Gm1m2/r², the force between two unit masses one unit apart. SI unit: N m²/kg².</p>
+<p><b>xiv. Why at least two stages:</b> one stage only throws the satellite vertically. Below ve it falls back, at or above ve it escapes. No vertical throw closes an orbit. Stage 1 gains the height, detaches, stage 2 turns 90° and supplies the horizontal vc that closes the orbit.</p>
+<p><b>xv. Orbits versus projection speed:</b> vh &lt; vc → ellipse, projection at apogee. vh = vc → circle. vc &lt; vh &lt; ve → ellipse, projection at perigee. vh = ve → parabola, never returns. vh &gt; ve → hyperbola, escapes. Below vc the orbit decays if it grazes air.</p>
+
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p98 heads the third exercise group "2. Answer the following questions in detail". The groups run 1, 2, 2, 4 — this one should be 3. This companion calls it Q3. Checked on the page image, pdf p108.</p>
+</div>
+<h3>Q3. Answer the following questions in detail (printed as a second "2.")</h3>
+<p><b>i. Critical velocity:</b> the exact horizontal speed for a circular orbit at height h. Gravity supplies the centripetal force: mvc²/r = GMm/r² → vc = √(GM/(R+h)) = √(gh(R+h)). Close to the surface: vc = √(gR) = 7.92 km/s.</p>
+<p><b>ii. Four uses of a communication satellite:</b> (1) long-distance telephony, (2) television transmission, (3) radio signal relay, (4) data and internet links across continents.</p>
+<p><b>iii. gh = g(R/(R+h))²:</b> gh = GM/(R+h)² and g = GM/R². Divide: gh/g = R²/(R+h)² → gh = g(R/(R+h))². ∎</p>
+<p><b>iv. Trajectory diagram:</b> see the five-cases figure in 5.8.1. Decaying ellipse for vh &lt; vc. Circle for vh = vc. Perigee-at-projection ellipse for vc &lt; vh &lt; ve. Parabola at vh = ve. Hyperbola for vh &gt; ve.</p>
+<p><b>v. Binding energy of a body at rest on the surface:</b> resting body has KE = 0 and PE = -GMm/R, so TE = -GMm/R. To free it, TE must reach 0. Supply <b>+GMm/R = mgR</b>. That is the binding energy.</p>
+<p><b>vi. Weightlessness:</b> the satellite's centripetal acceleration equals the local g. Satellite and astronaut fall together (free fall), so the floor exerts no normal reaction on the astronaut. Nothing presses, so nothing registers as weight. The astronaut still has mass, and gravity still pulls. Only the support force is gone.</p>
+<p><b>vii. The g(r) graph:</b> see the figure in 5.6. Straight line from 0 at the centre to g at r = R. Then the 1/r² fall beyond the surface. Peak exactly at the surface.</p>
+<p><b>viii. Maximum at the poles:</b> two reasons stack. Rotation cuts g by Rω²cos²θ, zero at the poles. The bulge puts the equator 22 km farther from the centre, cutting g there too. Both effects leave the poles highest: 9.8322 m/s².</p>
+<p><b>ix. Minimum at the equator:</b> the same two reasons, reversed. Full rotational cut Rω² at θ = 0, and the largest radius. Equator: 9.7804 m/s².</p>
+<p><b>x. Binding energy of an orbiting satellite:</b> definition as in Q2(iv). Derivation: KE = ½mvc² = GMm/2r, PE = -GMm/r, TE = -GMm/2r. Escape needs TE = 0, so BE = <b>+GMm/2r</b>, equal to the orbit's KE.</p>
+<p><b>xi. g at depth d:</b> the outer shells cancel (shell theorem). Inner sphere radius (R-d), mass M' = (4/3)π(R-d)³ρ. gd = GM'/(R-d)² = (4/3)πGρ(R-d). Divide by g = (4/3)πGρR: <b>gd = g(1 - d/R)</b>.</p>
+<p><b>xii. Kepler's three laws:</b> (1) orbits are ellipses with the Sun at one focus. (2) equal areas in equal times. (3) T² ∝ r³.</p>
+<p><b>xiii. The two formulas and their ratio:</b> depth: gd = g(1 - d/R) ≈ g(R-d)/R. Altitude (h ≪ R): gh ≈ g(1 - 2h/R) = g(R-2h)/R. Ratio: <b>gd/gh = (R-d)/(R-2h)</b>. ∎</p>
+<p><b>xiv. Critical velocity, factors:</b> definition and derivation as in Q3(i). Depends on the Earth's mass M and the orbit radius (R+h), equivalently on gh at that height. Not on the satellite's mass.</p>
+<p><b>xv. Escape speed:</b> definition as in Q2(vii). Derivation: energy conservation between surface and infinity, ½mve² - GMm/R = 0 + 0 → ve = √(2GM/R). For the Earth, 11.2 km/s.</p>
+<p><b>xvi. Two-stage launch:</b> stage 1 fires vertically and lifts the satellite to the target height. The launcher is rotated 90° by remote control and stage 1 detaches. Stage 2 fires horizontally and builds vh up to vc = √(GM/(R+h)). The satellite now circles. One stage alone cannot do this, because a purely vertical throw either falls back or escapes.</p>
+
+<h3>Q4. Solve the following problems</h3>
+<p><b>i. 640 km.</b> gd = g(1 - d/R) = 0.9g → d/R = 0.1 → d = 6400/10 = <b>640 km</b>. ✓ book.</p>
+<p><b>ii. 3.54 km/s.</b> Wooden Earth, M′ = 0.1M, same R. ve ∝ √M → ve′ = 11.2 × √0.1 = 11.2 × 0.316 = <b>3.54 km/s</b>. ✓ book.</p>
+<p><b>iii. KE = 40.02×10⁹ J, PE = -80.04×10⁹ J, TE = -40.02×10⁹ J, BE = 40.02×10⁹ J.</b> r = 6400 + 3600 = 10⁴ km = 10⁷ m. KE = GMm/2r = (6.67×10⁻¹¹ × 6×10²⁴ × 2000)/(2×10⁷) = 4.002×10¹⁰ = <b>40.02×10⁹ J</b> ✓ book. PE = -2KE = <b>-80.04×10⁹ J</b>. TE = -KE = <b>-40.02×10⁹ J</b>. BE = KE = <b>40.02×10⁹ J</b> ✓.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p98 prints "[Ans: KE = 40.02×10⁹J, PE = -80.09×10⁹J, TE = -40.07×10⁹J, BE = 40.02×10⁹J]". The printed PE and TE disagree with the book's own KE: PE = -2KE = -80.04×10⁹ J and TE = -KE = -40.02×10⁹ J, with the given data. Checked on the page image, pdf p108.</p>
+</div>
+<p><b>iv. 1×10⁴ km.</b> T² ∝ r³: (TA/TB)² = (rA/rB)³ → (1/8)² = (rA/rB)³ → rA/rB = 1/4 → rA = 4×10⁴/4 = <b>1×10⁴ km</b>. ✓ book.</p>
+<p><b>v. 3.5×10²² N.</b> F = GMsunMEarth/r² = 6.67×10⁻¹¹ × 1.99×10³⁰ × 5.98×10²⁴/(1.5×10¹¹)² = 3.53×10²² ≈ <b>3.5×10²² N</b>. ✓ book.</p>
+<p><b>vi. 8.889 m/s².</b> gh = GM/(R+h)² = 6.67×10⁻¹¹ × 5.98×10²⁴/(6.7×10⁶)² = 3.989×10¹⁴/4.489×10¹³ = <b>8.889 m/s²</b>. ✓ book.</p>
+<p><b>vii. 7.34×10³ m/s.</b> r = 6.4×10⁶ + 10⁶ = 7.4×10⁶ m. vc = √(GM/r) = √(6.67×10⁻¹¹ × 5.98×10²⁴/7.4×10⁶) = √(5.39×10⁷) = <b>7.34×10³ m/s</b>. ✓ book.</p>
+<p><b>viii. 3.69 m/s².</b> g_Mars = GM/R² = 6.67×10⁻¹¹ × 6.4×10²³/(3.4×10⁶)² = 4.269×10¹³/1.156×10¹³ = <b>3.69 m/s²</b>. ✓ book.</p>
+<p><b>ix. 1.004×10¹¹ J (book prints 5.02×10¹⁰ J).</b> Energy to take the object from the surface to infinity: E = GMm/R = 6.67×10⁻¹¹ × 6.4×10²⁴ × 800/3.4×10⁶ = 3.415×10¹⁷/3.4×10⁶ = <b>1.004×10¹¹ J</b>. The printed answer is exactly half of this, as if GMm/2R were used.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p99 prints "[Ans: 5.02×10¹⁰ J]". Removing an object from the surface to infinity costs GMm/R = 1.004×10¹¹ J, exactly double the printed value. The printed figure would be the binding energy of an ORBIT (GMm/2r), not of a resting body. Checked on the page image, pdf p109.</p>
+</div>
+<p><b>x. 6.69×10⁻¹¹ N m²/kg².</b> G = gR²/M = 9.8 × (6.4×10⁶)²/6×10²⁴ = 4.014×10¹⁴/6×10²⁴ = <b>6.69×10⁻¹¹ N m²/kg²</b>. ✓ book.</p>
+<p><b>xi. 9.8 kg-wt.</b> New planet: M′ = 7M, R′ = 2R → g′ = 7/4 g. Weight = 5.6 × 7/4 = <b>9.8 kg-wt</b>. ✓ book.</p>
+<p><b>xii. -2.08×10⁷ J/kg (book prints 2.08×10⁷ J).</b> Height 2R_E above the surface → r = 3R. V = -GM/3R = -6.67×10⁻¹¹ × 6×10²⁴/(3 × 6.4×10⁶) = -4.002×10¹⁴/1.92×10⁷ = <b>-2.08×10⁷ J/kg</b>. The magnitude matches the book. The sign and the unit do not.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Book p99 prints "[Ans: 2.08×10⁷ J]". Gravitational potential is negative (zero at infinity) and measured per unit mass: -2.08×10⁷ J/kg. Checked on the page image, pdf p109.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<p>1. A satellite's orbit radius doubles. What happens to vc and T?<br>Answer: vc falls by √2 (vc ∝ 1/√r). T grows by 2√2 (T ∝ r³ᐟ²).</p>
+<p>2. Why is g zero at the Earth's centre, even though all that mass surrounds you?<br>Answer: shell theorem. Every shell pulls you equally in all directions, so the forces cancel. Only the mass below you ever counts.</p>
+<p>3. From memory: ve, vc near the surface, and their ratio.<br>Answer: 11.2 km/s, 7.92 km/s, √2.</p>
+<p>4. An orbit has KE = 5×10⁹ J. State PE, TE and BE.<br>Answer: PE = -10×10⁹ J, TE = -5×10⁹ J, BE = +5×10⁹ J. PE is -2KE, TE is -KE, BE is +KE.</p>
+<p>5. Where in an elliptical orbit does a planet move fastest, and which law says so?<br>Answer: at perihelion, by the law of areas (equal areas in equal times).</p>
+
+<h2 class="ch">Spaced review plan</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write F = Gm1m2/r², gh and gd formulas, vc and ve from memory.</li>
+<li><b>In 3 days (15 min):</b> re-derive T = 2π√(r³/GM) and TE = -GMm/2r without looking. Redo Q4 (iii) and (ix).</li>
+<li><b>In a week (20 min):</b> re-answer Q2 (i)-(xv) aloud. Recompute Q4 (iv), (vii), (xi) with fresh numbers of your own.</li>
+<li><b>In a month (15 min):</b> explain weightlessness and the two-stage launch to a friend. Redo the g-by-latitude story from rotation and bulge alone.</li>
+</ol>
+<p><b>How this chapter went:</b> every printed answer was recomputed. All matched except four faults, all flagged: PE/TE of Q4(iii) inconsistent with the book's own KE, half-value answer in Q4(ix), missing minus and /kg in Q4(xii), and the duplicated Example 5.9. Next: Chapter 6, Mechanical Properties of Solids.</p>
+<div class="done"><p><b>Done</b></p></div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p5');
+  if (!root) return;
+  var KEY = 'kg-phys-ch4';
+  var NODES = {'A': 'Kepler', 'B': 'universal law', 'C': 'Cavendish + g', 'D': 'g variation', 'E': 'potential + escape', 'F': 'satellites + vc', 'G': 'weightless + T', 'H': 'binding energy'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['B', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G'], ['F', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p5-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p5-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

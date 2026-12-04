@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 14: Semiconductors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the materials behind every gadget you own. How solids conduct, and why a semiconductor sits between a metal and an insulator. Band theory: the valence band, the conduction band and the gap between them. Pure silicon and the hole. Doping with donors and acceptors for n-type and p-type material, under the one law ne·nh = ni². The p-n junction: diffusion, the depletion region, the potential barrier, forward and reverse bias. The diode's I-V curve, knee voltage, breakdown, and its two resistances. Then the pay-off: solar cell, photodiode, LED, transistor, integrated circuit and thermistor.</p>
+<p class="progress">Chapter 14 of 14 · Semiconductors</p>
+<h1>Chapter 14 · Semiconductors</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A semiconductor conducts better than an insulator and worse than a metal, and we tune its conductivity by doping. In a solid, the outer energy levels of many atoms split and merge into bands. In a metal the valence and conduction bands overlap. In a semiconductor a small gap of about 1 eV separates them, and in an insulator the gap is wide. Heat lifts a few electrons across the gap, and each one leaves a hole behind. Pure silicon conducts by electrons and holes equally, so ne = nh. Doping with pentavalent atoms adds free electrons and gives n-type. Doping with trivalent atoms adds holes and gives p-type. Through it all, ne·nh = ni². Join p-type to n-type and carriers diffuse across. The junction empties into a depletion region with a potential barrier, about 0.7 V for silicon and 0.3 V for germanium. Forward bias narrows the barrier and milliamperes flow. Reverse bias widens it and only microamperes leak, until breakdown. A diode passes current one way only. From p-n junctions come the solar cell, photodiode, LED, transistor and integrated circuit.</p>
+<p><b>Five facts carry the chapter.</b> (1) σ = nqµ: conductivity is carrier density × charge × mobility, and a semiconductor's σ rises with temperature while a metal's falls. (2) Bands decide everything: metals overlap, semiconductors gap about 1 eV, insulators gap about 5 eV. (3) A hole is a missing valence electron, and it behaves as a positive charge. (4) ne·nh = ni² holds in every semiconductor, pure or doped. (5) A p-n junction is a one-way gate: forward bias conducts milliamperes, reverse bias leaks microamperes until avalanche breakdown.</p>
+</div>
+<p><b>Time:</b> about 150 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then meet the bands.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">14 Semiconductors</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Read conductivity and σ = nqµ</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Place solids on the band picture</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Explain intrinsic conduction and holes</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Run doping: n-type, p-type, ne·nh = ni²</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Map the p-n junction and depletion region</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Read a diode's I-V curve and resistances</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Pick the right device, solar cell to thermistor</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-p14"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="83" y1="117" x2="160" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="50" x2="284" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="288" y1="64" x2="82" y2="200" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="86" y1="214" x2="160" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="211" y1="214" x2="284" y2="214" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="188" x2="310" y2="106" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">conduct</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">bands</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">holes</text></g><g class="kg-node" data-skill="D" transform="translate(60,214)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">doping</text></g><g class="kg-node" data-skill="E" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">junction</text></g><g class="kg-node" data-skill="F" transform="translate(310,214)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">diode</text></g><g class="kg-node" data-skill="G" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">devices</text></g></svg><div class="kg-status" id="kg-p14-status">Next: A - conduct</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. Silver, glass and silicon walk in. Which one is the semiconductor, and how can you tell?</b><br>
+Answer: silicon. Its conductivity is 1.56×10⁻³ S/m, far below silver at 6.30×10⁷ S/m and far above glass at 10⁻¹¹ to 10⁻¹⁵ S/m.</p>
+<p><b>2. You heat a copper wire and a silicon chip by the same amount. Whose conductivity rises?</b><br>
+Answer: the chip's. Heat lifts more carriers across the band gap, so silicon conducts better. In copper the same carriers scatter more, so its conductivity falls.</p>
+<p><b>3. Pure silicon has ne = nh = ni = 1.5×10¹⁶ m⁻³. Doping pushes nh to 4.5×10²² m⁻³. What is ne now?</b><br>
+Answer: ne = ni²/nh = (1.5×10¹⁶)²/(4.5×10²²) = 2.25×10³²/(4.5×10²²) = 5×10⁹ m⁻³. The product ne·nh stays locked at ni².</p>
+<p><b>4. A p-n junction has its p-side wired to the negative terminal of a battery. Which bias is this, and what current flows?</b><br>
+Answer: reverse bias. The barrier widens and only a few microamperes of leakage current flow.</p>
+<p><b>5. Your LED lamp, a solar calculator and a phone chip look unrelated. What do they share?</b><br>
+Answer: all three run on semiconductor devices, and every one of those devices is built on the p-n junction.</p>
+</div>
+<h2>14.1 Introduction</h2>
+<div class="unit"><span class="utag">One material family runs the modern world</span>
+<p>A cell phone, a smart watch, a computer and an LED lamp share one factor. Semiconductor devices make them work.</p>
+<p>Before semiconductors, materials came in two electrical types. Conductors like metals carry current easily. Insulators like glass block it.</p>
+<p>Silver conducts at 6.30×10⁷ S/m. Glass manages only about 10⁻¹⁰ S/m. Silicon sits between them at 1.56×10⁻³ S/m.</p>
+<p>A semiconductor's electrical properties can be tailored to our needs. We set its conductivity, and we set how that conductivity changes with temperature. That tunability is the whole game.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p242 intro quotes silver at 6.25×10⁷ Sm⁻¹, but Table 14.1 on the same page prints 6.30×10⁷ Sm⁻¹. The table value matches the standard figure for silver, so these notes use 6.30×10⁷. Checked on the page image, pdf p252.</p>
+</div>
+<h2>14.2 Electrical conduction in solids</h2>
+<div class="unit"><span class="utag">Three kinds of conductor</span>
+<p>Conduction is transport of charge carriers. It depends on temperature, carrier count, carrier mobility, crystal structure and defects.</p>
+<p><b>1. Conductors (metals).</b> A typical metal holds about 10²⁸ free electrons per m³. That huge carrier count makes metals conduct well.</p>
+<p><b>2. Insulators.</b> Glass, wood and rubber hold only about 10²³ free electrons per m³. Almost nothing moves, so almost nothing conducts.</p>
+<p><b>3. Semiconductors.</b> Silicon, germanium, gallium arsenide, gallium nitride and cadmium sulphide sit in between. We control their carrier count by design. They turn up in every gadget, from a cell phone to the International Space Station.</p>
+</div>
+<div class="unit"><span class="utag">The one formula for conductivity</span>
+<p>σ = nqµ, where n is the carrier density, q the charge on each carrier and µ the mobility.</p>
+<p>Mobility measures how easily a carrier moves under an external electric field. It depends on the carrier's mass, the crystal order, defects and impurities.</p>
+<p>Raise n or µ and σ rises. Doping raises n. That is the lever this chapter pulls.</p>
+</div>
+<div class="unit"><span class="utag">Conductivity ladder (Table 14.1, rebuilt from the page image)</span>
+<table class="ref">
+<tr><th>Material</th><th>σ (S/m)</th><th>Class</th></tr>
+<tr><td>Silver</td><td>6.30×10⁷</td><td>metal</td></tr>
+<tr><td>Copper</td><td>5.96×10⁷</td><td>metal</td></tr>
+<tr><td>Aluminium</td><td>3.5×10⁷</td><td>metal</td></tr>
+<tr><td>Gold</td><td>4.10×10⁷</td><td>metal</td></tr>
+<tr><td>Nichrome</td><td>9.09×10⁵</td><td>alloy</td></tr>
+<tr><td>Platinum</td><td>9.43×10⁶</td><td>metal</td></tr>
+<tr><td>Germanium</td><td>2.17</td><td>semiconductor</td></tr>
+<tr><td>Silicon</td><td>1.56×10⁻³</td><td>semiconductor</td></tr>
+<tr><td>Air</td><td>3×10⁻¹⁵ to 8×10⁻¹⁵</td><td>insulator</td></tr>
+<tr><td>Glass</td><td>10⁻¹¹ to 10⁻¹⁵</td><td>insulator</td></tr>
+<tr><td>Teflon</td><td>10⁻²⁵ to 10⁻²³</td><td>insulator</td></tr>
+<tr><td>Wood</td><td>10⁻¹⁶ to 10⁻²⁴</td><td>insulator</td></tr>
+</table>
+<p>Read the ladder this way. Metals bunch near 10⁷. Semiconductors sit near 1. Insulators sink below 10⁻¹⁰. The gap between silver and silicon is ten orders of magnitude, and silicon still conducts.</p>
+</div>
+<div class="unit"><span class="utag">Temperature flips the two families (book Fig 14.1, redrawn)</span>
+<svg viewBox="0 0 360 180" style="max-width:360px;display:block;margin:8px auto" role="img" aria-label="Conductivity versus temperature for a metal and a semiconductor">
+<line x1="45" y1="20" x2="45" y2="150" stroke="currentColor" stroke-width="1.5"/>
+<line x1="45" y1="150" x2="340" y2="150" stroke="currentColor" stroke-width="1.5"/>
+<text x="20" y="85" fill="currentColor" font-size="11" transform="rotate(-90 20 85)">σ</text>
+<text x="190" y="168" fill="currentColor" font-size="11" text-anchor="middle">T</text>
+<path d="M50 60 Q 190 80 335 130" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="250" y="122" fill="currentColor" font-size="11">metal</text>
+<path d="M50 135 Q 200 120 335 45" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="240" y="60" fill="currentColor" font-size="11">semiconductor</text>
+</svg>
+<p>Heat a metal and its fixed carriers scatter more, so σ falls. Heat a semiconductor and more electrons cross the gap, so σ rises.</p>
+<p>This opposite response is a useful property. It runs temperature sensors and many other devices.</p>
+</div>
+<div class="unit"><span class="utag">Three families of semiconductor</span>
+<p><b>Elemental:</b> silicon, germanium.</p>
+<p><b>Compound:</b> cadmium sulphide, zinc sulphide.</p>
+<p><b>Organic:</b> anthracene, doped phthalocyanines, polyaniline. Discovered relatively recently, with fewer applications so far.</p>
+<p>Elemental and compound semiconductors carry the electronics industry today.</p>
+<p>Silicon and germanium sit in group IV of the periodic table. Each has valence four, and its atoms bind by covalent bonds. At absolute zero every bond in a pure crystal is complete.</p>
+</div>
+
+<h2>14.3 Band theory of solids</h2>
+<div class="unit"><span class="utag">From one atom to a band</span>
+<p>An isolated atom keeps its electrons in discrete energy levels.</p>
+<p>Sodium, atomic number 11, runs 1s² 2s² 2p⁶ 3s¹. Its outermost 3s level holds one electron, though it can hold two.</p>
+<p>Bring two sodium atoms close. Their 3s electrons must now share levels. Pauli's exclusion principle forbids two electrons with the same quantum numbers in one level. So the 3s level splits into two sub-levels.</p>
+<p>Pack about 10²³ atoms into a solid, each 2-3 Å from its neighbour. Every level splits into that many sub-levels. The spacing shrinks so far that the levels blur into a near-continuum. That continuum is an energy band.</p>
+<p>Bands take the names of their parent levels: 1s band, 2s band, 2p band, and so on. Outer bands broaden more, because outer electrons interact more strongly. Inner core electrons barely notice their neighbours.</p>
+</div>
+<div class="unit"><span class="utag">Valence band, conduction band, energy gap</span>
+<p>The topmost occupied level is the valence level. Its band is the valence band. In sodium this band is half filled.</p>
+<p>The next band up is the conduction band. An electron that reaches it moves freely and conducts.</p>
+<p>In sodium the two bands overlap. Electrons slide up without gaining energy, so sodium conducts easily.</p>
+<p>In a semiconductor or insulator a gap separates the bands. This is the energy gap or band gap, Eg.</p>
+<p>The band diagram maps electron energy, not physical structure. It says nothing about where atoms sit.</p>
+</div>
+<div class="unit"><span class="utag">Who can climb the gap</span>
+<p>At absolute zero every level in a semiconductor's valence band is full, and the conduction band is empty. Nothing conducts.</p>
+<p>At temperature T, a few electrons gain thermal energy of order kT, with k the Boltzmann constant.</p>
+<p>If kT beats the gap, an electron jumps to the conduction band. Only valence electrons can jump, because lower bands are full and their electrons have nowhere to go.</p>
+<p>An applied electric field adds a smaller push. Only electrons near the top of the valence band gain from it and join conduction.</p>
+</div>
+<div class="unit"><span class="utag">One picture, three materials (book Fig 14.5, redrawn)</span>
+<svg viewBox="0 0 380 170" style="max-width:380px;display:block;margin:8px auto" role="img" aria-label="Band structure of a metal, a semiconductor and an insulator">
+<text x="60" y="14" fill="currentColor" font-size="11" text-anchor="middle">metal</text>
+<rect x="20" y="70" width="80" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="20" y="45" width="80" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60" y="118" fill="currentColor" font-size="10" text-anchor="middle">bands overlap</text>
+<text x="190" y="14" fill="currentColor" font-size="11" text-anchor="middle">semiconductor</text>
+<rect x="150" y="30" width="80" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="150" y="76" width="80" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="238" y1="54" x2="238" y2="76" stroke="currentColor" stroke-width="1"/>
+<text x="244" y="68" fill="currentColor" font-size="10">Eg ≈ 1 eV</text>
+<text x="190" y="118" fill="currentColor" font-size="10" text-anchor="middle">small gap</text>
+<text x="320" y="14" fill="currentColor" font-size="11" text-anchor="middle">insulator</text>
+<rect x="280" y="22" width="80" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="280" y="92" width="80" height="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="368" y1="46" x2="368" y2="92" stroke="currentColor" stroke-width="1"/>
+<text x="300" y="72" fill="currentColor" font-size="10">Eg ≈ 5 eV</text>
+<text x="320" y="132" fill="currentColor" font-size="10" text-anchor="middle">wide gap</text>
+</svg>
+<p><b>Metal:</b> the bands overlap, no gap. Electrons gain field energy freely and conduct.</p>
+<p><b>Semiconductor:</b> a small gap, about 1 eV or less. Thermal energy lifts some electrons across, and conduction follows.</p>
+<p><b>Insulator:</b> a wide gap. Diamond's gap is about 5.0 eV. Electrons almost never cross, so conduction nearly vanishes.</p>
+<p>The size of the gap sets the electronic personality of the solid.</p>
+</div>
+<div class="unit"><span class="utag">Gap sizes to remember (Table 14.2)</span>
+<table class="ref">
+<tr><th>Material</th><th>Energy gap at 300 K (eV)</th></tr>
+<tr><td>Silicon</td><td>1.12</td></tr>
+<tr><td>Germanium</td><td>0.66</td></tr>
+<tr><td>Diamond</td><td>5.47</td></tr>
+</table>
+<p>One electron volt is the energy an electron gains crossing one volt of potential difference. 1 eV = 1.6×10⁻¹⁹ J.</p>
+<p>Germanium's gap is smallest, so germanium conducts best of the three at room temperature. Diamond's huge gap makes it an insulator despite being a carbon crystal.</p>
+</div>
+
+<h2>14.4 Intrinsic semiconductor</h2>
+<div class="unit"><span class="utag">Pure silicon and the hole</span>
+<p>A pure semiconductor, pure silicon or pure germanium, is an intrinsic semiconductor.</p>
+<p>Silicon has atomic number 14 and configuration 1s² 2s² 2p⁶ 3s² 3p². Its valence is 4. Each atom forms four covalent bonds, and each atom sits at the centre of a tetrahedron of four neighbours.</p>
+<p>At absolute zero every valence electron stays bound. No carrier is free, and the crystal does not conduct.</p>
+<p>At room temperature thermal agitation breaks a few bonds. A freed electron moves to the conduction band. It leaves a vacancy in the valence band.</p>
+<p>That vacancy is a hole. A hole is the absence of an electron in the valence band, and it carries an effective positive charge.</p>
+</div>
+<div class="unit"><span class="utag">One jump, two carriers (book Fig 14.7, redrawn)</span>
+<svg viewBox="0 0 360 170" style="max-width:360px;display:block;margin:8px auto" role="img" aria-label="An electron jumps the gap and leaves a hole">
+<rect x="60" y="25" width="180" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="248" y="42" fill="currentColor" font-size="11">conduction band</text>
+<rect x="60" y="115" width="180" height="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="248" y="132" fill="currentColor" font-size="11">valence band</text>
+<circle cx="150" cy="38" r="5" fill="currentColor"/>
+<text x="162" y="42" fill="currentColor" font-size="11">free electron</text>
+<path d="M150 100 L150 48" stroke="currentColor" stroke-width="1.5" marker-end="url(#kg-arrow)"/>
+<text x="158" y="80" fill="currentColor" font-size="11">thermal energy ≥ Eg</text>
+<circle cx="150" cy="128" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="90" y="150" fill="currentColor" font-size="11">hole left behind</text>
+<circle cx="95" cy="128" r="3.5" fill="currentColor"/>
+<circle cx="115" cy="128" r="3.5" fill="currentColor"/>
+<circle cx="185" cy="128" r="3.5" fill="currentColor"/>
+</svg>
+<p>Every electron that jumps creates exactly one hole. So for an intrinsic semiconductor, nh = ne.</p>
+</div>
+<div class="unit"><span class="utag">Current runs both ways at once</span>
+<p>A semiconductor in a circuit carries current with two carrier types.</p>
+<p>Electrons, negatively charged, drift towards the positive terminal. Holes, effectively positive, drift towards the negative terminal.</p>
+<p>Both drifts add to the same current. This two-carrier mechanism sets semiconductors apart from metals, where only electrons move.</p>
+</div>
+<h2>14.5 Extrinsic semiconductors</h2>
+<div class="unit"><span class="utag">Doping: a little impurity does the work</span>
+<p>Pure silicon conducts poorly at room temperature. No practical device runs on it.</p>
+<p>Doping fixes this: add a small, controlled amount of a suitable impurity. The doped crystal is an extrinsic semiconductor. The impurity is the dopant, and the original atoms are the hosts.</p>
+<p>The dopant must not disturb the crystal structure. Its size and electronic configuration must fit the host.</p>
+<p>Silicon and germanium take pentavalent dopants: phosphorus, arsenic, antimony. They also take trivalent dopants: boron, aluminium, indium.</p>
+<p>Pentavalent doping gives n-type. Trivalent doping gives p-type.</p>
+</div>
+<div class="unit"><span class="utag">n-type: one spare electron per dopant</span>
+<p>A pentavalent atom replaces a silicon atom. Four of its electrons complete the four covalent bonds. The fifth electron stays weakly bound to its parent.</p>
+<p>Freeing that fifth electron costs very little energy: 0.01 eV for germanium, 0.05 eV for silicon. Room temperature pays it easily.</p>
+<p>Each dopant atom donates one electron, so the dopant is a donor. The donor atom becomes a positively charged ion, fixed in the lattice.</p>
+<p>Donor levels sit in the band gap, just below the conduction band. Electrons there jump across with ease.</p>
+<p>Some electrons and holes also come from thermally broken host bonds, and they recombine continuously. The donated electrons win by numbers: ne ≫ nh. Electrons are the majority carriers and holes the minority. Hence the name n-type.</p>
+</div>
+<div class="unit"><span class="utag">By the numbers</span>
+<p>One cm³ of a metal or semiconductor holds about 10²² atoms.</p>
+<p>1 cm³ of pure germanium at 20 °C holds about 4.2×10²² atoms, but only 2.5×10¹³ free electrons and 2.5×10¹³ holes.</p>
+<p>Add 0.001% arsenic and the same volume gains 10¹⁷ extra free electrons. Conductivity rises by a factor of 10,000.</p>
+<p>Doping is measured in parts per million, one impurity atom per million host atoms. A pinch of impurity moves conductivity by orders of magnitude.</p>
+</div>
+<div class="unit"><span class="utag">p-type: one missing electron per dopant</span>
+<p>A trivalent atom has one valence electron fewer than silicon. It bonds with three neighbours, and the fourth bond stays incomplete.</p>
+<p>An electron from a neighbouring silicon atom can complete that bond. It leaves a vacancy, a hole, where it came from.</p>
+<p>Each trivalent atom accepts an electron, so the dopant is an acceptor. The acceptor atom becomes a negatively charged ion.</p>
+<p>Acceptor levels sit in the band gap, just above the valence band. Valence electrons hop up into them and leave holes behind. Holes outnumber electrons: nh ≫ ne. Holes are the majority carriers. Hence p-type.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p248 says "Since each donar trivalent atom can accept an electron". The word should be acceptor, since the sentence defines the acceptor impurity. As printed, "donar" is neither "donor" nor "acceptor". Checked on the page image, pdf p258.</p>
+</div>
+<div class="unit"><span class="utag">Feature check: n-type</span>
+<p>1. Donor atoms lose electrons and become positive ions.</p>
+<p>2. Free electrons far outnumber holes, ne ≫ nh. Electrons are the majority carriers.</p>
+<p>3. Under an external supply, majority electrons and minority holes both conduct.</p>
+</div>
+<div class="unit"><span class="utag">Feature check: p-type</span>
+<p>1. Acceptor atoms gain electrons and become negative ions.</p>
+<p>2. Holes far outnumber electrons, nh ≫ ne. Holes are the majority carriers.</p>
+<p>3. Under an external supply, majority holes and minority electrons both conduct.</p>
+</div>
+<div class="unit"><span class="utag">Both stay neutral, and one law binds them</span>
+<p>An n-type crystal holds extra electrons, but its donor atoms turned into positive ions. Charge balances, and the crystal stays neutral as a whole.</p>
+<p>A p-type crystal holds extra holes, but its acceptor atoms turned negative. Same story: neutral overall.</p>
+<p>Here "excess" counts only the carriers beyond what the covalent bonds need.</p>
+<p>The binding law: ne·nh = ni², with ni the intrinsic carrier density. Raise one carrier count by doping and the other falls to keep the product fixed.</p>
+</div>
+<div class="unit"><span class="utag">Worked examples: the doping arithmetic</span>
+<p>Example 14.1 - carriers after doping.</p>
+<p>A pure Si crystal has 4×10²⁸ atoms m⁻³, doped at 1 ppm with antimony. ni = 1.2×10¹⁶ m⁻³. Find ne and nh.</p>
+<p>Sb atoms = 4×10²⁸/10⁶ = 4×10²² m⁻³. Each donates one electron.</p>
+<p>ne = 4×10²² m⁻³ ✓</p>
+<p>nh = ni²/ne = (1.2×10¹⁶)²/(4×10²²) = 1.44×10³²/(4×10²²) = 3.6×10⁹ m⁻³ ✓</p>
+<p>Check the imbalance: one dopant in a million atoms still beats the intrinsic carriers by six orders of magnitude.</p>
+<p>Example 14.2 - find the minority count.</p>
+<p>Pure silicon at 300 K has ne = nh = 1.5×10¹⁶ m⁻³. Indium doping raises nh to 4.5×10²² m⁻³. Find ne.</p>
+<p>ne = ni²/nh = (1.5×10¹⁶)²/(4.5×10²²) = 2.25×10³²/(4.5×10²²) = 5×10⁹ m⁻³ ✓</p>
+</div>
+<div class="unit"><span class="utag">How a hole "moves"</span>
+<p>Picture a p-type bar across a battery. Electrons near the positive terminal hop into nearby holes. New holes open where those electrons sat. The next electrons hop again, and the holes appear to drift towards the negative terminal.</p>
+<p>Only electrons physically move. The hole is a moving vacancy, but it behaves exactly like a positive charge.</p>
+<p>The hops are indirect, so the effective drift is slower. Hole mobility is less than electron mobility. This is why n-type material conducts a little better than p-type at the same doping.</p>
+</div>
+
+<h2>14.6 The p-n junction</h2>
+<div class="unit"><span class="utag">Where two types meet</span>
+<p>Fuse n-type and p-type material together and you get a p-n junction. This junction sits under almost every modern electronic device.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p249 prints the bold heading "Diffision:". It should be "Diffusion". Checked on the page image, pdf p259.</p>
+</div>
+<div class="unit"><span class="utag">Diffusion across the junction</span>
+<p>At the junction, the n-side holds many electrons and the p-side holds many holes. A steep density gradient forms on both sides.</p>
+<p>Electrons migrate from the n-side to the p-side and fill holes there. They leave positively charged donor ions behind on the n-side.</p>
+<p>Effectively, holes migrate from the p-side into the n-region. They leave negatively charged acceptor ions behind on the p-side.</p>
+<p>This transfer of electrons and holes across the junction is diffusion. How far it runs depends on the donor and acceptor densities on the two sides.</p>
+</div>
+<div class="unit"><span class="utag">The depletion region and its barrier (book Fig 14.17, redrawn)</span>
+<svg viewBox="0 0 380 190" style="max-width:380px;display:block;margin:8px auto" role="img" aria-label="Depletion region and potential barrier across a p-n junction">
+<rect x="30" y="30" width="130" height="80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="230" y="30" width="120" height="80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<rect x="160" y="30" width="70" height="80" fill="currentColor" opacity="0.12"/>
+<text x="95" y="22" fill="currentColor" font-size="11" text-anchor="middle">p-type</text>
+<text x="290" y="22" fill="currentColor" font-size="11" text-anchor="middle">n-type</text>
+<text x="195" y="22" fill="currentColor" font-size="10" text-anchor="middle">depletion</text>
+<text x="168" y="50" fill="currentColor" font-size="11">−</text><text x="168" y="70" fill="currentColor" font-size="11">−</text><text x="168" y="90" fill="currentColor" font-size="11">−</text>
+<text x="214" y="50" fill="currentColor" font-size="11">+</text><text x="214" y="70" fill="currentColor" font-size="11">+</text><text x="214" y="90" fill="currentColor" font-size="11">+</text>
+<text x="60" y="55" fill="currentColor" font-size="10">⊖ acceptor ions</text>
+<text x="255" y="55" fill="currentColor" font-size="10">⊕ donor ions</text>
+<line x1="30" y1="150" x2="160" y2="150" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160" y1="150" x2="230" y2="130" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230" y1="130" x2="350" y2="130" stroke="currentColor" stroke-width="1.5"/>
+<text x="90" y="168" fill="currentColor" font-size="10">lower potential</text>
+<text x="240" y="122" fill="currentColor" font-size="10">higher potential</text>
+<text x="185" y="168" fill="currentColor" font-size="10">barrier</text>
+</svg>
+<p>Diffusion piles negative acceptor ions on the p-side and positive donor ions on the n-side. A potential difference builds across the junction: the potential barrier.</p>
+<p>The barrier runs about 0.6-0.7 V for silicon and 0.3-0.35 V for germanium. It exists with no external supply connected.</p>
+<p>The barrier blocks further diffusion, and an electrostatic equilibrium settles in.</p>
+<p>No free carriers can live where the barrier rules. A strip on either side of the junction empties of carriers. This strip is the depletion layer or depletion region.</p>
+<p>The n-side sits at the higher potential, the p-side at the lower. An electric field points across the junction from n to p.</p>
+</div>
+<div class="unit"><span class="utag">Five features of the depletion region</span>
+<p>1. It forms by diffusion of electrons from the n-region to the p-region, which leaves positive ions on the n-side.</p>
+<p>2. The p-region accumulates electrons, negative charges, and the n-region accumulates holes, positive charges.</p>
+<p>3. The accumulated charges build the potential barrier, which blocks further charge flow.</p>
+<p>4. No free charges remain in the region.</p>
+<p>5. The n-side of the region sits at higher potential than the p-side.</p>
+</div>
+<div class="unit"><span class="utag">Biasing: an outside voltage steers the junction</span>
+<p>Carriers need extra energy to cross the barrier. An external voltage supplies or withholds that energy.</p>
+<p><b>Forward bias:</b> p-side to the positive terminal, n-side to the negative. The external voltage opposes the built-in barrier, and the barrier narrows. Electrons in the n-region and holes in the p-region are pushed towards the junction. They cross easily and carry current. A few milliamperes, about 10⁻³ A, flow.</p>
+<p><b>Reverse bias:</b> p-side to the negative terminal, n-side to the positive. The external voltage adds to the built-in barrier, and the barrier widens. Carriers are pulled away from the junction. Almost none cross. Only a few microamperes, about 10⁻⁶ A, leak through.</p>
+<p>So the junction is a one-way switch. It conducts in forward bias and blocks in reverse bias.</p>
+</div>
+<div class="unit"><span class="utag">How a real junction is made</span>
+<p>The "fusing" picture is a simplification. In practice a junction grows inside a single silicon or germanium crystal.</p>
+<p>Controlled amounts of donor and acceptor impurities are added, and the crystal is heated in a furnace. The impurities grow on either side, electrons and holes combine at the centre, and the depletion region forms.</p>
+<p>The crystal is then cut into transverse sections with electrodes attached, yielding hundreds of diodes. All semiconductor devices, integrated circuits included, are made by growing junctions where they are needed.</p>
+<p>One more detail. Hole mobility lags electron mobility, so the hole current lags too. Makers raise the doping in the p-region to balance the two currents through the junction.</p>
+</div>
+
+<h2>14.7 The p-n junction diode</h2>
+<div class="unit"><span class="utag">A junction with terminals</span>
+<p>Add metallic connectors to both sides of a p-n junction and you have a junction diode. The name means two electrodes.</p>
+<p>The p-side is the anode and the n-side is the cathode. The circuit symbol's arrow points along the conventional current.</p>
+<p>Forward biased means the anode sits at higher potential than the cathode. Reverse biased means the anode sits lower. Zero biased means no external voltage at all.</p>
+</div>
+<div class="unit"><span class="utag">Forward bias: low resistance, big current</span>
+<p>Positive terminal to the anode, negative to the cathode.</p>
+<p>The depletion layer narrows, and the junction offers a low-resistance path. A few milliamperes flow through a typical diode.</p>
+<p>Carriers cross easily for two reasons. The barrier is narrower, and the field pushes carriers towards the junction with extra energy.</p>
+<p>Above the knee the diode nearly short-circuits. A series resistor limits the current, or Joule heating destroys the device.</p>
+</div>
+<div class="unit"><span class="utag">The forward I-V curve (book Fig 14.24, redrawn)</span>
+<svg viewBox="0 0 360 190" style="max-width:360px;display:block;margin:8px auto" role="img" aria-label="Forward biased diode I-V characteristic with knee">
+<line x1="45" y1="15" x2="45" y2="160" stroke="currentColor" stroke-width="1.5"/>
+<line x1="45" y1="160" x2="345" y2="160" stroke="currentColor" stroke-width="1.5"/>
+<text x="18" y="90" fill="currentColor" font-size="11" transform="rotate(-90 18 90)">I</text>
+<text x="195" y="178" fill="currentColor" font-size="11" text-anchor="middle">V</text>
+<path d="M45 160 L200 155 Q 235 150 250 120 L 275 40" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="235" y1="160" x2="235" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="235" y1="150" x2="250" y2="150" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="222" y="175" fill="currentColor" font-size="10">knee</text>
+<text x="255" y="110" fill="currentColor" font-size="10">sharp rise</text>
+</svg>
+<p>The current crawls at first, then rises sharply at the knee. The knee voltage is about 0.7 V for silicon and 0.3 V for germanium.</p>
+</div>
+<div class="unit"><span class="utag">Reverse bias: high resistance, tiny leak</span>
+<p>Positive terminal to the cathode, negative to the anode.</p>
+<p>The depletion layer widens, and the junction behaves as a high resistance. Practically no current flows as reverse voltage grows.</p>
+<p>A small leakage current of a few microamperes does pass, fed by thermally generated carriers.</p>
+<p>Push the reverse voltage far enough and the junction overheats. Covalent bonds break, carriers flood in, and the current jumps. This is avalanche breakdown, and the diode stops behaving like a diode.</p>
+</div>
+<div class="unit"><span class="utag">The reverse characteristic (book Fig 14.26, redrawn)</span>
+<svg viewBox="0 0 360 190" style="max-width:360px;display:block;margin:8px auto" role="img" aria-label="Reverse biased diode characteristic with breakdown">
+<line x1="200" y1="15" x2="200" y2="165" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30" y1="120" x2="340" y2="120" stroke="currentColor" stroke-width="1.5"/>
+<text x="335" y="112" fill="currentColor" font-size="11">V</text>
+<text x="206" y="28" fill="currentColor" font-size="11">I</text>
+<path d="M200 120 L70 122 Q 55 124 52 145 L 50 160" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="70" y="112" fill="currentColor" font-size="10">µA leak</text>
+<text x="60" y="165" fill="currentColor" font-size="10">breakdown</text>
+<path d="M200 120 L240 118 Q 280 112 320 60" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="255" y="100" fill="currentColor" font-size="10">forward side</text>
+</svg>
+<p>Left of the axis: the tiny reverse leak, then the sudden plunge at breakdown. Right of the axis: the forward rise past the knee.</p>
+</div>
+<div class="unit"><span class="utag">Zero bias: busy but balanced</span>
+<p>Short the diode's terminals with no supply attached. Some majority carriers still carry enough thermal energy to cross the barrier, making a forward current.</p>
+<p>Minority carriers, a few electrons in the p-region and a few holes in the n-region, drift the other way and make a reverse current.</p>
+<p>The barrier blocks more majority carriers, and the two streams balance. Net current is zero. This is dynamic equilibrium.</p>
+<p>Raise the temperature and more minority carriers appear, so the leakage grows. Still no current flows outside, because the diode sits in no circuit.</p>
+</div>
+<div class="unit"><span class="utag">Two resistances of a diode</span>
+<p>An ideal diode offers zero resistance in forward bias and infinite resistance in reverse bias.</p>
+<p><b>Static (DC) resistance Rg:</b> the ratio of DC voltage across the diode to the DC current through it at one operating point. Rg = V/I.</p>
+<p><b>Dynamic (AC) resistance rg:</b> the ratio of a small voltage change to the current change it causes. rg = ΔV/ΔI. It equals the reciprocal of the curve's slope at that point, so it changes with the operating voltage.</p>
+</div>
+<div class="unit"><span class="utag">Worked example: the ideal diode in a network</span>
+<p>Example 14.3 - resistance between A and B.</p>
+<p>Two branches join A to B: the top branch holds a 30 Ω resistor and an ideal diode, the bottom branch a 30 Ω resistor. Find RAB with the diode forward biased, then reverse biased.</p>
+<p>(1) Forward biased: the ideal diode conducts, so two 30 Ω resistors sit in parallel.</p>
+<p>RAB = (30×30)/(30+30) = 900/60 = 15 Ω ✓</p>
+<p>(2) Reverse biased: the diode branch is open, and only the bottom branch conducts.</p>
+<p>RAB = 30 Ω ✓</p>
+</div>
+
+<h2>14.8 Semiconductor devices: the balance sheet</h2>
+<div class="unit"><span class="utag">Six advantages</span>
+<p>1. Electronic properties can be tuned to the requirement.</p>
+<p>2. Small in size and light in weight.</p>
+<p>3. They run on a few millivolts and microampere-to-milliampere currents, so they consume little power.</p>
+<p>4. Almost no heating, so they stay thermally stable.</p>
+<p>5. Small size means fast operation.</p>
+<p>6. They can be fabricated into integrated circuits.</p>
+</div>
+<div class="unit"><span class="utag">Six disadvantages</span>
+<p>1. Sensitive to electrostatic charges.</p>
+<p>2. Not very useful for controlling high power.</p>
+<p>3. Sensitive to radiation.</p>
+<p>4. Sensitive to temperature fluctuations.</p>
+<p>5. Need controlled manufacturing conditions.</p>
+<p>6. Very few materials are semiconductors.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p255, disadvantage 2 prints "Not vary useful" where it should be "very", and disadvantage 6 prints "matreials" where it should be "materials". Checked on the page image, pdf p265.</p>
+</div>
+<h2>14.9 Applications of semiconductors and the p-n junction diode</h2>
+<div class="unit"><span class="utag">Seven devices to know</span>
+<p><b>1. Solar cell.</b> Converts light energy into electrical energy. Powers remote areas, satellites, space probes and space stations.</p>
+<p><b>2. Photo resistor.</b> Its resistance changes when light falls on it.</p>
+<p><b>3. Bipolar junction transistor.</b> Two junctions, three terminals, in p-n-p or n-p-n form. Conduction uses both holes and electrons. Found in almost all semiconductor devices.</p>
+<p><b>4. Photodiode.</b> Conducts when illuminated.</p>
+<p><b>5. LED, the light emitting diode.</b> Emits light when current passes. Household LED lamps use this technology: less power, smaller size, longer life, cost effective.</p>
+<p><b>6. Solid state laser.</b> A special LED that emits light of one specific frequency. Small and low-power.</p>
+<p><b>7. Integrated circuits.</b> Hundreds of diodes and transistors on one small chip do the work of many large circuits.</p>
+<p>The junction diode is the basic block of them all. A device can hold more than one junction, and dopant concentrations tune its properties.</p>
+</div>
+<h2>14.10 Thermistor</h2>
+<div class="unit"><span class="utag">A resistor that reads temperature</span>
+<p>A thermistor is a temperature-sensitive resistor, made from thermally sensitive metal oxide semiconductors.</p>
+<p><b>NTC, negative temperature coefficient:</b> resistance falls as temperature rises. Used as temperature sensors and in temperature control circuits.</p>
+<p><b>PTC, positive temperature coefficient:</b> resistance rises as temperature rises. Wired in series as a reusable fuse, limiting current against over-current conditions.</p>
+<p>Thermistors are very sensitive: a small temperature change causes a large resistance change. Their small size lets them read the temperature of a small area. Both types see heavy industrial use.</p>
+</div>
+<div class="unit"><span class="utag">Electric versus electronic devices</span>
+<p><b>Electric devices</b> convert electrical energy into another form. A fan makes mechanical energy, a geyser makes heat. They use good conductors, work from milliamperes to amperes, and consume moderate to high power. A typical geyser draws 2.0 to 2.50 kW. They are larger and costlier.</p>
+<p><b>Electronic devices</b> work by controlling sequential changes in current through a cell. A calculator, a cell phone, a smart watch, a TV remote. Built from semiconductors, they work from nanoamperes to microamperes, sip energy, and stay compact and cheap.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span>
+<p>Book p255, in the same "Do you know" box, prints "milli ampers (mA)" where it should be amperes. The same box writes "for electronic circuits it is nano-ampere to µA" with a stray "it is". Checked on the page image, pdf p265.</p>
+</div>
+
+<h2 class="ch">Exercises</h2>
+<h3>Q1 · Choose the correct option</h3>
+<div class="q">
+<p><b>i) Electric conduction through a semiconductor is due to:</b> (A) electrons. (B) holes. (C) none of these. (D) both electrons and holes.<br>
+Answer: (D). Semiconductors carry current with electrons drifting one way and holes the other. Both drifts add to the same current.</p>
+<p><b>ii) The energy levels of holes are:</b> (A) in the valence band. (B) in the conduction band. (C) in the band gap but close to valence band. (D) in the band gap but close to conduction band.<br>
+Answer: (A). A hole is a missing electron in the valence band, so the hole lives in the valence band.</p>
+<p><b>iii) Current through a reverse biased p-n junction increases abruptly at:</b> (A) breakdown voltage. (B) 0.0 V. (C) 0.3 V. (D) 0.7 V.<br>
+Answer: (A). At breakdown the junction overheats, covalent bonds break, and carriers flood in. 0.3 V and 0.7 V are knee voltages, which belong to forward bias.</p>
+<p><b>iv) A reverse biased diode is equivalent to:</b> (A) an off switch. (B) an on switch. (C) a low resistance. (D) none of the above.<br>
+Answer: (A). Reverse bias widens the barrier and only microamperes leak, so the diode acts as an open, off switch.</p>
+<p><b>v) The potential barrier in a p-n diode is due to:</b> (A) depletion of positive charges near the junction. (B) accumulation of positive charges near the junction. (C) depletion of negative charges near the junction. (D) accumulation of positive and negative charges near the junction.<br>
+Answer: (D). Negative acceptor ions gather on the p-side and positive donor ions on the n-side. Both accumulations together build the barrier.</p>
+</div>
+
+<h3>Q2 · Answer the following questions</h3>
+<div class="q">
+<p><b>i) What is the importance of energy gap in a semiconductor?</b><br>
+The gap decides how easily electrons reach the conduction band, so it sets the conductivity. It is small, about 1 eV, so heat or light can lift electrons across at room temperature. The gap also decides what photon energies the material absorbs or emits, which is why gap size picks the colour of an LED.</p>
+<p><b>ii) Which element would you use as an impurity to make germanium an n-type semiconductor?</b><br>
+Any pentavalent element: phosphorus, arsenic or antimony. Each dopant atom donates one free electron, and electrons become the majority carriers.</p>
+<p><b>iii) What causes a larger current through a p-n junction diode when forward biased?</b><br>
+Two causes. The external voltage opposes the built-in barrier, so the depletion region narrows. And the field pushes majority carriers towards the junction with extra energy. Carriers cross easily, so a few milliamperes flow instead of microamperes.</p>
+<p><b>iv) On which factors does the electrical conductivity of a pure semiconductor depend at a given temperature?</b><br>
+From σ = nqµ: the carrier density n and the mobility µ. Mobility itself depends on carrier mass, crystal order, structural defects and impurity content. At a fixed temperature in a pure crystal, the gap fixes n, so mobility is the remaining lever.</p>
+<p><b>v) Why is the conductivity of an n-type semiconductor greater than that of a p-type semiconductor even when both have the same level of doping?</b><br>
+Because mobility differs. In n-type the majority carriers are electrons, which drift directly. In p-type the majority carriers are holes, and hole motion is an indirect relay of electron hops, so hole mobility is lower. Same n, lower µ, lower σ for p-type.</p>
+</div>
+<h3>Q3 · Answer in detail</h3>
+<div class="q">
+<p><b>i) Explain how solids are classified on the basis of band theory of solids.</b><br>
+In a solid, atomic levels split into bands. The topmost occupied band is the valence band, and the next one up is the conduction band. In metals the two bands overlap with no gap, so electrons gain field energy freely and conduct well. In semiconductors a small gap of about 1 eV separates the bands, so thermal energy lifts some electrons across and conduction is moderate and temperature-sensitive. In insulators the gap is wide, about 5 eV for diamond, so electrons almost never cross and conduction nearly vanishes. The size of the gap classifies the solid.</p>
+<p><b>ii) Distinguish between intrinsic and extrinsic semiconductors.</b><br>
+An intrinsic semiconductor is pure silicon or germanium. Its carriers come only from thermally broken bonds, so ne = nh and conduction is poor at room temperature. An extrinsic semiconductor is doped with pentavalent or trivalent impurities. Doping supplies most carriers, so one type dominates: ne ≫ nh in n-type, nh ≫ ne in p-type. Doping sets its conductivity far higher, and makers quote the doping level in parts per million.</p>
+<p><b>iii) Explain the importance of the depletion region in a p-n junction diode.</b><br>
+Diffusion sweeps carriers out of a strip around the junction, leaving the depletion region with its potential barrier. The barrier blocks further diffusion and sets the threshold for conduction. Forward bias narrows the region and current flows. Reverse bias widens it and current stops. This one-way behaviour, the working principle of the diode, exists only because the depletion region exists.</p>
+<p><b>iv) Explain the I-V characteristic of a forward biased junction diode.</b><br>
+As forward voltage rises from zero, the current first grows very slowly, because the barrier still stands. Near the knee voltage, about 0.7 V for silicon and 0.3 V for germanium, the barrier collapses and the current rises sharply. Beyond the knee the diode acts almost as a short circuit, so a series resistor must limit the current against Joule heating damage.</p>
+<p><b>v) Discuss the effect of external voltage on the width of the depletion region of a p-n junction.</b><br>
+In forward bias the external voltage opposes the built-in barrier, pushes majority carriers towards the junction, and the depletion region narrows. In reverse bias the external voltage adds to the barrier, pulls majority carriers away from the junction, and the region widens. Narrow region means low resistance and milliamperes. Wide region means high resistance and microamperes.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>Name the three classes of electrical conductor, with the free-electron count per m³ for a metal and an insulator.</li>
+<li>Write σ in terms of carrier density, charge and mobility. How does σ change with temperature for a metal and for a semiconductor?</li>
+<li>Define valence band, conduction band and energy gap. Give the gaps of silicon, germanium and diamond.</li>
+<li>What is a hole? Why does nh = ne hold in an intrinsic semiconductor?</li>
+<li>What is doping? Name two donor and two acceptor impurities for silicon.</li>
+<li>Write the law connecting ne, nh and ni. A crystal with ni = 1.5×10¹⁶ m⁻³ is doped to ne = 3×10²¹ m⁻³. Find nh.</li>
+<li>Explain how the depletion region and the potential barrier form at a p-n junction. Give the barrier values for silicon and germanium.</li>
+<li>Define forward bias and reverse bias, with the order of current in each.</li>
+<li>Sketch the forward I-V curve of a diode. Mark the knee and give both knee voltages.</li>
+<li>Define static and dynamic resistance of a diode.</li>
+<li>Name seven semiconductor devices, and the two types of thermistor with one use of each.</li>
+</ol>
+<div class="soln">
+<p>1. Conductors, semiconductors, insulators. A metal holds about 10²⁸ free electrons per m³, an insulator about 10²³.</p>
+<p>2. σ = nqµ. For a metal σ falls as temperature rises. For a semiconductor σ rises, because more carriers cross the gap.</p>
+<p>3. Valence band: the topmost occupied band. Conduction band: the next band above it, where electrons move freely. Energy gap: the forbidden energy interval between them. Si 1.12 eV, Ge 0.66 eV, diamond 5.47 eV at 300 K.</p>
+<p>4. A hole is the absence of an electron in the valence band, an effective positive charge. Every freed electron leaves exactly one hole, so nh = ne.</p>
+<p>5. Doping is adding a small controlled amount of a suitable impurity. Donors: phosphorus, arsenic, antimony. Acceptors: boron, aluminium, indium.</p>
+<p>6. ne·nh = ni². nh = ni²/ne = (1.5×10¹⁶)²/(3×10²¹) = 2.25×10³²/(3×10²¹) = 7.5×10¹⁰ m⁻³.</p>
+<p>7. Electrons diffuse from n-side to p-side and holes the other way, leaving positive donor ions on the n-side and negative acceptor ions on the p-side. The accumulated ions build the barrier, which empties the region of free carriers. About 0.6-0.7 V for silicon, 0.3-0.35 V for germanium.</p>
+<p>8. Forward bias: p-side to the positive terminal, barrier narrows, a few milliamperes flow. Reverse bias: p-side to the negative terminal, barrier widens, a few microamperes leak.</p>
+<p>9. The current crawls, then rises sharply at the knee. Knee voltage about 0.7 V for silicon and 0.3 V for germanium.</p>
+<p>10. Static: Rg = V/I at one operating point. Dynamic: rg = ΔV/ΔI, the reciprocal of the curve's slope there.</p>
+<p>11. Solar cell, photo resistor, bipolar junction transistor, photodiode, LED, solid state laser, integrated circuit. NTC: resistance falls with temperature, used as a temperature sensor. PTC: resistance rises, used as a resettable fuse.</p>
+</div>
+<p>Done. You can now place any solid on the band picture. You can run σ = nqµ and ne·nh = ni². You can walk a p-n junction from diffusion to depletion, and read a diode's I-V curve from knee to breakdown. And you can pick the right semiconductor device for a job.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write σ = nqµ, ne·nh = ni², the three gaps (1.12, 0.66, 5.47 eV) and both barrier pairs (0.7/0.3 V knee, 0.6-0.7/0.3-0.35 V barrier) from memory.</li>
+<li><b>In 3 days (15 min):</b> rework Examples 14.1, 14.2 and 14.3 without looking. Explain why heating helps a semiconductor but hurts a metal.</li>
+<li><b>In a week (15 min):</b> redo Q1 and Q3. Explain to a friend why a diode passes current one way only, starting from diffusion at the junction.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p14');
+  if (!root) return;
+  var KEY = 'kg-phys-ch14';
+  var NODES = {'A': 'conductivity + sigma = nq mu', 'B': 'band theory + energy gap', 'C': 'intrinsic + holes', 'D': 'doping n-type p-type', 'E': 'p-n junction + depletion', 'F': 'diode I-V + resistances', 'G': 'devices + thermistor'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p14-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p14-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAW course</title><style>:root{--bg:#fbfaf7;--fg:#1c1c1e;--mut:#6b6b70;--card:#fff;--line:#e3e1db;--acc:#2f5bea;--ok:#1f8a4c;--bad:#c23b3b;--warn:#c98a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--mut:#9a9aa3;--card:#1c1c20;--line:#2e2e35;--acc:#7b9bff;--ok:#4cc27e;--bad:#ff7b7b;--warn:#f0b73a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,Segoe UI,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:26px;margin:.4em 0 .1em}h2{font-size:21px;margin:.6em 0 .3em}.sub{color:var(--mut);font-size:15px;margin:.2em 0 .8em}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.top a{color:var(--acc);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.card.g{border-color:var(--ok)}.card.b{border-color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;width:100%;margin-top:8px}
+@media(prefers-color-scheme:dark){.btn{color:#101018}}
+.task{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-size:16px;position:relative}
+.task span{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:700;margin-right:6px}.task em{float:right;font-style:normal;color:var(--mut);font-size:13px}
+.tag{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.ex{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.q{font-size:20px;margin:12px 0;padding:8px 0}.opts{display:grid;gap:8px}
+.opt{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:18px;text-align:left}
+.opt.dk{color:var(--mut);font-size:15px}.opt.right{border-color:var(--ok);background:rgba(31,138,76,.12)}.opt.wrong{border-color:var(--bad);background:rgba(194,59,59,.12)}
+.why{margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.why.g{border-color:var(--ok)}.why.b{border-color:var(--bad)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog div{height:100%;background:var(--ok)}
+.graph{width:100%;height:auto;margin:10px 0}.edge{stroke:var(--line);stroke-width:2}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:2}.node text{font-size:10.5px;fill:var(--fg);font-weight:600}
+.node.locked{opacity:.45}.node.ready rect{stroke:var(--acc);stroke-width:3}.node.ready{cursor:pointer}
+.node.ok1 rect,.node.ok2 rect,.node.ok3 rect{fill:rgba(31,138,76,.25);stroke:var(--ok)}.node.ok2 rect{fill:rgba(31,138,76,.4)}.node.ok3 rect{fill:rgba(31,138,76,.6)}.node.due rect{fill:rgba(201,138,0,.28);stroke:var(--warn)}
+.legend{font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;border:2px solid var(--line);vertical-align:-1px}
+.legend .ok2{background:rgba(31,138,76,.4);border-color:var(--ok)}.legend .due{background:rgba(201,138,0,.3);border-color:var(--warn)}.legend .ready{border-color:var(--acc)}.legend .locked{opacity:.45}
+sup{font-size:.7em}
+</style></head><body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a><div id="app"></div><script>(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const M=s=>String(s).replace(/-/g,'\u2212');
+function mk(ans,wr,fill){const o=[ans];wr.forEach(w=>{if(!o.includes(w))o.push(w)});let k=1;while(o.length<4){const w=fill(k++);if(!o.includes(w))o.push(w)}return o.slice(0,4)}
+const box=t=>`<div class="ex">${t}</div>`;
+const nz=()=>{let x=0;while(!x)x=R(-5,5);return x};
+const P=x=>x<0?`(${x})`:x;
+function lin(a,b){return `${a===1?'':a===-1?'\u2212':M(a)}x${b?(b<0?' \u2212 ':' + ')+Math.abs(b):''}`}
+function quad(a,b,c){let s=`${a===1?'':a===-1?'\u2212':M(a)}x<sup>2</sup>`;if(b)s+=(b<0?' \u2212 ':' + ')+(Math.abs(b)===1?'':Math.abs(b))+'x';if(c)s+=(c<0?' \u2212 ':' + ')+Math.abs(c);return s}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function fr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?M(n):M(n)+'/'+d}
+const X=n=>n===1?'x':n+'x';
+const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25]];
+window.COURSE={id:'m1ch3-trig2',title:'Trigonometry II',sub:'Maths I, Std XI, Chapter 3. Math Academy Way build: small topics, worked examples, mastery, spaced review.',
+goal:20,xpLesson:10,xpReview:6,xpQuiz:12,quizN:8,
+kps:[
+{id:'sum',short:'Sum and difference',name:'sin and cos of A + B, A &minus; B',pre:[],
+ explain:`<p>Compound angle formulas:</p>${box(`sin(A &plusmn; B) = sinA cosB &plusmn; cosA sinB<br>cos(A &plusmn; B) = cosA cosB &#8723; sinA sinB`)}<p>Note the cos sign flips: cos(A + B) has a <b>minus</b>. Common slip: writing sin(A + B) = sinA + sinB.</p>`,
+ example:`<p><b>sinA = 3/5, sinB = 5/13, both acute. Find sin(A + B).</b></p>${box(`<b>Goal:</b> cosA = 4/5, cosB = 12/13.<br><b>Goal:</b> sinA cosB + cosA sinB<br>= (3/5)(12/13) + (4/5)(5/13) = 36/65 + 20/65 = <b>56/65</b>`)}`,
+ gen(){const [a1,b1,c1]=pick(TR),[a2,b2,c2]=pick(TR);const f=pick(['sin(A + B)','cos(A + B)','sin(A &minus; B)','cos(A &minus; B)']);
+  const D=c1*c2;const sa=a1*c2,ca=b1*c2,sb=a2*c1,cb=b2*c1;let v;
+  if(f==='sin(A + B)')v=sa*cb+ca*sb;else if(f==='cos(A + B)')v=ca*cb-sa*sb;else if(f==='sin(A &minus; B)')v=sa*cb-ca*sb;else v=ca*cb+sa*sb;
+  const D2=D*D;const V=fr(v,D2);
+  const w1=f.startsWith('sin')?(f.includes('+')?sa*cb-ca*sb:sa*cb+ca*sb):(f.includes('+')?ca*cb+sa*sb:ca*cb-sa*sb);
+  return{q:`A and B are acute, sinA = ${a1}/${c1} and sinB = ${a2}/${c2}. Find ${f}.`,o:mk(V,[fr(w1,D2),fr(-v,D2),fr(a1*a2+b1*b2,c1*c2)],j=>fr(v+j*3,D2)),a:V,w:`cosA = ${b1}/${c1}, cosB = ${b2}/${c2}. ${f} = ${f.startsWith('sin')?'sinA cosB '+(f.includes('+')?'+':'&minus;')+' cosA sinB':'cosA cosB '+(f.includes('+')?'&minus;':'+')+' sinA sinB'} = ${V}.`}}},
+{id:'dbl',short:'Double angle',name:'Double angle formulas',pre:['sum'],
+ explain:`<p>Put B = A in the sum formulas:</p>${box(`sin 2A = 2 sinA cosA<br>cos 2A = cos<sup>2</sup>A &minus; sin<sup>2</sup>A = 1 &minus; 2 sin<sup>2</sup>A = 2 cos<sup>2</sup>A &minus; 1<br>tan 2A = 2 tanA / (1 &minus; tan<sup>2</sup>A)`)}<p>Given sinA only, use cos 2A = 1 &minus; 2 sin<sup>2</sup>A.</p>`,
+ example:`<p><b>sinA = 3/5, A acute. Find sin 2A.</b></p>${box(`<b>Goal:</b> cosA = 4/5.<br><b>Goal:</b> 2(3/5)(4/5) = <b>24/25</b>`)}`,
+ gen(){const [a,b,c]=pick(TR);const t=R(0,1);
+  if(t===0)return{q:`A is acute and sinA = ${a}/${c}. Find sin 2A.`,o:mk(fr(2*a*b,c*c),[fr(2*a,c),fr(a*b,c*c),fr(a*a*2,c*c)],j=>fr(2*a*b+j*2,c*c)),a:fr(2*a*b,c*c),w:`cosA = ${b}/${c}. sin 2A = 2(${a}/${c})(${b}/${c}) = ${fr(2*a*b,c*c)}.`};
+  const v=fr(c*c-2*a*a,c*c);return{q:`A is acute and sinA = ${a}/${c}. Find cos 2A.`,o:mk(v,[fr(2*a*a,c*c),fr(c*c-a*a,c*c),fr(2*a*b,c*c)],j=>fr(c*c-2*a*a+j*2,c*c)),a:v,w:`cos 2A = 1 &minus; 2sin<sup>2</sup>A = 1 &minus; 2(${a}/${c})<sup>2</sup> = ${v}.`}}},
+{id:'exact',short:'sin 15, 75',name:'Exact values of 15&deg; and 75&deg;',pre:['sum'],
+ explain:`<p>Write 75 = 45 + 30 and 15 = 45 &minus; 30. Use the sum formulas with the standard values.</p>${box(`sin 75&deg; = cos 15&deg; = (&radic;6 + &radic;2)/4<br>sin 15&deg; = cos 75&deg; = (&radic;6 &minus; &radic;2)/4<br>tan 75&deg; = 2 + &radic;3 &nbsp; tan 15&deg; = 2 &minus; &radic;3`)}`,
+ example:`<p><b>Find sin 75&deg;.</b></p>${box(`<b>Goal:</b> sin(45 + 30) = sin45 cos30 + cos45 sin30<br>= (1/&radic;2)(&radic;3/2) + (1/&radic;2)(1/2)<br>= (&radic;3 + 1)/(2&radic;2) = <b>(&radic;6 + &radic;2)/4</b>`)}`,
+ gen(){const O=['(&radic;6 + &radic;2)/4','(&radic;6 &minus; &radic;2)/4','(&radic;3 + 1)/2','(&radic;3 &minus; 1)/2'];const k=pick([['sin 75&deg;',0],['cos 15&deg;',0],['sin 15&deg;',1],['cos 75&deg;',1]]);
+  return{q:`Find ${k[0]}.`,o:O,a:O[k[1]],w:`${k[0]} = ${O[k[1]]}. Use 45&deg; and 30&deg; in the sum formula. ${k[0].includes('15')&&k[0].startsWith('sin')||k[0].startsWith('cos 75')?'Here the difference is small, so the &radic;2 term is subtracted.':'Here the value is large, so the &radic;2 term is added.'}`}}},
+{id:'prod',short:'Product to sum',name:'Product to sum formulas',pre:['sum'],
+ explain:`<p>Adding sin(A + B) and sin(A &minus; B) gives:</p>${box(`2 sinA cosB = sin(A + B) + sin(A &minus; B)<br>2 cosA cosB = cos(A + B) + cos(A &minus; B)<br>2 sinA sinB = cos(A &minus; B) &minus; cos(A + B)`)}<p>Add the angles and subtract the angles. In the sin sin case, <b>A &minus; B comes first</b>.</p>`,
+ example:`<p><b>Write 2 sin 5x cos 3x as a sum.</b></p>${box(`<b>Goal:</b> A = 5x, B = 3x. A + B = 8x, A &minus; B = 2x.<br>= <b>sin 8x + sin 2x</b>`)}`,
+ gen(){const A=R(3,9),B=R(1,A-1);const t=R(0,2);
+  if(t===0)return{q:`Write 2 sin ${A}x cos ${B}x as a sum.`,o:mk(`sin ${A+B}x + sin ${X(A-B)}`,[`sin ${A+B}x &minus; sin ${X(A-B)}`,`cos ${A+B}x + cos ${X(A-B)}`,`sin ${A}x + sin ${B}x`],j=>`sin ${A+B+j}x + sin ${X(A-B)}`),a:`sin ${A+B}x + sin ${X(A-B)}`,w:`2sinA cosB = sin(A+B) + sin(A&minus;B) = sin ${A+B}x + sin ${X(A-B)}.`};
+  if(t===1)return{q:`Write 2 cos ${A}x cos ${B}x as a sum.`,o:mk(`cos ${A+B}x + cos ${X(A-B)}`,[`cos ${A+B}x &minus; cos ${X(A-B)}`,`sin ${A+B}x + sin ${X(A-B)}`,`cos ${A}x + cos ${B}x`],j=>`cos ${A+B+j}x + cos ${X(A-B)}`),a:`cos ${A+B}x + cos ${X(A-B)}`,w:`2cosA cosB = cos(A+B) + cos(A&minus;B) = cos ${A+B}x + cos ${X(A-B)}.`};
+  return{q:`Write 2 sin ${A}x sin ${B}x as a difference.`,o:mk(`cos ${X(A-B)} &minus; cos ${A+B}x`,[`cos ${A+B}x &minus; cos ${X(A-B)}`,`cos ${X(A-B)} + cos ${A+B}x`,`sin ${A+B}x &minus; sin ${X(A-B)}`],j=>`cos ${A-B+j}x &minus; cos ${A+B}x`),a:`cos ${X(A-B)} &minus; cos ${A+B}x`,w:`2sinA sinB = cos(A&minus;B) &minus; cos(A+B) = cos ${X(A-B)} &minus; cos ${A+B}x.`}}}
+]};
+})();
+</script><script>(function(){
+const C=window.COURSE, KEY='maw-'+C.id;
+const $=s=>document.querySelector(s), app=$('#app');
+const DAY=864e5, GAP=[1,3,7,16,35];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{kp:{},xp:{},diag:false,q:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>new Date().toISOString().slice(0,10);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const kp=id=>C.kps.find(k=>k.id===id);
+const st=id=>S.kp[id]||(S.kp[id]={s:'new',lvl:0,due:0,fails:0,lock:''});
+const learned=id=>st(id).s==='learned';
+const ready=id=>st(id).s==='new'&&kp(id).pre.every(learned)&&st(id).lock!==today();
+const addXp=n=>{S.xp[today()]=(S.xp[today()]||0)+n;save()};
+const xpToday=()=>S.xp[today()]||0;
+const dueList=()=>C.kps.filter(k=>learned(k.id)&&st(k.id).due<=Date.now()).map(k=>k.id);
+function esc(s){return String(s)}
+function head(t){return `<div class="top"><a href="#" id="home">&larr; Map</a><span class="xp">XP today: ${xpToday()} / ${C.goal}</span></div>${t?`<h2>${t}</h2>`:''}`}
+function wire(){const h=$('#home');if(h)h.onclick=e=>{e.preventDefault();home()}}
+/* ---------- map ---------- */
+function layers(){const L={};C.kps.forEach(k=>{L[k.id]=k.pre.length?1+Math.max(...k.pre.map(p=>L[p])):0});return L}
+function graphSVG(){
+ const L=layers(),cols={};C.kps.forEach(k=>{(cols[L[k.id]]=cols[L[k.id]]||[]).push(k.id)});
+ const W=340,rowH=78,pos={};let svg='',vr=0;
+ Object.keys(cols).sort((a,b)=>a-b).forEach(l=>{const a=cols[l];for(let i=0;i<a.length;i+=3){const ch=a.slice(i,i+3);ch.forEach((id,j)=>{pos[id]=[W*(j+.5)/ch.length,40+vr*rowH];cols[id]=ch.length});vr++}});
+ const nL=vr;
+ C.kps.forEach(k=>k.pre.forEach(p=>{svg+=`<line x1="${pos[p][0]}" y1="${pos[p][1]+16}" x2="${pos[k.id][0]}" y2="${pos[k.id][1]-16}" class="edge"/>`}));
+ C.kps.forEach(k=>{const s=st(k.id),[x,y]=pos[k.id];
+  const cls=learned(k.id)?(s.due<=Date.now()?'due':'ok'+Math.min(s.lvl,3)):ready(k.id)?'ready':'locked';
+  const nw=Math.min(108,Math.floor(W/cols[k.id])-6);svg+=`<g class="node ${cls}" data-id="${k.id}"><rect x="${x-nw/2}" y="${y-16}" width="${nw}" height="32" rx="10"/><text x="${x}" y="${y+4}" text-anchor="middle">${k.short}</text></g>`});
+ return `<svg viewBox="0 0 ${W} ${40+nL*rowH-20}" class="graph">${svg}</svg>
+ <div class="legend"><i class="ok2"></i>learned <i class="due"></i>review due <i class="ready"></i>ready (on your frontier) <i class="locked"></i>locked</div>`}
+function home(){
+ const d=dueList(),rdy=C.kps.filter(k=>ready(k.id)),nl=C.kps.filter(k=>learned(k.id)).length;
+ let h=head('')+`<h1>${C.title}</h1><p class="sub">${C.sub}</p>`;
+ if(!S.diag){h+=`<div class="card"><b>Start here: diagnostic (about 3 minutes)</b><p>${C.kps.length} short questions. It finds what you already know, so you skip it. It also finds the first gap. Do not guess: say "I don't know" if you do not know.</p><button class="btn" id="dg">Start diagnostic</button></div>`}
+ else{
+  h+=`<div class="prog"><div style="width:${100*nl/C.kps.length}%"></div></div><p class="sub">${nl} of ${C.kps.length} topics learned.</p>`;
+  h+=graphSVG();
+  h+=`<div class="card"><b>Your tasks</b>`;
+  if(rdy.length)rdy.forEach(k=>h+=`<button class="task" data-l="${k.id}"><span>Lesson</span> ${k.name}<em>+${C.xpLesson} XP</em></button>`);
+  else if(nl<C.kps.length)h+=`<p>Locked lessons open after you pass the lesson before them. A failed lesson reopens tomorrow. Do a review now to move on.</p>`;
+  if(d.length)h+=`<button class="task" id="rv"><span>Review</span> ${Math.min(d.length,6)} question${d.length>1?'s':''} on ${d.length} due topic${d.length>1?'s':''}<em>+${C.xpReview} XP</em></button>`;
+  if(nl>=2)h+=`<button class="task" id="qz"><span>Quiz</span> ${C.quizN} mixed questions, timed, no help<em>+${C.xpQuiz} XP</em></button>`;
+  if(nl===C.kps.length&&!d.length)h+=`<p><b>All topics learned.</b> Reviews return on a spaced schedule. Come back tomorrow.</p>`;
+  h+=`</div><p class="sub"><a href="#" id="rs">Reset all progress</a></p>`}
+ app.innerHTML=h;wire();
+ const g=$('#dg');if(g)g.onclick=diag;
+ document.querySelectorAll('.task[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+ document.querySelectorAll('.node.ready').forEach(n=>n.onclick=()=>lesson(n.dataset.id));
+ const r=$('#rv');if(r)r.onclick=review;const q=$('#qz');if(q)q.onclick=quiz;
+ const rs=$('#rs');if(rs)rs.onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){S={kp:{},xp:{},diag:false,q:[]};save();home()}};
+}
+/* ---------- question runner ---------- */
+function ask(box,q,opts,done){ // opts.dk = show don't-know
+ window.__q=q;const o=shuf(q.o);
+ box.innerHTML=`<div class="q">${q.q}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}${opts.dk?`<button class="opt dk" data-i="-1">I don't know</button>`:''}</div><div class="fb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i>=0&&o[i]===q.a;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const j=+x.dataset.i;if(j>=0&&o[j]===q.a)x.classList.add('right')});
+  if(i>=0&&!ok)b.classList.add('wrong');
+  const fb=box.querySelector('.fb');
+  if(opts.hide){done(ok,i<0);return}
+  fb.innerHTML=`<div class="why ${ok?'g':'b'}"><b>${ok?'Correct.':(i<0?'No problem. Here is the answer.':'Not quite.')}</b> ${q.w}</div><button class="btn" id="nx">Next</button>`;
+  box.querySelector('#nx').onclick=()=>done(ok,i<0);
+ });
+}
+/* ---------- diagnostic ---------- */
+function diag(){
+ const order=C.kps.slice(),unknown=new Set(),known=new Set();let idx=0;
+ const step=()=>{
+  while(idx<order.length&&(unknown.has(order[idx].id)||known.has(order[idx].id)))idx++;
+  if(idx>=order.length)return finish();
+  const k=order[idx];const qn=idx+1;
+  app.innerHTML=head('Diagnostic')+`<p class="sub">Topic: ${k.name}</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{dk:true,hide:true},(ok,dk)=>{
+   if(ok)known.add(k.id);else{unknown.add(k.id);C.kps.forEach(x=>{if(desc(x.id,k.id))unknown.add(x.id)})}
+   idx++;step()});
+ };
+ const desc=(x,anc)=>{const a=kp(x);return a.pre.some(p=>p===anc||desc(p,anc))};
+ const finish=()=>{
+  known.forEach(id=>{const s=st(id);s.s='learned';s.lvl=1;s.due=Date.now()+DAY});
+  S.diag=true;save();
+  app.innerHTML=head('Diagnostic result')+`<div class="card"><p>You already know <b>${known.size}</b> of ${C.kps.length} topics: ${[...known].map(i=>kp(i).short).join(', ')||'none yet'}.</p><p>These start with a review tomorrow. Your frontier is the next lesson.</p><button class="btn" id="go">Go to my map</button></div>`;wire();$('#go').onclick=home};
+ app.innerHTML=head('Diagnostic')+`<div class="card"><p>One question per topic. No hints. A wrong answer skips topics that depend on it.</p><button class="btn" id="go">Begin</button></div>`;wire();$('#go').onclick=step;
+}
+/* ---------- lesson ---------- */
+function lesson(id){
+ const k=kp(id),s=st(id);
+ let h=head(k.name)+`<div class="tag">Step 1 of 3: Learn</div>`+k.explain+`<div class="tag">Step 2 of 3: Worked example</div>`+k.example+`<div class="tag">Step 3 of 3: Practice</div><div class="card"><p>Get <b>2 correct in a row</b>. You get up to <b>5</b> questions.</p><button class="btn" id="go">Start practice</button></div>`;
+ app.innerHTML=h;wire();
+ $('#go').onclick=()=>{
+  let n=0,streak=0,right=0;
+  const next=()=>{
+   if(streak>=2)return pass();if(n>=5)return fail();
+   n++;app.innerHTML=head(k.name)+`<div class="tag">Practice ${n} of 5 &middot; streak ${streak}/2</div><div id="qb"></div>`;wire();
+   ask($('#qb'),k.gen(),{},ok=>{if(ok){streak++;right++}else streak=0;next()})};
+  const pass=()=>{s.s='learned';s.lvl=1;s.due=Date.now()+GAP[0]*DAY;s.fails=0;const x=C.xpLesson+(n===2?3:0);addXp(x);save();
+   app.innerHTML=head('')+`<div class="card g"><h2>Lesson passed</h2><p>${k.name}: learned in ${n} questions. +${x} XP${n===2?' (bonus: perfect)':''}.</p><p>First review is due tomorrow. Spaced review is how this stays in memory.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const fail=()=>{s.fails++;s.lock=today();save();
+   let m=`<p>Rest, then try again tomorrow. Meanwhile, learn or review something else.</p>`;
+   if(s.fails>=2&&k.pre.length)m=`<p>You got stuck twice. The fix is not more of this lesson. First, strengthen the topic before it: <b>${kp(k.pre[k.pre.length-1]).name}</b>. A remedial review is queued.</p>`,k.pre.forEach(p=>{st(p).due=0});
+   app.innerHTML=head('')+`<div class="card b"><h2>Not passed yet</h2>${m}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  next()};
+}
+/* ---------- review (interleaved, spaced) ---------- */
+function review(){
+ const d=shuf(dueList()).slice(0,6);let i=0,right=0;
+ const nxt=()=>{
+  if(i>=d.length){const x=C.xpReview;addXp(x);
+   app.innerHTML=head('')+`<div class="card g"><h2>Review done</h2><p>${right} of ${d.length} correct. +${x} XP.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home;return}
+  const k=kp(d[i]);app.innerHTML=head('Review '+(i+1)+' of '+d.length)+`<p class="sub">Mixed topics. Try without looking at the lesson.</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{},ok=>{const s=st(k.id);
+   if(ok){right++;s.lvl=Math.min(s.lvl+1,GAP.length);s.due=Date.now()+GAP[Math.min(s.lvl-1,GAP.length-1)]*DAY}
+   else{s.lvl=Math.max(1,s.lvl-1);s.due=Date.now()+DAY}
+   save();i++;nxt()})};
+ nxt();
+}
+/* ---------- quiz ---------- */
+function quiz(){
+ const pool=C.kps.filter(k=>learned(k.id)),qs=[];
+ for(let i=0;i<C.quizN;i++)qs.push(pool[i%pool.length]);
+ shuf(qs);let i=0,t=C.quizN*40,miss=[],tm;
+ app.innerHTML=head('Timed quiz')+`<div class="card"><p>${C.quizN} questions, ${Math.round(t/60*10)/10} minutes total. No explanations until the end. A miss queues a remedial review on that topic.</p><button class="btn" id="go">Start</button></div>`;wire();
+ $('#go').onclick=()=>{
+  const end=()=>{clearInterval(tm);const sc=C.quizN-miss.length;const x=Math.round(C.xpQuiz*sc/C.quizN);addXp(x);
+   miss.forEach(id=>{const s=st(id);s.due=0;s.lvl=Math.max(1,s.lvl-1)});save();
+   app.innerHTML=head('')+`<div class="card ${miss.length?'':'g'}"><h2>Quiz: ${sc} / ${C.quizN}</h2><p>+${x} XP.</p>${miss.length?`<p>Remedial review queued on: ${[...new Set(miss)].map(id=>kp(id).name).join('; ')}.</p>`:'<p>Clean sheet.</p>'}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const nxt=()=>{if(i>=qs.length)return end();
+   app.innerHTML=head('')+`<div class="tag">Question ${i+1} of ${qs.length} &middot; <span id="tm"></span></div><div id="qb"></div>`;wire();
+   const tick=()=>{const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};tick();
+   ask($('#qb'),qs[i].gen(),{hide:true},ok=>{if(!ok)miss.push(qs[i].id);i++;nxt()})};
+  tm=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){while(i<qs.length){miss.push(qs[i].id);i++}end()}},1000);
+  nxt()};
+}
+home();
+})();
+</script></body></html>

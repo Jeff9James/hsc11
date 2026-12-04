@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Physics, Chapter 2: Mathematical Methods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> the maths toolkit for this book. Scalars and vectors, how to add, split and multiply vectors, and the first ideas of calculus.</p>
+<p class="progress">Chapter 2 of 14 · Mathematical Methods</p>
+<h1>Chapter 2 · Mathematical Methods</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A scalar carries only a magnitude. A vector carries magnitude and direction. Vectors add by the triangle and parallelogram laws, and split into components along the axes. Two products matter. The dot product gives a scalar, PQ cosθ. The cross product gives a vector, PQ sinθ, with direction from the right-hand rule. Calculus tracks continuous change. The derivative is the slope of the tangent. The integral is the area under the curve. Each undoes the other.</p>
+<p><b>Five facts carry the chapter.</b> (1) Vector = magnitude + direction. Scalar = magnitude only. (2) Resultant: R = √(P² + Q² + 2PQ cosθ), direction tanα = Q sinθ/(P + Q cosθ). (3) Rectangular components: Rx = R cosθ, Ry = R sinθ. Equal vectors have equal components. (4) Dot: <b>P</b>·<b>Q</b> = PQ cosθ = PxQx + PyQy + PzQz, a scalar. Cross: <b>P</b>×<b>Q</b> = PQ sinθ n̂, a vector. (5) Derivative = slope of the tangent = limit of Δy/Δx. Integral = area under the curve = limit of strip sums.</p>
+</div>
+<p><b>Time:</b> about 150 minutes for the core, plus 60 minutes for the exercises. <b>Next:</b> rate yourself, then start with scalars and vectors.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">2 Mathematical methods</div><ul class="sm-list">
+<li><span class="sm-key">A</span> scalars vs vectors, vector types <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> addition: triangle, parallelogram <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> resolution into components <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> dot product <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> cross product <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> derivatives <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> integrals <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs A. D needs C. E needs C. F stands alone. G needs F.</p>
+
+<div class="kg" id="kg-p2"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 300" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="78" x2="310" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="287" y1="65" x2="210" y2="116" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="83" y1="147" x2="160" y2="198" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">vectors</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">addition</text></g><g class="kg-node" data-skill="C" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">resolution</text></g><g class="kg-node" data-skill="D" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">dot product</text></g><g class="kg-node" data-skill="E" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">cross product</text></g><g class="kg-node" data-skill="F" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">derivatives</text></g><g class="kg-node" data-skill="G" transform="translate(185,214)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">integrals</text></g></svg><div class="kg-status" id="kg-p2-status">Next: A - vectors</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">Is work done a scalar or a vector?</span><br>Answer: scalar. It has magnitude only.</li>
+<li><span class="q">What is î·ĵ?</span><br>Answer: 0. The two axes are perpendicular and cos 90° = 0.</li>
+<li><span class="q">What is î×ĵ?</span><br>Answer: k̂. The right-hand rule points it along z.</li>
+<li><span class="q">What is d(x³)/dx?</span><br>Answer: 3x², from d(xⁿ)/dx = n xⁿ⁻¹.</li>
+</ol>
+
+<h2>2.1 to 2.2 Scalars and vectors</h2>
+<div class="nb"><h4>Why this chapter (2.1)</h4>
+<p class="l">This book needs two maths tools: vector analysis and basic calculus. Full calculus comes in XII standard maths. This chapter gives enough of both for the physics in this book.</p>
+<p class="l">Magnitude and unit do not fix every quantity. Ex. a man walks at a known speed for a known time. The distance is fixed. His final position is not, because direction decides where he ends up.</p>
+<p class="l">Scalar: magnitude alone describes it. Vector: magnitude plus direction describes it.</p></div>
+<div class="nb"><h4>Scalars (2.2.1)</h4>
+<p class="l">A scalar is a number and a unit. Ex. "the rod is 2 m long": 2 is the magnitude, metre is the unit, together they fix the length.</p>
+<p class="l">More scalars: mass, time, temperature, density.</p>
+<p class="l">Scalars add and subtract by simple algebra: 2 kg + 3 kg = 5 kg.</p></div>
+<div class="nb"><h4>Vectors (2.2.2)</h4>
+<p class="l">A vector needs magnitude and direction. Ex. displacement, velocity, force.</p>
+<p class="l">Draw a vector as an arrow. The length, to scale, gives the magnitude. The arrowhead gives the direction. Tail = start point P, head = end point Q.</p>
+<p class="l">Write it PQ with an arrow, or one bold letter: <b>X</b>. The magnitude of <b>X</b> is |<b>X</b>|, a plain positive number.</p>
+<p class="l">This page uses bold letters for vectors, where the book uses arrows. Plain letters are magnitudes.</p></div>
+<div class="nb"><h4>Six vector types (2.2.2)</h4>
+<p class="l">(a) Zero vector: magnitude zero, direction arbitrary. Ex. velocity of a stationary particle. Ex. acceleration of an object at uniform velocity.</p>
+<p class="l">(b) Resultant vector: one vector that produces the same effect as all the given vectors together.</p>
+<p class="l">(c) Negative vector: same magnitude, opposite direction. <b>B</b> = -<b>A</b> means <b>B</b> is the negative of <b>A</b> (Fig. 2.1).</p>
+<p class="l">(d) Equal vectors: same physical quantity, same magnitude, same direction (Fig. 2.2).</p>
+<p class="l">(e) Position vector: fixes a particle's position from the origin of a chosen coordinate system. Written <b>r</b> = OP for a particle at P (Fig. 2.3).</p>
+<p class="l">(f) Unit vector: magnitude exactly 1, points in a chosen direction. û = <b>M</b>/|<b>M</b>|, so <b>M</b> = |<b>M</b>| û (Eq. 2.1, 2.2).</p>
+<p class="l">Unit vectors along x, y, z are î, ĵ, k̂. So î = <b>x</b>/x, ĵ = <b>y</b>/y, k̂ = <b>z</b>/z (Eq. 2.3).</p></div>
+<h2>2.3 Vector operations</h2>
+<div class="nb"><h4>Multiply a vector by a scalar (2.3.1)</h4>
+<p class="l"><b>Q</b> = s<b>P</b> (Eq. 2.4): same direction as <b>P</b>, magnitude s times as large.</p>
+<p class="l">Ex. 3 × a force <b>F</b> is a force 3<b>F</b> in the same direction. Scalar × scalar is always a scalar. Scalar × vector is always a vector.</p></div>
+<div class="nb"><h4>Add and subtract vectors (2.3.2)</h4>
+<p class="l">Only same-type vectors add or subtract. Force + force gives a force. Force + velocity means nothing, because the two describe different quantities.</p>
+<p class="l">Parallel vectors: magnitudes add, direction unchanged. AC = AB + BC.</p>
+<p class="l">Anti-parallel vectors: magnitudes subtract, direction of the larger one. AC = AB - BC (Fig. 2.4 a, b).</p></div>
+<div class="nb"><h4>Triangle law (2.3.3)</h4>
+<p class="l">Rule: two vectors of the same type, drawn as two sides of a triangle taken in order. The third side, drawn from the start of the first to the end of the second, is the resultant (Fig. 2.5).</p>
+<p class="l">So <b>C</b> = <b>A</b> + <b>B</b>: the resultant replaces the two vectors it adds.</p>
+<p class="l">Commutative: <b>P</b> + <b>Q</b> = <b>Q</b> + <b>P</b> (Eq. 2.5). Triangles OAB and OCB close on the same diagonal OB, so the order does not matter.</p>
+<p class="l">Associative: (<b>A</b> + <b>B</b>) + <b>C</b> = <b>A</b> + (<b>B</b> + <b>C</b>) (Eq. 2.6). Group the three either way, the same R comes out.</p></div>
+<div class="nb"><h4>Ex. 2.1 and 2.2: the law at work</h4>
+<p class="l"><b>Ex. 2.1:</b> triangle law on the given figure: AC + CB = AB → AC = AB - CB. ✓ book.</p>
+<p class="l"><b>Ex. 2.2, resultant of four forces:</b> join OB: OB = <b>A</b>₁ + <b>A</b>₂. Join OC: OC = <b>A</b>₁ + <b>A</b>₂ + <b>A</b>₃. Then OD = <b>A</b>₁ + <b>A</b>₂ + <b>A</b>₃ + <b>A</b>₄ = <b>A</b>₅. The closing side OD is the resultant. This chain is the polygon law. ✓ book.</p></div>
+<h2>2.3.4 Parallelogram law and the resultant formula</h2>
+<div class="nb"><h4>Parallelogram law (2.3.4)</h4>
+<p class="l">Rule: two vectors from the same point, drawn as two adjacent sides of a parallelogram. The diagonal from the same point is the resultant (Fig. 2.7).</p>
+<p class="l">Magnitude: drop a perpendicular from C to OA extended, foot at D. Pythagoras in △ODC: OC² = OD² + DC² = (OA + AD)² + DC².</p>
+<p class="l">Pythagoras in △ADC: AD² + DC² = AC². So OC² = OA² + 2·OA·AD + AC² (Eq. 2.7).</p>
+<p class="l">In △ADC, cosθ = AD/AC → AD = AC cosθ = Q cosθ. Substitute: <b>R² = P² + Q² + 2PQ cosθ</b> (Eq. 2.8).</p>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Parallelogram law: two vectors P and Q from O, diagonal R is the resultant" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="60" y1="150" x2="250" y2="150" stroke="currentColor" stroke-width="2"/><line x1="60" y1="150" x2="150" y2="80" stroke="currentColor" stroke-width="2"/><line x1="150" y1="80" x2="340" y2="80" stroke="currentColor" stroke-dasharray="4 3"/><line x1="250" y1="150" x2="340" y2="80" stroke="currentColor" stroke-dasharray="4 3"/><line x1="60" y1="150" x2="340" y2="80" stroke="currentColor" stroke-width="2.5"/><line x1="340" y1="80" x2="340" y2="150" stroke="currentColor" stroke-dasharray="2 2"/><line x1="250" y1="150" x2="340" y2="150" stroke="currentColor" stroke-dasharray="2 2"/><path d="M 96 150 A 36 36 0 0 0 91 128" fill="none" stroke="currentColor"/><text x="104" y="140" font-size="9">α</text><path d="M 118 150 A 58 58 0 0 0 106 104" fill="none" stroke="currentColor"/><text x="128" y="132" font-size="9">θ</text><text x="160" y="166">P</text><text x="96" y="108">Q</text><text x="215" y="104">R</text><text x="60" y="166">O</text><text x="253" y="166" font-size="9">A</text><text x="340" y="166" font-size="9">D</text><text x="348" y="78" font-size="9">C</text><text x="150" y="72" font-size="9">B</text><text x="180" y="190" font-size="9">R² = P² + Q² + 2PQ cosθ  ·  tanα = Q sinθ / (P + Q cosθ)</text></g></svg><p class="cap">Fig 2.7 redrawn. The diagonal on P and Q is the resultant R. DC = Q sinθ, AD = Q cosθ.</p></div>
+
+<p class="l">Direction: tanα = DC/OD = Q sinθ/(P + Q cosθ) (Eq. 2.9, 2.10). For β, the angle with <b>Q</b>: tanβ = P sinθ/(Q + P cosθ).</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p20 writes "by application by Pythagoras theorem" (of). Checked on the page image, pdf p30.</p></div></div>
+<div class="nb"><h4>Ex. 2.3: boat in a stream</h4>
+<p class="l">Stream 5 km/hr east, boat 20 km/hr north. θ = 90°, so cosθ = 0.</p>
+<p class="l">R = √(20² + 5²) = √425 = 20.61 km/hr. ✓ book.</p>
+<p class="l">Direction: tanα = 5/20 = 0.25 → α = tan⁻¹(0.25) = 14.036° east of north.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p20 prints this direction as "14⁰04′". tan⁻¹(0.25) = 14.036° = 14°02′. Checked on the page image, pdf p30.</p></div></div>
+<h2>2.4 Resolution of vectors</h2>
+<div class="nb"><h4>Splitting a vector (2.4)</h4>
+<p class="l">Any vector is a sum of components along chosen directions: <b>V</b> = V₁α̂ + V₂β̂ + V₃γ̂ (Eq. 2.11), with α̂, β̂, γ̂ unit vectors along those directions.</p>
+<p class="l">Splitting a vector into components is resolution. Components along mutually perpendicular axes are rectangular components.</p>
+<div class="fig"><svg viewBox="0 0 360 186" role="img" aria-label="Resolution of a vector R into rectangular components Rx and Ry" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="140" x2="330" y2="140" stroke="currentColor"/><line x1="40" y1="140" x2="40" y2="20" stroke="currentColor"/><text x="336" y="144" font-size="9">x</text><text x="34" y="14" font-size="9">y</text><text x="30" y="152" font-size="9">O</text><line x1="40" y1="140" x2="260" y2="50" stroke="currentColor" stroke-width="2.5"/><line x1="260" y1="50" x2="260" y2="140" stroke="currentColor" stroke-dasharray="3 2"/><line x1="260" y1="50" x2="40" y2="50" stroke="currentColor" stroke-dasharray="3 2"/><path d="M 78 140 A 38 38 0 0 0 72 115" fill="none" stroke="currentColor"/><text x="86" y="130" font-size="9">θ</text><text x="140" y="86">R</text><text x="150" y="156" font-size="9">Rx = R cosθ</text><text x="22" y="95" font-size="9" transform="rotate(-90 22 95)">Ry = R sinθ</text><text x="260" y="44" font-size="9">C</text><text x="266" y="152" font-size="9">A</text><text x="30" y="46" font-size="9">B</text><text x="185" y="176" font-size="9">R = √(Rx² + Ry²)  ·  tanθ = Ry / Rx</text></g></svg><p class="cap">Fig 2.8 redrawn. R splits into Rx along x and Ry along y. Cosine takes the adjacent side, sine the opposite.</p></div>
+
+<p class="l">For <b>R</b> in two dimensions, θ from the x-axis: Rx = R cosθ (Eq. 2.12), Ry = R sinθ (Eq. 2.13).</p>
+<p class="l">Square and add: R² = Rx² + Ry², so R = √(Rx² + Ry²) (Eq. 2.14). Direction: tanθ = Ry/Rx (Eq. 2.15).</p>
+<p class="l">In three dimensions: <b>R</b> = Rx î + Ry ĵ + Rz k̂ and |<b>R</b>| = √(Rx² + Ry² + Rz²) (Eq. 2.16).</p>
+<p class="l">Equal vectors have equal components, and the other way round: Ax = Bx, Ay = By, Az = Bz.</p></div>
+<div class="nb"><h4>Ex. 2.4 and 2.5: components in use</h4>
+<p class="l"><b>Ex. 2.4, unit vector along 3î + 4ĵ:</b> |<b>V</b>| = √(3² + 4²) = √25 = 5. So α̂ = <b>V</b>/|<b>V</b>| = (3/5)î + (4/5)ĵ. ✓ book.</p>
+<p class="l"><b>Ex. 2.5:</b> <b>a</b> = î + 2ĵ, <b>b</b> = 2î + ĵ. |<b>a</b>| = √(1 + 4) = √5. |<b>b</b>| = √(4 + 1) = √5. Magnitudes are equal, but ax ≠ bx and ay ≠ by, so the vectors are not equal. ✓ book.</p></div>
+<h2>2.5 Multiplication of vectors</h2>
+<div class="nb"><h4>Dot product (2.5.1)</h4>
+<p class="l">Definition: <b>P</b>·<b>Q</b> = PQ cosθ, θ the angle between them (Eq. 2.17). The answer is a scalar.</p>
+<p class="l">Read it as: magnitude of one × component of the other along the first. <b>P</b>·<b>Q</b> = P(Q cosθ) = Q(P cosθ) (Fig. 2.9).</p>
+<p class="l">Commutative: <b>P</b>·<b>Q</b> = <b>Q</b>·<b>P</b>, because cosθ is the same both ways.</p>
+<p class="l">Distributive: <b>P</b>·(<b>Q</b> + <b>R</b>) = <b>P</b>·<b>Q</b> + <b>P</b>·<b>R</b>.</p>
+<p class="l">θ = 0 → <b>P</b>·<b>Q</b> = PQ. So î·î = ĵ·ĵ = k̂·k̂ = 1.</p>
+<p class="l">θ = 180° → <b>P</b>·<b>Q</b> = -PQ. θ = 90° → <b>P</b>·<b>Q</b> = 0. So î·ĵ = ĵ·k̂ = k̂·î = 0.</p>
+<p class="l"><b>P</b> = <b>Q</b> → <b>P</b>·<b>P</b> = P².</p>
+<p class="l">In components: <b>P</b>·<b>Q</b> = PxQx + PyQy + PzQz. Proof: expand both sides, cross terms vanish because î·ĵ = 0, square terms give 1.</p>
+<p class="l"><b>a</b>·<b>b</b> = <b>a</b>·<b>c</b> does not force <b>b</b> = <b>c</b>. It gives <b>a</b>·(<b>b</b> - <b>c</b>) = 0: either <b>b</b> = <b>c</b> or <b>a</b> ⊥ (<b>b</b> - <b>c</b>).</p>
+<p class="l"><b>Where physics uses it:</b> work W = <b>F</b>·<b>S</b> = FS cosθ. Power P = <b>F</b>·<b>v</b>. The force multiplies only the displacement along itself.</p></div>
+<div class="nb"><h4>Ex. 2.6: dot product from components</h4>
+<p class="l"><b>v</b>₁ = î + 2ĵ + 3k̂, <b>v</b>₂ = 3î + 4ĵ - 5k̂.</p>
+<p class="l"><b>v</b>₁·<b>v</b>₂ = (1)(3) + (2)(4) + (3)(-5) = 3 + 8 - 15 = -4. ✓ book.</p></div>
+<div class="nb"><h4>Cross product (2.5.2)</h4>
+<p class="l">Definition: <b>R</b> = <b>P</b>×<b>Q</b> = PQ sinθ û<sub>r</sub> (Eq. 2.18). Magnitude PQ sinθ, direction ⊥ to the plane of <b>P</b> and <b>Q</b>, from the right-hand screw rule (Fig. 2.10).</p>
+<p class="l">Right-hand screw rule: turn the screw from <b>P</b> to <b>Q</b> through the smaller angle. The tip advances along <b>R</b>.</p>
+<p class="l">Physics example: the force on a charge in a magnetic field, <b>F</b> = q<b>v</b>×<b>B</b>. More: <b>v</b> = <b>ω</b>×<b>r</b> for rotation, torque τ = <b>r</b>×<b>F</b>, angular momentum <b>L</b> = <b>r</b>×<b>p</b>.</p>
+<p class="l">Not commutative: <b>P</b>×<b>Q</b> ≠ <b>Q</b>×<b>P</b> (Eq. 2.20). Magnitudes match, directions are opposite: <b>S</b> = <b>Q</b>×<b>P</b> = -<b>R</b> (Eq. 2.19).</p>
+<p class="l">Distributive: <b>A</b>×(<b>B</b> + <b>C</b>) = <b>A</b>×<b>B</b> + <b>A</b>×<b>C</b> (Eq. 2.21).</p>
+<p class="l">θ = 0 or 180° → sinθ = 0 → the product is a zero vector. θ = 90° → |<b>P</b>×<b>Q</b>| = PQ (Eq. 2.22).</p>
+<p class="l">So î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ. Reverse order flips the sign: ĵ×î = -k̂. And î×î = ĵ×ĵ = k̂×k̂ = 0.</p>
+<p class="l">In components: <b>P</b>×<b>Q</b> = (PyQz - PzQy)î + (PzQx - PxQz)ĵ + (PxQy - PyQx)k̂, the determinant with rows (î, ĵ, k̂), (Px, Py, Pz), (Qx, Qy, Qz) (Eq. 2.23).</p>
+<p class="l">Area link: |<b>P</b>×<b>Q</b>| = PQ sinθ = base × height of the parallelogram on <b>P</b> and <b>Q</b> (Eq. 2.24, Fig. 2.11).</p></div>
+<div class="nb"><h4>Ex. 2.7 to 2.9: cross product and angle</h4>
+<p class="l"><b>Ex. 2.7, angular momentum:</b> <b>r</b> = 4î + 6ĵ - 3k̂, <b>p</b> = 2î + 4ĵ - 5k̂.</p>
+<p class="l"><b>L</b> = <b>r</b>×<b>p</b> = determinant of rows (î, ĵ, k̂), (4, 6, -3), (2, 4, -5).</p>
+<p class="l">= (6×(-5) - (-3)×4)î + ((-3)×2 - 4×(-5))ĵ + (4×4 - 6×2)k̂ = -18î + 14ĵ + 4k̂. ✓ book.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p25 prints the given vector as "r = 4î × 6ĵ - 3k̂" with a × where a + belongs. The book's own solution uses components (4, 6, -3), so the sum is meant. Checked on the page image, pdf p35.</p></div>
+<p class="l"><b>Ex. 2.8, angle between <b>A</b> and <b>B</b>:</b> <b>A</b> = 5î + 6ĵ + 4k̂, <b>B</b> = 2î - 2ĵ + 3k̂.</p>
+<p class="l"><b>A</b>·<b>B</b> = (5)(2) + (6)(-2) + (4)(3) = 10 - 12 + 12 = 10. |<b>A</b>| = √77, |<b>B</b>| = √17.</p>
+<p class="l">cosθ = 10/(√77·√17) = 0.2764 → θ = cos⁻¹(0.2764) ≈ 73°58′. ✓ book.</p>
+<p class="l"><b>Ex. 2.9:</b> <b>P</b> = 4î - ĵ + 8k̂, <b>Q</b> = 2î - mĵ + 4k̂, same direction → components in proportion: 4/2 = -1/(-m) = 8/4 = 2. So 1/m = 2 → m = 1/2. ✓ book.</p></div>
+<h2>2.6 Introduction to calculus</h2>
+<div class="nb"><h4>What calculus is (2.6)</h4>
+<p class="l">Calculus studies continuous change, not discrete steps. G.W. Leibniz and Sir Isaac Newton developed it in the 17th century. Two branches: differential and integral calculus.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p25 prints the names as "G.W Leibnitz and Sir Issac Newton" (Leibniz, Isaac). Checked on the page image, pdf p35.</p></div></div>
+<div class="nb"><h4>Derivative: slope of the tangent (2.6.1)</h4>
+<p class="l">y = f(x): x is the independent variable, y the dependent one. Ex. x could be position and f(x) the velocity there.</p>
+<p class="l">Points A at x₀ and B at x₀ + Δx on the curve: slope of chord AB = Δy/Δx (Fig. 2.12 a).</p>
+<p class="l">Shrink Δx → 0. B slides into A and the chord becomes the tangent at A (Fig. 2.12 b). Both Δy and Δx go to zero, but their ratio need not.</p>
+<div class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="As B slides toward A the chord becomes the tangent, slope dy/dx" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><path d="M 30 170 C 100 168, 140 150, 190 95 C 230 52, 290 38, 340 30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="150" cy="128" r="3.5" fill="currentColor"/><circle cx="270" cy="44" r="3.5" fill="currentColor"/><line x1="100" y1="166" x2="330" y2="10" stroke="currentColor" stroke-dasharray="4 3"/><line x1="70" y1="196" x2="225" y2="66" stroke="currentColor" stroke-width="2.5"/><text x="140" y="146">A</text><text x="278" y="58">B</text><text x="290" y="30" font-size="9">chord AB: slope Δy/Δx</text><text x="118" y="188" font-size="9">tangent at A: slope dy/dx</text></g></svg><p class="cap">Fig 2.12 redrawn. Push Δx to zero and B merges into A. The chord becomes the tangent and Δy/Δx becomes dy/dx.</p></div>
+
+<p class="l">dy/dx = lim<sub>Δx→0</sub> [f(x + Δx) - f(x)]/Δx = df(x)/dx (Eq. 2.25). It is the rate of change of y with x, and finding it is differentiation.</p></div>
+<div class="nb"><h4>Five rules of differentiation</h4>
+<p class="l">1. Constant multiple: d(sf(x))/dx = s·df(x)/dx (Eq. 2.26).</p>
+<p class="l">2. Sum: d(f₁ + f₂)/dx = df₁/dx + df₂/dx (Eq. 2.27).</p>
+<p class="l">3. Product: d(f₁f₂)/dx = f₁·df₂/dx + f₂·df₁/dx (Eq. 2.28).</p>
+<p class="l">4. Quotient: d(f₁/f₂)/dx = [f₂·df₁/dx - f₁·df₂/dx] / f₂² (Eq. 2.29). Watch the order: denominator × first numerator derivative, minus numerator × second.</p>
+<p class="l">5. Chain in time: if x depends on t, df/dt = (df/dx)(dx/dt) (Eq. 2.30). This one runs kinematics in later chapters.</p></div>
+<div class="nb"><h4>Derivatives to memorise</h4>
+<div id="t21"><style>#t21 table{font-size:12px}#t21 td,#t21 th{padding:4px 5px}</style><table><tr><th>f(x)</th><th>df/dx</th></tr><tr><td>xⁿ</td><td>n xⁿ⁻¹</td></tr><tr><td>eˣ</td><td>eˣ</td></tr><tr><td>e^(ax)</td><td>a e^(ax)</td></tr><tr><td>ln x</td><td>1/x</td></tr><tr><td>sin x</td><td>cos x</td></tr><tr><td>cos x</td><td>-sin x</td></tr><tr><td>tan x</td><td>sec²x</td></tr><tr><td>cot x</td><td>-cosec²x</td></tr><tr><td>sec x</td><td>tan x sec x</td></tr><tr><td>cosec x</td><td>-cosec x cot x</td></tr></table><p class="cap">Derivative rules (Eq. 2.31 to 2.39). These plus the five rules above cover every derivative in this book.</p>
+</div>
+<p class="l"><b>Ex. 2.10:</b> (a) d(x⁸)/dx = 8x⁷. (b) d(x³ + sin x)/dx = 3x² + cos x, using the sum rule. (c) d(x³ sin x)/dx = x³ cos x + 3x² sin x, using the product rule. ✓ book.</p></div>
+<h2>2.6.2 Integral calculus</h2>
+<div class="nb"><h4>Integral: area under the curve (2.6.2)</h4>
+<p class="l">Physical meaning of ∫ f(x)dx: the area under the f(x) vs x curve. It is the reverse of differentiation.</p>
+<p class="l">A straight line f from a to b: shaded area = rectangle ADEC + triangle ABC = f(a)(b - a) + ½(b - a)(f(b) - f(a)) (Fig. 2.13 a).</p>
+<p class="l">A curved f: no simple formula. Trick: cut the area into n thin vertical strips, each nearly a rectangle, and add the strips (Fig. 2.13 b).</p>
+<div class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Area under a curve approximated by thin rectangular strips" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="160" x2="330" y2="160" stroke="currentColor"/><line x1="40" y1="160" x2="40" y2="20" stroke="currentColor"/><text x="336" y="164" font-size="9">x</text><text x="30" y="16" font-size="9">f(x)</text><path d="M 50 150 C 110 70, 170 42, 230 60 C 280 74, 310 110, 330 125" fill="none" stroke="currentColor" stroke-width="2"/><rect x="70" y="112" width="36" height="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><rect x="110" y="68" width="36" height="92" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><rect x="150" y="50" width="36" height="110" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><rect x="190" y="46" width="36" height="114" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><rect x="230" y="62" width="36" height="98" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><rect x="270" y="95" width="36" height="65" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="0.8"/><text x="70" y="174" font-size="9">a</text><text x="306" y="174" font-size="9">b</text><text x="180" y="188" font-size="9">area ≈ Σ f(xᵢ) Δx → ∫ₐᵇ f(x)dx = F(b) - F(a)</text></g></svg><p class="cap">Fig 2.13 redrawn. Thin strips approximate the area. The limit of the sum is the definite integral.</p></div>
+
+<p class="l">Area ≈ Σ (xᵢ - xᵢ₋₁) f(xᵢ), i = 1 to n. More strips, closer answer. In the limit n → ∞ the sum is exact: that limit is the definite integral (Eq. 2.40, 2.41).</p>
+<p class="l">F(x) = ∫ f(x)dx is the indefinite integral (Eq. 2.42). Reverse check: f(x) = dF(x)/dx (Eq. 2.43).</p>
+<p class="l">Definite integral: F(b) - F(a) = ∫ₐᵇ f(x)dx (Eq. 2.44). Plug the top limit, subtract the bottom limit.</p>
+<p class="l">Two properties: ∫(f₁ + f₂)dx = ∫f₁dx + ∫f₂dx (Eq. 2.45). ∫Kf(x)dx = K∫f(x)dx for constant K (Eq. 2.46).</p></div>
+<div class="nb"><h4>Integrals to memorise</h4>
+<table><tr><th>f(x)</th><th>∫ f(x)dx</th></tr><tr><td>xⁿ</td><td>xⁿ⁺¹/(n + 1)</td></tr><tr><td>1/x</td><td>ln x</td></tr><tr><td>sin x</td><td>-cos x</td></tr><tr><td>cos x</td><td>sin x</td></tr><tr><td>eˣ</td><td>eˣ</td></tr></table><p class="cap">Indefinite integrals (Eq. 2.47 to 2.51). Definite ones follow from F(b) - F(a).</p>
+
+<p class="l"><b>Ex. 2.11:</b> (a) ∫x⁸dx = x⁹/9. (b) ∫₂⁵ x²dx = [x³/3]₂⁵ = 125/3 - 8/3 = 117/3. (c) ∫(x + sin x)dx = ∫x dx + ∫sin x dx = x²/2 - cos x. ✓ book.</p></div>
+<h2 class="ch">Exercises: every question worked</h2>
+<h3>Q1. Choose the correct option</h3>
+<div class="nb">
+<p class="l"><b>i. D.</b> 10 N along +x and 15 N along -x are anti-parallel → subtract: 15 - 10 = 5 N along -x.</p>
+<p class="l"><b>ii. C.</b> Equal vectors need the same magnitude and the same direction.</p>
+<p class="l"><b>iii. A.</b> Perpendicular unit vectors: dot product = (1)(1)cos90° = 0.</p>
+<p class="l"><b>iv. D.</b> Cross product magnitude = (1)(1)sin60° = √3/2.</p>
+<p class="l"><b>v. C.</b> The wrong statement is <b>A</b>×<b>B</b> = <b>B</b>×<b>A</b>, because the cross product reverses sign on swapping. A and B print true dot-product laws.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span><p>Book p29 prints option D as "<b>A</b>×(<b>B</b> + <b>C</b>) = <b>A</b>×<b>B</b> + <b>B</b>×<b>C</b>". The book's own distributive law (Eq. 2.21) ends in <b>A</b>×<b>C</b>, so as printed both C and D are wrong statements. The intended answer is C. Checked on the page image, pdf p39.</p></div></div>
+<h3>Q2. Answer the following</h3>
+<div class="nb">
+<p class="l"><b>i.</b> <b>a</b> = (î - ĵ)/√2. |<b>a</b>| = √((1/√2)² + (1/√2)²) = √(1/2 + 1/2) = 1 → a unit vector. ✓</p>
+<p class="l"><b>ii.</b> <b>v</b>₁ + <b>v</b>₂ = (3î + 4ĵ + k̂) + (î - ĵ - k̂) = 4î + 3ĵ. Magnitude = √(16 + 9) = √25 = 5. ✓ book.</p>
+<p class="l"><b>iii.</b> <b>v</b>₁ + <b>v</b>₂ = (2î - 3ĵ) + (-6î + 5ĵ) = -4î + 2ĵ. Magnitude = √(16 + 4) = √20 = 2√5. Direction: tanθ = 2/(-4) = -1/2 with the x-axis, so θ = tan⁻¹(-1/2) in the second quadrant. ✓ book.</p>
+<p class="l"><b>iv.</b> Unit vector along <b>v</b> = î - 2ĵ: |<b>v</b>| = √5 → (î - 2ĵ)/√5. Magnitude 10: multiply by 10 → (10/√5)î - (20/√5)ĵ. ✓ book.</p>
+<p class="l"><b>v.</b> <b>a</b> = 2î + 5ĵ - 6k̂, <b>b</b> = î + (5/2)ĵ - 3k̂. Ratios: 2/1 = 5/(5/2) = -6/-3 = 2. So <b>a</b> = 2<b>b</b> → parallel. ✓ book.</p></div>
+<h3>Q3. Solve the following problems</h3>
+<div class="nb">
+<p class="l"><b>i.</b> <b>a</b>×<b>b</b>, <b>a</b> = 2î + 3ĵ, <b>b</b> = 3î + 5ĵ. Only the k̂ term survives: (2)(5) - (3)(3) = 10 - 9 = 1 → k̂. ✓ book.</p>
+<p class="l"><b>ii.</b> <b>a</b>·<b>b</b> = (2)(3) + (3)(-6) + (6)(2) = 6 - 18 + 12 = 0. <b>a</b>·<b>c</b> = 12 + 6 - 18 = 0. <b>b</b>·<b>c</b> = 18 - 12 - 6 = 0. All three dot products vanish → mutually perpendicular. ✓ book.</p>
+<p class="l"><b>iii.</b> <b>v</b>₁×<b>v</b>₂ = determinant of (î, ĵ, k̂), (2, 3, -1), (1, 2, -3) = î(3×(-3) - (-1)×2) - ĵ(2×(-3) - (-1)×1) + k̂(2×2 - 3×1) = -7î + 5ĵ + k̂. ✓ book.</p>
+<p class="l"><b>iv.</b> Perpendicular → dot product zero: (5)(a) + (2)(-6) = 0 → 5a = 12 → a = 12/5. ✓ book.</p>
+<p class="l"><b>v.</b> (i) d(x sin x)/dx = x cos x + sin x. (ii) d(x⁴ + cos x)/dx = 4x³ - sin x. (iii) d(x/sin x)/dx = (sin x - x cos x)/sin²x = 1/sin x - x cos x/sin²x. ✓ book.</p>
+<p class="l"><b>vi.</b> Quotient rule on sin x/cos x: [cos x·cos x - sin x·(-sin x)]/cos²x = (cos²x + sin²x)/cos²x = 1/cos²x = sec²x. ✓ book.</p>
+<p class="l"><b>vii.</b> (i) ∫₀^(π/2) sin x dx = [-cos x]₀^(π/2) = -0 + 1 = 1. (ii) ∫₁⁵ x dx = [x²/2]₁⁵ = 25/2 - 1/2 = 12. ✓ book.</p></div>
+<h2 class="ch">Final check</h2>
+<div class="nb">
+<p class="l">1. Force 10 N east and 15 N west act together. Resultant?<br>Answer: 5 N west. Anti-parallel vectors subtract.</p>
+<p class="l">2. |<b>P</b>| = 3, |<b>Q</b>| = 4, θ = 90°. What are |<b>P</b> + <b>Q</b>|, <b>P</b>·<b>Q</b> and |<b>P</b>×<b>Q</b>|?<br>Answer: √(9 + 16) = 5, dot = 0, cross = 12.</p>
+<p class="l">3. <b>R</b> = 6î + 8ĵ. Magnitude and angle with the x-axis?<br>Answer: 10, and tan⁻¹(8/6) = 53.1°.</p>
+<p class="l">4. Derivative of x² sin x?<br>Answer: product rule → x² cos x + 2x sin x.</p>
+<p class="l">5. What is ∫₀¹ x²dx?<br>Answer: [x³/3]₀¹ = 1/3.</p></div>
+<h2>Spaced review plan</h2>
+<div class="nb">
+<p class="l">1. <b>Tomorrow (10 min):</b> redo the Final check. Write the resultant formula R² = P² + Q² + 2PQ cosθ from memory.</p>
+<p class="l">2. <b>After 3 days (10 min):</b> redo Ex. 2.7 (the angular momentum cross product) and Q3 iii. Recite: î×ĵ = k̂, ĵ×k̂ = î, k̂×î = ĵ.</p>
+<p class="l">3. <b>After a week (10 min):</b> redo Q3 v and vi (the derivative drills). Write the nine derivative rules and the five integral rules from memory.</p></div>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">2 Mathematical methods</div><ul class="sm-list">
+<li><span class="sm-key">A</span> scalars vs vectors, vector types <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> addition: triangle, parallelogram <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> resolution into components <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> dot product <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> cross product <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> derivatives <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">G</span> integrals <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<div class="win"><span class="tag">Done</span>
+<p>You finished Chapter 2, every exercise checked against the printed answers. Every printed answer was right. The slips are typos in the questions and prose, all flagged. Next: Chapter 3, Motion in a Plane.</p></div>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-p2');
+  if (!root) return;
+  var KEY = 'kg-phys-ch2';
+  var NODES = {'A': 'vectors', 'B': 'addition', 'C': 'resolution', 'D': 'dot product', 'E': 'cross product', 'F': 'derivatives', 'G': 'integrals'};
+  var EDGES = [['A', 'B'], ['A', 'C'], ['C', 'D'], ['C', 'E'], ['F', 'G']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-p2-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-p2-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

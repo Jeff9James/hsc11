@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MAW course</title><style>:root{--bg:#fbfaf7;--fg:#1c1c1e;--mut:#6b6b70;--card:#fff;--line:#e3e1db;--acc:#2f5bea;--ok:#1f8a4c;--bad:#c23b3b;--warn:#c98a00}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#ececf0;--mut:#9a9aa3;--card:#1c1c20;--line:#2e2e35;--acc:#7b9bff;--ok:#4cc27e;--bad:#ff7b7b;--warn:#f0b73a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,Segoe UI,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:26px;margin:.4em 0 .1em}h2{font-size:21px;margin:.6em 0 .3em}.sub{color:var(--mut);font-size:15px;margin:.2em 0 .8em}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.top a{color:var(--acc);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.card.g{border-color:var(--ok)}.card.b{border-color:var(--bad)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:600;width:100%;margin-top:8px}
+@media(prefers-color-scheme:dark){.btn{color:#101018}}
+.task{display:block;width:100%;text-align:left;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font-size:16px;position:relative}
+.task span{font-size:12px;text-transform:uppercase;color:var(--acc);font-weight:700;margin-right:6px}.task em{float:right;font-style:normal;color:var(--mut);font-size:13px}
+.tag{margin:18px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.ex{background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.q{font-size:20px;margin:12px 0;padding:8px 0}.opts{display:grid;gap:8px}
+.opt{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:18px;text-align:left}
+.opt.dk{color:var(--mut);font-size:15px}.opt.right{border-color:var(--ok);background:rgba(31,138,76,.12)}.opt.wrong{border-color:var(--bad);background:rgba(194,59,59,.12)}
+.why{margin:12px 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.why.g{border-color:var(--ok)}.why.b{border-color:var(--bad)}
+.prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog div{height:100%;background:var(--ok)}
+.graph{width:100%;height:auto;margin:10px 0}.edge{stroke:var(--line);stroke-width:2}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:2}.node text{font-size:10.5px;fill:var(--fg);font-weight:600}
+.node.locked{opacity:.45}.node.ready rect{stroke:var(--acc);stroke-width:3}.node.ready{cursor:pointer}
+.node.ok1 rect,.node.ok2 rect,.node.ok3 rect{fill:rgba(31,138,76,.25);stroke:var(--ok)}.node.ok2 rect{fill:rgba(31,138,76,.4)}.node.ok3 rect{fill:rgba(31,138,76,.6)}.node.due rect{fill:rgba(201,138,0,.28);stroke:var(--warn)}
+.legend{font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;border:2px solid var(--line);vertical-align:-1px}
+.legend .ok2{background:rgba(31,138,76,.4);border-color:var(--ok)}.legend .due{background:rgba(201,138,0,.3);border-color:var(--warn)}.legend .ready{border-color:var(--acc)}.legend .locked{opacity:.45}
+sup{font-size:.7em}
+</style></head><body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a><div id="app"></div><script>(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const M=s=>String(s).replace(/-/g,'\u2212');
+function fr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?M(n):`${M(n)}/${d}`}
+function mk(ans,wr,fill){const o=[ans];wr.forEach(w=>{if(!o.includes(w))o.push(w)});let k=1;while(o.length<4){const w=fill(k++);if(!o.includes(w))o.push(w)}return o.slice(0,4)}
+const box=t=>`<div class="ex">${t}</div>`;
+const nz=()=>{let x=0;while(!x)x=R(-5,5);return x};
+const P=x=>x<0?`(${x})`:x;
+const termsAP=(a,d,k=4)=>Array.from({length:k},(_,i)=>M(a+i*d)).join(', ')+', ...';
+window.COURSE={id:'ch2-sequences',title:'Sequences and Series',sub:'Maths II, Std XI, Chapter 2. Math Academy Way build: small topics, worked examples, mastery, spaced review.',
+goal:20,xpLesson:10,xpReview:6,xpQuiz:12,quizN:8,
+kps:[
+{id:'tn',short:'Term from formula',name:'Find a term from a formula',pre:[],
+ explain:`<p>A <b>sequence</b> is a list of numbers in a fixed order: t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub>, ... The number t<sub>n</sub> is the <b>n-th term</b>.</p><p>Often a formula gives t<sub>n</sub>. To find a term, <b>put the number n into the formula</b>. Do the powers first, then multiply, then add.</p>`,
+ example:`<p><b>If t<sub>n</sub> = 2n<sup>2</sup> &minus; 3n, find t<sub>5</sub>.</b></p>${box(`<b>Goal:</b> substitute n = 5.<br>t<sub>5</sub> = 2(5)<sup>2</sup> &minus; 3(5)<br><b>Goal:</b> evaluate.<br>= 2(25) &minus; 15 = 50 &minus; 15 = <b>35</b>`)}`,
+ gen(){const p=nz(),q=nz(),n=R(2,9);const v=p*n*n+q*n;
+  const f=`${p===1?'':p===-1?'\u2212':M(p)}n<sup>2</sup> ${q<0?'\u2212':'+'} ${Math.abs(q)===1?'':Math.abs(q)}n`;
+  return{q:`If t<sub>n</sub> = ${f}, find t<sub>${n}</sub>.`,o:mk(M(v),[M(p*n*n-q*n),M(p*n+q*n),M(p*n*n+q)],k=>M(v+k)),a:M(v),w:`Put n = ${n}: ${p}(${n})<sup>2</sup> + (${q})(${n}) = ${p*n*n} + (${q*n}) = ${v}.`}}},
+{id:'apn',short:'AP: n-th term',name:'Arithmetic progression: n-th term',pre:['tn'],
+ explain:`<p>An <b>arithmetic progression (AP)</b> adds the same number each time. That number is the <b>common difference d</b>. The first term is <b>a</b>.</p>${box(`t<sub>n</sub> = a + (n &minus; 1)d`)}<p>Why (n &minus; 1)? To reach term n from term 1, you add d exactly n &minus; 1 times.</p><p>To find d, subtract: d = t<sub>2</sub> &minus; t<sub>1</sub>.</p>`,
+ example:`<p><b>Find the 20th term of 7, 11, 15, ...</b></p>${box(`<b>Goal:</b> find a and d.<br>a = 7, d = 11 &minus; 7 = 4<br><b>Goal:</b> use the formula.<br>t<sub>20</sub> = 7 + (20 &minus; 1)(4) = 7 + 76 = <b>83</b>`)}`,
+ gen(){const a=R(-9,15),d=nz(),n=R(8,30);
+  if(Math.random()<.3){const m=R(8,40),v=a+(m-1)*d;
+   return{q:`Which term of the AP ${termsAP(a,d)} equals ${M(v)}?`,o:mk(String(m),[String(m-1),String(m+1),String(m*2)],k=>String(m+k+1)),a:String(m),w:`${M(v)} = ${a} + (n &minus; 1)(${d}). So (n &minus; 1) = ${M((v-a))}/${P(d)} = ${m-1}. Then n = ${m}.`}}
+  const v=a+(n-1)*d;
+  return{q:`Find the ${n}th term of the AP ${termsAP(a,d)}`,o:mk(M(v),[M(a+n*d),M(a+(n-2)*d),M(a*(n-1)+d)],k=>M(v+k*d)),a:M(v),w:`a = ${a}, d = ${d}. t<sub>${n}</sub> = a + (n &minus; 1)d = ${a} + ${n-1}(${d}) = ${M(v)}.`}}},
+{id:'aps',short:'AP: sum',name:'Arithmetic progression: sum of n terms',pre:['apn'],
+ explain:`<p>The sum of the first n terms of an AP:</p>${box(`S<sub>n</sub> = (n/2)[2a + (n &minus; 1)d]`)}<p>Same fact in another form: S<sub>n</sub> = (n/2)(first term + last term). Use this form when the last term l is given.</p><p>Idea: pair the first with the last, the second with the second-last, and so on. Every pair has the same sum.</p>`,
+ example:`<p><b>Find the sum of the first 15 terms of 4, 7, 10, ...</b></p>${box(`<b>Goal:</b> find a, d, n.<br>a = 4, d = 3, n = 15<br><b>Goal:</b> use the formula.<br>S<sub>15</sub> = (15/2)[2(4) + 14(3)] = (15/2)(8 + 42)<br>= (15/2)(50) = <b>375</b>`)}`,
+ gen(){const a=R(-6,12),d=nz(),n=R(6,25);const v=n*(2*a+(n-1)*d)/2;
+  return{q:`Find the sum of the first ${n} terms of the AP ${termsAP(a,d)}`,o:mk(M(v),[M(n*(a+n*d)/2|0),M(n*(2*a+n*d)/2|0),M(n*(2*a+(n-1)*d))],k=>M(v+k*n)),a:M(v),w:`S<sub>${n}</sub> = (${n}/2)[2(${a}) + ${n-1}(${d})] = (${n}/2)(${2*a+(n-1)*d}) = ${M(v)}. A common slip: forgetting the 2 in 2a, or using n instead of n &minus; 1.`}}},
+{id:'gpn',short:'GP: n-th term',name:'Geometric progression: n-th term',pre:['tn'],
+ explain:`<p>A <b>geometric progression (GP)</b> multiplies by the same number each time. That number is the <b>common ratio r</b>. The first term is <b>a</b>.</p>${box(`t<sub>n</sub> = a r<sup>n &minus; 1</sup>`)}<p>To find r, divide: r = t<sub>2</sub> / t<sub>1</sub>. A negative r makes the signs alternate.</p>`,
+ example:`<p><b>Find the 7th term of 3, 6, 12, ...</b></p>${box(`<b>Goal:</b> find a and r.<br>a = 3, r = 6/3 = 2<br><b>Goal:</b> use the formula.<br>t<sub>7</sub> = 3 &middot; 2<sup>6</sup> = 3 &middot; 64 = <b>192</b>`)}`,
+ gen(){const a=R(1,6)*pick([1,-1]),r=pick([2,3,-2,-3,4,5]),n=R(4,7);const v=a*Math.pow(r,n-1);
+  const t=[0,1,2].map(i=>M(a*Math.pow(r,i))).join(', ')+', ...';
+  return{q:`Find the ${n}th term of the GP ${t}`,o:mk(M(v),[M(a*Math.pow(r,n)),M(Math.pow(a*r,n-1)),M(a*Math.pow(r,n-2))],k=>M(v+k)),a:M(v),w:`a = ${a}, r = ${r}. t<sub>${n}</sub> = a r<sup>${n-1}</sup> = ${a} &middot; ${P(r)}<sup>${n-1}</sup> = ${a} &middot; ${Math.pow(r,n-1)} = ${M(v)}.`}}},
+{id:'gps',short:'GP: sum',name:'Geometric progression: sum of n terms',pre:['gpn'],
+ explain:`<p>For r &ne; 1:</p>${box(`S<sub>n</sub> = a(r<sup>n</sup> &minus; 1)/(r &minus; 1) &nbsp; (use when r &gt; 1)<br>S<sub>n</sub> = a(1 &minus; r<sup>n</sup>)/(1 &minus; r) &nbsp; (use when r &lt; 1)`)}<p>Both forms are the same. Pick the one with a positive bottom. If r = 1, every term equals a, so S<sub>n</sub> = na.</p>`,
+ example:`<p><b>Find 2 + 6 + 18 + ... to 6 terms.</b></p>${box(`<b>Goal:</b> find a, r, n.<br>a = 2, r = 3, n = 6<br><b>Goal:</b> use the formula (r &gt; 1).<br>S<sub>6</sub> = 2(3<sup>6</sup> &minus; 1)/(3 &minus; 1) = 2(728)/2 = <b>728</b>`)}`,
+ gen(){const a=R(1,5),r=pick([2,3,4]),n=R(4,7);const v=a*(Math.pow(r,n)-1)/(r-1);
+  const t=[0,1,2].map(i=>a*Math.pow(r,i)).join(' + ')+' + ...';
+  return{q:`Find ${t} to ${n} terms.`,o:mk(String(v),[String(a*(Math.pow(r,n-1)-1)/(r-1)),String(a*Math.pow(r,n)),String(a*(Math.pow(r,n)-1)/r|0)],k=>String(v+k)),a:String(v),w:`a = ${a}, r = ${r}, n = ${n}. S<sub>n</sub> = a(r<sup>n</sup> &minus; 1)/(r &minus; 1) = ${a}(${Math.pow(r,n)} &minus; 1)/${r-1} = ${v}.`}}},
+{id:'gpinf',short:'Infinite GP',name:'Sum of an infinite GP',pre:['gps'],
+ explain:`<p>An infinite GP has a finite sum only when <b>|r| &lt; 1</b>. The terms then shrink to zero.</p>${box(`S<sub>&infin;</sub> = a/(1 &minus; r) &nbsp; (only if &minus;1 &lt; r &lt; 1)`)}<p>If |r| &ge; 1, the terms do not shrink. There is <b>no finite sum</b>. Always check r first.</p>`,
+ example:`<p><b>Find 8 + 4 + 2 + 1 + ...</b></p>${box(`<b>Goal:</b> find a and r, and check r.<br>a = 8, r = 4/8 = 1/2. |r| &lt; 1, so a sum exists.<br><b>Goal:</b> use the formula.<br>S = 8/(1 &minus; 1/2) = 8/(1/2) = <b>16</b>`)}`,
+ gen(){
+  if(Math.random()<.2){const a=R(2,6),r=pick([2,3]);
+   return{q:`Find the sum to infinity of ${a} + ${a*r} + ${a*r*r} + ...`,o:['No finite sum',M(-a/(r-1)).replace(/\.0+$/,''),String(a*r),String(a)],a:'No finite sum',w:`r = ${r}. Since |r| &ge; 1, the terms grow. The series has no finite sum. Do not apply a/(1 &minus; r) here.`}}
+  const [rn,rd]=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[-1,2],[-1,3]]),a=rd*R(1,4)*pick([1,3]);
+  const t=[0,1,2].map(i=>fr(a*Math.pow(rn,i),Math.pow(rd,i))).join(' + ')+' + ...';
+  const ans=fr(a*rd,rd-rn);
+  return{q:`Find the sum to infinity of ${t.replace(/\+ \u2212/g,'\u2212 ')}`,o:mk(ans,[fr(a*rd,rd+rn),fr(a*rn,rd-rn),fr(a*(rd-rn),rd)],k=>fr(a*rd+k,rd-rn)),a:ans,w:`r = ${fr(rn,rd)}, so |r| &lt; 1. S = a/(1 &minus; r) = ${a}/(1 &minus; ${P(fr(rn,rd))}) = ${a} &divide; (${fr(rd-rn,rd)}) = ${ans}.`}}},
+{id:'hp',short:'HP',name:'Harmonic progression',pre:['apn'],
+ explain:`<p>A sequence is a <b>harmonic progression (HP)</b> when the <b>reciprocals</b> form an AP.</p><p>Method for any HP question:</p>${box(`1. Flip every term. This gives an AP.<br>2. Solve the AP question.<br>3. Flip the answer back.`)}<p>There is no direct formula for the sum of an HP.</p>`,
+ example:`<p><b>Find the 8th term of the HP 1/2, 1/5, 1/8, ...</b></p>${box(`<b>Goal:</b> flip to an AP.<br>2, 5, 8, ... so a = 2, d = 3<br><b>Goal:</b> find the AP term.<br>8th term = 2 + 7(3) = 23<br><b>Goal:</b> flip back.<br>8th term of HP = <b>1/23</b>`)}`,
+ gen(){const a=R(1,6),d=R(1,5),n=R(5,12);const v=a+(n-1)*d;
+  const t=[0,1,2].map(i=>`1/${a+i*d}`).join(', ')+', ...';
+  return{q:`Find the ${n}th term of the HP ${t}`,o:mk('1/'+v,['1/'+(a+n*d),String(v),'1/'+(a+(n-2)*d)],k=>'1/'+(v+k)),a:'1/'+v,w:`Flip: ${a}, ${a+d}, ${a+2*d}, ... is an AP with a = ${a}, d = ${d}. Its ${n}th term is ${a} + ${n-1}(${d}) = ${v}. Flip back: 1/${v}. Do not forget the last flip.`}}},
+{id:'means',short:'AM GM HM',name:'Arithmetic, geometric and harmonic means',pre:['apn','gpn','hp'],
+ explain:`<p>For two positive numbers x and y:</p>${box(`AM = (x + y)/2<br>GM = &radic;(xy)<br>HM = 2xy/(x + y)`)}<p>Each is the middle term when x, <i>mean</i>, y form an AP, GP or HP. Check: AM &ge; GM &ge; HM, always. If your HM comes out bigger than your AM, you made a slip.</p>`,
+ example:`<p><b>Find AM, GM, HM of 4 and 16.</b></p>${box(`<b>Goal:</b> AM.<br>(4 + 16)/2 = 10<br><b>Goal:</b> GM.<br>&radic;(4 &times; 16) = &radic;64 = 8<br><b>Goal:</b> HM.<br>2(4)(16)/(4 + 16) = 128/20 = 32/5<br><b>Check:</b> 10 &ge; 8 &ge; 6.4 &check;`)}`,
+ gen(){const [x,y]=pick([[4,16],[2,8],[3,12],[1,9],[4,9],[2,18],[5,20],[1,4],[9,16]]);
+  const am=fr(x+y,2),gm=String(Math.round(Math.sqrt(x*y))),hm=fr(2*x*y,x+y),inv=fr(x+y,2*x*y);
+  const w=pick(['AM','GM','HM']);const ans=w==='AM'?am:w==='GM'?gm:hm;
+  const wr=[am,gm,hm,inv].filter(v=>v!==ans);
+  return{q:`Find the ${w==='AM'?'arithmetic':w==='GM'?'geometric':'harmonic'} mean (${w}) of ${x} and ${y}.`,o:mk(ans,wr,k=>fr(2*x*y+k,x+y)),a:ans,w:`AM = (${x}+${y})/2 = ${am}. GM = &radic;(${x}&middot;${y}) = ${gm}. HM = 2(${x})(${y})/(${x}+${y}) = ${hm}. Check the order AM &ge; GM &ge; HM.`}}},
+{id:'spec',short:'Σn, Σn², Σn³',name:'Sums of n, n squared and n cubed',pre:['aps'],
+ explain:`<p>Three results to know by heart:</p>${box(`1 + 2 + ... + n = n(n+1)/2<br>1<sup>2</sup> + 2<sup>2</sup> + ... + n<sup>2</sup> = n(n+1)(2n+1)/6<br>1<sup>3</sup> + 2<sup>3</sup> + ... + n<sup>3</sup> = [n(n+1)/2]<sup>2</sup>`)}<p>Notice: the cube sum is the <b>square</b> of the first sum.</p>`,
+ example:`<p><b>Find 1<sup>2</sup> + 2<sup>2</sup> + ... + 10<sup>2</sup>.</b></p>${box(`<b>Goal:</b> pick the formula. Squares, so n(n+1)(2n+1)/6.<br><b>Goal:</b> substitute n = 10.<br>10 &middot; 11 &middot; 21 / 6 = 2310/6 = <b>385</b>`)}`,
+ gen(){const n=pick([6,8,9,10,12,15,20]);const k=pick([1,2,3]);
+  const s1=n*(n+1)/2,s2=n*(n+1)*(2*n+1)/6,s3=s1*s1;const ans=[s1,s2,s3][k-1];
+  const wr=[s1,s2,s3].filter(v=>v!==ans);wr.push(n*(n+1)*(2*n+1)/3);
+  const lab=k===1?'1 + 2 + ... + '+n:`1<sup>${k}</sup> + 2<sup>${k}</sup> + ... + ${n}<sup>${k}</sup>`;
+  return{q:`Find ${lab}.`,o:mk(String(ans),wr.map(String),j=>String(ans+j)),a:String(ans),w:k===1?`n(n+1)/2 = ${n}&middot;${n+1}/2 = ${s1}.`:k===2?`n(n+1)(2n+1)/6 = ${n}&middot;${n+1}&middot;${2*n+1}/6 = ${s2}.`:`[n(n+1)/2]<sup>2</sup> = ${s1}<sup>2</sup> = ${s3}.`}}}
+]};
+})();
+</script><script>(function(){
+const C=window.COURSE, KEY='maw-'+C.id;
+const $=s=>document.querySelector(s), app=$('#app');
+const DAY=864e5, GAP=[1,3,7,16,35];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{kp:{},xp:{},diag:false,q:[]};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const today=()=>new Date().toISOString().slice(0,10);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const kp=id=>C.kps.find(k=>k.id===id);
+const st=id=>S.kp[id]||(S.kp[id]={s:'new',lvl:0,due:0,fails:0,lock:''});
+const learned=id=>st(id).s==='learned';
+const ready=id=>st(id).s==='new'&&kp(id).pre.every(learned)&&st(id).lock!==today();
+const addXp=n=>{S.xp[today()]=(S.xp[today()]||0)+n;save()};
+const xpToday=()=>S.xp[today()]||0;
+const dueList=()=>C.kps.filter(k=>learned(k.id)&&st(k.id).due<=Date.now()).map(k=>k.id);
+function esc(s){return String(s)}
+function head(t){return `<div class="top"><a href="#" id="home">&larr; Map</a><span class="xp">XP today: ${xpToday()} / ${C.goal}</span></div>${t?`<h2>${t}</h2>`:''}`}
+function wire(){const h=$('#home');if(h)h.onclick=e=>{e.preventDefault();home()}}
+/* ---------- map ---------- */
+function layers(){const L={};C.kps.forEach(k=>{L[k.id]=k.pre.length?1+Math.max(...k.pre.map(p=>L[p])):0});return L}
+function graphSVG(){
+ const L=layers(),cols={};C.kps.forEach(k=>{(cols[L[k.id]]=cols[L[k.id]]||[]).push(k.id)});
+ const W=340,rowH=78,pos={};let svg='',vr=0;
+ Object.keys(cols).sort((a,b)=>a-b).forEach(l=>{const a=cols[l];for(let i=0;i<a.length;i+=3){const ch=a.slice(i,i+3);ch.forEach((id,j)=>{pos[id]=[W*(j+.5)/ch.length,40+vr*rowH];cols[id]=ch.length});vr++}});
+ const nL=vr;
+ C.kps.forEach(k=>k.pre.forEach(p=>{svg+=`<line x1="${pos[p][0]}" y1="${pos[p][1]+16}" x2="${pos[k.id][0]}" y2="${pos[k.id][1]-16}" class="edge"/>`}));
+ C.kps.forEach(k=>{const s=st(k.id),[x,y]=pos[k.id];
+  const cls=learned(k.id)?(s.due<=Date.now()?'due':'ok'+Math.min(s.lvl,3)):ready(k.id)?'ready':'locked';
+  const nw=Math.min(108,Math.floor(W/cols[k.id])-6);svg+=`<g class="node ${cls}" data-id="${k.id}"><rect x="${x-nw/2}" y="${y-16}" width="${nw}" height="32" rx="10"/><text x="${x}" y="${y+4}" text-anchor="middle">${k.short}</text></g>`});
+ return `<svg viewBox="0 0 ${W} ${40+nL*rowH-20}" class="graph">${svg}</svg>
+ <div class="legend"><i class="ok2"></i>learned <i class="due"></i>review due <i class="ready"></i>ready (on your frontier) <i class="locked"></i>locked</div>`}
+function home(){
+ const d=dueList(),rdy=C.kps.filter(k=>ready(k.id)),nl=C.kps.filter(k=>learned(k.id)).length;
+ let h=head('')+`<h1>${C.title}</h1><p class="sub">${C.sub}</p>`;
+ if(!S.diag){h+=`<div class="card"><b>Start here: diagnostic (about 3 minutes)</b><p>${C.kps.length} short questions. It finds what you already know, so you skip it. It also finds the first gap. Do not guess: say "I don't know" if you do not know.</p><button class="btn" id="dg">Start diagnostic</button></div>`}
+ else{
+  h+=`<div class="prog"><div style="width:${100*nl/C.kps.length}%"></div></div><p class="sub">${nl} of ${C.kps.length} topics learned.</p>`;
+  h+=graphSVG();
+  h+=`<div class="card"><b>Your tasks</b>`;
+  if(rdy.length)rdy.forEach(k=>h+=`<button class="task" data-l="${k.id}"><span>Lesson</span> ${k.name}<em>+${C.xpLesson} XP</em></button>`);
+  else if(nl<C.kps.length)h+=`<p>Locked lessons open after you pass the lesson before them. A failed lesson reopens tomorrow. Do a review now to move on.</p>`;
+  if(d.length)h+=`<button class="task" id="rv"><span>Review</span> ${Math.min(d.length,6)} question${d.length>1?'s':''} on ${d.length} due topic${d.length>1?'s':''}<em>+${C.xpReview} XP</em></button>`;
+  if(nl>=2)h+=`<button class="task" id="qz"><span>Quiz</span> ${C.quizN} mixed questions, timed, no help<em>+${C.xpQuiz} XP</em></button>`;
+  if(nl===C.kps.length&&!d.length)h+=`<p><b>All topics learned.</b> Reviews return on a spaced schedule. Come back tomorrow.</p>`;
+  h+=`</div><p class="sub"><a href="#" id="rs">Reset all progress</a></p>`}
+ app.innerHTML=h;wire();
+ const g=$('#dg');if(g)g.onclick=diag;
+ document.querySelectorAll('.task[data-l]').forEach(b=>b.onclick=()=>lesson(b.dataset.l));
+ document.querySelectorAll('.node.ready').forEach(n=>n.onclick=()=>lesson(n.dataset.id));
+ const r=$('#rv');if(r)r.onclick=review;const q=$('#qz');if(q)q.onclick=quiz;
+ const rs=$('#rs');if(rs)rs.onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){S={kp:{},xp:{},diag:false,q:[]};save();home()}};
+}
+/* ---------- question runner ---------- */
+function ask(box,q,opts,done){ // opts.dk = show don't-know
+ window.__q=q;const o=shuf(q.o);
+ box.innerHTML=`<div class="q">${q.q}</div><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}${opts.dk?`<button class="opt dk" data-i="-1">I don't know</button>`:''}</div><div class="fb"></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i>=0&&o[i]===q.a;
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const j=+x.dataset.i;if(j>=0&&o[j]===q.a)x.classList.add('right')});
+  if(i>=0&&!ok)b.classList.add('wrong');
+  const fb=box.querySelector('.fb');
+  if(opts.hide){done(ok,i<0);return}
+  fb.innerHTML=`<div class="why ${ok?'g':'b'}"><b>${ok?'Correct.':(i<0?'No problem. Here is the answer.':'Not quite.')}</b> ${q.w}</div><button class="btn" id="nx">Next</button>`;
+  box.querySelector('#nx').onclick=()=>done(ok,i<0);
+ });
+}
+/* ---------- diagnostic ---------- */
+function diag(){
+ const order=C.kps.slice(),unknown=new Set(),known=new Set();let idx=0;
+ const step=()=>{
+  while(idx<order.length&&(unknown.has(order[idx].id)||known.has(order[idx].id)))idx++;
+  if(idx>=order.length)return finish();
+  const k=order[idx];const qn=idx+1;
+  app.innerHTML=head('Diagnostic')+`<p class="sub">Topic: ${k.name}</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{dk:true,hide:true},(ok,dk)=>{
+   if(ok)known.add(k.id);else{unknown.add(k.id);C.kps.forEach(x=>{if(desc(x.id,k.id))unknown.add(x.id)})}
+   idx++;step()});
+ };
+ const desc=(x,anc)=>{const a=kp(x);return a.pre.some(p=>p===anc||desc(p,anc))};
+ const finish=()=>{
+  known.forEach(id=>{const s=st(id);s.s='learned';s.lvl=1;s.due=Date.now()+DAY});
+  S.diag=true;save();
+  app.innerHTML=head('Diagnostic result')+`<div class="card"><p>You already know <b>${known.size}</b> of ${C.kps.length} topics: ${[...known].map(i=>kp(i).short).join(', ')||'none yet'}.</p><p>These start with a review tomorrow. Your frontier is the next lesson.</p><button class="btn" id="go">Go to my map</button></div>`;wire();$('#go').onclick=home};
+ app.innerHTML=head('Diagnostic')+`<div class="card"><p>One question per topic. No hints. A wrong answer skips topics that depend on it.</p><button class="btn" id="go">Begin</button></div>`;wire();$('#go').onclick=step;
+}
+/* ---------- lesson ---------- */
+function lesson(id){
+ const k=kp(id),s=st(id);
+ let h=head(k.name)+`<div class="tag">Step 1 of 3: Learn</div>`+k.explain+`<div class="tag">Step 2 of 3: Worked example</div>`+k.example+`<div class="tag">Step 3 of 3: Practice</div><div class="card"><p>Get <b>2 correct in a row</b>. You get up to <b>5</b> questions.</p><button class="btn" id="go">Start practice</button></div>`;
+ app.innerHTML=h;wire();
+ $('#go').onclick=()=>{
+  let n=0,streak=0,right=0;
+  const next=()=>{
+   if(streak>=2)return pass();if(n>=5)return fail();
+   n++;app.innerHTML=head(k.name)+`<div class="tag">Practice ${n} of 5 &middot; streak ${streak}/2</div><div id="qb"></div>`;wire();
+   ask($('#qb'),k.gen(),{},ok=>{if(ok){streak++;right++}else streak=0;next()})};
+  const pass=()=>{s.s='learned';s.lvl=1;s.due=Date.now()+GAP[0]*DAY;s.fails=0;const x=C.xpLesson+(n===2?3:0);addXp(x);save();
+   app.innerHTML=head('')+`<div class="card g"><h2>Lesson passed</h2><p>${k.name}: learned in ${n} questions. +${x} XP${n===2?' (bonus: perfect)':''}.</p><p>First review is due tomorrow. Spaced review is how this stays in memory.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const fail=()=>{s.fails++;s.lock=today();save();
+   let m=`<p>Rest, then try again tomorrow. Meanwhile, learn or review something else.</p>`;
+   if(s.fails>=2&&k.pre.length)m=`<p>You got stuck twice. The fix is not more of this lesson. First, strengthen the topic before it: <b>${kp(k.pre[k.pre.length-1]).name}</b>. A remedial review is queued.</p>`,k.pre.forEach(p=>{st(p).due=0});
+   app.innerHTML=head('')+`<div class="card b"><h2>Not passed yet</h2>${m}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  next()};
+}
+/* ---------- review (interleaved, spaced) ---------- */
+function review(){
+ const d=shuf(dueList()).slice(0,6);let i=0,right=0;
+ const nxt=()=>{
+  if(i>=d.length){const x=C.xpReview;addXp(x);
+   app.innerHTML=head('')+`<div class="card g"><h2>Review done</h2><p>${right} of ${d.length} correct. +${x} XP.</p><button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home;return}
+  const k=kp(d[i]);app.innerHTML=head('Review '+(i+1)+' of '+d.length)+`<p class="sub">Mixed topics. Try without looking at the lesson.</p><div id="qb"></div>`;wire();
+  ask($('#qb'),k.gen(),{},ok=>{const s=st(k.id);
+   if(ok){right++;s.lvl=Math.min(s.lvl+1,GAP.length);s.due=Date.now()+GAP[Math.min(s.lvl-1,GAP.length-1)]*DAY}
+   else{s.lvl=Math.max(1,s.lvl-1);s.due=Date.now()+DAY}
+   save();i++;nxt()})};
+ nxt();
+}
+/* ---------- quiz ---------- */
+function quiz(){
+ const pool=C.kps.filter(k=>learned(k.id)),qs=[];
+ for(let i=0;i<C.quizN;i++)qs.push(pool[i%pool.length]);
+ shuf(qs);let i=0,t=C.quizN*40,miss=[],tm;
+ app.innerHTML=head('Timed quiz')+`<div class="card"><p>${C.quizN} questions, ${Math.round(t/60*10)/10} minutes total. No explanations until the end. A miss queues a remedial review on that topic.</p><button class="btn" id="go">Start</button></div>`;wire();
+ $('#go').onclick=()=>{
+  const end=()=>{clearInterval(tm);const sc=C.quizN-miss.length;const x=Math.round(C.xpQuiz*sc/C.quizN);addXp(x);
+   miss.forEach(id=>{const s=st(id);s.due=0;s.lvl=Math.max(1,s.lvl-1)});save();
+   app.innerHTML=head('')+`<div class="card ${miss.length?'':'g'}"><h2>Quiz: ${sc} / ${C.quizN}</h2><p>+${x} XP.</p>${miss.length?`<p>Remedial review queued on: ${[...new Set(miss)].map(id=>kp(id).name).join('; ')}.</p>`:'<p>Clean sheet.</p>'}<button class="btn" id="go">Back to map</button></div>`;wire();$('#go').onclick=home};
+  const nxt=()=>{if(i>=qs.length)return end();
+   app.innerHTML=head('')+`<div class="tag">Question ${i+1} of ${qs.length} &middot; <span id="tm"></span></div><div id="qb"></div>`;wire();
+   const tick=()=>{const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};tick();
+   ask($('#qb'),qs[i].gen(),{hide:true},ok=>{if(!ok)miss.push(qs[i].id);i++;nxt()})};
+  tm=setInterval(()=>{t--;const e=$('#tm');if(e)e.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t<=0){while(i<qs.length){miss.push(qs[i].id);i++}end()}},1000);
+  nxt()};
+}
+home();
+})();
+</script></body></html>

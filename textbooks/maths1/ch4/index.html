@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 4: Method of Induction and Binomial Theorem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> two power tools. Mathematical induction proves a statement about every natural number in one shot. You never check each number. The binomial theorem expands (a+b)ⁿ without multiplying n brackets. The general term pulls out any single term without writing the whole expansion. Negative and fractional indices turn reciprocals and roots into infinite series. Those series give fast decimal approximations. The chapter closes with the sums of binomial coefficients, which collapse to 2ⁿ.</p>
+<p class="progress">Chapter 4 of 9 · Method of Induction and Binomial Theorem</p>
+<h1>Chapter 4 · Method of Induction and Binomial Theorem</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>Induction runs in four steps. Foundation: prove P(1). Assumption: assume P(k). Succession: prove P(k+1) from P(k). Induction: conclude P(n) holds for all n ∈ N. The binomial theorem says (a+b)ⁿ = nC0 aⁿ + nC1 aⁿ⁻¹b + nC2 aⁿ⁻²b² + … + nCn bⁿ, with n+1 terms. The general term is t(r+1) = nCr aⁿ⁻ʳ bʳ. It finds any term directly. For even n the middle term is the (n/2 + 1)th. For odd n the middle terms are the ((n+1)/2)th and ((n+3)/2)th. When |x| &lt; 1 and n is any real number, (1+x)ⁿ = 1 + nx + n(n−1)/2! x² + n(n−1)(n−2)/3! x³ + …, and the series never ends. The binomial coefficients satisfy C0 + C1 + … + Cn = 2ⁿ, and the even-indexed sum equals the odd-indexed sum, each 2ⁿ⁻¹.</p>
+<p><b>Five facts carry the chapter.</b> (1) Induction: P(1) true plus P(k) forcing P(k+1) proves P(n) for every n. (2) (a+b)ⁿ expands as Σ nCr aⁿ⁻ʳ bʳ, and the coefficients come from Pascal's triangle. (3) t(r+1) = nCr aⁿ⁻ʳ bʳ, so "the 7th term" means r = 6, not 7. (4) Middle terms: one for even n, two for odd n. (5) The coefficients sum to 2ⁿ, split evenly between even and odd indices at 2ⁿ⁻¹ each.</p>
+</div>
+<p><b>Time:</b> about 240 minutes for the core, plus 150 minutes for the exercises. <b>Next:</b> rate yourself, then meet the dominoes.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">4 Method of Induction and Binomial Theorem</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Run the four steps of mathematical induction</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Prove sum formulas by induction</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Prove divisibility and recurrence results by induction</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Expand (a+b)ⁿ with the binomial theorem</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Use expansions for surds, approximations and collapsing</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Find any term or the middle term with t(r+1) = nCr aⁿ⁻ʳ bʳ</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Expand negative and fractional indices as series</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Use the coefficient sums 2ⁿ and 2ⁿ⁻¹</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+<div class="kg" id="kg-m4"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="48" y1="76" x2="48" y2="194" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="55" y1="73" x2="128" y2="197" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="74" y1="50" x2="109" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="196" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="283" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="142" y1="73" x2="215" y2="197" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="309" y1="76" x2="309" y2="194" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">induction</text></g><g class="kg-node" data-skill="D" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">theorem</text></g><g class="kg-node" data-skill="E" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">uses</text></g><g class="kg-node" data-skill="F" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">gen term</text></g><g class="kg-node" data-skill="B" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">sum proofs</text></g><g class="kg-node" data-skill="C" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">divisibility</text></g><g class="kg-node" data-skill="H" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">C-sums</text></g><g class="kg-node" data-skill="G" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">neg index</text></g></svg><div class="kg-status" id="kg-m4-status">Next: A - induction</div></div>
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. Check 1 + 2 + … + n = n(n+1)/2 for n = 1 and n = 2.</b><br>
+Answer: n = 1 gives 1 = 1·2/2 = 1. n = 2 gives 3 = 2·3/2 = 3. Both check out. Checking small cases is the foundation step of induction, the first tool of this chapter.</p>
+<p><b>2. How many terms does the expansion of (a+b)⁷ have?</b><br>
+Answer: 8. The expansion of (a+b)ⁿ always has n+1 terms. That count runs the whole chapter.</p>
+<p><b>3. What is 7C2?</b><br>
+Answer: 7·6/(2·1) = 21. Binomial coefficients like this one are the numbers in every expansion ahead.</p>
+</div>
+
+<h2 class="ch">4.1 Principle of Mathematical Induction</h2>
+<div class="unit"><span class="utag">Why induction exists</span>
+<p>Al Karaji used an implicit proof by induction around 100 AD. Pascal stated the principle explicitly in 1665.</p>
+<p>Many theorems claim something about every natural number n. You cannot check infinitely many cases one by one.</p>
+<p>Induction proves all cases at once. It needs only two checks: the first case, and the passage from any case to the next.</p>
+</div>
+<div class="unit"><span class="utag">The four steps</span>
+<p><b>Step 1, Foundation.</b> Prove P(1) is true. If P(1) is trivial, also check P(2) and P(3). That builds insight.</p>
+<p><b>Step 2, Assumption.</b> Assume P(k) is true for some k ∈ N.</p>
+<p><b>Step 3, Succession.</b> Use the assumption to prove P(k+1) is true.</p>
+<p><b>Step 4, Induction.</b> Conclude that P(n) is true for all n ∈ N.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 170" width="380" role="img" aria-label="Dominoes: the first domino is pushed, each domino knocks the next, all fall"><g stroke="currentColor" stroke-width="2" fill="none"><rect x="20" y="60" width="16" height="70" rx="2" transform="rotate(18 28 95)"/><rect x="80" y="60" width="16" height="70" rx="2" transform="rotate(30 88 95)"/><rect x="140" y="60" width="16" height="70" rx="2" transform="rotate(48 148 95)"/><rect x="230" y="60" width="16" height="70" rx="2"/><rect x="280" y="60" width="16" height="70" rx="2"/><rect x="330" y="60" width="16" height="70" rx="2"/></g><g font-family="Georgia,serif" font-size="12" fill="currentColor"><text x="16" y="150">1st falls (proved)</text><text x="120" y="150">kth falls (assumed)</text><text x="222" y="150">(k+1)th must fall</text><text x="322" y="150">…all fall</text></g><path d="M2 52 Q10 46 20 52" stroke="currentColor" stroke-width="2" fill="none"/></svg><p class="figcap">Fig 4.1, redrawn as my own diagram. Push the first domino, and each falling domino topples the next. Foundation is the push. Succession is the toppling.</p></div>
+<div class="unit"><span class="utag">Illustration — the sum 1 + 2 + … + n</span>
+<p>P(n): 1 + 2 + 3 + … + n = n(n+1)/2.</p>
+<p>Foundation: L.H.S. = 1, R.H.S. = 1·2/2 = 1. P(1) holds. Also P(2): 3 = 2·3/2, and P(3): 6 = 3·4/2.</p>
+<p>Assumption: 1 + 2 + … + k = k(k+1)/2.</p>
+<p>Succession: L.H.S. for k+1 is [1 + 2 + … + k] + (k+1) = k(k+1)/2 + (k+1), by the assumption.</p>
+<p>Ex. — factor out (k+1): (k+1)(k/2 + 1) = (k+1)(k+2)/2.</p>
+<p>That is exactly P(k+1). So P(k) forces P(k+1). By induction, P(n) holds for all n ∈ N.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1 — products with (2n+1)</span>
+<p>Prove: 1·3 + 2·5 + 3·7 + … + n(2n+1) = n(n+1)(4n+5)/6.</p>
+<p>Foundation: L.H.S. = 1·3 = 3. R.H.S. = 1·2·9/6 = 3. P(1) holds.</p>
+<p>Assumption: the sum to k terms is k(k+1)(4k+5)/6.</p>
+<p>Succession: add the next term (k+1)(2k+3) to both sides.</p>
+<p>Ex. — (k+1)[k(4k+5)/6 + (2k+3)] = (k+1)(4k² + 5k + 12k + 18)/6 = (k+1)(k+2)(4k+9)/6.</p>
+<p>That is P(k+1), because replacing k by k+1 in the formula gives (k+1)(k+2)(4(k+1)+5)/6. Done.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2 — the GP sum</span>
+<p>Prove: a + ax + ax² + … + axⁿ⁻¹ = a(1 − xⁿ)/(1 − x), for x ≠ 1.</p>
+<p>Foundation: n = 1 gives L.H.S. = a and R.H.S. = a(1 − x)/(1 − x) = a. P(1) holds.</p>
+<p>Assumption: the sum to k terms is a(1 − xᵏ)/(1 − x).</p>
+<p>Succession: add axᵏ. Numerator: a(1 − xᵏ) + axᵏ(1 − x) = a(1 − xᵏ + xᵏ − xᵏ⁺¹) = a(1 − xᵏ⁺¹).</p>
+<p>That is exactly P(k+1). Induction closes the proof.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — divisibility of 5²ⁿ − 1</span>
+<p>Prove: 5²ⁿ − 1 is divisible by 6 for all n ∈ N.</p>
+<p>Divisible by 6 means a multiple of 6. So set P(n): 5²ⁿ − 1 = 6m for some natural number m.</p>
+<p>Foundation: n = 1 gives 25 − 1 = 24 = 6 × 4. P(1) holds.</p>
+<p>Assumption: 5²ᵏ − 1 = 6a, so 5²ᵏ = 6a + 1.</p>
+<p>Succession: 5²ᵏ⁺² − 1 = 5²ᵏ × 25 − 1 = (6a + 1)·25 − 1 = 150a + 24 = 6(25a + 4).</p>
+<p>That is a multiple of 6. P(k+1) holds, and induction finishes it.</p>
+</div>
+
+<div class="unit"><span class="utag">Solved Ex. 4 — n! ≥ 2ⁿ, but only from n = 4</span>
+<p>Prove: n! ≥ 2ⁿ for all n ∈ N with n ≥ 4.</p>
+<p>Note the start. The claim is false for n = 1, 2, 3. So the foundation checks P(4): 4! = 24 ≥ 16 = 2⁴. True.</p>
+<p>Assumption: k! ≥ 2ᵏ for some k ≥ 4.</p>
+<p>Succession: (k+1)! = (k+1)·k! ≥ (k+1)·2ᵏ ≥ 2·2ᵏ = 2ᵏ⁺¹, because k+1 ≥ 5 &gt; 2.</p>
+<p>Induction now proves P(n) for all n ≥ 4. Induction can start at any base, not only n = 1.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 5 — from recurrence to formula</span>
+<p>Given t(n+1) = 3t(n) + 4 with t₁ = 1, prove t(n) = 3ⁿ − 2.</p>
+<p>Foundation: R.H.S. at n = 1 is 3 − 2 = 1 = t₁. Also P(2): t₂ = 3·1 + 4 = 7, and 3² − 2 = 7.</p>
+<p>Assumption: t(k) = 3ᵏ − 2.</p>
+<p>Succession: t(k+1) = 3t(k) + 4 = 3(3ᵏ − 2) + 4 = 3ᵏ⁺¹ − 6 + 4 = 3ᵏ⁺¹ − 2.</p>
+<p>That is P(k+1). The recurrence and the formula agree forever.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 6 — 2ⁿ &gt; n</span>
+<p>Prove: 2ⁿ &gt; n for all n ∈ N.</p>
+<p>Foundation: 2¹ = 2 &gt; 1. P(1) holds.</p>
+<p>Assumption: 2ᵏ &gt; k.</p>
+<p>Succession: 2ᵏ⁺¹ = 2·2ᵏ &gt; 2k ≥ k + 1, because k ≥ 1.</p>
+<p>So 2ᵏ⁺¹ &gt; k + 1. P(k+1) holds. Done.</p>
+</div>
+<div class="unit"><span class="utag">Remarks — both steps are load-bearing</span>
+<p>(1) A proof by induction needs both P(1) true and P(k) forcing P(k+1). Skip either one and the proof collapses.</p>
+<p>(2) The step can hold while the foundation fails. Then the statement is false in general.</p>
+<p>Ex. — take P(n): 1·6 + 2·9 + 3·12 + … + n(3n+3) = n³ + 3n² + 2n + 3.</p>
+<p>Assume P(k). Then the sum to k+1 terms is k³ + 3k² + 2k + 3 + (k+1)(3k+3).</p>
+<p>Ex. — that equals (k+1)³ + 3(k+1)² + 2(k+1) + 3. So P(k) really does force P(k+1).</p>
+<p>But P(1): L.H.S. = 6, R.H.S. = 1 + 3 + 2 + 3 = 9. The foundation fails.</p>
+<p>So P(n) is not true for all n ∈ N, even though the succession step works.</p>
+<p>Also on notation: 5 &lt; 5 is false, while 5 ≤ 5 and 5 ≥ 5 are true. And 2 = 3, 2 &gt; 3, 2 ≥ 3 are false, while 2 &lt; 3, 2 ≤ 3 are true.</p>
+</div>
+<h2 class="ch">Exercise 4.1, solved — prove by induction, all n ∈ N</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. 2 + 4 + 6 + … + 2n = n(n+1). Key move: add 2(k+1), then k(k+1) + 2(k+1) = (k+1)(k+2).</p>
+<p>2. 3 + 7 + 11 + … to n terms = n(2n+1). Key move: add the next term 4k+3, then k(2k+1) + (4k+3) = (k+1)(2k+3).</p>
+<p>3. 1² + 2² + 3² + … + n² = n(n+1)(2n+1)/6. Key move: add (k+1)², factor (k+1)(k+2)(2k+3)/6.</p>
+<p>4. 1² + 3² + 5² + … + (2n−1)² = n(2n−1)(2n+1)/3. Key move: add (2k+1)², factor (k+1)(2k+1)(2k+3)/3.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q8</span>
+<p>5. 1³ + 3³ + 5³ + … + (2n−1)³ = n²(2n² − 1). Key move: add (2k+1)³, then k²(2k²−1) + (2k+1)³ = (k+1)²(2k²+4k+1).</p>
+<p>6. 1·2 + 2·3 + 3·4 + … + n(n+1) = n(n+1)(n+2)/3. Key move: add (k+1)(k+2), factor out (k+1)(k+2).</p>
+<p>7. 1·3 + 3·5 + 5·7 + … to n terms = n(4n² + 6n − 1)/3. Key move: add (2k+1)(2k+3), expand and factor.</p>
+<p>8. 1/(1·3) + 1/(3·5) + … + 1/((2n−1)(2n+1)) = n/(2n+1). Key move: add 1/((2k+1)(2k+3)), then k/(2k+1) + 1/((2k+1)(2k+3)) = (k+1)/(2k+3).</p>
+</div>
+<div class="unit"><span class="utag">Q9-Q12</span>
+<p>9. 1/(3·5) + 1/(5·7) + 1/(7·9) + … to n terms = n/(3(2n+3)). Key move: add 1/((2k+3)(2k+5)).</p>
+<p>10. 2³ⁿ − 1 is divisible by 7. Key move: 2³ᵏ⁺³ − 1 = 8(2³ᵏ − 1) + 7, and both parts are multiples of 7.</p>
+<p>11. 2⁴ⁿ − 1 is divisible by 15. Key move: 2⁴ᵏ⁺⁴ − 1 = 16(2⁴ᵏ − 1) + 15.</p>
+<p>12. 3ⁿ − 2n − 1 is divisible by 4. Key move: 3ᵏ⁺¹ − 2(k+1) − 1 = 3(3ᵏ − 2k − 1) + 4k, and both parts are multiples of 4.</p>
+</div>
+<div class="unit"><span class="utag">Q13-Q16</span>
+<p>13. 5 + 5² + 5³ + … + 5ⁿ = (5/4)(5ⁿ − 1). Key move: add 5ᵏ⁺¹, then (5/4)(5ᵏ − 1) + 5ᵏ⁺¹ = (5/4)(5ᵏ⁺¹ − 1).</p>
+<p>14. (cos θ + i sin θ)ⁿ = cos nθ + i sin nθ. Key move: multiply by (cos θ + i sin θ) and use the angle-sum identities. This is De Moivre's theorem.</p>
+<p>15. Given t(n+1) = 5t(n) + 4 with t₁ = 4, prove t(n) = 5ⁿ − 1. Key move: t(k+1) = 5(5ᵏ − 1) + 4 = 5ᵏ⁺¹ − 1.</p>
+<p>16. The matrix [[1, 2], [0, 1]] raised to n equals [[1, 2n], [0, 1]]. Key move: multiply [[1, 2k], [0, 1]] by [[1, 2], [0, 1]] to get [[1, 2k+2], [0, 1]].</p>
+</div>
+
+<h2 class="ch">4.2 Binomial Theorem for Positive Integral Index</h2>
+<div class="unit"><span class="utag">The pattern in small powers</span>
+<p>(a+b)⁰ = 1. (a+b)¹ = a + b. (a+b)² = a² + 2ab + b².</p>
+<p>(a+b)³ = a³ + 3a²b + 3ab² + b³. (a+b)⁴ = a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴.</p>
+<p>The coefficients are 1 · 1 1 · 1 2 1 · 1 3 3 1 · 1 4 6 4 1. Each row is a row of Pascal's triangle.</p>
+<p>Each coefficient is the sum of the two above it. That is Pascal's rule: nCr + nCr−1 = n+1Cr.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 200" width="380" role="img" aria-label="Pascal triangle rows 0 to 5 with nCr labels"><g font-family="Georgia,serif" font-size="13" fill="currentColor" text-anchor="middle"><text x="200" y="20">0C0 = 1</text><text x="150" y="52">1C0 = 1</text><text x="250" y="52">1C1 = 1</text><text x="100" y="84">2C0 = 1</text><text x="200" y="84">2C1 = 2</text><text x="300" y="84">2C2 = 1</text><text x="60" y="116">3C0 = 1</text><text x="140" y="116">3C1 = 3</text><text x="260" y="116">3C2 = 3</text><text x="340" y="116">3C3 = 1</text><text x="30" y="148">1</text><text x="100" y="148">4</text><text x="170" y="148">6</text><text x="240" y="148">4</text><text x="310" y="148">1</text><text x="20" y="180">1</text><text x="85" y="180">5</text><text x="150" y="180">10</text><text x="215" y="180">10</text><text x="280" y="180">5</text><text x="345" y="180">1</text></g></svg><p class="figcap">Pascal's triangle, redrawn as my own diagram. Row n holds the coefficients of (a+b)ⁿ. Row 5 is 1, 5, 10, 10, 5, 1.</p></div>
+<div class="unit"><span class="utag">The theorem</span>
+<p><b>Theorem.</b> If a, b ∈ R and n ∈ N, then</p>
+<p>(a+b)ⁿ = nC0 aⁿb⁰ + nC1 aⁿ⁻¹b¹ + nC2 aⁿ⁻²b² + … + nCn a⁰bⁿ.</p>
+<p>The proof is induction on n. Foundation: (a+b)¹ = a + b, and the formula gives 1C0 a + 1C1 b = a + b.</p>
+<p>Assumption: the formula holds for n = k.</p>
+<p>Succession: multiply (a+b)ᵏ by (a+b). Each pair of adjacent terms then shares the same powers of a and b.</p>
+<p>Ex. — the coefficient of aᵏb¹ becomes kC1 + kC0, which Pascal's rule fuses into k+1C1. The same fusion happens at every position.</p>
+<p>So the formula holds for k+1. Induction proves it for all n ∈ N.</p>
+</div>
+<div class="unit"><span class="utag">Reading the theorem</span>
+<p>The expansion has n + 1 terms.</p>
+<p>The powers of a fall from n to 0. The powers of b rise from 0 to n. In every term the two powers add to n.</p>
+<p>The coefficients are symmetric: nCr = nC(n−r). The first and last are 1, the second and second-last are n.</p>
+<p>For (a−b)ⁿ, replace b by −b. The signs alternate, starting with plus.</p>
+</div>
+
+<div class="unit"><span class="utag">Solved Ex. 1 — expand (x² + 3y)⁵</span>
+<p>Here a = x², b = 3y, n = 5. The row is 1, 5, 10, 10, 5, 1.</p>
+<p>Ex. — 1·x¹⁰·1 + 5·x⁸·3y + 10·x⁶·9y² + 10·x⁴·27y³ + 5·x²·81y⁴ + 1·1·243y⁵.</p>
+<p>= x¹⁰ + 15x⁸y + 90x⁶y² + 270x⁴y³ + 405x²y⁴ + <b>243y⁵</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2 — expand (2x − y/2)⁵</span>
+<p>Here a = 2x, b = −y/2, n = 5. The minus rides with b, so the signs alternate.</p>
+<p>Ex. — 32x⁵ + 5·16x⁴·(−y/2) + 10·8x³·(y²/4) + 10·4x²·(−y³/8) + 5·2x·(y⁴/16) + (−y⁵/32).</p>
+<p>= 32x⁵ − 40x⁴y + 20x³y² − 5x²y³ + (5/8)xy⁴ − <b>y⁵/32</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — expand (√5 + √3)⁴</span>
+<p>Here a = √5, b = √3, n = 4. The row is 1, 4, 6, 4, 1.</p>
+<p>Ex. — 1·25·1 + 4·5√5·√3 + 6·5·3 + 4·√5·3√3 + 1·1·9.</p>
+<p>= 25 + 20√15 + 90 + 12√15 + 9 = <b>124 + 32√15</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4 — (√2 + 1)⁵ − (√2 − 1)⁵</span>
+<p>Expand each. The even-power terms match and cancel in the subtraction.</p>
+<p>(√2 + 1)⁵ = 4√2 + 20 + 20√2 + 20 + 5√2 + 1.</p>
+<p>(√2 − 1)⁵ = 4√2 − 20 + 20√2 − 20 + 5√2 − 1.</p>
+<p>Subtract: the √2 terms cancel, and the rest double: 2(20 + 20 + 1) = <b>82</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 5 (Activity) — (99)⁴</span>
+<p>The book leaves this as a fill-in activity with empty boxes. Here is the completed version.</p>
+<p>99⁴ = (100 − 1)⁴ = 100⁴ − 4·100³ + 6·100² − 4·100 + 1.</p>
+<p>= 100000000 − 4000000 + 60000 − 400 + 1 = <b>96059601</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 6 — (2.02)⁵ to 4 decimal places</span>
+<p>(2.02)⁵ = (2 + 0.02)⁵.</p>
+<p>Ex. — 1·32·1 + 5·16·0.02 + 10·8·0.0004 + 10·4·0.000008 + …</p>
+<p>= 32 + 1.60 + 0.0320 + 0.0003 + tinier terms.</p>
+<p>For four decimal places, ignore the last two terms: (2.02)⁵ ≈ <b>33.6323</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 7 — collapse without expanding</span>
+<p>Evaluate (2x−1)⁵ + 5(2x−1)⁴(1−x) + 10(2x−1)³(1−x)² + 10(2x−1)²(1−x)³ + 5(2x−1)(1−x)⁴ + (1−x)⁵.</p>
+<p>The numbers 1, 5, 10, 10, 5, 1 are 5C0 through 5C5.</p>
+<p>So the whole expression is [(2x−1) + (1−x)]⁵, the binomial expansion read backwards.</p>
+<p>= (x)⁵ = <b>x⁵</b>.</p>
+</div>
+<h2 class="ch">Exercise 4.2, solved</h2>
+<div class="unit"><span class="utag">Q1-Q2, expand</span>
+<p>1 i) (√3 + √2)⁴ = 9 + 4·3√3·√2 + 6·3·2 + 4·√3·2√2 + 4 = <b>49 + 20√6</b>.</p>
+<p>1 ii) (√5 − √2)⁵ = 25√5 − 125√2 + 100√5 − 100√2 + 20√5 − 4√2 = <b>145√5 − 229√2</b>.</p>
+<p>2 i) (2x² + 3)⁴ = 16x⁸ + 4·8x⁶·3 + 6·4x⁴·9 + 4·2x²·27 + 81 = <b>16x⁸ + 96x⁶ + 216x⁴ + 216x² + 81</b>.</p>
+<p>2 ii) (2x − 1/x)⁶ = <b>64x⁶ − 192x⁴ + 240x² − 160 + 60/x² − 12/x⁴ + 1/x⁶</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q3-Q4, paired surd expansions</span>
+<p>3 i) (√3 + 1)⁴ − (√3 − 1)⁴: the even terms cancel, the odd terms double.</p>
+<p>= 2[4(√3)³ + 4(√3)] = 2(12√3 + 4√3) = <b>32√3</b>.</p>
+<p>3 ii) (2 + √5)⁵ + (2 − √5)⁵: the √5 terms cancel, the rest double.</p>
+<p>= 2[32 + 10·8·5 + 5·2·25] = 2(32 + 400 + 250) = <b>1364</b>.</p>
+<p>4 i) (√3 + √2)⁶ + (√3 − √2)⁶ = 2[27 + 15·9·2 + 15·3·4 + 8] = 2(485) = <b>970</b>.</p>
+<p>4 ii) (√5 + 1)⁵ − (√5 − 1)⁵ = 2[5·25 + 10·5 + 1] = 2(176) = <b>352</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q6, decimal powers</span>
+<p>5 i) (102)⁴ = (100 + 2)⁴ = 10⁸ + 8·10⁶ + 24·10⁴ + 3200 + 16 = <b>108243216</b>.</p>
+<p>5 ii) (1.1)⁵ = 1 + 0.5 + 0.1 + 0.01 + 0.0005 + 0.00001 = <b>1.61051</b>.</p>
+<p>6 i) (9.9)³ = (10 − 0.1)³ = 1000 − 30 + 0.3 − 0.001 = <b>970.299</b>.</p>
+<p>6 ii) (0.9)⁴ = (1 − 0.1)⁴ = 1 − 0.4 + 0.06 − 0.004 + 0.0001 = <b>0.6561</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q7-Q10, collapsing and approximations</span>
+<p>7 i) (x+1)⁴ − 4(x+1)³(x−1) + 6(x+1)²(x−1)² − 4(x+1)(x−1)³ + (x−1)⁴ = [(x+1) − (x−1)]⁴ = 2⁴ = <b>16</b>.</p>
+<p>7 ii) (2x−1)⁴ + 4(2x−1)³(3−2x) + 6(2x−1)²(3−2x)² + 4(2x−1)(3−2x)³ + (3−2x)⁴ = [(2x−1) + (3−2x)]⁴ = 2⁴ = <b>16</b>.</p>
+<p>8. (1.02)⁶ = 1 + 6(0.02) + 15(0.0004) + 20(0.000008) + … ≈ 1 + 0.12 + 0.006 + 0.0002 = <b>1.1262</b>.</p>
+<p>9. (1.01)⁵ = 1 + 5(0.01) + 10(0.0001) + … ≈ <b>1.051</b> to three places.</p>
+<p>10. (0.9)⁶ = (1 − 0.1)⁶ = 1 − 0.6 + 0.15 − 0.02 + 0.0015 − 0.00006 + 0.000001 = <b>0.5314</b>.</p>
+</div>
+
+<h2 class="ch">4.3 General Term and Middle Term</h2>
+<div class="unit"><span class="utag">The general term</span>
+<p>Label the terms of (a+b)ⁿ as t₁, t₂, t₃, …</p>
+<p>t₁ = nC0 aⁿb⁰. t₂ = nC1 aⁿ⁻¹b¹. t₃ = nC2 aⁿ⁻²b².</p>
+<p>The pattern: <b>t(r+1) = nCr aⁿ⁻ʳ bʳ</b>. This is the general term.</p>
+<p>Mind the shift. The (r+1)th term carries r, not r+1. The 7th term has r = 6.</p>
+</div>
+<div class="unit"><span class="utag">Middle terms</span>
+<p>If n is even, the expansion has n+1 terms, an odd count. The only middle term is the ((n+2)/2)th term.</p>
+<p>If n is odd, the count n+1 is even. The two middle terms are the ((n+1)/2)th and the ((n+3)/2)th.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2 — one term, then the middle</span>
+<p>Ex. 1: fifth term of (2x² + 3/(2x))⁸. Here r = 4.</p>
+<p>Ex. — t₅ = 8C4 (2x²)⁴ (3/(2x))⁴ = 70·16x⁸·(81/16x⁴) = <b>5670x⁴</b>.</p>
+<p>Ex. 2: middle term of (x² + 2/x)⁸. n = 8 is even, so the middle term is the 5th, with r = 4.</p>
+<p>Ex. — t₅ = 8C4 (x²)⁴ (2/x)⁴ = 70·x⁸·(16/x⁴) = <b>1120x⁴</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — two middle terms</span>
+<p>Find the middle terms of (2x − 1/(4x))⁹. n = 9 is odd, so the middle terms are the 5th and 6th.</p>
+<p>t₅: r = 4. t₅ = 9C4 (2x)⁵ (−1/(4x))⁴ = 126·32x⁵·(1/(256x⁴)) = <b>63x/4</b>.</p>
+<p>t₆: r = 5. t₆ = 9C5 (2x)⁴ (−1/(4x))⁵ = 126·16x⁴·(−1/(1024x⁵)) = <b>−63/(32x)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4-5 — hunting a coefficient</span>
+<p>Ex. 4: coefficient of x⁷ in (x² + 1/x)¹¹.</p>
+<p>t(r+1) = 11Cr x²²⁻²ʳ x⁻ʳ = 11Cr x²²⁻³ʳ. Set 22 − 3r = 7, so r = 5.</p>
+<p>Coefficient: 11C5 = (11·10·9·8·7)/(5·4·3·2·1) = <b>462</b>.</p>
+<p>Ex. 5: coefficient of x⁻² in (2x − 1/(√3·x²))¹⁰.</p>
+<p>t(r+1) = 10Cr (2x)¹⁰⁻ʳ (−1/(√3·x²))ʳ = 10Cr·2¹⁰⁻ʳ·(−1/√3)ʳ·x¹⁰⁻³ʳ. Set 10 − 3r = −2, so r = 4.</p>
+<p>Coefficient: 10C4·2⁶·(1/9) = 210·64/9 = <b>4480/3</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 6 — the term independent of x</span>
+<p>Find the term independent of x in (√x − 2/x²)¹⁰.</p>
+<p>t(r+1) = 10Cr x^{(10−r)/2} (−2)ʳ x⁻²ʳ = 10Cr (−2)ʳ x^{(10−5r)/2}.</p>
+<p>Independent of x means the power is 0. So 10 − 5r = 0, and r = 2.</p>
+<p>The term is 10C2·(−2)² = 45·4 = <b>180</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 4.3, solved</h2>
+<div class="unit"><span class="utag">Q1 — indicated terms</span>
+<p>i) 3rd term of (2x² + 3/(2x))⁸: r = 2. 8C2·(2x²)⁶·(3/(2x))² = 28·64x¹²·9/(4x²) = <b>4032x¹⁰</b>.</p>
+<p>ii) 5th term of (x² − 4/x³)¹¹: r = 4. 11C4·x¹⁴·256/x¹² = 330·256x² = <b>84480x²</b>.</p>
+<p>iii) 7th term of (4x/5 − 5/(2x))⁹: r = 6. 9C6·(4x/5)³·(5/(2x))⁶ = 84·(64x³/125)·(15625/64x⁶) = <b>10500/x³</b>.</p>
+<p>iv) 9th term of (1/3 + a²)¹²: r = 8. 12C8·(1/3)⁴·a¹⁶ = 495a¹⁶/81 = <b>55a¹⁶/9</b>.</p>
+<p>v) 10th term of (3a + 4/a)¹³: r = 9. 13C9·(3a)⁴·(4/a)⁹ = <b>13C9·81·4⁹·a⁻⁵</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q2 — indicated coefficients</span>
+<p>i) x³ in (x² + 3√2/x)⁹: power 18 − 3r = 3, so r = 5. 9C5·(3√2)⁵ = 126·972√2 = <b>122472√2</b>.</p>
+<p>ii) x⁸ in (2x⁵ − 5/x³)⁸: power 40 − 8r = 8, so r = 4. 8C4·2⁴·(−5)⁴ = 70·16·625 = <b>700000</b>.</p>
+<p>iii) x⁹ in (1/x + x²)¹⁸: power 3r − 18 = 9, so r = 9. 18C9 = <b>48620</b>.</p>
+<p>iv) x⁻³ in (x − 1/(2x))⁵: power 5 − 2r = −3, so r = 4. 5C4·(−1/2)⁴ = <b>5/16</b>.</p>
+<p>v) x⁻²⁰ in (x³ − 1/(2x²))¹⁵: power 45 − 5r = −20, so r = 13. 15C13·(−1/2)¹³ = <b>−105/8192</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q3 — constant terms</span>
+<p>i) (2x + 1/(3x²))⁹: power 9 − 3r = 0, so r = 3. 9C3·2⁶/27 = 84·64/27 = <b>1792/9</b>.</p>
+<p>ii) (x − 2/x²)¹⁵: power 15 − 3r = 0, so r = 5. 15C5·(−2)⁵ = 3003·(−32) = <b>−96096</b>.</p>
+<p>iii) (√x − 3/x²)¹⁰: power (10 − 5r)/2 = 0, so r = 2. 10C2·9 = <b>405</b>.</p>
+<p>iv) (x² − 1/x)⁸: power 16 − 3r = 0 gives r = 16/3. That is not a whole number, so <b>no constant term exists</b>.</p>
+<p>v) (2x² − 5/x)⁹: power 18 − 3r = 0, so r = 6. 9C6·2³·(−5)⁶ = 84·8·15625 = <b>10500000</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q4 — middle terms</span>
+<p>i) (x/y + y/x)¹²: middle is the 7th term, r = 6. 12C6 = <b>924</b>.</p>
+<p>ii) (x² + 1/x)⁷: middle terms are the 4th and 5th. 7C3·x⁸·x⁻³ = <b>35x⁵</b>, and 7C4·x⁶·x⁻⁴ = <b>35x²</b>.</p>
+<p>iii) (x² − 2/x)⁸: middle is the 5th, r = 4. 8C4·x⁸·16/x⁴ = 70·16x⁴ = <b>1120x⁴</b>.</p>
+<p>iv) (x/a − a/x)¹⁰: middle is the 6th, r = 5. 10C5·(x/a)⁵·(−a/x)⁵ = 252·(−1) = <b>−252</b>.</p>
+<p>v) (x⁴ − 1/x³)¹¹: middle terms are the 6th and 7th. 11C5·x²⁴·(−x⁻¹⁵) = <b>−462x⁹</b>, and 11C6·x²⁰·x⁻¹⁸ = <b>462x²</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q7</span>
+<p>5. In (k+x)⁸, coefficient of x⁵ is 10 times that of x⁶. So 8C5·k³ = 10·8C6·k², and 56k = 280. Hence <b>k = 5</b>.</p>
+<p>6. Term containing x⁶ in (2−x)(3x+1)⁹: 2·9C6·3⁶ − 9C5·3⁵ = 122472 − 30618 = <b>91854</b>.</p>
+<p>7. Coefficient of x² in (1+2x)ᵐ is 112. So mC2·4 = 112, and m(m−1) = 56. Hence <b>m = 8</b>.</p>
+</div>
+
+<h2 class="ch">4.4 Binomial Theorem for Negative Index or Fraction</h2>
+<div class="unit"><span class="utag">The series that never ends</span>
+<p>If n is negative or fractional, n! is not defined, so the nCr form fails.</p>
+<p>For |x| &lt; 1 and any real n: (1+x)ⁿ = 1 + nx + n(n−1)/2!·x² + n(n−1)(n−2)/3!·x³ + …</p>
+<p>The series is infinite. It does not terminate, because no factor n−r ever hits 0.</p>
+<p>The general term is t(r+1) = n(n−1)(n−2)…(n−r+1)/r!·xʳ, for r ≥ 0.</p>
+<p>For (1−x)ⁿ the signs alternate: 1 − nx + n(n−1)/2!·x² − n(n−1)(n−2)/3!·x³ + …</p>
+<p>For (a+b)ⁿ with |b| &lt; |a|, pull out aⁿ first: (a+b)ⁿ = aⁿ(1 + b/a)ⁿ. Make the first term 1 and keep the second term numerically below 1.</p>
+</div>
+<div class="unit"><span class="utag">Six standard expansions, |x| &lt; 1</span>
+<p>1/(1+x) = (1+x)⁻¹ = 1 − x + x² − x³ + x⁴ − …</p>
+<p>1/(1−x) = (1−x)⁻¹ = 1 + x + x² + x³ + x⁴ + …</p>
+<p>1/(1+x)² = (1+x)⁻² = 1 − 2x + 3x² − 4x³ + …</p>
+<p>1/(1−x)² = (1−x)⁻² = 1 + 2x + 3x² + 4x³ + …</p>
+<p>1/√(1+x) = (1+x)^(−1/2) = 1 − x/2 + 3x²/8 − 5x³/16 + …</p>
+<p>1/√(1−x) = (1−x)^(−1/2) = 1 + x/2 + 3x²/8 + 5x³/16 + …</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2 — reciprocals of (a±b)</span>
+<p>Ex. 1: first four terms of 1/(a−b)⁴, where |b| &lt; |a|.</p>
+<p>(a−b)⁻⁴ = a⁻⁴(1 − b/a)⁻⁴ = a⁻⁴[1 + 4b/a + 10b²/a² + 20b³/a³ + …].</p>
+<p>Ex. 2: first four terms of 1/(a+b), where |b| &lt; |a|.</p>
+<p>(a+b)⁻¹ = a⁻¹(1 + b/a)⁻¹ = a⁻¹[1 − b/a + b²/a² − b³/a³ + …].</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3-4</span>
+<p>Ex. 3: first four terms of (2−3x)^(−1/2), where |x| &lt; 2/3.</p>
+<p>(2−3x)^(−1/2) = 2^(−1/2)(1 − 3x/2)^(−1/2) = 2^(−1/2)[1 + 3x/4 + 27x²/32 + 135x³/128 + …].</p>
+<p>Ex. 4: √30 to 4 decimal places. Write 30 = 25 + 5.</p>
+<p>√30 = 5(1 + 0.2)^{1/2} = 5[1 + 0.1 − 0.005 + 0.0005 − …] = 5(1.0955) = <b>5.4775</b>.</p>
+</div>
+<h2 class="ch">Exercise 4.4, solved</h2>
+<div class="unit"><span class="utag">Q1 — four terms, |x| &lt; 1</span>
+<p>i) (1+x)⁻⁴ = <b>1 − 4x + 10x² − 20x³</b></p>
+<p>ii) (1−x)^{1/3} = <b>1 − x/3 − x²/9 − 5x³/81</b></p>
+<p>iii) (1−x²)⁻³ = <b>1 + 3x² + 6x⁴ + 10x⁶</b></p>
+<p>iv) (1+x)^(−1/5) = <b>1 − x/5 + 3x²/25 − 11x³/125</b></p>
+<p>v) (1+x²)⁻¹ = <b>1 − x² + x⁴ − x⁶</b></p>
+</div>
+<div class="unit"><span class="utag">Q2 — four terms, |b| &lt; |a|</span>
+<p>i) (a−b)⁻³ = <b>a⁻³(1 + 3b/a + 6b²/a² + 10b³/a³)</b></p>
+<p>ii) (a+b)⁻⁴ = <b>a⁻⁴(1 − 4b/a + 10b²/a² − 20b³/a³)</b></p>
+<p>iii) (a+b)^{1/4} = <b>a^{1/4}(1 + b/(4a) − 3b²/(32a²) + 7b³/(128a³))</b></p>
+<p>iv) (a−b)^(−1/4) = <b>a^(−1/4)(1 + b/(4a) + 5b²/(32a²) + 15b³/(128a³))</b></p>
+<p>v) (a+b)^(−1/3) = <b>a^(−1/3)(1 − b/(3a) + 2b²/(9a²) − 14b³/(81a³))</b></p>
+</div>
+<div class="unit"><span class="utag">Q3 — three terms</span>
+<p>i) (1+2x)⁻⁴ = <b>1 − 8x + 40x²</b></p>
+<p>ii) (1+3x)^(−1/2) = <b>1 − 3x/2 + 27x²/8</b></p>
+<p>iii) (2−3x)^{1/3} = 2^{1/3}(1 − 3x/2)^{1/3} = <b>2^{1/3}(1 − x/2 − x²/4)</b></p>
+<p>iv) (5+4x)^(−1/2) = 5^(−1/2)(1 + 4x/5)^(−1/2) = <b>5^(−1/2)(1 − 2x/5 + 6x²/25)</b></p>
+<p>v) (5−3x)^(−1/3) = 5^(−1/3)(1 − 3x/5)^(−1/3) = <b>5^(−1/3)(1 + x/5 + 2x²/25)</b></p>
+</div>
+<div class="unit"><span class="utag">Q4 — decimals to four places</span>
+<p>i) √99 = 10(1 − 0.01)^{1/2} ≈ 10(1 − 0.005 − 0.0000125) = <b>9.9499</b>.</p>
+<p>ii) ∛126 = 5(1 + 0.008)^{1/3} ≈ 5(1 + 0.0026667 − 0.0000071) = <b>5.0133</b>.</p>
+<p>iii) ∜16.08 = 2(1 + 0.005)^{1/4} ≈ 2(1 + 0.00125) = <b>2.0025</b>.</p>
+<p>iv) (1.02)⁻⁵ ≈ 1 − 5(0.02) + 15(0.0004) − 35(0.000008) = 1 − 0.1 + 0.006 − 0.0003 = <b>0.9057</b>.</p>
+<p>v) (0.98)⁻³ ≈ 1 + 3(0.02) + 6(0.0004) + 10(0.000008) = <b>1.0625</b>.</p>
+</div>
+
+<h2 class="ch">4.5 Binomial Coefficients</h2>
+<div class="unit"><span class="utag">The two great sums</span>
+<p>The coefficients nC0, nC1, …, nCn in (a+b)ⁿ are the binomial coefficients, written C0, C1, …, Cn.</p>
+<p>Start from (1+x)ⁿ = C0 + C1x + C2x² + … + Cnxⁿ.</p>
+<p>Put x = 1: <b>C0 + C1 + C2 + … + Cn = 2ⁿ</b>. All coefficients together sum to 2ⁿ.</p>
+<p>Put x = −1: C0 − C1 + C2 − C3 + … = 0. So the even-indexed sum equals the odd-indexed sum.</p>
+<p>The two sums add to 2ⁿ and are equal. So each is <b>2ⁿ⁻¹</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1: C0 + C1 + … + C10 with n = 10 gives 2¹⁰ = <b>1024</b>.</p>
+<p>Ex. 2: C0 + C2 + … + C12 = C1 + C3 + … + C11 with n = 12. The total is 2¹² = 4096, split evenly. Each side is <b>2048</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3 — the weighted sum</span>
+<p>Prove: C1 + 2C2 + 3C3 + … + nCn = n·2ⁿ⁻¹.</p>
+<p>L.H.S. = n + 2·n(n−1)/2! + 3·n(n−1)(n−2)/3! + … + n·1.</p>
+<p>Factor n: n[1 + (n−1) + (n−1)(n−2)/2! + … + 1] = n[n−1C0 + n−1C1 + … + n−1Cn−1].</p>
+<p>The bracket is the full coefficient sum for n−1, which is 2ⁿ⁻¹. So L.H.S. = <b>n·2ⁿ⁻¹</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 4 — the divided sum</span>
+<p>Prove: C0 + C1/2 + C2/3 + … + Cn/(n+1) = (2ⁿ⁺¹ − 1)/(n+1).</p>
+<p>Write each term as 1/(n+1) × n+1C(r+1), because nCr/(r+1) = n+1C(r+1)/(n+1).</p>
+<p>Then L.H.S. = [n+1C1 + n+1C2 + … + n+1C(n+1)]/(n+1) = [2ⁿ⁺¹ − 1]/(n+1).</p>
+<p>The bracket misses only n+1C0 = 1 from the full sum 2ⁿ⁺¹.</p>
+</div>
+<h2 class="ch">Exercise 4.5, solved — show that</h2>
+<div class="unit"><span class="utag">Q1-Q4</span>
+<p>1. C0 + C1 + … + C8 = 2⁸ = <b>256</b>.</p>
+<p>2. C0 + C1 + … + C9 = 2⁹ = <b>512</b>.</p>
+<p>3. C1 + C2 + … + C7 = 2⁷ − C0 = 128 − 1 = <b>127</b>.</p>
+<p>4. C1 + C2 + … + C6 = 2⁶ − C0 = 64 − 1 = <b>63</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q5-Q7</span>
+<p>5. C0 + C2 + C4 + C6 + C8 = C1 + C3 + C5 + C7 = 2⁷ = <b>128</b>. Here n = 8, and even sum = odd sum = 2ⁿ⁻¹.</p>
+<p>6. C1 + C2 + C3 + … + Cn = 2ⁿ − C0 = <b>2ⁿ − 1</b>.</p>
+<p>7. C0 + 2C1 + 3C2 + … + (n+1)Cn = (C0 + C1 + … + Cn) + (C1 + 2C2 + … + nCn) = 2ⁿ + n·2ⁿ⁻¹ = <b>(n+2)·2ⁿ⁻¹</b>.</p>
+</div>
+
+<h2 class="ch">Let's Remember — the chapter on one page</h2>
+<div class="unit"><span class="utag">The recap</span>
+<p>Induction steps. Foundation: prove P(1). Assumption: assume P(k). Succession: prove P(k+1). Induction: P(n) holds for all n ∈ N.</p>
+<p>(a+b)ⁿ = nC0 aⁿb⁰ + nC1 aⁿ⁻¹b¹ + nC2 aⁿ⁻²b² + … + nCn a⁰bⁿ.</p>
+<p>(a−b)ⁿ = nC0 aⁿb⁰ − nC1 aⁿ⁻¹b¹ + nC2 aⁿ⁻²b² − … + (−1)ⁿ nCn a⁰bⁿ.</p>
+<p>General term: t(r+1) = nCr aⁿ⁻ʳ bʳ.</p>
+<p>For |x| &lt; 1 and any real n: (1+x)ⁿ = 1 + nx + n(n−1)/2!·x² + n(n−1)(n−2)/3!·x³ + …</p>
+<p>And: (1−x)ⁿ = 1 − nx + n(n−1)/2!·x² − n(n−1)(n−2)/3!·x³ + …</p>
+<p>C0 + C1 + C2 + … + Cn = 2ⁿ.</p>
+<p>C0 + C2 + C4 + … = C1 + C3 + C5 + … = 2ⁿ⁻¹.</p>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 84 prints the alternating series with the same left side as the line above, "(1+x)ⁿ". The left side must be (1−x)ⁿ. The alternating signs on the right side confirm it.</p></div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 84 prints the general term line as the expansion of "(a+b)ʳ". The exponent should be n, to match t(r+1) = nCr aⁿ⁻ʳ bʳ on the next line.</p></div>
+</div>
+<h2 class="ch">Miscellaneous Exercise 4 (I), solved — select the correct alternative</h2>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 85 prints the instruction "Select the correct anwsers". Read "answers".</p></div>
+<div class="unit"><span class="utag">Q1-Q5</span>
+<p>1. (x+y)¹⁰⁰ + (x−y)¹⁰⁰ keeps only the even powers of y after simplification. That is 51 terms. <b>B) 51</b>.</p>
+<p>2. Middle term of (1+x)²ⁿ: n even-power 2n gives one middle term, the (n+1)th. <b>C) (n+1)th</b>.</p>
+<p>3. Coefficient of x¹⁶ in (x² − 2x)¹⁰: that is x¹⁰(x−2)¹⁰, so take the x⁶ term of (x−2)¹⁰. 10C6·(−2)⁴ = 210·16 = 3360. <b>C) 3360</b>.</p>
+<p>4. Term not containing x in (1−x)²(x + 1/x)¹⁰: 10C5 − 0 + 10C6 = 252 + 210 = 462 = 11C5. <b>A) 11C5</b>.</p>
+<p>5. (4y+x)⁸ − (4y−x)⁸ keeps only odd powers of x: 4 terms. <b>A) 4</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q6-Q10</span>
+<p>6. 14C1 + 14C3 + … + 14C11: the full odd sum is 2¹³, minus the missing 14C13 = 14. <b>D) 2¹³ − 14</b>.</p>
+<p>7. 11C2 + 11C4 + 11C6 + 11C8: the even sum is 2¹⁰, minus 11C0 = 1 and 11C10 = 11. <b>D) 2¹⁰ − 12</b>.</p>
+<p>8. Middle term of (3x+2)⁴ is the 3rd: 4C2·(3x)²·2² = 6·9·4 = 216. <b>D) 216</b>.</p>
+<p>9. 8th term of (1+x)¹⁰ has coefficient 10C7 = 120. <b>B) 120</b>.</p>
+<p>10. (3+ax)⁹ with coefficients of x² and x³ equal: 9C2·3⁷·a² = 9C3·3⁶·a³ gives a = 9/7. <b>D) 9/7</b>.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 4 (II), solved — Q1-7</h2>
+<div class="unit"><span class="utag">Q1 — four induction proofs</span>
+<p>i) 8 + 17 + 26 + … + (9n−1) = n(9n+7)/2. Add the next term: k(9k+7)/2 + (9k+8) = (k+1)(9k+16)/2. ✓</p>
+<p>ii) 1² + 4² + 7² + … + (3n−2)² = n(6n²−3n−1)/2. Add (3k+1)² and factor to (k+1)(6k²+9k+2)/2. ✓</p>
+<p>iii) 2 + 3·2 + 4·2² + … + (n+1)2ⁿ⁻¹ = n·2ⁿ. Key move: k·2ᵏ + (k+2)2ᵏ = (k+1)2ᵏ⁺¹. ✓</p>
+<p>iv) 1/(3·4·5) + 2/(4·5·6) + … + n/((n+2)(n+3)(n+4)) = n(n+1)/(6(n+3)(n+4)). Add the next term and simplify. ✓</p>
+</div>
+<div class="unit"><span class="utag">Q2-Q3 — induction on a recurrence and a matrix</span>
+<p>2. t(n+1) = 5t(n) − 8, t₁ = 3. Prove t(n) = 5ⁿ⁻¹ + 2. Step: t(k+1) = 5(5ᵏ⁻¹ + 2) − 8 = 5ᵏ + 2. ✓</p>
+<p>3. The matrix [[3, −4], [1, −1]] raised to n equals [[2n+1, −4n], [n, −2n+1]]. Multiply [[2k+1, −4k], [k, −2k+1]] by [[3, −4], [1, −1]] and get [[2k+3, −4k−4], [k+1, −2k−1]]. That is P(k+1). ✓</p>
+</div>
+<div class="unit"><span class="utag">Q4-Q5 — expand</span>
+<p>4. (3x² + 2y)⁵ = 243x¹⁰ + 810x⁸y + 1080x⁶y² + 720x⁴y³ + 240x²y⁴ + <b>32y⁵</b>.</p>
+<p>5. (2x/3 − 3/(2x))⁴ = <b>16x⁴/81 − 16x²/9 + 6 − 9/x² + 81/(16x⁴)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q6-Q7 — indicated terms</span>
+<p>6. Third term of (9x² − y³/6)⁴: r = 2. 4C2·(9x²)²·(y³/6)² = 6·81x⁴·y⁶/36 = <b>(27/2)x⁴y⁶</b>.</p>
+<p>7. Tenth term of (2x² + 1/x)¹²: r = 9. 12C9·(2x²)³·(1/x)⁹ = 220·8x⁶/x⁹ = <b>1760/x³</b>.</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 4 (II), solved — Q8-13</h2>
+<div class="unit"><span class="utag">Q8 — middle terms</span>
+<p>i) (2a/3 − 3/(2a))⁶: middle is the 4th, r = 3. 6C3·(8a³/27)·(−27/8a³) = 20·(−1) = <b>−20</b>.</p>
+<p>ii) (x − 1/(2y))¹⁰: middle is the 6th, r = 5. 10C5·x⁵·(−1/(2y))⁵ = 252·(−1/32)·x⁵/y⁵ = <b>−63x⁵/(8y⁵)</b>.</p>
+<p>iii) (x² + 2y²)⁷: middle terms are the 4th and 5th. 7C3·x⁸·8y⁶ = <b>280x⁸y⁶</b>, and 7C4·x⁶·16y⁸ = <b>560x⁶y⁸</b>.</p>
+<p>iv) (3x²/2 − 1/(3x))⁹: middle terms are the 5th and 6th. 9C4·(243x¹⁰/32)·(1/81x⁴) = <b>189x⁶/16</b>, and 9C5·(81x⁸/16)·(−1/243x⁵) = <b>−21x³/8</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q9-Q10 — coefficients and constants</span>
+<p>9 i) x⁶ in (3x² − 1/(3x))⁹: power 18 − 3r = 6, so r = 4. 9C4·3⁵·(1/3)⁴ = 126·3 = <b>378</b>.</p>
+<p>9 ii) x⁶⁰ in (1/x² + x⁴)¹⁸: power 6r − 36 = 60, so r = 16. 18C16 = 18C2 = <b>153</b>.</p>
+<p>10 i) constant in (4x²/3 + 3/(2x))⁹: power 18 − 3r = 0, so r = 6. 9C6·(4/3)³·(3/2)⁶ = 84·27 = <b>2268</b>.</p>
+<p>10 ii) constant in (2x² − 1/x)¹²: power 24 − 3r = 0, so r = 8. 12C8·2⁴ = 495·16 = <b>7920</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q11-Q13</span>
+<p>11 i) log_a(xⁿ) = n·log_a(x) for x &gt; 0. Induction step: log_a(xᵏ⁺¹) = log_a(xᵏ·x) = k·log_a(x) + log_a(x) = (k+1)log_a(x). ✓</p>
+<p>11 ii) 15²ⁿ⁻¹ + 1 divisible by 16. Step: 15²ᵏ⁺¹ + 1 = 225·15²ᵏ⁻¹ + 1 = 225(15²ᵏ⁻¹ + 1) − 224, and 224 = 16·14. ✓</p>
+<p>11 iii) 5²ⁿ − 2²ⁿ divisible by 3. Step: 5²ᵏ⁺² − 2²ᵏ⁺² = 25·5²ᵏ − 4·2²ᵏ = 25(5²ᵏ − 2²ᵏ) + 21·2²ᵏ, and 21 is a multiple of 3. ✓</p>
+<p>12. Coefficient of x¹⁶ in (x² + ax)¹⁰ is 3360. Power 20 − r = 16, so r = 4, and 10C4·a⁴ = 3360. Then a⁴ = 16, so <b>a = ±2</b>.</p>
+<p>13. Middle term of (x + b/x)⁶ is 160. Middle is the 4th: 6C3·b³ = 160, so b³ = 8 and <b>b = 2</b>.</p>
+</div>
+
+<h2 class="ch">Miscellaneous Exercise 4 (II), solved — Q14-20</h2>
+<div class="unit"><span class="utag">Q14-Q15 — find k</span>
+<p>14. Coefficients of x² and x³ in (3 + kx)⁹ are equal. So 9C2·3⁷·k² = 9C3·3⁶·k³, and k = 36·3/84 = <b>9/7</b>.</p>
+<p>15. Constant term of (x³ + k/x⁸)¹¹ is 1320. Power 33 − 11r = 0, so r = 3. Then 11C3·k³ = 1320, so k³ = 8 and <b>k = 2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q16-Q17 — the term that does not exist</span>
+<p>16. Show no term contains x⁶ in (x² − 3/x)¹¹. Power: 22 − 3r = 6 gives r = 16/3. Not a whole number, so no such term exists.</p>
+<p>17. Show there is no constant term in (2x − x²/4)⁹. Power: (9 − r) + 2r = 9 + r = 0 gives r = −9. Impossible, so no constant term exists.</p>
+</div>
+<div class="unit"><span class="utag">Q18-Q20 — state the first terms</span>
+<p>18. (1 − 2x/3)^(−1/2) = <b>1 + x/3 + x²/6 + 5x³/54</b> + … (four terms).</p>
+<p>19. (1−x)^(−1/4) = <b>1 + x/4 + 5x²/32 + 15x³/128</b> + … (four terms).</p>
+<p>20. (5 + 4x)^(−1/2) = 5^(−1/2)(1 + 4x/5)^(−1/2) = <b>5^(−1/2)(1 − 2x/5 + 6x²/25)</b> (three terms).</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 4 (II), solved — Q21-26</h2>
+<div class="unit"><span class="utag">Q21-Q22 — approximations</span>
+<p>21. ∛995 = 10(0.995)^{1/3} = 10(1 − 0.005)^{1/3} ≈ 10(1 − 0.001667 − 0.0000028) = <b>9.9833</b>.</p>
+<p>22. 1/4.08 = (1/4)(1.02)⁻¹ ≈ (1/4)(1 − 0.02 + 0.0004 − 0.000008) = (1/4)(0.980392) = <b>0.2451</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q23-Q24</span>
+<p>23. Term independent of x in (1−x²)(x + 2/x)⁶. Constant part: 6C3·2³ = 160. From −x² times the x⁻² term: −6C4·2⁴ = −240. Total: 160 − 240 = <b>−80</b>.</p>
+<p>24. (a + bx)(1 − x)⁶ = 3 − 20x + cx² + …. Constant: a = 3. x term: b − 6a = −20, so b = −2. x² term: 15a − 6b = 45 + 12 = 57. <b>a = 3, b = −2, c = 57</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q25-Q26</span>
+<p>25. Third term of (1+x)ⁿ is 36x². So nC2 = 36, and n(n−1) = 72 gives n = 9. Fifth term: 9C4·x⁴ = <b>126x⁴</b>.</p>
+<p>26. (1 + kx)ⁿ = 1 − 12x + 60x² − …. Then nk = −12 and n(n−1)k²/2 = 60. Divide: (n−1)k = −10. Solve with nk = −12: subtract to get k = −2, then n = 6. <b>k = −2, n = 6</b>.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>State the four steps of mathematical induction. Why does the proof fail if the foundation fails?</li>
+<li>Prove by induction: 2 + 4 + 6 + … + 2n = n(n+1).</li>
+<li>Prove by induction: 2³ⁿ − 1 is divisible by 7.</li>
+<li>Write the binomial theorem for (a+b)ⁿ. How many terms does it have, and what do the powers of a and b add to in each term?</li>
+<li>Expand (2x − 3)⁴.</li>
+<li>State the general term of (a+b)ⁿ. Find the 4th term of (x + 2/x)⁷.</li>
+<li>State the middle-term rules for even and odd n. Find the middle term of (x − 1/x)⁸.</li>
+<li>Write the first four terms of (1+x)⁻² and of (1−x)^{1/2}, for |x| &lt; 1.</li>
+<li>State the two great coefficient sums: C0 + … + Cn, and the even-indexed sum.</li>
+</ol>
+<div class="soln">
+<p>1. Foundation: prove P(1). Assumption: assume P(k). Succession: prove P(k+1). Induction: conclude for all n. Without P(1), the chain never starts, and the counterexample in 4.1 shows the step alone proves nothing.</p>
+<p>2. Base: 2 = 1·2. Step: k(k+1) + 2(k+1) = (k+1)(k+2), which is P(k+1).</p>
+<p>3. Base: 2³ − 1 = 7. Step: 2³ᵏ⁺³ − 1 = 8(2³ᵏ − 1) + 7, a sum of two multiples of 7.</p>
+<p>4. (a+b)ⁿ = Σ nCr aⁿ⁻ʳ bʳ, with n+1 terms. The powers add to n in every term.</p>
+<p>5. 16x⁴ − 96x³ + 216x² − 216x + 81.</p>
+<p>6. t(r+1) = nCr aⁿ⁻ʳ bʳ. Fourth term: r = 3, 7C3·x⁴·(2/x)³ = 35·8·x = 280x.</p>
+<p>7. Even n: the (n/2 + 1)th term. Odd n: the ((n+1)/2)th and ((n+3)/2)th. Middle term of (x − 1/x)⁸: 8C4 = 70.</p>
+<p>8. (1+x)⁻² = 1 − 2x + 3x² − 4x³. (1−x)^{1/2} = 1 − x/2 − x²/8 − x³/16.</p>
+<p>9. Full sum: 2ⁿ. Even-indexed sum: 2ⁿ⁻¹, equal to the odd-indexed sum.</p>
+</div>
+<p>Done. You can now prove statements by induction. You can expand any (a+b)ⁿ and jump to any term or middle term. You can series-expand negative and fractional indices. You can use the 2ⁿ coefficient sums. That covers every section and exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the binomial theorem, the general term, the middle-term rules and the two coefficient sums from memory.</li>
+<li><b>In 3 days (15 min):</b> rework solved Ex. 5 of 4.1 (the recurrence), Ex. 4 of 4.2 (the 82) and Ex. 5 of 4.3 (the 4480/3) without looking.</li>
+<li><b>In a week (15 min):</b> redo Miscellaneous Exercise II Q1 (the four induction proofs), Q8 (the four middle terms) and Q23 (the −80). Explain to a friend why (1−x)ⁿ alternates in sign.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m4');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch4';
+  var NODES = {'A': 'four steps of induction', 'B': 'sum formulas by induction', 'C': 'divisibility by induction', 'D': 'binomial theorem', 'E': 'expansion applications', 'F': 'general and middle term', 'G': 'negative and fractional index', 'H': 'coefficient sums'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m4-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m4-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

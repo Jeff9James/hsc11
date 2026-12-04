@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Mathematics Part 1, Chapter 7: Limits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> a limit tells you what a function heads toward as x gets close to a point. You never need the function to be defined at that point. Calculus rests on it.</p>
+<p class="progress">Chapter 7 of 9 · Limits</p>
+<h1>Chapter 7 · Limits</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>lim(x→a) f(x) = l means f(x) gets as close to l as you like when x is close to a, but not equal to a. Left limit = right limit = l ⇒ limit exists.</p>
+<p>Plug in first. Got 0/0? Factorise, rationalise, substitute, or use a standard limit. Got k/0 with k ≠ 0? No limit.</p>
+<p>Standard limits: lim(xⁿ − aⁿ)/(x − a) = n·aⁿ⁻¹. lim sin x / x = 1 (radians). lim (eˣ − 1)/x = 1. lim (aˣ − 1)/x = log a. lim (1 + x)^(1/x) = e. lim log(1 + x)/x = 1.</p>
+<p>At infinity: divide by the highest power of x. Then every 1/xᵏ term goes to 0.</p>
+</div>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">7 Limits</div><ul class="sm-list">
+<li><span class="sm-key">A</span><span>Say what a limit is, and check left and right limits</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">B</span><span>Prove a limit with the ε-δ test</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">C</span><span>Use the algebra of limits and the xⁿ − aⁿ rule</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">D</span><span>Remove a 0/0 by factorising</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">E</span><span>Remove a 0/0 by rationalising</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">F</span><span>Use the sandwich theorem and sin θ / θ → 1</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">G</span><span>Do trig limits with identities and substitution</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+<li><span class="sm-key">H</span><span>Do exponential, log and infinity limits</span><span class="sm-dots">················</span><span class="sm-score">__/5</span></li>
+</ul></div>
+
+<div class="kg" id="kg-m7"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 290" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="74" y1="50" x2="100" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="50" x2="187" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="248" y1="50" x2="274" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="48" y1="76" x2="48" y2="185" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="74" y1="220" x2="100" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="161" y1="220" x2="187" y2="220" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="73" x2="119" y2="189" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="234" y1="73" x2="293" y2="189" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(48,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">meaning</text></g><g class="kg-node" data-skill="B" transform="translate(48,220)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">ε-δ</text></g><g class="kg-node" data-skill="C" transform="translate(135,50)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">algebra</text></g><g class="kg-node" data-skill="D" transform="translate(222,50)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">factor</text></g><g class="kg-node" data-skill="E" transform="translate(309,50)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">rationalise</text></g><g class="kg-node" data-skill="F" transform="translate(135,220)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">sandwich</text></g><g class="kg-node" data-skill="G" transform="translate(222,220)"><circle r="26"/><text class="kg-letter" y="5">G</text><text class="kg-name" y="44">trig</text></g><g class="kg-node" data-skill="H" transform="translate(309,220)"><circle r="26"/><text class="kg-letter" y="5">H</text><text class="kg-name" y="44">exp, log, ∞</text></g></svg><div class="kg-status" id="kg-m7-status">Next: A - meaning and one-sided limits</div></div>
+
+<h3>Diagnostic: where are you starting from?</h3>
+<div class="q">
+<p><b>1. Find lim(x→2) (x + 3).</b><br>
+Answer: 5. A polynomial has no trouble. Put x = 2.</p>
+<p><b>2. Find lim(x→3) (x² − 9)/(x − 3). Why can you not just put x = 3?</b><br>
+Answer: 6. Putting x = 3 gives 0/0. Cancel (x − 3) first: x + 3 → 6.</p>
+<p><b>3. What does sin θ / θ approach as θ → 0?</b><br>
+Answer: 1, but only when θ is in radians.</p>
+</div>
+
+<h2 class="ch">7.1 What a limit is</h2>
+<div class="unit"><span class="utag">x → a</span>
+<p>x → a: x takes values closer and closer to a, never equal to a.</p>
+<p>x → a⁺: x comes from above (a + 1/2, a + 1/4, a + 1/8, ...). x → a⁻: x comes from below (a − 1/2, a − 1/4, ...).</p>
+<p>Why never equal: the limit asks where f is heading. It does not ask what f does at a. f(a) may not even exist.</p>
+</div>
+<div class="unit"><span class="utag">Limit by table: f(x) = x + 3 near 3</span>
+<table class="lk"><tr><th>x → 3 from left</th><td>2.5</td><td>2.6</td><td>2.9</td><td>2.99</td></tr><tr><th>f(x)</th><td>5.5</td><td>5.6</td><td>5.9</td><td>5.99</td></tr>
+<tr><th>x → 3 from right</th><td>3.6</td><td>3.5</td><td>3.1</td><td>3.01</td></tr><tr><th>f(x)</th><td>6.6</td><td>6.5</td><td>6.1</td><td>6.01</td></tr></table>
+<p>Both sides give f(x) → 6 ∴ lim(x→3) (x + 3) = 6.</p>
+<p>Polynomial P: lim(x→a) P(x) = P(a) ∵ a polynomial has no break. Ex. P = x + 3, a = 3 ⇒ 6.</p>
+</div>
+<div class="unit"><span class="utag">Rational function P(x)/Q(x): three cases</span>
+<p>Case 1: Q(a) ≠ 0 ⇒ limit = P(a)/Q(a). Ex. (x + 1)/(x + 2) at 1 ⇒ 2/3.</p>
+<p>Case 2: Q(a) = 0 and P(a) = 0 ⇒ (x − a) divides both ∴ write P = (x − a)ʳ P₁ and Q = (x − a)ˢ Q₁, with x − a ≠ 0.</p>
+<p>r = s ⇒ limit = P₁(a)/Q₁(a). r &gt; s ⇒ limit = 0. r &lt; s ⇒ the case-3 result below.</p>
+<p>Case 3: Q(a) = 0 and P(a) ≠ 0 ⇒ limit does not exist. Ex. 1/(x − 2) at 2: the value blows up.</p>
+<p>Ex. for r &gt; s: (x − 2)²/(x − 2) = x − 2 → 0. Here r = 2, s = 1.</p>
+</div>
+<h2 class="ch">7.1.2 The ε-δ definition</h2>
+<div class="unit"><span class="utag">Definition</span>
+<p>Given any ε &gt; 0, there is a δ &gt; 0 such that 0 &lt; |x − a| &lt; δ ⇒ |f(x) − l| &lt; ε. Then lim(x→a) f(x) = l.</p>
+<p>ε = how close f(x) must be to l. δ = how close x must be to a. δ depends on f and on ε. A smaller ε forces a smaller δ.</p>
+<p>Recipe: start from |f(x) − l| &lt; ε. Rearrange until you see |x − a| &lt; something. That something is your δ.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Epsilon-delta band for 3x plus 1"><g><line x1="30" y1="103.3" x2="250" y2="103.3" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="10" x2="140.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="118.0" y1="101.3" x2="118.0" y2="105.3" stroke="currentColor" stroke-width="1"/><text x="118.0" y="116.3" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">-0.2</text><line x1="162.0" y1="101.3" x2="162.0" y2="105.3" stroke="currentColor" stroke-width="1"/><text x="162.0" y="116.3" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">0.2</text><line x1="138.0" y1="94.0" x2="142.0" y2="94.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="97.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">0.4</text><line x1="138.0" y1="80.0" x2="142.0" y2="80.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="83.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">1</text><line x1="138.0" y1="66.0" x2="142.0" y2="66.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="69.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">1.6</text><text x="252" y="107.3" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="144.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="30.0" y1="66.0" x2="250.0" y2="66.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="30.0" y1="94.0" x2="250.0" y2="94.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="162.0" y1="150.0" x2="162.0" y2="10.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="118.0" y1="150.0" x2="118.0" y2="10.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,150.0 30.9,149.4 31.8,148.8 32.8,148.2 33.7,147.7 34.6,147.1 35.5,146.5 36.4,145.9 37.3,145.3 38.2,144.8 39.2,144.2 40.1,143.6 41.0,143.0 41.9,142.4 42.8,141.8 43.8,141.2 44.7,140.7 45.6,140.1 46.5,139.5 47.4,138.9 48.3,138.3 49.2,137.8 50.2,137.2 51.1,136.6 52.0,136.0 52.9,135.4 53.8,134.8 54.8,134.2 55.7,133.7 56.6,133.1 57.5,132.5 58.4,131.9 59.3,131.3 60.2,130.8 61.2,130.2 62.1,129.6 63.0,129.0 63.9,128.4 64.8,127.8 65.8,127.2 66.7,126.7 67.6,126.1 68.5,125.5 69.4,124.9 70.3,124.3 71.2,123.8 72.2,123.2 73.1,122.6 74.0,122.0 74.9,121.4 75.8,120.8 76.8,120.2 77.7,119.7 78.6,119.1 79.5,118.5 80.4,117.9 81.3,117.3 82.2,116.8 83.2,116.2 84.1,115.6 85.0,115.0 85.9,114.4 86.8,113.8 87.8,113.2 88.7,112.7 89.6,112.1 90.5,111.5 91.4,110.9 92.3,110.3 93.2,109.8 94.2,109.2 95.1,108.6 96.0,108.0 96.9,107.4 97.8,106.8 98.8,106.2 99.7,105.7 100.6,105.1 101.5,104.5 102.4,103.9 103.3,103.3 104.2,102.7 105.2,102.2 106.1,101.6 107.0,101.0 107.9,100.4 108.8,99.8 109.8,99.2 110.7,98.7 111.6,98.1 112.5,97.5 113.4,96.9 114.3,96.3 115.2,95.8 116.2,95.2 117.1,94.6 118.0,94.0 118.9,93.4 119.8,92.8 120.8,92.3 121.7,91.7 122.6,91.1 123.5,90.5 124.4,89.9 125.3,89.3 126.2,88.8 127.2,88.2 128.1,87.6 129.0,87.0 129.9,86.4 130.8,85.8 131.8,85.2 132.7,84.7 133.6,84.1 134.5,83.5 135.4,82.9 136.3,82.3 137.2,81.8 138.2,81.2 139.1,80.6 140.0,80.0 140.9,79.4 141.8,78.8 142.8,78.2 143.7,77.7 144.6,77.1 145.5,76.5 146.4,75.9 147.3,75.3 148.2,74.8 149.2,74.2 150.1,73.6 151.0,73.0 151.9,72.4 152.8,71.8 153.8,71.2 154.7,70.7 155.6,70.1 156.5,69.5 157.4,68.9 158.3,68.3 159.2,67.8 160.2,67.2 161.1,66.6 162.0,66.0 162.9,65.4 163.8,64.8 164.8,64.2 165.7,63.7 166.6,63.1 167.5,62.5 168.4,61.9 169.3,61.3 170.2,60.8 171.2,60.2 172.1,59.6 173.0,59.0 173.9,58.4 174.8,57.8 175.8,57.2 176.7,56.7 177.6,56.1 178.5,55.5 179.4,54.9 180.3,54.3 181.2,53.8 182.2,53.2 183.1,52.6 184.0,52.0 184.9,51.4 185.8,50.8 186.8,50.2 187.7,49.7 188.6,49.1 189.5,48.5 190.4,47.9 191.3,47.3 192.2,46.7 193.2,46.2 194.1,45.6 195.0,45.0 195.9,44.4 196.8,43.8 197.8,43.3 198.7,42.7 199.6,42.1 200.5,41.5 201.4,40.9 202.3,40.3 203.2,39.8 204.2,39.2 205.1,38.6 206.0,38.0 206.9,37.4 207.8,36.8 208.8,36.2 209.7,35.7 210.6,35.1 211.5,34.5 212.4,33.9 213.3,33.3 214.2,32.8 215.2,32.2 216.1,31.6 217.0,31.0 217.9,30.4 218.8,29.8 219.8,29.2 220.7,28.7 221.6,28.1 222.5,27.5 223.4,26.9 224.3,26.3 225.2,25.8 226.2,25.2 227.1,24.6 228.0,24.0 228.9,23.4 229.8,22.8 230.8,22.2 231.7,21.7 232.6,21.1 233.5,20.5 234.4,19.9 235.3,19.3 236.2,18.8 237.2,18.2 238.1,17.6 239.0,17.0 239.9,16.4 240.8,15.8 241.8,15.2 242.7,14.7 243.6,14.1 244.5,13.5 245.4,12.9 246.3,12.3 247.2,11.7 248.2,11.2 249.1,10.6 250.0,10.0"/><circle cx="140.0" cy="80.0" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">y = 3x + 1, ε = 0.6, δ = ε/3 = 0.2</text></g></svg><p class="figcap">Own figure for Ex. 1. Dashed horizontals mark l − ε = 0.4 and l + ε = 1.6. Dashed verticals mark −δ and +δ with δ = 0.2. Inside the vertical strip, every point of the line sits inside the horizontal strip.</p></div>
+<div class="unit"><span class="utag">Ex. 1 · f(x) = 3x + 1, a = 0, l = 1</span>
+<p>|(3x + 1) − 1| = 3|x| &lt; ε ⇔ |x| &lt; ε/3.</p>
+<p>Take δ = ε/3 (any δ ≤ ε/3 works too). Then 0 &lt; |x − 0| &lt; δ ⇒ |f(x) − 1| &lt; ε ∴ lim(x→0) (3x + 1) = 1.</p>
+<p>Ex. numbers: ε = 0.6 ⇒ δ = 0.2. x = 0.1 ⇒ f = 1.3, and |1.3 − 1| = 0.3 &lt; 0.6.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 2 · f(x) = x², a = 3, l = 9</span>
+<p>|x² − 9| = |x + 3|·|x − 3|. The factor |x + 3| is the problem. Bound it first.</p>
+<p>Force δ ≤ 1 ⇒ 2 &lt; x &lt; 4 ⇒ 5 &lt; x + 3 &lt; 7 ⇒ |x + 3| &lt; 7.</p>
+<p>So |x² − 9| &lt; 7|x − 3|. We need 7|x − 3| ≤ ε ⇒ |x − 3| &lt; ε/7.</p>
+<p>Take δ = min{ε/7, 1}. Both conditions then hold ∴ lim(x→3) x² = 9.</p>
+<p>Ex. numbers: ε = 0.07 ⇒ δ = 0.01. x = 3.01 ⇒ 9.0601, and 0.0601 &lt; 0.07.</p>
+</div>
+<div class="unit"><span class="utag">Ex. 3 · f(x) = [x] on 2 ≤ x &lt; 4</span>
+<p>[x] = 2 for 2 ≤ x &lt; 3. [x] = 3 for 3 ≤ x &lt; 4.</p>
+<p>At 3: right limit = 3. Left limit = 2. Test l = 3 with ε = 1/2: for 3 − δ &lt; x &lt; 3, f = 2 and |2 − 3| = 1, which is not &lt; 1/2. Test l = 2 the same way: for 3 &lt; x &lt; 3 + δ, f = 3 and |3 − 2| = 1, not &lt; 1/2. No l works ⇒ lim(x→3) [x] does not exist.</p>
+<p>At 2.7: choose δ = 0.3 ⇒ 2.4 &lt; x &lt; 3.0 ⇒ f = 2 all the way (constant) ∴ lim(x→2.7) [x] = 2.</p>
+<p>Why the two cases differ: 3 sits on a jump. 2.7 sits inside a flat step.</p>
+</div>
+<h2 class="ch">7.1.3 – 7.1.6 One-sided limits</h2>
+<div class="unit"><span class="utag">Left and right limits</span>
+<p>Left-hand limit: lim(x→a⁻) f(x) = l when, for every ε &gt; 0, some δ &gt; 0 gives |f(x) − l| &lt; ε for all a − δ &lt; x &lt; a.</p>
+<p>Right-hand limit: lim(x→a⁺) f(x) = l when |f(x) − l| &lt; ε for all a &lt; x &lt; a + δ.</p>
+<p>Together they are the one-sided limits. They can differ (see [x] at 3).</p>
+<p><b>Existence rule:</b> left = right = l ⇒ limit exists and equals l. Left ≠ right ⇒ limit does not exist. "lim(x→a) f(x)" means both sides agree.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Piecewise function with equal one-sided limits"><g><line x1="30" y1="130.0" x2="250" y2="130.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="85.0" y1="10" x2="85.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="128.0" x2="140.0" y2="132.0" stroke="currentColor" stroke-width="1"/><text x="140.0" y="143.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">1</text><line x1="195.0" y1="128.0" x2="195.0" y2="132.0" stroke="currentColor" stroke-width="1"/><text x="195.0" y="143.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="83.0" y1="90.0" x2="87.0" y2="90.0" stroke="currentColor" stroke-width="1"/><text x="76.0" y="93.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">4</text><text x="252" y="134.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="89.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="140.0" y1="150.0" x2="140.0" y2="10.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><line x1="30.0" y1="90.0" x2="250.0" y2="90.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="35.5,147.0 35.9,146.8 36.4,146.5 36.8,146.3 37.2,146.1 37.7,145.8 38.1,145.6 38.5,145.3 39.0,145.1 39.4,144.9 39.9,144.6 40.3,144.4 40.7,144.2 41.2,143.9 41.6,143.7 42.0,143.4 42.5,143.2 42.9,143.0 43.3,142.7 43.8,142.5 44.2,142.2 44.6,142.0 45.1,141.8 45.5,141.5 45.9,141.3 46.4,141.1 46.8,140.8 47.3,140.6 47.7,140.3 48.1,140.1 48.6,139.9 49.0,139.6 49.4,139.4 49.9,139.2 50.3,138.9 50.7,138.7 51.2,138.4 51.6,138.2 52.0,138.0 52.5,137.7 52.9,137.5 53.4,137.3 53.8,137.0 54.2,136.8 54.7,136.6 55.1,136.3 55.5,136.1 56.0,135.8 56.4,135.6 56.8,135.4 57.3,135.1 57.7,134.9 58.1,134.7 58.6,134.4 59.0,134.2 59.4,133.9 59.9,133.7 60.3,133.5 60.8,133.2 61.2,133.0 61.6,132.8 62.1,132.5 62.5,132.3 62.9,132.0 63.4,131.8 63.8,131.6 64.2,131.3 64.7,131.1 65.1,130.8 65.5,130.6 66.0,130.4 66.4,130.1 66.8,129.9 67.3,129.7 67.7,129.4 68.2,129.2 68.6,128.9 69.0,128.7 69.5,128.5 69.9,128.2 70.3,128.0 70.8,127.8 71.2,127.5 71.6,127.3 72.1,127.0 72.5,126.8 72.9,126.6 73.4,126.3 73.8,126.1 74.3,125.9 74.7,125.6 75.1,125.4 75.6,125.2 76.0,124.9 76.4,124.7 76.9,124.4 77.3,124.2 77.7,124.0 78.2,123.7 78.6,123.5 79.0,123.2 79.5,123.0 79.9,122.8 80.3,122.5 80.8,122.3 81.2,122.1 81.7,121.8 82.1,121.6 82.5,121.3 83.0,121.1 83.4,120.9 83.8,120.6 84.3,120.4 84.7,120.2 85.1,119.9 85.6,119.7 86.0,119.5 86.4,119.2 86.9,119.0 87.3,118.7 87.8,118.5 88.2,118.3 88.6,118.0 89.1,117.8 89.5,117.5 89.9,117.3 90.4,117.1 90.8,116.8 91.2,116.6 91.7,116.4 92.1,116.1 92.5,115.9 93.0,115.7 93.4,115.4 93.8,115.2 94.3,114.9 94.7,114.7 95.2,114.5 95.6,114.2 96.0,114.0 96.5,113.8 96.9,113.5 97.3,113.3 97.8,113.0 98.2,112.8 98.6,112.6 99.1,112.3 99.5,112.1 99.9,111.8 100.4,111.6 100.8,111.4 101.2,111.1 101.7,110.9 102.1,110.7 102.6,110.4 103.0,110.2 103.4,110.0 103.9,109.7 104.3,109.5 104.7,109.2 105.2,109.0 105.6,108.8 106.0,108.5 106.5,108.3 106.9,108.1 107.3,107.8 107.8,107.6 108.2,107.3 108.6,107.1 109.1,106.9 109.5,106.6 110.0,106.4 110.4,106.2 110.8,105.9 111.3,105.7 111.7,105.4 112.1,105.2 112.6,105.0 113.0,104.7 113.4,104.5 113.9,104.2 114.3,104.0 114.7,103.8 115.2,103.5 115.6,103.3 116.1,103.1 116.5,102.8 116.9,102.6 117.4,102.3 117.8,102.1 118.2,101.9 118.7,101.6 119.1,101.4 119.5,101.2 120.0,100.9 120.4,100.7 120.8,100.5 121.3,100.2 121.7,100.0 122.1,99.7 122.6,99.5 123.0,99.3 123.5,99.0 123.9,98.8 124.3,98.6 124.8,98.3 125.2,98.1 125.6,97.8 126.1,97.6 126.5,97.4 126.9,97.1 127.4,96.9 127.8,96.7 128.2,96.4 128.7,96.2 129.1,95.9 129.6,95.7 130.0,95.5 130.4,95.2 130.9,95.0 131.3,94.8 131.7,94.5 132.2,94.3 132.6,94.0 133.0,93.8 133.5,93.6 133.9,93.3 134.3,93.1 134.8,92.8 135.2,92.6 135.6,92.4 136.1,92.1 136.5,91.9 137.0,91.7 137.4,91.4 137.8,91.2 138.3,91.0 138.7,90.7 139.1,90.5 139.6,90.2 140.0,90.0"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="140.0,90.0 140.2,89.5 140.4,88.9 140.6,88.4 140.8,87.9 141.0,87.4 141.2,86.8 141.4,86.3 141.7,85.7 141.9,85.2 142.1,84.7 142.3,84.1 142.5,83.6 142.7,83.0 142.9,82.5 143.1,81.9 143.3,81.3 143.5,80.8 143.7,80.2 143.9,79.7 144.1,79.1 144.3,78.5 144.5,78.0 144.7,77.4 144.9,76.8 145.2,76.3 145.4,75.7 145.6,75.1 145.8,74.5 146.0,73.9 146.2,73.4 146.4,72.8 146.6,72.2 146.8,71.6 147.0,71.0 147.2,70.4 147.4,69.8 147.6,69.2 147.8,68.6 148.0,68.0 148.2,67.4 148.5,66.8 148.7,66.2 148.9,65.6 149.1,65.0 149.3,64.4 149.5,63.8 149.7,63.2 149.9,62.5 150.1,61.9 150.3,61.3 150.5,60.7 150.7,60.0 150.9,59.4 151.1,58.8 151.3,58.1 151.6,57.5 151.8,56.9 152.0,56.2 152.2,55.6 152.4,55.0 152.6,54.3 152.8,53.7 153.0,53.0 153.2,52.4 153.4,51.7 153.6,51.1 153.8,50.4 154.0,49.7 154.2,49.1 154.4,48.4 154.6,47.8 154.8,47.1 155.1,46.4 155.3,45.8 155.5,45.1 155.7,44.4 155.9,43.7 156.1,43.1 156.3,42.4 156.5,41.7 156.7,41.0 156.9,40.3 157.1,39.6 157.3,39.0 157.5,38.3 157.7,37.6 157.9,36.9 158.2,36.2 158.4,35.5 158.6,34.8 158.8,34.1 159.0,33.4 159.2,32.7 159.4,32.0 159.6,31.2 159.8,30.5 160.0,29.8 160.2,29.1 160.4,28.4 160.6,27.7 160.8,26.9 161.0,26.2 161.2,25.5 161.4,24.8 161.7,24.0 161.9,23.3 162.1,22.6 162.3,21.8 162.5,21.1 162.7,20.3 162.9,19.6 163.1,18.9 163.3,18.1 163.5,17.4 163.7,16.6 163.9,15.9 164.1,15.1 164.3,14.3 164.5,13.6 164.8,12.8 165.0,12.1 165.2,11.3 165.4,10.5 165.6,9.8 165.8,9.0 166.0,8.2 166.2,7.4"/><circle cx="140.0" cy="90.0" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">left: 3x + 1  |  right: 7x² − 3</text></g></svg><p class="figcap">Own figure. Both pieces head for the height 4 at x = 1. Left limit = right limit = 4, so the limit is 4.</p></div>
+<div class="unit"><span class="utag">Ex. f(x) = 3x + 1 for x &lt; 1, and 7x² − 3 for x ≥ 1</span>
+<p>Right (x &gt; 1, use 7x² − 3): 7(1)² − 3 = 4.</p>
+<p>Left (x &lt; 1, use 3x + 1): 3(1) + 1 = 4.</p>
+<p>4 = 4 ∴ lim(x→1) f(x) = 4.</p>
+</div>
+<h2 class="ch">7.1.7 Algebra of limits</h2>
+<div class="unit"><span class="utag">Four rules</span>
+<p>Let lim f = l and lim g = m as x → a.</p>
+<table class="lk"><tr><th>1</th><td>lim (f ± g) = l ± m</td></tr><tr><th>2</th><td>lim (f × g) = l × m</td></tr><tr><th>3</th><td>lim (k f) = k l (k constant)</td></tr><tr><th>4</th><td>lim (f / g) = l / m, only when m ≠ 0</td></tr></table>
+<p>Rule 4 needs m ≠ 0 ∵ dividing by 0 breaks it. That is where the 0/0 trouble starts.</p>
+</div>
+<div class="unit"><span class="utag">Five notes</span>
+<p>1) lim k = k. 2) lim x = a. 3) lim xⁿ = aⁿ. 4) lim ʳ√x = ʳ√a. 5) Polynomial p: lim p(x) = p(a).</p>
+<p>Habit: put x = a first. Denominator ≠ 0 ⇒ done. Denominator → 0 and numerator → 0 ⇒ study the function. Denominator → 0 and numerator ≠ 0 ⇒ no limit.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-4 (algebra of limits)</span>
+<p>Ex. 1. lim(n→3) Σ r² (r = 1 to n) = lim n(n + 1)(2n + 1)/6 = (3)(4)(7)/6 = 84/6 = <b>14</b>. Check: 1 + 4 + 9 = 14.</p>
+<p>Ex. 2. lim(y→2) (y² − 3)(y + 2) = (2² − 3)(2 + 2) = (4 − 3)(4) = 1 × 4 = <b>4</b>.</p>
+<p>Ex. 3. lim(x→3) (√(6 + x) − √(7 − x))/x = (√9 − √4)/3 = (3 − 2)/3 = <b>1/3</b>.</p>
+<p>Ex. 4. lim(x→1) (1/x − 1)/(x − 1) = lim (1 − x)/(x(x − 1)) = lim −(x − 1)/(x(x − 1)) = lim −1/x = <b>−1</b>. The step cancels (x − 1) ∵ x → 1 means x − 1 ≠ 0.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 136, Ex. 2 writes (2² − 3) as (8 − 3). But 2² = 4, so 2² − 3 = 1 and the answer is 1 × 4 = 4, not 20. Ex. 3 on the same page ends (3 − 2)/3 = 1/2. It is 1/3. Both are arithmetic slips in the printed working. I used the right values above.</p></div>
+<div class="unit"><span class="utag">Ex. 5 · piecewise at x = 3</span>
+<p>f(x) = x² + x + 1 for 2 ≤ x ≤ 3. f(x) = 2x + 1 for 3 &lt; x ≤ 4. The rule changes at 3 ∴ test each side.</p>
+<p>Left: lim(x→3⁻) (x² + x + 1) = 9 + 3 + 1 = 13. Right: lim(x→3⁺) (2x + 1) = 6 + 1 = 7.</p>
+<p>13 ≠ 7 ∴ lim(x→3) f(x) does not exist.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Function with a jump at x = 3"><g><line x1="30" y1="150.0" x2="250" y2="150.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="30.0" y1="148.0" x2="30.0" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="30.0" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="140.0" y1="148.0" x2="140.0" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="140.0" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">3</text><line x1="250.0" y1="148.0" x2="250.0" y2="152.0" stroke="currentColor" stroke-width="1"/><text x="250.0" y="163.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">4</text><line x1="28.0" y1="84.7" x2="32.0" y2="84.7" stroke="currentColor" stroke-width="1"/><text x="21.0" y="88.2" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">7</text><line x1="28.0" y1="28.7" x2="32.0" y2="28.7" stroke="currentColor" stroke-width="1"/><text x="21.0" y="32.2" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">13</text><text x="252" y="154.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="34.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><line x1="140.0" y1="150.0" x2="140.0" y2="10.0" stroke="currentColor" stroke-width="1.2" opacity="0.8" stroke-dasharray="4 3"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="30.0,84.7 30.5,84.5 30.9,84.3 31.4,84.1 31.8,83.9 32.3,83.7 32.7,83.5 33.2,83.3 33.7,83.1 34.1,82.9 34.6,82.7 35.0,82.5 35.5,82.3 36.0,82.1 36.4,81.9 36.9,81.7 37.3,81.5 37.8,81.3 38.3,81.1 38.7,80.9 39.2,80.7 39.6,80.5 40.1,80.3 40.5,80.1 41.0,79.9 41.5,79.7 41.9,79.5 42.4,79.3 42.8,79.1 43.3,78.9 43.8,78.7 44.2,78.5 44.7,78.3 45.1,78.1 45.6,77.9 46.0,77.7 46.5,77.5 47.0,77.3 47.4,77.0 47.9,76.8 48.3,76.6 48.8,76.4 49.2,76.2 49.7,76.0 50.2,75.8 50.6,75.6 51.1,75.4 51.5,75.2 52.0,75.0 52.5,74.7 52.9,74.5 53.4,74.3 53.8,74.1 54.3,73.9 54.8,73.7 55.2,73.5 55.7,73.3 56.1,73.1 56.6,72.8 57.0,72.6 57.5,72.4 58.0,72.2 58.4,72.0 58.9,71.8 59.3,71.6 59.8,71.3 60.2,71.1 60.7,70.9 61.2,70.7 61.6,70.5 62.1,70.3 62.5,70.0 63.0,69.8 63.5,69.6 63.9,69.4 64.4,69.2 64.8,69.0 65.3,68.7 65.8,68.5 66.2,68.3 66.7,68.1 67.1,67.9 67.6,67.6 68.0,67.4 68.5,67.2 69.0,67.0 69.4,66.7 69.9,66.5 70.3,66.3 70.8,66.1 71.2,65.9 71.7,65.6 72.2,65.4 72.6,65.2 73.1,65.0 73.5,64.7 74.0,64.5 74.5,64.3 74.9,64.1 75.4,63.8 75.8,63.6 76.3,63.4 76.7,63.1 77.2,62.9 77.7,62.7 78.1,62.5 78.6,62.2 79.0,62.0 79.5,61.8 80.0,61.5 80.4,61.3 80.9,61.1 81.3,60.9 81.8,60.6 82.2,60.4 82.7,60.2 83.2,59.9 83.6,59.7 84.1,59.5 84.5,59.2 85.0,59.0 85.5,58.8 85.9,58.5 86.4,58.3 86.8,58.1 87.3,57.8 87.8,57.6 88.2,57.4 88.7,57.1 89.1,56.9 89.6,56.7 90.0,56.4 90.5,56.2 91.0,55.9 91.4,55.7 91.9,55.5 92.3,55.2 92.8,55.0 93.3,54.7 93.7,54.5 94.2,54.3 94.6,54.0 95.1,53.8 95.5,53.5 96.0,53.3 96.5,53.1 96.9,52.8 97.4,52.6 97.8,52.3 98.3,52.1 98.8,51.9 99.2,51.6 99.7,51.4 100.1,51.1 100.6,50.9 101.0,50.6 101.5,50.4 102.0,50.1 102.4,49.9 102.9,49.7 103.3,49.4 103.8,49.2 104.2,48.9 104.7,48.7 105.2,48.4 105.6,48.2 106.1,47.9 106.5,47.7 107.0,47.4 107.5,47.2 107.9,46.9 108.4,46.7 108.8,46.4 109.3,46.2 109.8,45.9 110.2,45.7 110.7,45.4 111.1,45.2 111.6,44.9 112.0,44.7 112.5,44.4 113.0,44.2 113.4,43.9 113.9,43.7 114.3,43.4 114.8,43.1 115.2,42.9 115.7,42.6 116.2,42.4 116.6,42.1 117.1,41.9 117.5,41.6 118.0,41.4 118.5,41.1 118.9,40.8 119.4,40.6 119.8,40.3 120.3,40.1 120.8,39.8 121.2,39.6 121.7,39.3 122.1,39.0 122.6,38.8 123.0,38.5 123.5,38.3 124.0,38.0 124.4,37.7 124.9,37.5 125.3,37.2 125.8,36.9 126.2,36.7 126.7,36.4 127.2,36.2 127.6,35.9 128.1,35.6 128.5,35.4 129.0,35.1 129.5,34.8 129.9,34.6 130.4,34.3 130.8,34.0 131.3,33.8 131.8,33.5 132.2,33.2 132.7,33.0 133.1,32.7 133.6,32.4 134.0,32.2 134.5,31.9 135.0,31.6 135.4,31.4 135.9,31.1 136.3,30.8 136.8,30.6 137.2,30.3 137.7,30.0 138.2,29.8 138.6,29.5 139.1,29.2 139.5,28.9 140.0,28.7"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="140.1,84.6 140.6,84.6 141.0,84.5 141.5,84.4 141.9,84.3 142.4,84.3 142.9,84.2 143.3,84.1 143.8,84.0 144.2,83.9 144.7,83.9 145.1,83.8 145.6,83.7 146.1,83.6 146.5,83.6 147.0,83.5 147.4,83.4 147.9,83.3 148.4,83.2 148.8,83.2 149.3,83.1 149.7,83.0 150.2,82.9 150.6,82.9 151.1,82.8 151.6,82.7 152.0,82.6 152.5,82.6 152.9,82.5 153.4,82.4 153.8,82.3 154.3,82.2 154.8,82.2 155.2,82.1 155.7,82.0 156.1,81.9 156.6,81.9 157.1,81.8 157.5,81.7 158.0,81.6 158.4,81.5 158.9,81.5 159.3,81.4 159.8,81.3 160.3,81.2 160.7,81.2 161.2,81.1 161.6,81.0 162.1,80.9 162.5,80.8 163.0,80.8 163.5,80.7 163.9,80.6 164.4,80.5 164.8,80.5 165.3,80.4 165.8,80.3 166.2,80.2 166.7,80.1 167.1,80.1 167.6,80.0 168.0,79.9 168.5,79.8 169.0,79.8 169.4,79.7 169.9,79.6 170.3,79.5 170.8,79.4 171.2,79.4 171.7,79.3 172.2,79.2 172.6,79.1 173.1,79.1 173.5,79.0 174.0,78.9 174.5,78.8 174.9,78.7 175.4,78.7 175.8,78.6 176.3,78.5 176.7,78.4 177.2,78.4 177.7,78.3 178.1,78.2 178.6,78.1 179.0,78.0 179.5,78.0 179.9,77.9 180.4,77.8 180.9,77.7 181.3,77.7 181.8,77.6 182.2,77.5 182.7,77.4 183.2,77.3 183.6,77.3 184.1,77.2 184.5,77.1 185.0,77.0 185.4,77.0 185.9,76.9 186.4,76.8 186.8,76.7 187.3,76.6 187.7,76.6 188.2,76.5 188.6,76.4 189.1,76.3 189.6,76.3 190.0,76.2 190.5,76.1 190.9,76.0 191.4,75.9 191.8,75.9 192.3,75.8 192.8,75.7 193.2,75.6 193.7,75.6 194.1,75.5 194.6,75.4 195.1,75.3 195.5,75.2 196.0,75.2 196.4,75.1 196.9,75.0 197.3,74.9 197.8,74.9 198.3,74.8 198.7,74.7 199.2,74.6 199.6,74.5 200.1,74.5 200.5,74.4 201.0,74.3 201.5,74.2 201.9,74.2 202.4,74.1 202.8,74.0 203.3,73.9 203.8,73.8 204.2,73.8 204.7,73.7 205.1,73.6 205.6,73.5 206.0,73.5 206.5,73.4 207.0,73.3 207.4,73.2 207.9,73.1 208.3,73.1 208.8,73.0 209.2,72.9 209.7,72.8 210.2,72.8 210.6,72.7 211.1,72.6 211.5,72.5 212.0,72.4 212.5,72.4 212.9,72.3 213.4,72.2 213.8,72.1 214.3,72.1 214.7,72.0 215.2,71.9 215.7,71.8 216.1,71.7 216.6,71.7 217.0,71.6 217.5,71.5 217.9,71.4 218.4,71.4 218.9,71.3 219.3,71.2 219.8,71.1 220.2,71.1 220.7,71.0 221.2,70.9 221.6,70.8 222.1,70.7 222.5,70.7 223.0,70.6 223.4,70.5 223.9,70.4 224.4,70.4 224.8,70.3 225.3,70.2 225.7,70.1 226.2,70.0 226.6,70.0 227.1,69.9 227.6,69.8 228.0,69.7 228.5,69.7 228.9,69.6 229.4,69.5 229.9,69.4 230.3,69.3 230.8,69.3 231.2,69.2 231.7,69.1 232.1,69.0 232.6,69.0 233.1,68.9 233.5,68.8 234.0,68.7 234.4,68.6 234.9,68.6 235.3,68.5 235.8,68.4 236.3,68.3 236.7,68.3 237.2,68.2 237.6,68.1 238.1,68.0 238.6,67.9 239.0,67.9 239.5,67.8 239.9,67.7 240.4,67.6 240.8,67.6 241.3,67.5 241.8,67.4 242.2,67.3 242.7,67.2 243.1,67.2 243.6,67.1 244.0,67.0 244.5,66.9 245.0,66.9 245.4,66.8 245.9,66.7 246.3,66.6 246.8,66.5 247.3,66.5 247.7,66.4 248.2,66.3 248.6,66.2 249.1,66.2 249.5,66.1 250.0,66.0"/><circle cx="140.0" cy="28.7" r="3" fill="currentColor" stroke="currentColor" stroke-width="1.4"/><circle cx="140.0" cy="84.7" r="3" fill="var(--card)" stroke="currentColor" stroke-width="1.4"/><text x="140.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">Ex. 5: left 13, right 7</text></g></svg><p class="figcap">Own figure for Ex. 5. The left piece ends at 13 (filled dot). The right piece starts near 7 (open dot). 13 ≠ 7, so no limit at 3.</p></div>
+<div class="unit"><span class="utag">Ex. 6 · ε-δ for 4x + 3 → 7 as x → 1</span>
+<p>|(4x + 3) − 7| = |4x − 4| = 4|x − 1| &lt; ε ⇔ |x − 1| &lt; ε/4.</p>
+<p>Take δ = ε/4 (or smaller). Then |x − 1| &lt; δ ⇒ |f(x) − 7| &lt; ε ∴ lim(x→1) (4x + 3) = 7.</p>
+<p>Ex. numbers: ε = 0.2 ⇒ δ = 0.05. x = 1.04 ⇒ f = 7.16, and 0.16 &lt; 0.2.</p>
+</div>
+<h2 class="ch">7.1.8 Theorem: lim (xⁿ − aⁿ)/(x − a) = n·aⁿ⁻¹</h2>
+<div class="unit"><span class="utag">Statement and proof (n ∈ N, a &gt; 0)</span>
+<p>Identity: xⁿ − aⁿ = (x − a)(xⁿ⁻¹ + xⁿ⁻²a + xⁿ⁻³a² + ... + aⁿ⁻¹), n terms in the bracket.</p>
+<p>Cancel (x − a) ∵ x ≠ a. Put x = a. Each of the n terms becomes aⁿ⁻¹ ⇒ total n·aⁿ⁻¹.</p>
+<p>Ex. n = 3, a = 2: (x³ − 8)/(x − 2) = x² + 2x + 4 → 12 = 3·2².</p>
+<p>Other method: put x = a + h, h → 0. Expand (a + h)ⁿ with the binomial theorem. Everything after the first two terms carries h² or more ∴ it dies.</p>
+</div>
+<div class="unit"><span class="utag">Same rule for negative and fractional n</span>
+<p>n = −m: lim (x⁻ᵐ − a⁻ᵐ)/(x − a) = −m·a⁻ᵐ⁻¹. Ex. m = 3, a = 2 ⇒ −3·2⁻⁴ = −3/16.</p>
+<p>n = p/q (q ≠ 0): the result is (p/q)·a^(p/q − 1). Ex. n = 1/2, a = 4 ⇒ (1/2)·4^(−1/2) = 1/4.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>The heading on page 137 prints "77.1.8". It is 7.1.8.</p></div>
+<div class="unit"><span class="utag">Solved Ex. 1-4 (the theorem at work)</span>
+<p>Ex. 1. lim(x→5) (x⁴ − 625)/(x − 5) = lim (x⁴ − 5⁴)/(x − 5) = 4·5³ = 4 × 125 = <b>500</b>.</p>
+<p>Ex. 2. lim(x→2) (x⁷ − 128)/(x⁵ − 32) = lim [(x⁷ − 2⁷)/(x − 2)] ÷ [(x⁵ − 2⁵)/(x − 2)] = 7·2⁶ / (5·2⁴) = 7·4/5 = <b>28/5</b>.</p>
+<p>Ex. 3. lim(x→4) (xⁿ − 4ⁿ)/(x − 4) = 48 ⇒ n·4ⁿ⁻¹ = 48 = 3·4². Match: n = <b>3</b>.</p>
+<p>Ex. 4. lim(x→1) (2x − 2)/(∛(26 + x) − 3). Put 26 + x = t³ ⇒ x = t³ − 26. x → 1 ⇒ t → 3. Numerator: 2(t³ − 26) − 2 = 2(t³ − 27). So limit = 2 lim (t³ − 3³)/(t − 3) = 2 × 3·3² = <b>54</b>.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 138, Ex. 2: one middle step writes "x → 5" under the limit. It should stay x → 2. Ex. 4: the later steps write "x → 3" where the variable is t, so it should read t → 3. The answers 28/5 and 54 are right.</p></div>
+
+<h2 class="ch">7.2 Method of factorisation</h2>
+<div class="unit"><span class="utag">Plan for P(x)/Q(x) as x → a</span>
+<p>1) Put x = a. Q(a) = m ≠ 0 ⇒ limit = P(a)/m.</p>
+<p>2) Q(a) = 0 ⇒ (x − a) divides Q. If (x − a) does not divide P ⇒ no limit.</p>
+<p>3) P(a) = 0 too ⇒ (x − a) divides both ∴ cancel it, then put x = a again. Cancelling is fine ∵ x ≠ a.</p>
+<p>Tool: synthetic division finds the other factor of a cubic once you know one root.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1. lim(z→3) (z(2z − 3) − 9)/(z² − 4z + 3). Top: 2z² − 3z − 9 = (z − 3)(2z + 3). Bottom: (z − 3)(z − 1). Cancel ⇒ (2z + 3)/(z − 1) = 9/2.</p>
+<p>Ex. 2. lim(x→4) [(x³ − 8x² + 16x)⁹]/[(x² − x − 12)¹⁸]. Top: x³ − 8x² + 16x = x(x − 4)². So top = x⁹(x − 4)¹⁸. Bottom: (x − 4)¹⁸(x + 3)¹⁸. Cancel (x − 4)¹⁸ ⇒ x⁹/(x + 3)¹⁸ = 4⁹/7¹⁸.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3-5</span>
+<p>Ex. 3. lim(x→1) [1/(x − 1) + 2/(1 − x²)]. Flip the sign: 2/(1 − x²) = −2/((x − 1)(x + 1)). Common denominator: (x + 1 − 2)/((x − 1)(x + 1)) = (x − 1)/((x − 1)(x + 1)) = 1/(x + 1) → <b>1/2</b>.</p>
+<p>Ex. 4. lim(x→1) (x³ + x² − 5x + 3)/(x² − 1). Synthetic division by (x − 1): coefficients 1, 1, −5, 3. Bring down 1. 1 + 1 = 2. −5 + 2 = −3. 3 + (−3) = 0 ⇒ remainder 0 ∴ x³ + x² − 5x + 3 = (x − 1)(x² + 2x − 3). Bottom = (x − 1)(x + 1). Cancel ⇒ (x² + 2x − 3)/(x + 1) = (1 + 2 − 3)/2 = <b>0</b>.</p>
+<p>Ex. 5. lim(x→0) (1 − ∛(x² + 1))/x². Put ∛(x² + 1) = t. Then x² + 1 = t³ ⇒ x² = t³ − 1. x → 0 ⇒ t → 1. Limit = (1 − t)/(t³ − 1) = −(t − 1)/((t − 1)(t² + t + 1)) = −1/(t² + t + 1) = −1/3.</p>
+</div>
+<h2 class="ch">7.3 Method of rationalisation</h2>
+<div class="unit"><span class="utag">When to use</span>
+<p>A square root in the limit ⇒ multiply top and bottom by the conjugate. (a − b)(a + b) = a² − b² removes the root.</p>
+<p>Ex. (√(1 + x) − 1)(√(1 + x) + 1) = 1 + x − 1 = x. The x cancels the x below.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-3</span>
+<p>Ex. 1. lim(x→0) (√(1 + x) − 1)/x. Multiply by (√(1 + x) + 1) on top and bottom. Top becomes x. Limit = 1/(√(1 + x) + 1) = 1/2.</p>
+<p>Ex. 2. lim(z→0) ((b + z)^(1/2) − (b − z)^(1/2))/z. Conjugate (√(b + z) + √(b − z)). Top becomes (b + z) − (b − z) = 2z. Cancel z ⇒ 2/(√b + √b) = 1/√b.</p>
+<p>Ex. 3. lim(x→4) (x² + x − 20)/(√(x² − 7) − √(25 − x²)). Conjugate. Bottom becomes (x² − 7) − (25 − x²) = 2x² − 32 = 2(x − 4)(x + 4). Top: (x + 5)(x − 4). Cancel (x − 4) ⇒ (x + 5)(√(x² − 7) + √(25 − x²))/(2(x + 4)) = 9(3 + 3)/16 = 54/16 = 27/8.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 142 prints the heading "Soluton" for Ex. 1. It is "Solution". Harmless.</p></div>
+<h2 class="ch">7.4 Trigonometric limits</h2>
+<div class="unit"><span class="utag">Two starting facts</span>
+<p>lim(x→a) sin x = sin a. lim(x→a) cos x = cos a. ∵ sin and cos have no breaks. Ex. lim(x→π/2) sin x = 1.</p>
+<p>Method: factorise, rationalise or simplify as needed. Use identities for trig parts.</p>
+</div>
+<div class="unit"><span class="utag">Squeeze (sandwich) theorem</span>
+<p>f(x) ≤ g(x) ≤ h(x) near a, and lim f = lim h = L ⇒ lim g = L. g is stuck between two things that meet at L.</p>
+<p>Solved Ex. 1: 3x² + 2 ≤ f(x) ≤ 5x² − 6 for all x. At x → −2: 3(4) + 2 = 14 and 5(4) − 6 = 14. Both bounds are 14 ⇒ lim(x→−2) f(x) = <b>14</b>.</p>
+</div>
+<div class="figure"><svg viewBox="0 0 400 175" width="380" role="img" aria-label="Unit circle for the sine limit"><circle cx="100" cy="125" r="80" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="90" y1="125" x2="210" y2="125" stroke="currentColor" stroke-width="1" opacity=".65"/><line x1="100" y1="135" x2="100" y2="35" stroke="currentColor" stroke-width="1" opacity=".65"/><line x1="100" y1="125" x2="180.0" y2="57.9" stroke="currentColor" stroke-width="1.5"/><line x1="180" y1="125" x2="180.0" y2="57.9" stroke="currentColor" stroke-width="1.5"/><line x1="180" y1="125" x2="161.3" y2="73.6" stroke="currentColor" stroke-width="1.5"/><line x1="161.3" y1="73.6" x2="161.3" y2="125" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/><text x="92" y="139" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">O</text><text x="188" y="139" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">A</text><text x="157.28355544951825" y="139" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">M</text><text x="155.28355544951825" y="67.57699122507685" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">P</text><text x="189" y="60.87202950581761" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">B</text><text x="126" y="119" font-size="10" text-anchor="middle"  font-family="Georgia,serif" fill="currentColor">θ</text><text x="222" y="59" font-size="10" text-anchor="start"  font-family="Georgia,serif" fill="currentColor">ΔOAP &lt; sector OAP &lt; ΔOAB</text><text x="222" y="79" font-size="10" text-anchor="start"  font-family="Georgia,serif" fill="currentColor">½ r² sinθ &lt; ½ r² θ &lt; ½ r² tanθ</text><text x="222" y="99" font-size="10" text-anchor="start"  font-family="Georgia,serif" fill="currentColor">⇒ cosθ &lt; sinθ/θ &lt; 1</text></svg><p class="figcap">Own figure for 7.4.2 (the book calls it Fig. 7.2 in the text and Fig. 7.3 on the page). OA = r = radius. PM ⟂ OA. AB ⟂ OA. PM = r sinθ and AB = r tanθ. Three areas, nested in this order.</p></div>
+<div class="unit"><span class="utag">Theorem 7.4.2: lim(θ→0) sin θ / θ = 1 (θ in radians)</span>
+<p>Step 1, θ → 0⁺, take 0 &lt; θ &lt; π/2. Circle centre O, radius r. A on the x-axis. P on the circle with ∠AOP = θ. PM ⟂ OA. The line through A parallel to the y-axis meets OP extended at B.</p>
+<p>Areas: ΔOAP &lt; sector OAP &lt; ΔOAB. ⇒ ½·OA·PM &lt; ½r²θ &lt; ½·OA·AB. (I)</p>
+<p>PM = r sin θ ∵ sin θ = PM/OP. AB = r tan θ ∵ tan θ = AB/OA.</p>
+<p>(I) becomes ½r² sin θ &lt; ½r²θ &lt; ½r² tan θ. Divide by ½r² sin θ ⇒ 1 &lt; θ/sin θ &lt; 1/cos θ.</p>
+<p>Flip all three: 1 &gt; sin θ/θ &gt; cos θ. So cos θ &lt; sin θ/θ &lt; 1.</p>
+<p>Let θ → 0⁺. cos θ → 1 and the right side is 1. Squeeze ⇒ lim(θ→0⁺) sin θ/θ = 1. (II)</p>
+<p>Step 2, θ → 0⁻. Put θ = −φ with φ &gt; 0. φ → 0⁺. sin(−φ)/(−φ) = (−sin φ)/(−φ) = sin φ/φ → 1. (III)</p>
+<p>(II) and (III) agree ⇒ lim(θ→0) sin θ/θ = 1.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 144 says "(fig. 7.2)" in the proof, but the circle figure on that page is captioned Fig. 7.3. Fig. 7.2 is the ε-δ graph on page 134. Read it as Fig. 7.3.</p></div>
+<div class="unit"><span class="utag">Seven corollaries (all as θ → 0, p constant)</span>
+<table class="lk"><tr><th>1</th><td>θ / sin θ → 1</td></tr><tr><th>2</th><td>tan θ / θ → 1</td></tr><tr><th>3</th><td>θ / tan θ → 1</td></tr><tr><th>4</th><td>sin pθ / pθ → 1</td></tr><tr><th>5</th><td>tan pθ / pθ → 1</td></tr><tr><th>6</th><td>pθ / sin pθ → 1</td></tr><tr><th>7</th><td>pθ / tan pθ → 1</td></tr></table>
+<p>Rule behind 4-7: the angle inside must match the thing below. sin 7θ / 7θ → 1 but sin 7θ / θ → 7.</p>
+<p>Why 2: tan θ/θ = (sin θ/θ)(1/cos θ) → 1 × 1.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 2-3 (identities)</span>
+<p>Ex. 2. lim(x→π/4) (cot x − 1)/(cosec²x − 2). cosec²x = cot²x + 1 ⇒ bottom = cot²x − 1 = (cot x + 1)(cot x − 1). Cancel (cot x − 1) ⇒ 1/(cot x + 1) = 1/(1 + 1) = 1/2.</p>
+<p>Ex. 3. lim(x→3π/2) (√(3 − sin x) − 2)/cos²x. Conjugate: top = (3 − sin x) − 4 = −(1 + sin x). cos²x = 1 − sin²x = (1 − sin x)(1 + sin x). Cancel (1 + sin x) ≠ 0 ∵ sin x → −1 and 1 + sin x is not 0 along the way. Limit = −1/((1 − sin x)(√(3 − sin x) + 2)) = −1/((1 + 1)(√4 + 2)) = −1/8.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 145 (Ex. 3, 7.4) writes "As x→," with the value 3π/2 missing in the note, so the arrow points at nothing. It means x → 3π/2.</p></div>
+<div class="unit"><span class="utag">Solved Ex. 4-5 (scaling the angle)</span>
+<p>Ex. 4. lim(θ→0) sin 7θ/θ = lim [sin 7θ/(7θ)] × 7 = 1 × 7 = <b>7</b> ∵ 7θ → 0.</p>
+<p>Ex. 5. lim(x→0) sin 8x/tan 4x. Divide top and bottom by x. Top = [sin 8x/(8x)] × 8 → 8. Bottom = [tan 4x/(4x)] × 4 → 4. Limit = 8/4 = <b>2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 6-8 (powers and degrees)</span>
+<p>Ex. 6. lim(x→0) (2 sin x − sin 2x)/x³. sin 2x = 2 sin x cos x. Top = 2 sin x (1 − cos x). Limit = 2 × [sin x/x] × [(1 − cos x)/x²]. Multiply (1 − cos x)/x² by (1 + cos x)/(1 + cos x) ⇒ sin²x/(x²(1 + cos x)) → 1/2. Total 2 × 1 × 1/2 = <b>1</b>.</p>
+<p>Ex. 7. lim(x→0) sin x²(1 − cos x²)/x⁶. Multiply by (1 + cos x²)/(1 + cos x²). 1 − cos²x² = sin²x². Top: sin³x² / (1 + cos x²). Limit = [sin x²/x²]³ × 1/(1 + cos 0) = 1 × 1/2 = <b>1/2</b>. Here θ = x² → 0.</p>
+<p>Ex. 8. lim(x→0) (cos 5x° − cos 3x°)/x². cos C − cos D = −2 sin((C + D)/2) sin((C − D)/2) ⇒ −2 sin 4x° sin x°. Degree to radian: x° = πx/180. So sin 4x° = sin(πx/45) and sin x° = sin(πx/180). Limit = −2 × (π/45) × (π/180) = −2 × 4 × (π/180)² = <b>−8(π/180)²</b>.</p>
+</div>
+<div class="unit"><span class="utag">Activity 1: lim (tan x − sin x)/sin³x</span>
+<p>The book leaves blanks. Filled in:</p>
+<p>tan x − sin x = sin x (1/cos x − 1) = sin x (1 − cos x)/cos x.</p>
+<p>So the fraction = (1 − cos x)/(cos x sin²x). Write sin²x = (1 − cos x)(1 + cos x). Cancel (1 − cos x) ⇒ 1/(cos x (1 + cos x)).</p>
+<p>x → 0: cos 0 = 1 ⇒ 1/(1 × 2) = <b>1/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Activity 1 (second part): lim (1 − cos px)/x² = p²/2</span>
+<p>1 − cos px = 2 sin²(px/2). So the fraction = 2 [sin(px/2)/x]².</p>
+<p>Rewrite sin(px/2)/x = [sin(px/2)/(px/2)] × (p/2). Then limit = 2 × 1² × (p/2)² = 2 × p²/4 = <b>p²/2</b>.</p>
+<p>Ex. p = 4 ⇒ 16/2 = 8. This gives Exercise 7.4 Q.II 1 right away: (1 − cos nx)/(1 − cos mx) → n²/m².</p>
+</div>
+
+<h2 class="ch">7.5 Substitution method</h2>
+<div class="unit"><span class="utag">Shift the point to zero</span>
+<p>x → a with a = π, π/2, π/3, π/4, π/6 etc. ⇒ put x − a = t ∴ x → a becomes t → 0.</p>
+<p>Why: the standard limits (sin t/t, tan t/t, 1 − cos t over t²) all work at 0. Use the identity for sin (a + t), cos (a + t) and so on, then simplify.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1. lim(x→π/2) cos x/(x − π/2). t = x − π/2 ⇒ x = π/2 + t. cos(π/2 + t) = −sin t. Limit = lim −sin t/t = <b>−1</b>.</p>
+<p>Ex. 2. lim(x→a) (cos x − cos a)/(x − a). t = x − a. cos(a + t) − cos a = −2 sin(a + t/2) sin(t/2). Divide by t. Limit = −2 × sin a × (1/2) = <b>−sin a</b> ∵ sin(t/2)/t → 1/2.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3-4</span>
+<p>Ex. 3. lim(x→1) (1 + cos πx)/(1 − x)². t = 1 − x ⇒ x = 1 − t, t → 0. cos(π − πt) = −cos πt ⇒ top = 1 − cos πt = 2 sin²(πt/2). Limit = 2 [sin(πt/2)/t]² = 2 × (π/2)² = <b>π²/2</b>.</p>
+<p>Ex. 4. lim(x→π/3) (√3 − tan x)/(π − 3x). t = π/3 − x ⇒ π − 3x = 3t. tan(π/3 − t) = (√3 − tan t)/(1 + √3 tan t). Top: √3 − that = 4 tan t/(1 + √3 tan t). Limit = (1/3) × 4 × (tan t/t) × 1/(1 + √3 tan t) = <b>4/3</b>.</p>
+</div>
+<h2 class="ch">7.6 Exponential and logarithmic limits</h2>
+<div class="unit"><span class="utag">Standard results (the book gives them without proof)</span>
+<table class="lk"><tr><th>1</th><td>lim (eˣ − 1)/x = log e = 1</td></tr><tr><th>2</th><td>lim (aˣ − 1)/x = log a (a &gt; 0, a ≠ 1)</td></tr><tr><th>3</th><td>lim (1 + x)^(1/x) = e</td></tr><tr><th>4</th><td>lim log(1 + x)/x = 1</td></tr><tr><th>5</th><td>lim (e^(px) − 1)/(px) = 1 (p constant)</td></tr><tr><th>6</th><td>lim (a^(px) − 1)/(px) = log a</td></tr><tr><th>7</th><td>lim log(1 + px)/(px) = 1</td></tr><tr><th>8</th><td>lim (1 + px)^(1/(px)) = e</td></tr></table>
+<p>All as x → 0. "log" is the natural log (base e), so log e = 1. e is the natural or Napier base of logarithms, e ≈ 2.718.</p>
+<p>Rule behind 5-8: the same rule as sin pθ/pθ. The inside must match the bottom.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-2</span>
+<p>Ex. 1. lim(x→0) (5ˣ − 1)/sin x. Divide top and bottom by x ⇒ [(5ˣ − 1)/x] ÷ [sin x/x] → log 5 / 1 = <b>log 5</b>.</p>
+<p>Ex. 2. lim(x→0) (5ˣ − 3ˣ)/x. Add and take 1: (5ˣ − 1) − (3ˣ − 1). Each over x gives log 5 and log 3. Limit = log 5 − log 3 = <b>log(5/3)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 3-4 (the e form)</span>
+<p>Ex. 3. lim(x→0) (1 + 5x/6)^(1/x). Write 1/x = (6/(5x)) × (5/6). So it is [(1 + 5x/6)^(6/(5x))]^(5/6) → <b>e^(5/6)</b>.</p>
+<p>Ex. 4. lim(x→0) ((3x + 2)/(2 − 5x))^(1/(3x)). Top = 2(1 + 3x/2). Bottom = 2(1 − 5x/2). The 2s cancel. Split the power: [(1 + 3x/2)^(1/x)]^(1/3) over [(1 − 5x/2)^(1/x)]^(1/3). (1 + 3x/2)^(1/x) → e^(3/2). (1 − 5x/2)^(1/x) → e^(−5/2). Ratio = e^(3/2 + 5/2) = e⁴. Then power 1/3 ⇒ <b>e^(4/3)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 5-7</span>
+<p>Ex. 5. lim(x→0) (log 4 + log(0.25 + x))/x. log 4 + log(0.25 + x) = log(4(0.25 + x)) = log(1 + 4x). So limit = 4 × [log(1 + 4x)/(4x)] = 4 × 1 = <b>4</b>.</p>
+<p>Ex. 6. lim(x→0) (e²ˣ + e⁻²ˣ − 2)/(x sin x). Multiply top and bottom by e²ˣ. Top = e⁴ˣ + 1 − 2e²ˣ = (e²ˣ − 1)². So fraction = (e²ˣ − 1)²/(x sin x) × 1/e²ˣ. Divide by x²: [(e²ˣ − 1)/x]² / (sin x/x) × 1/e²ˣ. And (e²ˣ − 1)/x = 2 × (e²ˣ − 1)/(2x) → 2. Limit = 4 × 1/1 × 1/1 = <b>4</b>.</p>
+<p>Ex. 7. lim(x→0) (21ˣ − 7ˣ − 3ˣ + 1)/(x log(1 + x)). 21ˣ = 7ˣ·3ˣ. Top = 7ˣ(3ˣ − 1) − (3ˣ − 1) = (3ˣ − 1)(7ˣ − 1). Divide by x²: [(3ˣ − 1)/x] [(7ˣ − 1)/x] / [log(1 + x)/x] → log 3 × log 7 / 1 = <b>log 3 · log 7</b>.</p>
+</div>
+<div class="unit"><span class="utag">Activity 3 and 4 (blanks filled)</span>
+<p>Activity 3. lim(x→0) (8ˣ − 4ˣ − 2ˣ + 1)/x². 8ˣ = 4ˣ·2ˣ. Top = 4ˣ(2ˣ − 1) − (2ˣ − 1) = (2ˣ − 1)(4ˣ − 1). Limit = log 2 × log 4 = <b>2(log 2)²</b> ∵ log 4 = 2 log 2.</p>
+<p>Activity 4. lim(x→0) (eˣ − sin x − 1)/x = lim [(eˣ − 1)/x − sin x/x] = 1 − 1 = <b>0</b>.</p>
+</div>
+<h2 class="ch">7.7 Limits at infinity and infinite limits</h2>
+<div class="figure"><svg viewBox="0 0 290 185" width="290" role="img" aria-label="Graph of 1 over x"><g><line x1="20" y1="80.0" x2="260" y2="80.0" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="140.0" y1="10" x2="140.0" y2="150" stroke="currentColor" stroke-width="1" opacity="0.65"/><line x1="80.0" y1="78.0" x2="80.0" y2="82.0" stroke="currentColor" stroke-width="1"/><text x="80.0" y="93.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">-2</text><line x1="200.0" y1="78.0" x2="200.0" y2="82.0" stroke="currentColor" stroke-width="1"/><text x="200.0" y="93.0" font-size="9" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">2</text><line x1="138.0" y1="115.0" x2="142.0" y2="115.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="118.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">-2</text><line x1="138.0" y1="45.0" x2="142.0" y2="45.0" stroke="currentColor" stroke-width="1"/><text x="131.0" y="48.5" font-size="9" text-anchor="end" font-family="Georgia,serif" fill="currentColor">2</text><text x="262" y="84.0" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><text x="144.0" y="12" font-size="10" font-style="italic" font-family="Georgia,serif" fill="currentColor">y</text><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="147.5,10.0 148.0,14.1 148.4,17.8 148.9,21.1 149.4,24.0 149.8,26.7 150.3,29.1 150.8,31.3 151.2,33.3 151.7,35.2 152.2,36.9 152.7,38.5 153.1,40.0 153.6,41.4 154.1,42.7 154.5,43.9 155.0,45.0 155.5,46.1 155.9,47.1 156.4,48.0 156.9,48.9 157.3,49.7 157.8,50.5 158.3,51.3 158.8,52.0 159.2,52.7 159.7,53.3 160.2,54.0 160.6,54.5 161.1,55.1 161.6,55.7 162.0,56.2 162.5,56.7 163.0,57.1 163.4,57.6 163.9,58.0 164.4,58.5 164.8,58.9 165.3,59.3 165.8,59.6 166.2,60.0 166.7,60.4 167.2,60.7 167.7,61.0 168.1,61.3 168.6,61.6 169.1,61.9 169.5,62.2 170.0,62.5 170.5,62.8 170.9,63.0 171.4,63.3 171.9,63.5 172.3,63.8 172.8,64.0 173.3,64.2 173.8,64.4 174.2,64.7 174.7,64.9 175.2,65.1 175.6,65.3 176.1,65.5 176.6,65.6 177.0,65.8 177.5,66.0 178.0,66.2 178.4,66.3 178.9,66.5 179.4,66.7 179.8,66.8 180.3,67.0 180.8,67.1 181.2,67.3 181.7,67.4 182.2,67.6 182.7,67.7 183.1,67.8 183.6,68.0 184.1,68.1 184.5,68.2 185.0,68.3 185.5,68.5 185.9,68.6 186.4,68.7 186.9,68.8 187.3,68.9 187.8,69.0 188.3,69.1 188.8,69.2 189.2,69.3 189.7,69.4 190.2,69.5 190.6,69.6 191.1,69.7 191.6,69.8 192.0,69.9 192.5,70.0 193.0,70.1 193.4,70.2 193.9,70.3 194.4,70.3 194.8,70.4 195.3,70.5 195.8,70.6 196.2,70.7 196.7,70.7 197.2,70.8 197.7,70.9 198.1,71.0 198.6,71.0 199.1,71.1 199.5,71.2 200.0,71.2 200.5,71.3 200.9,71.4 201.4,71.5 201.9,71.5 202.3,71.6 202.8,71.6 203.3,71.7 203.8,71.8 204.2,71.8 204.7,71.9 205.2,71.9 205.6,72.0 206.1,72.1 206.6,72.1 207.0,72.2 207.5,72.2 208.0,72.3 208.4,72.3 208.9,72.4 209.4,72.4 209.8,72.5 210.3,72.5 210.8,72.6 211.2,72.6 211.7,72.7 212.2,72.7 212.7,72.8 213.1,72.8 213.6,72.9 214.1,72.9 214.5,73.0 215.0,73.0 215.5,73.0 215.9,73.1 216.4,73.1 216.9,73.2 217.3,73.2 217.8,73.3 218.3,73.3 218.8,73.3 219.2,73.4 219.7,73.4 220.2,73.5 220.6,73.5 221.1,73.5 221.6,73.6 222.0,73.6 222.5,73.6 223.0,73.7 223.4,73.7 223.9,73.7 224.4,73.8 224.8,73.8 225.3,73.8 225.8,73.9 226.2,73.9 226.7,73.9 227.2,74.0 227.7,74.0 228.1,74.0 228.6,74.1 229.1,74.1 229.5,74.1 230.0,74.2 230.5,74.2 230.9,74.2 231.4,74.3 231.9,74.3 232.3,74.3 232.8,74.3 233.3,74.4 233.8,74.4 234.2,74.4 234.7,74.5 235.2,74.5 235.6,74.5 236.1,74.5 236.6,74.6 237.0,74.6 237.5,74.6 238.0,74.6 238.4,74.7 238.9,74.7 239.4,74.7 239.8,74.7 240.3,74.8 240.8,74.8 241.2,74.8 241.7,74.8 242.2,74.9 242.7,74.9 243.1,74.9 243.6,74.9 244.1,75.0 244.5,75.0 245.0,75.0 245.5,75.0 245.9,75.0 246.4,75.1 246.9,75.1 247.3,75.1 247.8,75.1 248.3,75.2 248.8,75.2 249.2,75.2 249.7,75.2 250.2,75.2 250.6,75.3 251.1,75.3 251.6,75.3 252.0,75.3 252.5,75.3 253.0,75.4 253.4,75.4 253.9,75.4 254.4,75.4 254.8,75.4 255.3,75.4 255.8,75.5 256.2,75.5 256.7,75.5 257.2,75.5 257.7,75.5 258.1,75.6 258.6,75.6 259.1,75.6 259.5,75.6 260.0,75.6"/><polyline fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" points="20.0,84.4 20.5,84.4 20.9,84.4 21.4,84.4 21.9,84.4 22.3,84.5 22.8,84.5 23.3,84.5 23.8,84.5 24.2,84.5 24.7,84.6 25.2,84.6 25.6,84.6 26.1,84.6 26.6,84.6 27.0,84.6 27.5,84.7 28.0,84.7 28.4,84.7 28.9,84.7 29.4,84.7 29.8,84.8 30.3,84.8 30.8,84.8 31.2,84.8 31.7,84.8 32.2,84.9 32.7,84.9 33.1,84.9 33.6,84.9 34.1,85.0 34.5,85.0 35.0,85.0 35.5,85.0 35.9,85.0 36.4,85.1 36.9,85.1 37.3,85.1 37.8,85.1 38.3,85.2 38.8,85.2 39.2,85.2 39.7,85.2 40.2,85.3 40.6,85.3 41.1,85.3 41.6,85.3 42.0,85.4 42.5,85.4 43.0,85.4 43.4,85.4 43.9,85.5 44.4,85.5 44.8,85.5 45.3,85.5 45.8,85.6 46.2,85.6 46.7,85.6 47.2,85.7 47.7,85.7 48.1,85.7 48.6,85.7 49.1,85.8 49.5,85.8 50.0,85.8 50.5,85.9 50.9,85.9 51.4,85.9 51.9,86.0 52.3,86.0 52.8,86.0 53.3,86.1 53.8,86.1 54.2,86.1 54.7,86.2 55.2,86.2 55.6,86.2 56.1,86.3 56.6,86.3 57.0,86.3 57.5,86.4 58.0,86.4 58.4,86.4 58.9,86.5 59.4,86.5 59.8,86.5 60.3,86.6 60.8,86.6 61.2,86.7 61.7,86.7 62.2,86.7 62.7,86.8 63.1,86.8 63.6,86.9 64.1,86.9 64.5,87.0 65.0,87.0 65.5,87.0 65.9,87.1 66.4,87.1 66.9,87.2 67.3,87.2 67.8,87.3 68.3,87.3 68.8,87.4 69.2,87.4 69.7,87.5 70.2,87.5 70.6,87.6 71.1,87.6 71.6,87.7 72.0,87.7 72.5,87.8 73.0,87.8 73.4,87.9 73.9,87.9 74.4,88.0 74.8,88.1 75.3,88.1 75.8,88.2 76.2,88.2 76.7,88.3 77.2,88.4 77.7,88.4 78.1,88.5 78.6,88.5 79.1,88.6 79.5,88.7 80.0,88.8 80.5,88.8 80.9,88.9 81.4,89.0 81.9,89.0 82.3,89.1 82.8,89.2 83.3,89.3 83.8,89.3 84.2,89.4 84.7,89.5 85.2,89.6 85.6,89.7 86.1,89.7 86.6,89.8 87.0,89.9 87.5,90.0 88.0,90.1 88.4,90.2 88.9,90.3 89.4,90.4 89.8,90.5 90.3,90.6 90.8,90.7 91.2,90.8 91.7,90.9 92.2,91.0 92.7,91.1 93.1,91.2 93.6,91.3 94.1,91.4 94.5,91.5 95.0,91.7 95.5,91.8 95.9,91.9 96.4,92.0 96.9,92.2 97.3,92.3 97.8,92.4 98.3,92.6 98.8,92.7 99.2,92.9 99.7,93.0 100.2,93.2 100.6,93.3 101.1,93.5 101.6,93.7 102.0,93.8 102.5,94.0 103.0,94.2 103.4,94.4 103.9,94.5 104.4,94.7 104.8,94.9 105.3,95.1 105.8,95.3 106.2,95.6 106.7,95.8 107.2,96.0 107.7,96.2 108.1,96.5 108.6,96.7 109.1,97.0 109.5,97.2 110.0,97.5 110.5,97.8 110.9,98.1 111.4,98.4 111.9,98.7 112.3,99.0 112.8,99.3 113.3,99.6 113.8,100.0 114.2,100.4 114.7,100.7 115.2,101.1 115.6,101.5 116.1,102.0 116.6,102.4 117.0,102.9 117.5,103.3 118.0,103.8 118.4,104.3 118.9,104.9 119.4,105.5 119.8,106.0 120.3,106.7 120.8,107.3 121.2,108.0 121.7,108.7 122.2,109.5 122.7,110.3 123.1,111.1 123.6,112.0 124.1,112.9 124.5,113.9 125.0,115.0 125.5,116.1 125.9,117.3 126.4,118.6 126.9,120.0 127.3,121.5 127.8,123.1 128.3,124.8 128.8,126.7 129.2,128.7 129.7,130.9 130.2,133.3 130.6,136.0 131.1,138.9 131.6,142.2 132.0,145.9 132.5,150.0"/><text x="257.0" y="64.2" font-size="10" text-anchor="end" font-family="Georgia,serif" fill="currentColor">x→∞: 1/x → 0</text><text x="23.0" y="101.0" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">x→−∞: 1/x → 0</text><text x="158.0" y="17.0" font-size="10" text-anchor="start" font-family="Georgia,serif" fill="currentColor">x→0⁺: +∞</text><text x="122.0" y="143.0" font-size="10" text-anchor="end" font-family="Georgia,serif" fill="currentColor">x→0⁻: −∞</text><text x="140.0" y="177" font-size="10" text-anchor="middle" font-family="Georgia,serif" fill="currentColor">y = 1/x</text></g></svg><p class="figcap">Own figure for 7.7. The x-axis is an asymptote at both ends. The y-axis is an asymptote from both sides, one side going up and the other going down.</p></div>
+<div class="unit"><span class="utag">7.7.1 f(x) = 1/x as x → ∞</span>
+<table class="lk"><tr><th>x</th><td>1</td><td>10</td><td>100</td><td>1000</td><td>10000</td><td>100000</td></tr><tr><th>1/x</th><td>1</td><td>0.1</td><td>0.01</td><td>0.001</td><td>0.0001</td><td>0.00001</td></tr>
+<tr><th>x</th><td>−1</td><td>−10</td><td>−100</td><td>−1000</td><td>−10000</td><td>−100000</td></tr><tr><th>1/x</th><td>−1</td><td>−0.1</td><td>−0.01</td><td>−0.001</td><td>−0.0001</td><td>−0.00001</td></tr></table>
+<p>x grows without bound ⇒ 1/x gets nearer to 0 ⇒ lim(x→∞) 1/x = 0. Same for x → −∞: lim(x→−∞) 1/x = 0.</p>
+<p>Definition (x → ∞): for any ε &gt; 0 there is a positive number M with |f(x) − l| &lt; ε for all x in the domain with x &gt; M ⇒ lim(x→∞) f(x) = l.</p>
+<p>Definition (x → −∞): for any ε &gt; 0 there is a positive number M with |f(x) − l| &lt; ε for all x &lt; −M ⇒ lim(x→−∞) f(x) = l.</p>
+<p>Ex. for M: f = 1/x, ε = 0.01 ⇒ need 1/x &lt; 0.01 ⇒ x &gt; 100. Take M = 100.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 155, the definition for x → −∞ ends "for all x &gt; M". With x → −∞ it must say x &lt; −M, because M is positive and x is a large negative number. I wrote x &lt; −M above.</p></div>
+<div class="unit"><span class="utag">Rule for ∞/∞</span>
+<p>Expression of form ∞/∞ ⇒ divide top and bottom by the highest power of x that appears. Then each 1/xᵏ (k &gt; 0) → 0 ∴ you get finite limits on top and bottom.</p>
+</div>
+<div class="unit"><span class="utag">7.7.2 Infinite limits: f(x) = 1/x near 0</span>
+<table class="lk"><tr><th>x</th><td>1</td><td>0.1</td><td>0.01</td><td>0.001</td><td>0.0001</td><td>0.00001</td></tr><tr><th>1/x</th><td>1</td><td>10</td><td>100</td><td>1000</td><td>10000</td><td>100000</td></tr>
+<tr><th>x</th><td>−1</td><td>−0.1</td><td>−0.01</td><td>−0.001</td><td>−0.0001</td><td>−0.00001</td></tr><tr><th>1/x</th><td>−1</td><td>−10</td><td>−100</td><td>−1000</td><td>−10000</td><td>−100000</td></tr></table>
+<p>x → 0⁺ (x small and positive) ⇒ 1/x grows larger and larger ⇒ lim(x→0⁺) 1/x → ∞.</p>
+<p>x → 0⁻ (x small and negative) ⇒ 1/x → −∞. Left and right disagree ∴ lim(x→0) 1/x does not exist.</p>
+</div>
+<div class="unit"><span class="utag">Solved Ex. 1-3</span>
+<p>Ex. 1. lim(x→∞) (ax + b)/(cx + d). Divide by x: (a + b/x)/(c + d/x). b/x → 0 and d/x → 0 ⇒ <b>a/c</b> (c ≠ 0).</p>
+<p>Ex. 2. lim(x→∞) (10x² + 5x + 3)/(5x² − 3x + 8). Divide by x²: (10 + 5/x + 3/x²)/(5 − 3/x + 8/x²) → 10/5 = <b>2</b>.</p>
+<p>Ex. 3. lim(x→∞) (√(x² + 3x) − x). Conjugate: (x² + 3x − x²)/(√(x² + 3x) + x) = 3x/(√(x² + 3x) + x). Divide by x: 3/(√(1 + 3/x) + 1) → 3/(1 + 1) = <b>3/2</b>.</p>
+</div>
+<h2 class="ch">Let's Remember: the 18 facts</h2>
+<div class="unit"><span class="utag">Remember list</span>
+<p>Trig limits need θ in radians.</p>
+<table class="lk">
+<tr><th>1</th><td>lim(x→0) sin x / x = 1</td></tr>
+<tr><th>2</th><td>lim(x→a) sin x = sin a</td></tr>
+<tr><th>3</th><td>lim(x→a) cos x = cos a</td></tr>
+<tr><th>4</th><td>lim(x→0) tan x / x = 1</td></tr>
+<tr><th>5</th><td>lim(x→0) sin kx / x = k</td></tr>
+<tr><th>6</th><td>lim(x→0) tan kx / x = k</td></tr>
+<tr><th>7</th><td>lim(x→0) x sin(1/x) = 0</td></tr>
+<tr><th>8</th><td>lim(x→0) (1 − cos px)/x² = p²/2</td></tr>
+<tr><th>9</th><td>lim(x→0) (cos mx − cos nx)/x² = (n² − m²)/2</td></tr>
+<tr><th>10</th><td>lim(x→0) (aˣ − 1)/x = log a, for all a &gt; 0</td></tr>
+<tr><th>11</th><td>lim(x→0) (1 + x)^(1/x) = e</td></tr>
+<tr><th>12</th><td>lim(x→0) log(1 + x)/x = 1</td></tr>
+<tr><th>13</th><td>lim(x→a) (xⁿ − aⁿ)/(x − a) = n·aⁿ⁻¹ for a &gt; 0</td></tr>
+<tr><th>14</th><td>lim(x→0) (eˣ − 1)/x = 1</td></tr>
+<tr><th>15</th><td>lim(x→∞) 1/x = 0</td></tr>
+<tr><th>16</th><td>lim(x→∞) k/xᵖ = 0 for k, p ∈ R and p &gt; 0</td></tr>
+<tr><th>17</th><td>As x → 0, 1/x → ∞ (book wording. My note: only from the right. From the left it goes to −∞)</td></tr>
+<tr><th>18</th><td>lim(x→∞) (a/b)ˣ = 0, if a &lt; b (My note: this needs 0 &lt; a &lt; b, or |a| &lt; b)</td></tr></table>
+<p>Ex. 8: p = 6 ⇒ 36/2 = 18. Ex. 9: m = 2, n = 5 ⇒ (25 − 4)/2 = 21/2. Ex. 16: k = 3, p = 2 ⇒ 3/x² → 0. Ex. 18: (2/3)ˣ → 0.</p>
+</div>
+<div class="slip"><span class="stag">Slip (textbook)</span><p>Page 157, item 3 of Let's Remember prints x → 0 under "cos x = cos a". It must be x → a. With x → 0 the left side is cos 0 = 1, which is not cos a. Item 2 right above it correctly shows x → a.</p></div>
+
+<h2 class="ch">Exercise 7.1, solved</h2>
+<p><i>These are my own workings. I checked each answer by plugging in numbers very close to the point.</i></p>
+<div class="unit"><span class="utag">Q.I — plug in</span>
+<p>1. lim(z→−3) √(z + 6)/z = √3/(−3) = <b>−1/√3</b> (= −√3/3).</p>
+<p>2. lim(y→−3) (y⁵ + 243)/(y³ + 27). Write as (y⁵ − (−3)⁵)/(y³ − (−3)³). Rule: [5(−3)⁴]/[3(−3)²] = 405/27 = <b>15</b>.</p>
+<p>3. lim(z→−5) (1/z + 1/5)/(z + 5). Top = (5 + z)/(5z). Cancel (z + 5) ⇒ 1/(5z) = <b>−1/25</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II — rule and algebra</span>
+<p>1. lim(x→3) √(2x + 6)/x = √12/3 = 2√3/3 = <b>2/√3</b>.</p>
+<p>2. lim(x→2) (x⁻³ − 2⁻³)/(x − 2) = −3·2⁻⁴ = <b>−3/16</b>.</p>
+<p>3. lim(x→5) (x³ − 125)/(x⁵ − 3125) = [3·5²]/[5·5⁴] = 75/3125 = <b>3/125</b>.</p>
+<p>4. lim(x→1) (x⁴ − 1)/(x − 1) = 4. Right side: 3a² ⇒ 3a² = 4 ⇒ a² = 4/3 ⇒ <b>a = ±2/√3</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III 1-5</span>
+<p>1. lim(x→1) (x + x² + ... + xⁿ − n)/(x − 1) = Σ (xᵏ − 1)/(x − 1) → 1 + 2 + ... + n = <b>n(n + 1)/2</b>.</p>
+<p>2. lim(x→7) (∛x − ∛7)(∛x + ∛7)/(x − 7) = (x^(2/3) − 7^(2/3))/(x − 7) → (2/3)·7^(−1/3) = <b>2/(3∛7)</b>.</p>
+<p>3. n·5ⁿ⁻¹ form: k·5ᵏ⁻¹ = 500. Try k = 4: 4 × 125 = 500 ✓. k·5ᵏ⁻¹ grows with k (k = 3 gives 75, k = 5 gives 3125) ⇒ <b>k = 4 only</b>.</p>
+<p>4. Put u = 1 − x ⇒ u → 1. (u⁸ − 1)/(u² − 1) → 8/2 = <b>4</b>.</p>
+<p>5. lim(x→0) (∛(1 + x) − √(1 + x))/x = derivative form: 1/3 − 1/2 = <b>−1/6</b>. Rule: (1 + x)^n − 1 over x → n.</p>
+</div>
+<div class="unit"><span class="utag">Q.III 6-9</span>
+<p>6. lim(y→1) (2y − 2)/(∛(7 + y) − 2). t = ∛(7 + y) ⇒ y = t³ − 7, t → 2. Top = 2(t³ − 8). Limit = 2 × 3·2² = <b>24</b>.</p>
+<p>7. lim(z→a) ((z + 2)^(3/2) − (a + 2)^(3/2))/(z − a) = (3/2)(a + 2)^(1/2) = <b>(3/2)√(a + 2)</b>.</p>
+<p>8. lim(x→7) (x³ − 343)/(√x − √7). Multiply and divide by (√x + √7): (x³ − 7³)/(x − 7) × (√x + √7) → 3·49 × 2√7 = <b>294√7</b>.</p>
+<p>9. lim(x→1) (x + x³ + x⁵ + ... + x²ⁿ⁻¹ − n)/(x − 1) = Σ (x²ᵏ⁻¹ − 1)/(x − 1) → Σ (2k − 1) = 1 + 3 + 5 + ... = <b>n²</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.IV — find δ for each ε</span>
+<p>1. lim(x→2) (2x + 3) = 7. |2x + 3 − 7| = 2|x − 2| &lt; ε ⇒ <b>δ = ε/2</b>.</p>
+<p>2. lim(x→−3) (3x + 2) = −7. |3x + 2 + 7| = 3|x + 3| &lt; ε ⇒ <b>δ = ε/3</b>.</p>
+<p>3. lim(x→2) (x² − 1) = 3. |x² − 4| = |x − 2||x + 2|. Force δ ≤ 1 ⇒ 1 &lt; x &lt; 3 ⇒ |x + 2| &lt; 5. Need 5|x − 2| &lt; ε ⇒ <b>δ = min{1, ε/5}</b>.</p>
+<p>4. lim(x→1) (x² + x + 1) = 3. |x² + x − 2| = |x − 1||x + 2|. δ ≤ 1 ⇒ 0 &lt; x &lt; 2 ⇒ |x + 2| &lt; 4. Need 4|x − 1| &lt; ε ⇒ <b>δ = min{1, ε/4}</b>.</p>
+<p>Check Q3 with ε = 0.5: δ = 0.1. x = 2.1 ⇒ 3.41 and |3.41 − 3| = 0.41 &lt; 0.5 ✓.</p>
+</div>
+<h2 class="ch">Exercise 7.2, solved</h2>
+<div class="unit"><span class="utag">Q.I</span>
+<p>1. lim(z→2) (z² − 5z + 6)/(z² − 4) = (z − 2)(z − 3)/((z − 2)(z + 2)) = (z − 3)/(z + 2) → <b>−1/4</b>.</p>
+<p>2. lim(x→−3) (x + 3)/(x² + 4x + 3) = (x + 3)/((x + 1)(x + 3)) = 1/(x + 1) → <b>−1/2</b>.</p>
+<p>3. lim(y→0) (5y³ + 8y²)/(3y⁴ − 16y²) = y²(5y + 8)/(y²(3y² − 16)) → 8/(−16) = <b>−1/2</b>.</p>
+<p>4. lim(x→−2) (−2x − 4)/(x³ + 2x²) = −2(x + 2)/(x²(x + 2)) = −2/x² → −2/4 = <b>−1/2</b>.</p>
+<p>5. lim(x→3) (x² + 2x − 15)/(x² − 5x + 6) = (x + 5)(x − 3)/((x − 2)(x − 3)) → 8/1 = <b>8</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 1-4</span>
+<p>1. lim(u→1) (u⁴ − 1)/(u³ − 1) = 4/3 (rule on top and bottom) = <b>4/3</b>.</p>
+<p>2. lim(x→3) [1/(x − 3) − 9x/(x³ − 27)]. x³ − 27 = (x − 3)(x² + 3x + 9). Combine: (x² + 3x + 9 − 9x)/(x³ − 27) = (x − 3)²/((x − 3)(x² + 3x + 9)) = (x − 3)/(x² + 3x + 9) → 0/27 = <b>0</b>.</p>
+<p>3. lim(x→2) (x³ − 4x² + 4x)/(x² − 1) = x(x − 2)²/(x² − 1) → 0/3 = <b>0</b>.</p>
+<p>4. lim(Δx→0) [(x + Δx)² − 2(x + Δx) + 1 − (x² − 2x + 1)]/Δx. Top = 2xΔx + Δx² − 2Δx. Divide by Δx ⇒ 2x + Δx − 2 → <b>2x − 2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 5-6</span>
+<p>5. lim(x→√2) (x² + x√2 − 4)/(x² − 3x√2 + 4). Top at √2: 2 + 2 − 4 = 0. Bottom: 2 − 6 + 4 = 0. Top = (x − √2)(x + 2√2). Bottom = (x − √2)(x − 2√2). Limit = 3√2/(−√2) = <b>−3</b>.</p>
+<p>6. lim(x→2) (x³ − 7x + 6)/(x³ − 7x² + 16x − 12). Top = (x − 2)(x² + 2x − 3). Bottom = (x − 2)(x² − 5x + 6) = (x − 2)²(x − 3). After one cancel: (x² + 2x − 3)/((x − 2)(x − 3)). Top → 5. Bottom → 0. 5/0 ⇒ <b>limit does not exist</b>. From the left it heads to +∞. From the right it heads to −∞.</p>
+<p>My reading is the page image as printed. I recomputed numerically to be sure: from the right the values fall toward −∞.</p>
+</div>
+<div class="unit"><span class="utag">Q.III 1-3</span>
+<p>1. lim(y→1/2) (1 − 8y³)/(y − 4y³). Top = (1 − 2y)(1 + 2y + 4y²). Bottom = y(1 − 2y)(1 + 2y). Cancel (1 − 2y) ⇒ (1 + 2y + 4y²)/(y(1 + 2y)) = (1 + 1 + 1)/((1/2)(2)) = <b>3</b>.</p>
+<p>2. lim(x→1) [(x − 2)/(x² − x) − 1/(x³ − 3x² + 2x)]. x² − x = x(x − 1). x³ − 3x² + 2x = x(x − 1)(x − 2). Combine over x(x − 1)(x − 2): ((x − 2)² − 1) = (x − 3)(x − 1). Cancel (x − 1) ⇒ (x − 3)/(x(x − 2)) = −2/(−1) = <b>2</b>.</p>
+<p>3. lim(x→1) (x⁴ − 3x² + 2)/(x³ − 5x² + 3x + 1). Top = (x² − 1)(x² − 2) = (x − 1)(x + 1)(x² − 2). Bottom = (x − 1)(x² − 4x − 1). Cancel ⇒ (x + 1)(x² − 2)/(x² − 4x − 1) = 2(−1)/(−4) = <b>1/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III 4-5</span>
+<p>4. lim(x→1) [(x + 2)/(x² − 5x + 4) + (x − 4)/(3(x² − 3x + 2))]. x² − 5x + 4 = (x − 1)(x − 4). x² − 3x + 2 = (x − 1)(x − 2). Common denominator 3(x − 1)(x − 2)(x − 4). Top: 3(x + 2)(x − 2) + (x − 4)² = 3x² − 12 + x² − 8x + 16 = 4x² − 8x + 4 = 4(x − 1)². Cancel one (x − 1) ⇒ 4(x − 1)/(3(x − 2)(x − 4)) → <b>0</b>.</p>
+<p>5. lim(x→a) [1/(x² − 3ax + 2a²) + 1/(2x² − 3ax + a²)]. First = 1/((x − a)(x − 2a)). Second = 1/((2x − a)(x − a)). Sum top: (2x − a) + (x − 2a) = 3(x − a). Cancel ⇒ 3/((x − 2a)(2x − a)) → 3/((−a)(a)) = <b>−3/a²</b> (a ≠ 0).</p>
+<p>Check Q5 with a = 2: −3/4. Numbers near x = 2 agree.</p>
+</div>
+
+<h2 class="ch">Exercise 7.3, solved</h2>
+<div class="unit"><span class="utag">Q.I</span>
+<p>1. lim(x→0) (√(6 + x + x²) − √6)/x. Conjugate: top = x + x². Cancel x ⇒ (1 + x)/(√(6 + x + x²) + √6) → <b>1/(2√6)</b>.</p>
+<p>2. lim(x→3) (√(2x + 3) − √(4x − 3))/(x² − 9). Top after conjugate: (2x + 3) − (4x − 3) = −2(x − 3). Bottom: (x − 3)(x + 3). Limit = −2/((x + 3)(√9 + √9)) = −2/(6 × 6) = <b>−1/18</b>.</p>
+<p>3. lim(y→0) (√(1 − y²) − √(1 + y²))/y². Top after conjugate: −2y². Limit = −2/(1 + 1) = <b>−1</b>.</p>
+<p>4. lim(x→2) (√(2 + x) − √(6 − x))/(√x − √2). Top: (2 + x) − (6 − x) = 2(x − 2). Bottom: (x − 2)/(√x + √2). Limit = 2(√x + √2)/(√(2 + x) + √(6 − x)) = 2(2√2)/(2 + 2) = <b>√2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II</span>
+<p>1. lim(x→a) (√(a + 2x) − √(3x))/(√(3a + x) − 2√x). Top: (a + 2x) − 3x = a − x. Bottom: (3a + x) − 4x = 3(a − x). Limit = (1/3)(√(3a + x) + 2√x)/(√(a + 2x) + √(3x)) = (1/3)(4√a)/(2√3·√a) = <b>2/(3√3)</b> = 2√3/9.</p>
+<p>2. lim(x→2) (x² − 4)/(√(x + 2) − √(3x − 2)). Bottom: (x + 2) − (3x − 2) = −2(x − 2). Limit = (x + 2)(√(x + 2) + √(3x − 2))/(−2) = 4(2 + 2)/(−2) = <b>−8</b>.</p>
+<p>3. lim(x→2) (√(1 + √(2 + x)) − √3)/(x − 2). Top after conjugate: √(2 + x) − 2. Do it again: (x − 2)/(√(2 + x) + 2). Limit = 1/((√4 + 2)(√(1 + 2) + √3)) = 1/(4 × 2√3) = <b>1/(8√3)</b> = √3/24.</p>
+<p>4. lim(y→0) (√(a + y) − √a)/(y√(a + y)). Top = y/(√(a + y) + √a). Limit = 1/((2√a)(√a)) = <b>1/(2a)</b> (a &gt; 0).</p>
+<p>5. lim(x→0) (√(x² + 9) − √(2x² + 9))/(√(3x² + 4) − √(2x² + 4)). Top: −x². Bottom: x². Limit = −(√(3x² + 4) + √(2x² + 4))/(√(x² + 9) + √(2x² + 9)) = −(2 + 2)/(3 + 3) = <b>−2/3</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III</span>
+<p>1. lim(x→1) (x² + x√x − 2)/(x − 1). Split: (x² − 1)/(x − 1) + (x^(3/2) − 1)/(x − 1) → 2 + 3/2 = <b>7/2</b>.</p>
+<p>2. lim(x→0) (√(1 + x²) − √(1 + x))/(√(1 + x³) − √(1 + x)). Top: x² − x. Bottom: x³ − x. Ratio of tops = (x² − x)/(x³ − x) = (x − 1)/(x² − 1) = 1/(x + 1). The conjugate parts tend to 2/2. Limit = <b>1</b>.</p>
+<p>3. lim(x→4) (x² + x − 20)/(√(3x + 4) − 4). Top = (x + 5)(x − 4). Bottom = 3(x − 4)/(√(3x + 4) + 4). Limit = (x + 5)(√(3x + 4) + 4)/3 = 9 × 8/3 = <b>24</b>.</p>
+<p>4. lim(z→4) (3 − √(5 + z))/(1 − √(5 − z)). Top = (4 − z)/(3 + √(5 + z)). Bottom = (z − 4)/(1 + √(5 − z)). Ratio = −(1 + √(5 − z))/(3 + √(5 + z)) → −2/6 = <b>−1/3</b>.</p>
+<p>5. lim(x→0) [3/(x√(9 − x)) − 1/x] = (3 − √(9 − x))/(x√(9 − x)). Top = x/(3 + √(9 − x)). Limit = 1/(√9 · (3 + 3)) = <b>1/18</b>.</p>
+</div>
+<h2 class="ch">Exercise 7.4, solved</h2>
+<div class="unit"><span class="utag">Q.I</span>
+<p>1. lim(θ→0) sin mθ / tan nθ = [sin mθ/(mθ)] m / ([tan nθ/(nθ)] n) = <b>m/n</b>.</p>
+<p>2. lim(θ→0) (1 − cos 2θ)/θ² = 2 sin²θ/θ² = <b>2</b>.</p>
+<p>3. lim(x→0) x tan x/(1 − cos x). 1 − cos x = 2 sin²(x/2) ≈ x²/2. Top ≈ x². Limit = x²/(x²/2) = <b>2</b>.</p>
+<p>4. lim(x→0) (sec x − 1)/x² = (1 − cos x)/(x² cos x) → (1/2)(1) = <b>1/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II</span>
+<p>1. lim(x→0) (1 − cos nx)/(1 − cos mx) = (n²/2)/(m²/2) = <b>n²/m²</b>. Uses (1 − cos px)/x² → p²/2.</p>
+<p>2. lim(x→π/6) (2 − cosec x)/(cot²x − 3). cot²x = cosec²x − 1 ⇒ bottom = cosec²x − 4 = (cosec x − 2)(cosec x + 2). Top = −(cosec x − 2). Limit = −1/(cosec x + 2) = −1/(2 + 2) = <b>−1/4</b>.</p>
+<p>3. lim(x→π/4) (cos x − sin x)/cos 2x. cos 2x = cos²x − sin²x = (cos x − sin x)(cos x + sin x). Limit = 1/(cos x + sin x) = 1/(√2/2 + √2/2) = <b>1/√2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III</span>
+<p>1. lim(x→0) (cos ax − cos bx)/(cos cx − 1). Top ≈ (b² − a²)x²/2. Bottom ≈ −c²x²/2. Limit = (b² − a²)/(−c²) = <b>(a² − b²)/c²</b>.</p>
+<p>2. lim(x→π) (√(1 − cos x) − √2)/sin²x. Top after conjugate: −(1 + cos x)/(√(1 − cos x) + √2). sin²x = (1 − cos x)(1 + cos x). Cancel (1 + cos x) ⇒ −1/((1 − cos x)(√(1 − cos x) + √2)) = −1/(2 × 2√2) = <b>−1/(4√2)</b>.</p>
+<p>3. lim(x→π/4) (tan²x − cot²x)/(sec x − cosec x). Top = (sin²x − cos²x)/(sin²x cos²x). Bottom = (sin x − cos x)/(sin x cos x). Ratio = (sin x + cos x)/(sin x cos x) = √2/(1/2) = <b>2√2</b>.</p>
+<p>4. lim(x→π/6) (2 sin²x + sin x − 1)/(2 sin²x − 3 sin x + 1) = (2 sin x − 1)(sin x + 1)/((2 sin x − 1)(sin x − 1)) = (sin x + 1)/(sin x − 1) = (3/2)/(−1/2) = <b>−3</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 7.5, solved</h2>
+<div class="unit"><span class="utag">Q.I 1-3</span>
+<p>1. lim(x→π/2) (cosec x − 1)/(π/2 − x)². t = π/2 − x ⇒ cosec x = sec t. (sec t − 1)/t² = (1 − cos t)/(t² cos t) → (1/2)(1) = <b>1/2</b>.</p>
+<p>2. lim(x→a) (sin x − sin a)/(x^(1/5) − a^(1/5)). Split: [(sin x − sin a)/(x − a)] × [(x − a)/(x^(1/5) − a^(1/5))] → cos a × 1/((1/5)a^(−4/5)) = <b>5a^(4/5) cos a</b> (a &gt; 0).</p>
+<p>3. lim(x→π) (√(5 + cos x) − 2)/(π − x)². t = π − x ⇒ cos x = −cos t. Top after conjugate: (5 − cos t − 4)/(√(5 − cos t) + 2) = (1 − cos t)/(…). Limit = (1/2)/(√4 + 2) = <b>1/8</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.I 4-5</span>
+<p>4. lim(x→π/6) (cos x − √3 sin x)/(π − 6x). cos x − √3 sin x = 2 cos(x + π/3). t = x − π/6 ⇒ 2 cos(π/2 + t) = −2 sin t. Bottom = −6t. Limit = (−2 sin t)/(−6t) = <b>1/3</b>.</p>
+<p>5. lim(x→1) (1 − x²)/sin πx. t = x − 1 ⇒ 1 − x² = −t(2 + t). sin πx = sin(π + πt) = −sin πt. Ratio = t(2 + t)/sin πt = (2 + t) × [t/sin πt] → 2 × (1/π) = <b>2/π</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 1-3</span>
+<p>1. lim(x→π/6) (2 sin x − 1)/(π − 6x). t = x − π/6. 2 sin(π/6 + t) − 1 = cos t + √3 sin t − 1. Bottom = −6t. Limit = (0 + √3)/(−6) = <b>−√3/6</b>.</p>
+<p>2. lim(x→π/4) (√2 − cos x − sin x)/(4x − π)². cos x + sin x = √2 cos(x − π/4). t = x − π/4 ⇒ top = √2(1 − cos t). Bottom = 16t². Limit = √2 × (1/2)/16 = <b>√2/32</b>.</p>
+<p>3. lim(x→π/6) (2 − √3 cos x − sin x)/(6x − π)². √3 cos x + sin x = 2 cos(x − π/6). Top = 2(1 − cos t). Bottom = 36t². Limit = 2 × (1/2)/36 = <b>1/36</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 4-5</span>
+<p>4. lim(x→a) (sin √x − sin √a)/(x − a). Write as [(sin √x − sin √a)/(√x − √a)] × 1/(√x + √a) → cos √a × 1/(2√a) = <b>cos √a/(2√a)</b>.</p>
+<p>5. lim(x→π/2) (cos 3x + 3 cos x)/(2x − π)³. cos 3x = 4cos³x − 3 cos x ⇒ top = 4cos³x. t = x − π/2 ⇒ cos x = −sin t, and 2x − π = 2t. Limit = 4(−sin t)³/(8t³) = <b>−1/2</b>.</p>
+</div>
+<h2 class="ch">Exercise 7.6, solved</h2>
+<p><i>log means natural log. Every answer here uses (aˣ − 1)/x → log a, (1 + px)^(1/(px)) → e, or log(1 + px)/(px) → 1.</i></p>
+<div class="unit"><span class="utag">Q.I</span>
+<p>1. lim(x→0) (9ˣ − 5ˣ)/(4ˣ − 1). Top = (9ˣ − 1) − (5ˣ − 1). Divide by x: (log 9 − log 5)/log 4 = <b>log(9/5)/log 4</b>.</p>
+<p>2. lim(x→0) (5ˣ + 3ˣ − 2ˣ − 1)/x. Rewrite as (5ˣ − 1) + (3ˣ − 1) − (2ˣ − 1). Limit = log 5 + log 3 − log 2 = <b>log(15/2)</b>.</p>
+<p>3. lim(x→0) (aˣ + bˣ + cˣ − 3)/sin x = [(aˣ − 1) + (bˣ − 1) + (cˣ − 1)]/x × x/sin x → <b>log(abc)</b>.</p>
+<p>4. lim(x→0) (6ˣ + 5ˣ + 4ˣ − 3ˣ⁺¹)/sin x. 3ˣ⁺¹ = 3·3ˣ. Top = (6ˣ − 1) + (5ˣ − 1) + (4ˣ − 1) − 3(3ˣ − 1). Limit = log 6 + log 5 + log 4 − 3 log 3 = log(120/27) = <b>log(40/9)</b>.</p>
+<p>5. lim(x→0) (8^(sin x) − 2^(tan x))/(e²ˣ − 1). Top = (8^(sin x) − 1) − (2^(tan x) − 1) ≈ (3 log 2)x − (log 2)x = 2 log 2 · x. Bottom ≈ 2x. Limit = <b>log 2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 1-3</span>
+<p>1. lim(x→0) (3ˣ + 3⁻ˣ − 2)/(x tan x). Top = (3ˣ − 1)²/3ˣ. Limit = (log 3)² × 1/1 = <b>(log 3)²</b>.</p>
+<p>2. lim(x→0) ((3 + x)/(3 − x))^(1/x) = [(1 + x/3)/(1 − x/3)]^(1/x) → e^(1/3)/e^(−1/3) = <b>e^(2/3)</b>.</p>
+<p>3. lim(x→0) ((5x + 3)/(3 − 2x))^(2/x) = [(1 + 5x/3)/(1 − 2x/3)]^(2/x) → e^(10/3)/e^(−4/3) = e^(14/3) = <b>e^(14/3)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II 4-6</span>
+<p>4. lim(x→0) (log(3 − x) − log(3 + x))/x = log((1 − x/3)/(1 + x/3))/x → −1/3 − 1/3 = <b>−2/3</b>.</p>
+<p>5. lim(x→0) ((4x + 1)/(1 − 4x))^(1/x) = (1 + 4x)^(1/x)/(1 − 4x)^(1/x) → e⁴/e⁻⁴ = <b>e⁸</b>.</p>
+<p>6. lim(x→0) ((5 + 7x)/(5 − 3x))^(1/(3x)) = [(1 + 7x/5)/(1 − 3x/5)]^(1/(3x)) → e^(7/15)/e^(−1/5) = e^(7/15 + 3/15) = <b>e^(2/3)</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III</span>
+<p>1. lim(x→0) (aˣ − bˣ)/(sin 4x − sin 2x). Top/x → log a − log b. Bottom/x → 4 − 2 = 2. Limit = <b>log(a/b)/2</b>.</p>
+<p>2. lim(x→0) (2ˣ − 1)³/((3ˣ − 1) sin x log(1 + x)). Divide by x³: (log 2)³/(log 3 × 1 × 1) = <b>(log 2)³/log 3</b>.</p>
+<p>3. lim(x→0) (15ˣ − 5ˣ − 3ˣ + 1)/(x sin x). 15ˣ = 5ˣ·3ˣ. Top = (5ˣ − 1)(3ˣ − 1). Limit = <b>log 5 · log 3</b>.</p>
+<p>4. lim(x→0) (25ˣ − 2·5ˣ + 1)/(x sin x). 25ˣ = (5ˣ)². Top = (5ˣ − 1)². Limit = <b>(log 5)²</b>.</p>
+<p>5. lim(x→0) (49ˣ − 2·35ˣ + 25ˣ)/(sin x log(1 + 2x)). Top = (7ˣ − 5ˣ)². Divide by x²: (log 7 − log 5)². Bottom/x² → 1 × 2 = 2. Limit = <b>(log(7/5))²/2</b>.</p>
+</div>
+
+<h2 class="ch">Exercise 7.7, solved</h2>
+<div class="unit"><span class="utag">Q.I</span>
+<p>1. lim(x→∞) (ax³ + bx² + cx + d)/(ex³ + fx² + gx + h). Divide by x³ ⇒ <b>a/e</b> (e ≠ 0).</p>
+<p>2. lim(x→∞) (x³ + 3x + 2)/((x + 4)(x − 6)(x − 3)). Bottom has x³ as its leading term. Divide by x³ ⇒ <b>1</b>.</p>
+<p>3. lim(x→∞) (7x² + 5x − 3)/(8x² − 2x + 7) = <b>7/8</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.II</span>
+<p>1. lim(x→∞) (7x² + 2x − 3)/√(x⁴ + x + 2). √(x⁴ + …) ≈ x². Divide by x² ⇒ 7/√(1 + 0 + 0) = <b>7</b>.</p>
+<p>2. lim(x→∞) (√(x² + 4x + 16) − √(x² + 16)). Conjugate: 4x/(√(x² + 4x + 16) + √(x² + 16)). Divide by x ⇒ 4/(1 + 1) = <b>2</b>.</p>
+<p>3. lim(x→∞) (√(x⁴ + 4x²) − x²). Conjugate: 4x²/(√(x⁴ + 4x²) + x²). Divide by x² ⇒ 4/(1 + 1) = <b>2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Q.III</span>
+<p>1. lim(x→∞) (3x² + 4)(4x² − 6)(5x² + 2)/(4x⁶ + 2x⁴ − 1). Leading terms: (3 × 4 × 5)x⁶/(4x⁶) = 60/4 = <b>15</b>.</p>
+<p>2. lim(x→∞) (3x − 4)³(4x + 3)⁴/(3x + 2)⁷. Leading: 3³ × 4⁴/3⁷ = 27 × 256/2187 = <b>256/81</b>.</p>
+<p>3. lim(x→∞) √x(√(x + 1) − √x) = √x/(√(x + 1) + √x). Divide by √x ⇒ 1/(√(1 + 1/x) + 1) → <b>1/2</b>.</p>
+<p>4. lim(x→∞) (2x − 1)²⁰(3x − 1)³⁰/(2x + 1)⁵⁰. Leading: 2²⁰ × 3³⁰/2⁵⁰ = 3³⁰/2³⁰ = <b>(3/2)³⁰</b>.</p>
+<p>5. lim(x→∞) (√(x² + 5) − √(x² − 3))/(√(x² + 3) − √(x² + 1)). Top = 8/(√(x² + 5) + √(x² − 3)). Bottom = 2/(√(x² + 3) + √(x² + 1)). Ratio = 4 × (√(x² + 3) + √(x² + 1))/(√(x² + 5) + √(x² − 3)) → 4 × 2/2 = <b>4</b>.</p>
+</div>
+<h2 class="ch">Miscellaneous Exercise 7, solved</h2>
+<div class="unit"><span class="utag">Part I — choose the answer (1-7)</span>
+<p>1. lim(x→2) (x⁴ − 16)/(x² − 5x + 6) = (x − 2)(x + 2)(x² + 4)/((x − 2)(x − 3)) = 4 × 8/(−1) = −32 ⇒ <b>C</b>.</p>
+<p>2. lim(x→−2) (x⁷ + 128)/(x³ + 8) = 7(−2)⁶/(3(−2)²) = 448/12 = 112/3 ⇒ <b>B</b>.</p>
+<p>3. lim(x→3) [1/(x² − 11x + 24) + 1/(x² − x − 6)]. Factors: (x − 3)(x − 8) and (x − 3)(x + 2). Sum = (2x − 6)/((x − 3)(x − 8)(x + 2)) = 2/((x − 8)(x + 2)) = 2/(−5 × 5) = −2/25 ⇒ <b>A</b>.</p>
+<p>4. lim(x→5) (√(x + 4) − 3)/(√(3x − 11) − 2). Top = (x − 5)/(√(x + 4) + 3) → (x − 5)/6. Bottom = 3(x − 5)/(√(3x − 11) + 2) → 3(x − 5)/4. Ratio = (1/6)/(3/4) = 2/9 ⇒ <b>D</b>. (I read the bottom as √(3x − 11) − 2. Only then does it go to 0 at x = 5.)</p>
+<p>5. lim(x→π/3) (tan²x − 3)/(sec³x − 8). tan²x − 3 = sec²x − 4 = (sec x − 2)(sec x + 2). sec³x − 8 = (sec x − 2)(sec²x + 2 sec x + 4). Limit = 4/12 = 1/3 ⇒ <b>C</b>.</p>
+<p>6. lim(x→0) (5 sin x − x cos x)/(2 tan x − 3x²). Divide by x: (5 − 1)/(2 − 0) = 2 ⇒ <b>C</b>.</p>
+<p>7. lim(x→π/2) (3 cos x + cos 3x)/(2x − π)³ = −1/2 (the same as Exercise 7.5 Q.II 5) ⇒ <b>C</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part I — choose the answer (8-15)</span>
+<p>8. lim(x→0) (15ˣ − 3ˣ − 5ˣ + 1)/sin²x = (5ˣ − 1)(3ˣ − 1)/sin²x → log 5 · log 3 ⇒ <b>C</b>.</p>
+<p>9. lim(x→0) ((3 + 5x)/(3 − 4x))^(1/x) = [(1 + 5x/3)/(1 − 4x/3)]^(1/x) → e^(5/3 + 4/3) = e³ ⇒ <b>A</b>.</p>
+<p>10. lim(x→0) (log(5 + x) − log(5 − x))/sin x = log((1 + x/5)/(1 − x/5))/x → 1/5 + 1/5 = 2/5 ⇒ <b>D</b>.</p>
+<p>11. lim(x→π/2) (3^(cos x) − 1)/(π/2 − x). t = π/2 − x ⇒ cos x = sin t. (3^(sin t) − 1)/t → log 3 ⇒ <b>B</b>.</p>
+<p>12. lim(x→0) x log(1 + 3x)/(e³ˣ − 1)². Top ≈ 3x². Bottom ≈ 9x². Limit = 1/3 ⇒ <b>D</b>.</p>
+<p>13. lim(x→0) (3^(sin x) − 1)³/((3ˣ − 1) tan x log(1 + x)). Divide by x³: (log 3)³/(log 3) = (log 3)² ⇒ <b>C</b>.</p>
+<p>14. lim(x→3) (5^(x−3) − 4^(x−3))/sin(x − 3). t = x − 3: ((5ᵗ − 1) − (4ᵗ − 1))/sin t → log 5 − log 4 = log(5/4) ⇒ <b>B</b>.</p>
+<p>15. lim(x→∞) (2x + 3)⁷(x − 5)³/(2x − 5)¹⁰ = 2⁷/2¹⁰ = 1/8 ⇒ <b>B</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — Q1 to Q8</span>
+<p>1. lim(x→0) ((1 − x)⁵ − 1)/((1 − x)³ − 1). u = 1 − x ⇒ u → 1. (u⁵ − 1)/(u³ − 1) → <b>5/3</b>.</p>
+<p>2. lim(x→0) [x]. Right side: [x] = 0. Left side: [x] = −1. 0 ≠ −1 ⇒ <b>does not exist</b>.</p>
+<p>3. f(r) = πr². lim(h→0) (f(r + h) − f(r))/h = π(2rh + h²)/h = π(2r + h) → <b>2πr</b>.</p>
+<p>4. lim(x→0) x/(|x| + x²). Right: x/(x + x²) = 1/(1 + x) → 1. Left: x/(−x + x²) = 1/(−1 + x) → −1. 1 ≠ −1 ⇒ <b>does not exist</b>.</p>
+<p>5. f = 7 − 4x for x &lt; 1, x² + 2 for x ≥ 1. Left: 7 − 4 = 3. Right: 1 + 2 = 3. Equal ⇒ limit at x = 1 is <b>3</b>.</p>
+<p>6. 7x ≤ f(x) ≤ 3x² − 6 near 3. Left bound: 21. Right bound: 27 − 6 = 21. Squeeze ⇒ lim(x→3) f(x) = <b>21</b>.</p>
+<p>7. lim(x→0) (sec x² − 1)/x⁴ = (1 − cos x²)/(x⁴ cos x²) → (1/2)(1) = <b>1/2</b>. Uses (1 − cos u)/u² → 1/2 with u = x².</p>
+<p>8. lim(x→0) (eˣ + e⁻ˣ − 2)/(x tan x). Top = (eˣ − 1)²/eˣ. Divide by x²: [(eˣ − 1)/x]² × (1/eˣ) × (x/tan x) → <b>1</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — Q9 to Q16</span>
+<p>9. lim(x→0) x(6ˣ − 3ˣ)/(cos 6x − cos 4x). Top/x² → log 6 − log 3 = log 2. cos 6x − cos 4x ≈ (16 − 36)x²/2 = −10x². Limit = <b>−(log 2)/10</b>.</p>
+<p>10. lim(x→0) (a³ˣ − a²ˣ − aˣ + 1)/(x tan x). Top = (a²ˣ − 1)(aˣ − 1). Divide by x²: (2 log a)(log a) = <b>2(log a)²</b>.</p>
+<p>11. lim(x→a) (sin x − sin a)/(x − a) = <b>cos a</b> (derivative of sin).</p>
+<p>12. lim(x→2) (log x − log 2)/(x − 2) = <b>1/2</b> (derivative of log x at 2).</p>
+<p>13. lim(x→1) (a bˣ − aˣ b)/(x² − 1). Top = ab(bˣ⁻¹ − aˣ⁻¹). (bˣ⁻¹ − aˣ⁻¹)/(x − 1) → log b − log a. x² − 1 = (x − 1)(x + 1) → 2 on the other factor. Limit = <b>(ab/2) log(b/a)</b>.</p>
+<p>14. lim(x→0) (5ˣ − 1)²/((2ˣ − 1) log(1 + x)) = (log 5)²/(log 2 × 1) = <b>(log 5)²/log 2</b>.</p>
+<p>15. lim(x→∞) (2x + 1)²(7x − 3)³/(5x + 2)⁵ = 2² × 7³/5⁵ = 4 × 343/3125 = <b>1372/3125</b>.</p>
+<p>16. lim(x→a) (x cos a − a cos x)/(x − a). Top at x = a: a cos a − a cos a = 0. Write top = (x − a) cos a + a(cos a − cos x). Then limit = cos a + a × [(cos a − cos x)/(x − a)] → cos a + a sin a = <b>cos a + a sin a</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — Q17 to Q20</span>
+<p>17. lim(x→π/4) (sin x − cos x)²/(√2 − sin x − cos x). Let u = sin x + cos x. (sin x − cos x)² = 1 − 2 sin x cos x = 2 − u². Fraction = (2 − u²)/(√2 − u) = √2 + u → √2 + √2 = <b>2√2</b>.</p>
+<p>18. lim(x→1) (2²ˣ⁻² − 2ˣ + 1)/sin²(x − 1). t = x − 1 ⇒ 2²ᵗ − 2·2ᵗ + 1 = (2ᵗ − 1)². Divide by t²: (log 2)²/1 = <b>(log 2)²</b>.</p>
+<p>19. lim(x→1) (4ˣ⁻¹ − 2ˣ + 1)/(x − 1)². t = x − 1 ⇒ 4ᵗ − 2·2ᵗ + 1 = (2ᵗ − 1)² ⇒ <b>(log 2)²</b>.</p>
+<p>20. lim(x→1) (√x − 1)/log x. t = x − 1 ⇒ (√(1 + t) − 1)/log(1 + t) ≈ (t/2)/t = <b>1/2</b>.</p>
+</div>
+<div class="unit"><span class="utag">Part II — Q21 to Q24</span>
+<p>21. lim(x→0) √(1 − cos x)/x = √2 |sin(x/2)|/x. From the right: √2 (x/2)/x = 1/√2. From the left: |sin(x/2)| = −sin(x/2) ⇒ −1/√2. They differ ⇒ <b>does not exist</b>.</p>
+<p>22. lim(x→1) (x + 3x² + 5x³ + ... + (2n − 1)xⁿ − n²)/(x − 1). Write the top as Σ (2k − 1)(xᵏ − 1) since Σ (2k − 1) = n². Each (xᵏ − 1)/(x − 1) → k. Limit = Σ k(2k − 1) = 2Σk² − Σk = n(n + 1)(2n + 1)/3 − n(n + 1)/2 = <b>n(n + 1)(4n − 1)/6</b>. Check n = 2: top = x + 3x² − 4 ⇒ slope 1 + 6 = 7, and 2·3·7/6 = 7 ✓.</p>
+<p>23. lim(x→0) (1/x¹²)[1 − cos(x²/2) − cos(x⁴/4) + cos(x²/2) cos(x⁴/4)]. Let A = x²/2 and B = x⁴/4. The bracket = (1 − cos A)(1 − cos B) ≈ (A²/2)(B²/2) = (x⁴/8)(x⁸/32) = x¹²/256. Limit = <b>1/256</b>.</p>
+<p>24. lim(x→∞) ((8x² + 5x + 3)/(2x² − 7x − 5))^((4x + 3)/(8x − 1)). Base → 8/2 = 4. Exponent → 4/8 = 1/2. Limit = 4^(1/2) = <b>2</b>.</p>
+</div>
+
+<h2 class="ch">Final check</h2>
+<ol class="final">
+<li>Find lim(x→2) (x² − 4)/(x − 2). Why can you not just put x = 2?</li>
+<li>Find lim(x→0) (√(1 + x) − 1)/x.</li>
+<li>Find lim(x→0) sin 3x / tan 5x.</li>
+<li>Find lim(x→0) (3ˣ − 1)/x and lim(x→0) (1 + 2x)^(1/x).</li>
+<li>Find lim(x→∞) (3x² + x)/(5x² − 2).</li>
+<li>Does lim(x→0) |x|/x exist? Check both sides.</li>
+<li>Find a δ for lim(x→1) (5x − 2) = 3 and a given ε.</li>
+<li>Find lim(x→0) (1 − cos 4x)/x².</li>
+<li>Find lim(x→3) (x⁵ − 243)/(x − 3).</li>
+</ol>
+<div class="soln">
+<p>1. Putting x = 2 gives 0/0. Factorise: (x − 2)(x + 2)/(x − 2) = x + 2 → 4.</p>
+<p>2. Multiply by the conjugate (√(1 + x) + 1). Top becomes x. Limit = 1/(√1 + 1) = 1/2.</p>
+<p>3. [sin 3x/(3x)] × 3 over [tan 5x/(5x)] × 5 → 3/5.</p>
+<p>4. (3ˣ − 1)/x → log 3. (1 + 2x)^(1/x) = [(1 + 2x)^(1/(2x))]² → e².</p>
+<p>5. Divide by x²: (3 + 1/x)/(5 − 2/x²) → 3/5.</p>
+<p>6. Right: x/x = 1. Left: −x/x = −1. 1 ≠ −1 ⇒ no limit.</p>
+<p>7. |(5x − 2) − 3| = 5|x − 1| &lt; ε ⇒ δ = ε/5.</p>
+<p>8. 1 − cos 4x = 2 sin²2x. Limit = 2 × (2)² = 8, or by the rule p²/2 = 16/2 = 8.</p>
+<p>9. Rule with n = 5, a = 3: 5 × 3⁴ = 405.</p>
+</div>
+<p>Done. You can read a limit from a table, test it with ε and δ, and check left and right limits. You can use the algebra of limits and the xⁿ − aⁿ rule. You can remove 0/0 by factorising, rationalising or substituting. You can use the sandwich theorem and sin θ/θ, work with exponential and log limits, and handle limits at infinity. That covers every section and exercise of the chapter.</p>
+<h2 class="ch">Spaced review</h2>
+<ol class="spaced">
+<li><b>Tomorrow (10 min):</b> redo the Final check. Write the seven standard limits (sin, tan, 1 − cos, eˣ, aˣ, log, xⁿ − aⁿ) from memory.</li>
+<li><b>In 3 days (15 min):</b> redo Examples 2 and 4 of 7.2 (power factor, synthetic division), Ex. 3 of 7.3 and Ex. 6-7 of 7.4 without looking.</li>
+<li><b>In a week (15 min):</b> redo Exercise 7.4 Q.III, Exercise 7.6 Q.III and Misc II Q17, Q22 and Q23. Explain to a friend why the limit of sin θ/θ needs radians.</li>
+</ol>
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-m7');
+  if (!root) return;
+  var KEY = 'kg-maths1-ch7';
+  var NODES = {'A': 'meaning and one-sided limits', 'B': 'epsilon-delta test', 'C': 'algebra of limits and x^n - a^n', 'D': 'factorise', 'E': 'rationalise', 'F': 'sandwich and sin t / t', 'G': 'trig limits and substitution', 'H': 'exp, log and infinity'};
+  var EDGES = [['A', 'B'], ['B', 'C'], ['C', 'D'], ['A', 'E'], ['E', 'F'], ['B', 'F'], ['C', 'G'], ['G', 'H'], ['D', 'H']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-m7-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-m7-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

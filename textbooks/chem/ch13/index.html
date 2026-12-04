@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Chemistry, Chapter 13: Nuclear Chemistry and Radioactivity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']] }, chtml: { scale: 0.95 } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ec; --card: #fffdf7; --ink: #191914; --muted: #6b6b63;
+  --line: #e0dccf; --accent: #2b3fe0;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@page { size: 105mm 190mm; margin: 8mm 6mm; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; line-height: 1.62;
+  background-color: var(--paper);
+  background-image: radial-gradient(#e3dfd0 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+main { max-width: 660px; margin: 0 auto; padding: 28px 20px 90px; background: #fbf9f1; box-shadow: 0 0 0 1px var(--line); }
+h1 {
+  font-family: "Silkscreen", monospace; color: var(--accent);
+  font-size: 30px; line-height: 1.25; margin: 6px 0 4px; letter-spacing: 0.5px;
+}
+h2 {
+  font-family: Georgia, serif; font-weight: 700; font-size: 21px; color: var(--ink);
+  margin: 46px 0 10px; padding-top: 14px; border-top: 1px solid var(--line);
+  page-break-after: avoid;
+}
+h2::before { content: "SEC_"; font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; letter-spacing: 2px; }
+h3 { font-size: 16.5px; margin: 26px 0 8px; page-break-after: avoid; }
+p { margin: 10px 0; }
+ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+b { font-weight: 700; }
+table { border-collapse: collapse; margin: 14px auto; font-size: 13.5px; }
+td, th { border: 1px solid #c9c5b6; padding: 5px 9px; text-align: center; }
+th { background: #efead9; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+img { max-width: 100%; }
+.kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.chapter-opener p:first-of-type::first-letter {
+  float: left; font-size: 52px; line-height: 0.85; padding: 4px 8px 0 0; font-weight: 700; color: var(--accent);
+}
+.figure { margin: 20px 0; page-break-inside: avoid; background: var(--card); border: 1px solid var(--line); padding: 10px; }
+.figure img { display: block; margin: 0 auto; max-height: 300px; }
+.figcap, .figure .figcap { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin-top: 10px; text-align: left; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; line-height: 1.5; }
+/* teaching boxes: paper cards with mono tags */
+.point, .think, .flaw, .check, .remember, .slip, .book {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted);
+  padding: 12px 14px; margin: 16px 0; page-break-inside: avoid; box-shadow: 2px 2px 0 #e9e5d7;
+}
+.tag { display: inline-block; font-family: var(--mono); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; background: #f4f1e6; border-radius: 3px; padding: 3px 7px; }
+.point { border-left-color: #2e7d32; } .point .tag { color: #2e7d32; }
+.think { border-left-color: #1565c0; } .think .tag { color: #1565c0; }
+.flaw  { border-left-color: #e65100; } .flaw .tag { color: #e65100; }
+.check { border-left-color: #b8860b; } .check .tag { color: #8a6414; }
+.remember { border-left-color: #555; } .remember .tag { color: #444; }
+.slip { border-left-color: #c62828; background: #fdf6f3; } .slip .tag { color: #c62828; }
+.book { border-left-color: var(--accent); } .book .tag { color: var(--accent); }
+.win { background: #eef6ee; border: 1px solid #cfe3cf; padding: 10px 14px; margin: 14px 0; font-family: var(--mono); font-size: 12.5px; color: #1e3d1e; }
+.next { font-family: var(--mono); font-size: 12px; color: #3f3f38; margin: 12px 0; letter-spacing: 0.3px; background: var(--card); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+.next b { color: var(--accent); }
+.small { font-size: 13.5px; color: #4a4a42; }
+.q { font-weight: 700; }
+.soln, .ans, .answer { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #b9b4a2; }
+.eq { text-align: center; margin: 10px 0; }
+.skillmap, .progress, .tree { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin: 16px 0; }
+pre { white-space: pre-wrap; word-break: break-word; font-family: var(--mono); font-size: 11px; line-height: 1.5; }
+.skillmap { font-family: var(--mono); }
+.sm-title { font-size: 12px; font-weight: 600; letter-spacing: 1px; margin-bottom: 8px; }
+.sm-list { list-style: none; margin: 0; padding: 0; }
+.sm-list li { display: flex; align-items: baseline; gap: 6px; font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.sm-list li:last-child { border-bottom: none; }
+.sm-key { color: var(--accent); font-weight: 600; }
+.sm-dots { color: #b9b4a2; letter-spacing: -1px; overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+.sm-score { margin-left: auto; color: var(--muted); flex-shrink: 0; }
+/* tap-to-reveal */
+.rv-chip {
+  display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 3px;
+  padding: 4px 10px; margin-top: 8px; cursor: pointer; background: none; user-select: none;
+}
+.rv-hidden { display: none; }
+/* anatomy figure card overrides to sit on cream */
+.iso-figure { margin: 26px 0; }
+.iso-plate { border: 1px solid var(--line); }
+.iso-legend { font-family: Georgia, serif; }
+
+/* dark mode: same design, own palette, dots only in margins */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131318; --card: #1d1d24; --ink: #e7e5da; --muted: #9c9c90;
+    --line: #36363f; --accent: #8aa4ff;
+  }
+  body { background-color: var(--paper); background-image: radial-gradient(#2b2b33 0.8px, transparent 0.8px); }
+  main { background: #191920; box-shadow: 0 0 0 1px var(--line); }
+  td, th { border-color: #3c3c46; }
+  th { background: #26262e; }
+  .figcap, .figure .figcap { color: #d8d6ca; background: #26262e; }
+  .point, .think, .flaw, .check, .remember, .slip, .book { box-shadow: 2px 2px 0 #26262e; }
+  .tag { background: #26262e; }
+  .point { border-left-color: #66bb6a; } .point .tag { color: #81c784; }
+  .think { border-left-color: #64a6f0; } .think .tag { color: #82b4f4; }
+  .flaw  { border-left-color: #ff9e57; } .flaw .tag { color: #ffab70; }
+  .check { border-left-color: #d9b24a; } .check .tag { color: #e0c169; }
+  .remember { border-left-color: #8a8a80; } .remember .tag { color: #b5b5a8; }
+  .slip { border-left-color: #ff8a80; background: #261c1b; } .slip .tag { color: #ff9d94; }
+  .win { background: #152419; border-color: #2c4a33; color: #bfe3c5; }
+  .next { color: #d8d6ca; }
+  .small { color: #b2b0a4; }
+  .soln, .ans, .answer { border-top-color: #3c3c46; }
+  .sm-dots { color: #4a4a54; }
+  .kg-hint, .kg-node .kg-name { fill: #b2b0a4; color: #b2b0a4; }
+  .kg-edge { stroke: #6a6a74; }
+  .kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+  .kg-node .kg-letter { fill: #e7e5da; }
+  .kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+  .kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+  .kg-status { background: #26262e; }
+  .kg { box-shadow: 2px 2px 0 #26262e; }
+  mark { background: #5a4d14; color: #f0ead0; }
+  ::selection { background: #31437a; }
+}
+
+/* print: flat, everything revealed */
+@media print {
+  body { background: #fff; font-size: 9.2pt; }
+  main { background: #fff; box-shadow: none; }
+  main { max-width: none; padding: 0; }
+  .rv-chip { display: none !important; }
+  .rv-hidden { display: block !important; }
+  .iso-stage svg { max-height: 60mm; }
+  .iso-plate-corner[data-corner="hint"] { display: none; }
+}
+.hl-slot { height: 240px; display: flex; align-items: center; justify-content: center; }
+.hl-slot > svg { max-width: 100%; }
+@media print { .hl-slot { height: 150px; } }
+.deep{border-left-color:var(--accent)}.deep .tag{color:var(--accent)}</style>
+<style>.iso{
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  --anatomy-red:#ff6b6b;--anatomy-green:#6be0a0;--anatomy-blue:#6b9bff;
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+.iso[data-theme="light"]{
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  --anatomy-red:#e5484d;--anatomy-green:#30a46c;--anatomy-blue:#3e63dd;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-tone="red"]{stroke:var(--anatomy-red)}
+.iso-line[data-tone="green"]{stroke:var(--anatomy-green)}
+.iso-line[data-tone="blue"]{stroke:var(--anatomy-blue)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-figure{margin:32px 0 36px}
+.iso-plate{position:relative;padding:52px 24px;border-radius:0;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);--anatomy-paper:var(--anatomy-card)}
+.iso-plate-corners{position:absolute;inset:18px 20px;pointer-events:none}
+.iso-plate-corner{position:absolute;color:var(--anatomy-muted);font-family:var(--anatomy-mono);font-size:10.5px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+.iso-plate-corner[data-corner="fig"]{top:0;left:0;color:var(--anatomy-text)}
+.iso-plate-corner[data-corner="title"]{top:0;right:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="hint"]{bottom:0;left:0;text-transform:uppercase;letter-spacing:.1em}
+.iso-plate-corner[data-corner="readout"]{right:0;bottom:0;color:var(--anatomy-text);font-variant-numeric:tabular-nums}
+.iso-plate .iso-svg{margin:0 auto}
+.iso-legend{display:grid;gap:8px;margin-top:12px;color:var(--anatomy-muted);font-size:13px;line-height:1.55}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+.iso-swatch{width:16px;height:10px;flex:none;overflow:visible}
+.iso-swatch path{fill:none;stroke:var(--anatomy-hi);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.iso-swatch[data-mark="raised"] path,.iso-swatch[data-mark="flat"] path{stroke:var(--anatomy-mid)}
+.iso-swatch[data-mark="lit"] path{stroke:var(--anatomy-lit)}
+.iso-swatch[data-mark="dim"] path{stroke:var(--anatomy-lo)}
+.iso-swatch[data-mark="dotted"] path{stroke-dasharray:.01 3;stroke-width:1.4}
+.iso-swatch[data-mark="dashed"] path{stroke-dasharray:3 2.5}
+.iso-swatch[data-mark="red"] path{stroke:var(--anatomy-red)}
+.iso-swatch[data-mark="green"] path{stroke:var(--anatomy-green)}
+.iso-swatch[data-mark="blue"] path{stroke:var(--anatomy-blue)}
+.iso-swatch-crease{stroke:var(--anatomy-lo)!important}
+@media (max-width:560px){.iso-plate{padding:48px 12px 70px}.iso-plate-corner[data-corner="hint"]{bottom:18px}}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+</style>
+<style>
+.kg { background: var(--card); border: 1px solid var(--line); margin: 16px 0; padding: 14px; box-shadow: 2px 2px 0 #e9e5d7; }
+.kg-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; margin-bottom: 8px; }
+.kg-title { color: var(--ink); font-weight: 600; }
+.kg-hint { color: #4a4a42; }
+.kg-svg { display: block; width: 100%; height: auto; }
+.kg-edge { stroke: #8a8570; stroke-width: 1.2; fill: none; }
+.kg-node { cursor: pointer; }
+.kg-node circle { fill: #fffdf7; stroke: #6b6b63; stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+.kg-node .kg-letter { font-family: var(--mono); font-size: 15px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.kg-node .kg-name { font-family: var(--mono); font-size: 10.5px; text-anchor: middle; fill: #4a4a42; letter-spacing: 0.3px; }
+.kg-node[data-mastered="1"] circle { fill: #dcefd9; stroke: #2e7d32; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #2e7d32; }
+.kg-node[data-next="1"] circle { stroke: var(--accent); stroke-width: 2.4; }
+.kg-node[data-next="1"] .kg-letter { fill: var(--accent); }
+.kg-status { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-top: 8px; letter-spacing: 0.3px; background: #f4f1e6; border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; display: inline-block; }
+@media (prefers-color-scheme: dark) {
+.kg { background: #1d1d24; border-color: #36363f; box-shadow: 2px 2px 0 #26262e; }
+.kg-title { color: #e7e5da; }
+.kg-hint { color: #b2b0a4; }
+.kg-edge { stroke: #6a6a74; }
+.kg-node circle { fill: #1d1d24; stroke: #9c9c90; }
+.kg-node .kg-letter { fill: #e7e5da; }
+.kg-node .kg-name { fill: #b2b0a4; }
+.kg-node[data-mastered="1"] circle { fill: #1e3a22; stroke: #6fbf73; }
+.kg-node[data-mastered="1"] .kg-letter { fill: #81c784; }
+.kg-status { color: #8aa4ff; background: #26262e; border-color: #36363f; }
+}
+@media print { .kg-hint { display: none; } }
+</style>
+<style id="tblscroll">table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}@media print{table{display:table;overflow:visible}}</style>
+<style id="nbcss">
+.nb{border-left:3px solid var(--accent,#4a5bd0);padding:.2em 0 .2em .8em;margin:1em 0}
+.nb h4{margin:.1em 0 .35em;font-size:1.02em}
+.nb p.l{margin:.28em 0;line-height:1.5}
+.nb .k{font-family:ui-monospace,Menlo,monospace;font-size:.82em;font-weight:700;color:var(--accent,#4a5bd0);margin-right:.35em}
+.nb .bt{color:#c62828}.dark .nb .bt,[data-theme=dark] .nb .bt{color:#ff7b7b}
+@media (prefers-color-scheme:dark){.nb .bt{color:#ff7b7b}}
+.nb table{margin:.5em 0}
+.nbfig{margin:1em 0;text-align:center}.nbfig svg{max-width:100%;height:auto}
+.nbfig text{fill:currentColor;font:11px ui-monospace,Menlo,monospace}
+.nbfig .sh{fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.nbfig .nu{fill:currentColor;opacity:.15;stroke:currentColor}
+.nbfig .el{fill:#4a5bd0}.nbfig .lost{fill:none;stroke:#c62828;stroke-dasharray:3 2}
+.figure img,.fig img{max-width:100%;height:auto;max-height:none}
+</style>
+</head>
+<body><a href="../../../" style="position:fixed;top:6px;left:6px;z-index:99999;font:13px system-ui,sans-serif;background:rgba(255,255,255,.9);color:#2b3fe0;border:1px solid #bbb;border-radius:8px;padding:3px 8px;text-decoration:none">&larr; All books</a>
+<main>
+
+<body>
+<body>
+<main>
+<div class="chapter-opener"></div>
+<p><b>What this chapter is:</b> what holds a nucleus together, how unstable nuclei decay, and how we use the energy and the radiation.</p>
+<p class="progress">Chapter 13 of 16 · Nuclear Chemistry and Radioactivity</p>
+<h1>Chapter 13 · Nuclear Chemistry and Radioactivity</h1>
+<div class="point"><span class="tag">Answer first</span>
+<p>A nucleus is stable when its N/Z ratio sits in the stability zone and its binding energy per nucleon is high. An unstable nucleus decays by itself (α, β, γ). The decay is first order: N = N<sub>0</sub>e<sup>-λt</sup>, and t<sub>1/2</sub> = 0.693/λ. Mass lost becomes energy: E = Δm × 931.4 MeV per u.</p>
+<p><b>Five facts carry the chapter.</b> (1) A = Z + N. (2) Δm = [Z·m<sub>H</sub> + (A-Z)·m<sub>n</sub>] - m. (3) λ = (2.303/t) log<sub>10</sub>(N<sub>0</sub>/N). (4) α: A falls by 4, Z falls by 2. β<sup>-</sup>: A same, Z rises by 1. (5) Fission splits a heavy nucleus. Fusion joins light ones. Both release energy.</p>
+</div>
+<p><b>Time:</b> about 170 minutes for the core, plus 120 minutes for the exercises. <b>Next:</b> rate yourself, then start with nuclide types.</p>
+<h3>Your skill map for this chapter</h3>
+<p>Rate each skill 0 to 5 now. Rate again after the Final check. 0 = never heard of it, 3 = can do it with help, 5 = can teach it.</p>
+<div class="skillmap"><div class="sm-title">13 Nuclear chemistry</div><ul class="sm-list">
+<li><span class="sm-key">A</span> nuclides and stability <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">B</span> mass defect, binding energy <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">C</span> decay law, half-life <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">D</span> α, β, γ and balancing <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">E</span> fission and fusion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+<li><span class="sm-key">F</span> applications <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li>
+</ul></div>
+<p><b>Order to learn:</b> A first. B needs A. C needs A. D needs C. E needs B and D. F needs C and E.</p>
+
+<div class="kg" id="kg-ch13"><div class="kg-head"><span class="kg-title">SKILL GRAPH</span><span class="kg-hint">TAP A NODE WHEN YOU OWN IT</span></div><svg class="kg-svg" viewBox="0 0 370 270" role="group" aria-label="Skill dependency graph"><defs><marker id="kg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="kg-arrow" d="M0 0L10 5L0 10z" fill="#8a8570"/></marker></defs><line class="kg-edge" x1="88" y1="50" x2="155" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="60" y1="78" x2="60" y2="102" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="88" y1="132" x2="155" y2="132" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="213" y1="50" x2="280" y2="50" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="208" y1="117" x2="285" y2="66" marker-end="url(#kg-arrow)"/><line class="kg-edge" x1="310" y1="78" x2="310" y2="102" marker-end="url(#kg-arrow)"/><g class="kg-node" data-skill="A" transform="translate(60,50)"><circle r="26"/><text class="kg-letter" y="5">A</text><text class="kg-name" y="44">stability</text></g><g class="kg-node" data-skill="B" transform="translate(185,50)"><circle r="26"/><text class="kg-letter" y="5">B</text><text class="kg-name" y="44">binding E</text></g><g class="kg-node" data-skill="C" transform="translate(60,132)"><circle r="26"/><text class="kg-letter" y="5">C</text><text class="kg-name" y="44">decay law</text></g><g class="kg-node" data-skill="D" transform="translate(185,132)"><circle r="26"/><text class="kg-letter" y="5">D</text><text class="kg-name" y="44">a, b, g</text></g><g class="kg-node" data-skill="E" transform="translate(310,50)"><circle r="26"/><text class="kg-letter" y="5">E</text><text class="kg-name" y="44">fission</text></g><g class="kg-node" data-skill="F" transform="translate(310,132)"><circle r="26"/><text class="kg-letter" y="5">F</text><text class="kg-name" y="44">uses</text></g></svg><div class="kg-status" id="kg-ch13-status">Next: A - stability</div></div>
+<h3>Diagnostic: 4 questions before you start</h3>
+<ol>
+<li><span class="q">What do the numbers Z and A mean in <sup>A</sup><sub>Z</sub>X?</span><br>Answer: Z = protons (atomic number). A = protons + neutrons (mass number).</li>
+<li><span class="q">What are isotopes?</span><br>Answer: atoms with the same Z and different A.</li>
+<li><span class="q">What is log<sub>10</sub> 2?</span><br>Answer: 0.3010.</li>
+<li><span class="q">Which particle is an α particle?</span><br>Answer: a helium nucleus, <sup>4</sup><sub>2</sub>He.</li>
+</ol>
+
+<h2>13.1 Introduction and the atom</h2>
+<div class="nb"><h4>Nuclear chemistry</h4>
+<p class="l">Study of reactions that change atomic nuclei. Started with Becquerel's discovery of natural radioactivity (1852 to 1908 is his life span).</p>
+<p class="l">Nuclear reactions: radioactive decay, artificial transmutation, fission, fusion. Used in geology, astronomy (stars), medicine.</p>
+<p class="l">Solar system ↔ atom: the Sun holds planets by gravity. The nucleus holds electrons by electrostatic attraction.</p></div>
+<div class="nb"><h4>Numbers about the atom</h4>
+<p class="l">A = Z + N. N = A - Z. Z = protons. A = nucleons (p + n). Ex. C-12: 6 p, 6 n, 12 nucleons.</p>
+<p class="l">Nuclide = nucleus of one specific isotope. Nucleus charge +Ze, outer sphere -Ze → atom neutral.</p>
+<p class="l">Electron mass = 1/1837 of a proton → almost all the mass sits in the nucleus.</p>
+<p class="l">Nucleus radius about 10<sup>-15</sup> m. Outer sphere about 10<sup>-10</sup> m → 10<sup>5</sup> times larger → mostly empty space. Scale: atom = football stadium, nucleus = pea at the centre spot.</p>
+<p class="l">R = R<sub>0</sub>A<sup>1/3</sup>, R<sub>0</sub> = 1.33 × 10<sup>-15</sup> m. Volume ∝ R³ ∝ A.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The page says the nucleus is "typically 10<sup>5</sup> times" as dense as ordinary matter. That does not follow from its own sizes. The radius ratio is 10<sup>5</sup>, so the volume ratio is (10<sup>5</sup>)<sup>3</sup> = 10<sup>15</sup>, and nuclear density is about 10<sup>14</sup> to 10<sup>15</sup> times that of ordinary matter. (Recomputed by me from the book's radii.)</p></div>
+
+<h2>13.2 Classification of nuclides</h2>
+<div class="nb"><h4>By nucleons</h4>
+<table><tr><th>Type</th><th>Same</th><th>Different</th><th>Example</th></tr><tr><td>Isotopes</td><td>Z</td><td>N, A</td><td>Na-22, Na-23, Na-24</td></tr><tr><td>Isobars</td><td>A</td><td>Z, N</td><td>C-14 and N-14</td></tr><tr><td>Mirror nuclei</td><td>A (Z and N swapped, differ by 1)</td><td></td><td>H-3 and He-3; C-13 and N-13</td></tr><tr><td>Isotones</td><td>N</td><td>Z, A</td><td>C-13 and N-14; Na-23 and Mg-24</td></tr><tr><td>Nuclear isomers</td><td>Z and N</td><td>energy state</td><td>Co-60m and Co-60</td></tr></table><p class="cap">Section 13.2.1 as a table (my rebuild).</p>
+
+<p class="l">Isobars check. A = 3: H-3 (N = 2), He-3 (N = 1). A = 14: C-14 (N = 8), N-14 (N = 7). A = 24: Na-24 (N = 13), Mg-24 (N = 12).</p>
+<p class="l">Isotope check. Na-22, Na-23, Na-24 → N = 11, 12, 13.</p>
+<p class="l">Isomer with more energy = metastable → write m after A (Co-60m).</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Table 13.1 (checked on the page image) gives Na-24 as "N = 32". It must be N = 24 - 11 = 13.</p></div>
+<div class="nb"><h4>By stability</h4>
+<p class="l"><b>Stable:</b> electrons may change, the protons and neutrons in the nucleus do not.</p>
+<p class="l"><b>Unstable (radioactive):</b> change on their own and emit radiation → a new nuclide.</p></div>
+
+<h2>13.3 Nuclear stability</h2>
+<div class="nb"><h4>1. Even and odd Z and N</h4>
+<table><tr><th>Z</th><th>N</th><th>Stable nuclides</th></tr><tr><td>even</td><td>even</td><td>165</td></tr><tr><td>even</td><td>odd</td><td>55</td></tr><tr><td>odd</td><td>even</td><td>50</td></tr><tr><td>odd</td><td>odd</td><td>4</td></tr></table><p class="cap">Table 13.2: natural nuclides by even or odd Z and N.</p>
+
+<p class="l">Even Z and even N → 85% of the earth's crust → stable. Protons pair with protons and neutrons with neutrons.</p>
+<p class="l">One of Z or N odd → about 1/3 as many as even-even → less stable (one nucleon has no partner). Odd Z and odd N counts are nearly equal → p and n act alike.</p>
+<p class="l">Odd Z and odd N → only 4 stable, about 2% of the crust → two unpaired nucleons → least stable.</p></div>
+<div class="nb"><h4>2. N/Z ratio</h4>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Schematic of neutron number against proton number with the stability zone" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="40" y1="160" x2="40" y2="20" stroke="currentColor"/><line x1="40" y1="160" x2="300" y2="98" stroke="currentColor" stroke-dasharray="4 3"/><polygon points="40.0,152.0 53.0,148.9 66.0,145.8 79.0,142.7 92.0,139.6 105.0,135.2 118.0,130.3 131.0,125.2 144.0,119.9 157.0,114.4 170.0,108.8 183.0,103.1 196.0,97.3 209.0,91.5 222.0,85.5 235.0,79.5 248.0,73.4 261.0,67.3 274.0,61.1 287.0,54.8 300.0,48.5 300.0,64.5 287.0,70.8 274.0,77.1 261.0,83.3 248.0,89.4 235.0,95.5 222.0,101.5 209.0,107.5 196.0,113.3 183.0,119.1 170.0,124.8 157.0,130.4 144.0,135.9 131.0,141.2 118.0,146.3 105.0,151.2 92.0,155.6 79.0,158.7 66.0,161.8 53.0,164.9 40.0,168.0" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/><text x="175" y="105" stroke="Canvas" stroke-width="4" paint-order="stroke">stability zone</text><text x="140" y="42" stroke="Canvas" stroke-width="4" paint-order="stroke">above the zone: beta-minus</text><text x="250" y="132" stroke="Canvas" stroke-width="4" paint-order="stroke">below the zone: beta-plus</text><text x="120" y="140" stroke="Canvas" stroke-width="4" paint-order="stroke">N = Z</text><text x="190" y="180">Z (protons)</text><text x="14" y="95" transform="rotate(-90 14 95)">N (neutrons)</text></g></svg><p class="cap">Fig 13.1 redrawn as a sketch (not to scale). Light nuclides sit on N = Z. Heavier ones need N above Z.</p></div>
+
+<p class="l">Stable nuclides lie in a belt (stability zone). Outside it → radioactive.</p>
+<p class="l">Up to Ca-40, the line N = Z runs through the belt → light nuclides are stable at N/Z about 1.</p>
+<p class="l">Heavier than Ca → the belt curves up → N/Z &gt; 1. Reason: more protons → more Coulomb repulsion → extra neutrons spread the protons apart.</p>
+<p class="l">Above the belt (too many N): β<sup>-</sup> emitters. Below the belt (too few N): β<sup>+</sup> emitters (answers Exercise 2D).</p></div>
+<div class="nb"><h4>3. Magic numbers</h4>
+<p class="l">2, 8, 20, 28, 50, 82, 126 protons or neutrons → extra stable and abundant. Pb-208 has two: 82 p and 126 n.</p></div>
+<div class="nb"><h4>4. Nuclear potential</h4>
+<p class="l">Protons are 10<sup>-15</sup> m apart → huge repulsion. The nucleus exists anyway → a stronger attraction between nucleons holds it.</p>
+<p class="l">p-p = n-n = p-n attraction (charge-independent). Short range. Together = nuclear potential → gives stability.</p></div>
+<h2>13.3.5 Binding energy and mass defect</h2>
+<div class="nb"><h4>Definitions</h4>
+<p class="l">Actual mass of a nucleus &lt; sum of its parts. Δm = calculated mass - observed mass = mass defect.</p>
+<p class="l">Mass lost leaves as energy when the nucleus forms = binding energy. It is also the energy needed to break the nucleus into nucleons. (Electron binding is ignored.)</p>
+<p class="l">ΔE = Δm c² (Einstein). Units: 1 u = 1/12 of the C-12 atom = 1.66 × 10<sup>-27</sup> kg. 1 MeV = 1.602 × 10<sup>-13</sup> J. 1 u converts to 931.4 MeV.</p>
+<p class="l">Calculated mass = (A-Z)m<sub>n</sub> + Z·m<sub>p</sub> + Z·m<sub>e</sub> = (A-Z)m<sub>n</sub> + Z·m<sub>H</sub> (m<sub>p</sub> + m<sub>e</sub> = m<sub>H</sub>).</p>
+<p class="l"><b>Δm = Z·m<sub>H</sub> + (A-Z)·m<sub>n</sub> - m</b>. B.E. = Δm × 931.4 MeV. Per nucleon: B.E. / A (13.4).</p></div>
+<div class="nb"><h4>B.E. per nucleon and stability</h4>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Binding energy per nucleon against mass number" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="40" y1="160" x2="40" y2="20" stroke="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="41.3,160.0 45.2,61.0 55.6,52.5 60.8,48.3 79.0,43.8 112.8,36.9 157.0,38.2 235.0,45.2 313.0,52.2"/><circle cx="112.8" cy="36.94000000000001" r="3"/><text x="112.8" y="27.940000000000012" stroke="Canvas" stroke-width="4" paint-order="stroke">Fe-56: 8.79 MeV</text><text x="283.0" y="68.2" stroke="Canvas" stroke-width="4" paint-order="stroke">A about 210: 7.7</text><text x="190" y="180">Mass number A</text><text x="14" y="95" transform="rotate(-90 14 95)">B.E. per nucleon (MeV)</text><text x="105" y="145">fusion: light nuclei climb</text><text x="255" y="130">fission: heavy nuclei climb</text></g></svg><p class="cap">Fig 13.2 redrawn from the values in the text (sketch, not to scale). Peak at Fe-56.</p></div>
+
+<p class="l">Light nuclides (A &lt; 30): peaks at multiples of 4 → He-4, C-12, O-16 extra stable.</p>
+<p class="l">Medium (30 to 90): about 8.5 MeV, a broad maximum. Fe-56 has 8.79 MeV → the most stable nuclide.</p>
+<p class="l">Heavy (A &gt; 90): falls from 8.79 to 7.7 MeV near A = 210. Bi-209 is the heaviest stable nuclide. After it, all nuclides are radioactive (α emitters).</p></div>
+<div class="nb"><h4>Problem 13.1: O-16</h4>
+<p class="l">Z = 8, A = 16, m = 15.994 u, m<sub>H</sub> = 1.0078, m<sub>n</sub> = 1.0087.</p>
+<p class="l">8 × 1.0078 = 8.0624. 8 × 1.0087 = 8.0696. Sum = 16.1320.</p>
+<p class="l">Δm = 16.1320 - 15.994 = 0.1380 u.</p>
+<p class="l">B.E. = 0.1380 × 931.4 = 128.5 MeV. Per nucleon = 128.5/16 = 8.03 MeV.</p>
+<p class="l">Practice, He-4: 2 × 1.0078 + 2 × 1.0087 - 4.0026 = 4.0330 - 4.0026 = 0.0304 u. B.E. = 0.0304 × 931.4 = 28.31 MeV. Per nucleon = 7.08 MeV.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Problem 13.1 (checked on the page image) prints Δm = 0.137144 u, B.E. = 127.73 MeV and 7.98 MeV per nucleon. With the data in the problem, 16.1320 - 15.994 = 0.1380 u, so the result is 8.03 MeV. The book's 7.98 is close to the real value (using more exact masses), but it does not follow from the given numbers. Also the text "when mass equal to in is converted" should read "1 u".</p></div>
+
+<h2>13.4 Radioactivity</h2>
+<div class="nb"><h4>What it is</h4>
+<p class="l">Nucleus is unstable → it emits a particle and γ radiation by itself → becomes a different nuclide. Examples: U, Ra.</p>
+<p class="l">Radiations: α, β, γ. Activity "Try this": make a comparison chart of the three (hands-on).</p>
+<p class="l">Decay chance does not depend on chemical state, T, P, catalyst or the age of the nucleus.</p></div>
+
+<h2>13.5 Radioactive decay</h2>
+<div class="nb"><h4>Rate and rate law</h4>
+<p class="l">Rate of decay = activity = -dN/dt. The minus sign makes it positive because dN is negative. Unit: disintegrations per second (dps).</p>
+<p class="l">Rate ∝ number of nuclei present: -dN/dt = λN (13.5). λ = decay constant = fraction decaying per unit time.</p>
+<p class="l">dN/N = -λ dt → ln N = -λt + C. At t = 0, N = N<sub>0</sub> → C = ln N<sub>0</sub>.</p>
+<p class="l">λ = (1/t) ln(N<sub>0</sub>/N) = (2.303/t) log<sub>10</sub>(N<sub>0</sub>/N) (13.8, 13.9).</p>
+<p class="l">N = N<sub>0</sub> e<sup>-λt</sup> (13.10).</p></div>
+<div class="nb"><h4>Half-life</h4>
+<p class="l">t<sub>1/2</sub> = time for N to fall to N<sub>0</sub>/2. Each isotope has its own.</p>
+<p class="l">Put N = N<sub>0</sub>/2: λ = (2.303/t<sub>1/2</sub>) log 2 = (2.303 × 0.3010)/t<sub>1/2</sub> = 0.693/t<sub>1/2</sub>.</p>
+<p class="l"><b>λ = 0.693/t<sub>1/2</sub></b> and t<sub>1/2</sub> = 0.693/λ.</p>
+<div class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Radioactive decay curve with half-lives marked" style="width:100%;height:auto;color:inherit"><g font-family="sans-serif" font-size="10" fill="currentColor" text-anchor="middle"><line x1="40" y1="160" x2="340" y2="160" stroke="currentColor"/><line x1="40" y1="160" x2="40" y2="20" stroke="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="40.0,30.0 48.4,42.8 56.8,54.4 65.2,64.8 73.6,74.2 82.0,82.7 90.4,90.3 98.8,97.2 107.2,103.4 115.6,109.0 124.0,114.0 132.4,118.6 140.8,122.7 149.2,126.4 157.6,129.7 166.0,132.7 174.4,135.4 182.8,137.8 191.2,140.0 199.6,142.0 208.0,143.8 216.4,145.4 224.8,146.8 233.2,148.1 241.6,149.3 250.0,150.3 258.4,151.3 266.8,152.2 275.2,152.9 283.6,153.6 292.0,154.3 300.4,154.8 308.8,155.3 317.2,155.8"/><line x1="96.0" y1="160" x2="96.0" y2="95.0" stroke="currentColor" stroke-dasharray="2 3"/><text x="96.0" y="173">1 t1/2</text><text x="118.0" y="90.0" stroke="Canvas" stroke-width="4" paint-order="stroke">N0/2</text><line x1="152.0" y1="160" x2="152.0" y2="127.5" stroke="currentColor" stroke-dasharray="2 3"/><text x="152.0" y="173">2 t1/2</text><text x="174.0" y="122.5" stroke="Canvas" stroke-width="4" paint-order="stroke">N0/4</text><line x1="208.0" y1="160" x2="208.0" y2="143.75" stroke="currentColor" stroke-dasharray="2 3"/><text x="208.0" y="173">3 t1/2</text><text x="230.0" y="138.75" stroke="Canvas" stroke-width="4" paint-order="stroke">N0/8</text><line x1="264.0" y1="160" x2="264.0" y2="151.875" stroke="currentColor" stroke-dasharray="2 3"/><text x="264.0" y="173">4 t1/2</text><text x="286.0" y="146.875" stroke="Canvas" stroke-width="4" paint-order="stroke">N0/16</text><text x="58" y="26">N0</text><text x="14" y="95" transform="rotate(-90 14 95)">N or activity</text></g></svg><p class="cap">Decay curve (my sketch). After each half-life the amount halves.</p></div>
+
+<p class="l">Graph: log<sub>10</sub> N against t is a straight line, slope = -λ/2.303. As N ∝ activity, plot log<sub>10</sub>(activity) against t (Fig 13.3). Activity against t curves down (Fig 13.4).</p></div>
+<div class="nb"><h4>Units</h4>
+<p class="l">1 Ci = 3.7 × 10<sup>10</sup> dps. 1 Bq = 1 dps. So 1 Ci = 3.7 × 10<sup>10</sup> Bq.</p></div>
+<div class="nb"><h4>Problems 13.2 to 13.5 (all recomputed)</h4>
+<p class="l"><b>13.2</b> Ar-41, 575 → 358 dps in 75 min. λ = (2.303/75) log(575/358) = (2.303/75)(0.2059) = 6.32 × 10<sup>-3</sup> min<sup>-1</sup>. t<sub>1/2</sub> = 0.693/6.32 × 10<sup>-3</sup> = 109.7 min.</p>
+<p class="l"><b>13.3</b> P-32, t<sub>1/2</sub> = 14.26 d. λ = 0.693/14.26 = 0.0486 d<sup>-1</sup>. log(N<sub>0</sub>/N) = 0.0486 × 40/2.303 = 0.8441. N<sub>0</sub>/N = 6.984. N = 100/6.984 = 14.32%.</p>
+<p class="l"><b>13.4</b> Cl-34, t<sub>1/2</sub> = 1.53 s. λ = 0.693/1.53 = 0.453 s<sup>-1</sup>. N<sub>0</sub> = 100, N = 0.1. t = (2.303/0.453) log(1000) = 5.084 × 3 = 15.25 s.</p>
+<p class="l"><b>13.5</b> Po-209, t<sub>1/2</sub> = 102 y, 1 mg, 62 y. λ = 0.693/102 = 6.794 × 10<sup>-3</sup> y<sup>-1</sup>. log(N<sub>0</sub>/N) = 6.794 × 10<sup>-3</sup> × 62/2.303 = 0.1829. N<sub>0</sub>/N = 1.524. N = 1/1.524 = 0.656 mg left. Decayed = 1 - 0.656 = 0.344 mg.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Problem 13.3 (checked on the page image) writes "t<sub>1/2</sub> = 0.693/14.26 = 0.0486 d<sup>-1</sup>". The left side must be λ, since 0.0486 d<sup>-1</sup> is a rate constant. Problem 13.5 prints the isotope as "<sup>209</sup>P0" (a zero for the letter O in Po).</p></div>
+<h2>13.6 Modes of decay</h2>
+<div class="nb"><h4>α decay</h4>
+<p class="l">α = <sup>4</sup><sub>2</sub>He (charge +2, mass 4 u). Parent loses 2 p and 2 n → A - 4, Z - 2.</p>
+<p class="l"><sup>A</sup><sub>Z</sub>X → <sup>A-4</sup><sub>Z-2</sub>Y + <sup>4</sup><sub>2</sub>He. The daughter sits two places to the left in the periodic table.</p>
+<p class="l">Ex. Ra-226 → Rn-222 + He-4 (radon). U-238 → Th-234 + He-4.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>The text above the Ra example says "Radium 226 decays to form Radium 222". The equation on the page shows Rn (radon, Z = 86). The word should be Radon 222 (checked on the page image).</p></div>
+<div class="nb"><h4>β decay</h4>
+<p class="l">Nucleus emits a fast electron (β<sup>-</sup>). A same, Z + 1: <sup>A</sup><sub>Z</sub>X → <sup>A</sup><sub>Z+1</sub>Y + <sup>0</sup><sub>-1</sub>e.</p>
+<p class="l">Ex. Np-238 → Pu-238 + e<sup>-</sup>. Pu-241 → Am-241 + e<sup>-</sup>.</p>
+<p class="l">Source of the electron: a neutron turns into a proton (my addition: this is why Z goes up).</p></div>
+<div class="nb"><h4>γ emission</h4>
+<p class="l">Comes with α and β. The daughter is born excited → drops to the ground state and emits γ photons.</p>
+<p class="l">Ex. U-238 → Th-234 + He-4 + γ. α energies: 4.147 MeV (23%) and 4.195 MeV (77%). With the 4.147 MeV α, Th-234 is left excited and emits a 0.048 MeV γ photon.</p></div>
+
+<h2>13.7 Nuclear reactions</h2>
+<div class="nb"><h4>Transmutation</h4>
+<p class="l">Man-made change of one nucleus into another (stable or not). If the product is radioactive → artificial (induced) radioactivity.</p>
+<table><tr><th></th><th>Chemical reaction</th><th>Nuclear reaction</th></tr><tr><td>What changes</td><td>atoms rearranged, bonds break and form</td><td>one element becomes another</td></tr><tr><td>Isotopes</td><td>behave the same</td><td>behave differently</td></tr><tr><td>Who takes part</td><td>outer-shell electrons only</td><td>electrons, protons, neutrons, other particles</td></tr><tr><td>Energy</td><td>small. 1.0 g methane gives 56 kJ</td><td>large. 1 g U-235 gives 8.2 × 10<sup>7</sup> kJ</td></tr><tr><td>Rate depends on</td><td>T, P, concentration, catalyst</td><td>none of these</td></tr></table><p class="cap">Table 13.3 reworded.</p>
+
+<p class="l">Ex. <sup>10</sup><sub>5</sub>B + <sup>4</sup><sub>2</sub>He → <sup>13</sup><sub>7</sub>N + <sup>1</sup><sub>0</sub>n. Then <sup>13</sup><sub>7</sub>N → <sup>13</sup><sub>6</sub>C + <sup>0</sup><sub>+1</sub>e (positron). Stable B-10 became radioactive N-13.</p>
+<p class="l">Try this: Mg-24 and Al-27 both give (α, n) reactions, products radioactive, β<sup>+</sup> emitters.</p>
+<p class="l">Mg-24 + He-4 → Si-27 + n. Si-27 → Al-27 + e<sup>+</sup>. (My answer, checked: 24+4 = 27+1, 12+2 = 14+0.)</p>
+<p class="l">Al-27 + He-4 → P-30 + n. P-30 → Si-30 + e<sup>+</sup>. (Checked: 27+4 = 30+1, 13+2 = 15+0.)</p></div>
+<div class="nb"><h4>Fission</h4>
+<p class="l">A heavy nucleus splits into two lighter ones with a lot of energy. Ex. U-235 + n → Ba-142 + Kr-91 + 3n + energy. (Check: 235+1 = 142+91+3 = 236. 92 = 56+36.)</p>
+<p class="l">Mass of the products &lt; mass of the parent → energy. About 200 MeV per fission. About 2.5 neutrons per fission on average.</p>
+<p class="l">Each neutron can cause another fission → chain reaction, continues without the bombarding neutrons. Fast and uncontrolled → atom bomb. Controlled → reactor.</p>
+<p class="l">No single path. About 400 ways, about 800 products, many radioactive.</p>
+<p class="l">Critical mass = the mass of U-235 for a self-sustaining chain (the book only asks the question).</p></div>
+<div class="nb"><h4>Fusion</h4>
+<p class="l">Light nuclei join into a heavier one → huge energy. The Sun runs on it.</p>
+<p class="l">i. H-1 + H-1 → H-2 + e<sup>+</sup>. ii. H-1 + H-2 → He-3. iii. He-3 + He-3 → He-4 + 2 H-1. iv. He-3 + H-1 → He-4 + e<sup>+</sup>.</p>
+<p class="l">More energy per mass than fission. Problem: needs about 10<sup>8</sup> K.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>In fusion reaction (i) the page image prints the emitted particle as <sup>0</sup><sub>-1</sub>e (an electron). Charge must balance: 1 + 1 = 1 + (+1), so it is a positron, <sup>0</sup><sub>+1</sub>e. (In reaction (iv) and in Exercise 1A it is printed correctly as +1.)</p></div>
+<div class="nb"><h4>Problems 13.6 to 13.8</h4>
+<p class="l"><b>13.6</b> Np-237 → Bi-209. ΔA = 28 → α = 28/4 = 7. ΔZ with 7 α = -14, actual = 93 - 83 = -10 → β = 4. Answer: 7 α, 4 β.</p>
+<p class="l"><b>13.7</b> H-2 + He-3 → He-4 + H-1. Δm = (2.0141 + 3.0160) - (4.0026 + 1.0078) = 5.0301 - 5.0104 = 0.0197 u. E = 0.0197 × 931.4 = 18.35 MeV.</p>
+<p class="l"><b>13.8</b> Po-209, t<sub>1/2</sub> = 102 y, 2 mg. λ = 0.693/(102 × 365 × 24 × 3600 s) = 0.693/3.217 × 10<sup>9</sup> = 2.154 × 10<sup>-10</sup> s<sup>-1</sup>. N = (2 × 10<sup>-3</sup> × 6.022 × 10<sup>23</sup>)/209 = 5.763 × 10<sup>18</sup>. Activity = λN = 2.154 × 10<sup>-10</sup> × 5.763 × 10<sup>18</sup> = 1.24 × 10<sup>9</sup> α per second.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Problem 13.7 gives the mass of H-2 as "2.041 u" in the data, then uses 2.0141 u in the working. The right value is 2.0141 u. It also writes "0.197 u × 931.4" when the Δm just found is 0.0197 u. The final 18.35 MeV is right (0.0197 × 931.4). Problem 13.8 (checked on the page image) multiplies by "5.763 × 10<sup>12</sup>" but N was 5.763 × 10<sup>18</sup>. The product is 1.24 × 10<sup>9</sup> particles per second. The book's "1241" is wrong by a factor of 10<sup>6</sup>.</p></div>
+
+<h2>13.8 Applications of radioisotopes</h2>
+<div class="nb"><h4>Radiocarbon dating</h4>
+<p class="l">1. Cosmic-ray neutrons make C-14 in the upper air: N-14 + n → C-14 + H-1.</p>
+<p class="l">2. C-14 + O<sub>2</sub> → <sup>14</sup>CO<sub>2</sub>, mixes with <sup>12</sup>CO<sub>2</sub>. Plants take it in. Animals eat plants.</p>
+<p class="l">3. While alive: <sup>14</sup>C/<sup>12</sup>C constant. After death it falls: C-14 → N-14 + e<sup>-</sup>, t<sub>1/2</sub> = 5730 y.</p>
+<p class="l">4. λ = 0.693/5730 = 1.21 × 10<sup>-4</sup> y<sup>-1</sup>. Age t = (2.303/λ) log(N<sub>0</sub>/N). N<sub>0</sub> = activity of live sample, N = activity of the old sample.</p></div>
+<div class="nb"><h4>Nuclear power</h4>
+<p class="l">Electricity from fission of U or Pu. Zero CO<sub>2</sub>, zero sulfur and nitrogen oxides → clean. 1 g U-235 gives about 24,000 kWh, the same as 3 tons of coal, 12 barrels of oil or nearly 5000 m³ of natural gas.</p>
+<p class="l">Reactor parts: fuel (U-235 or Pu-239) with a moderator (D<sub>2</sub>O or graphite, slows neutrons so they are captured). Control rods (cadmium) absorb neutrons → set the rate. Coolant carries heat to a steam generator → turbine → electricity. Condenser cools the steam.</p></div>
+<div class="nb"><h4>Medicine and other uses</h4>
+<table><tr><th>Isotope</th><th>Half-life</th><th>Emits</th><th>Use</th></tr><tr><td>Cr-51</td><td>28 days</td><td>gamma</td><td>spleen imaging (diagnostic)</td></tr><tr><td>Fe-59</td><td>45 days</td><td>beta, gamma</td><td>bone marrow function (diagnostic)</td></tr><tr><td>P-32</td><td>14 days</td><td>beta</td><td>leukemia (therapy)</td></tr><tr><td>Co-60</td><td>5.3 years</td><td>beta, gamma</td><td>external source for cancer (therapy)</td></tr><tr><td>I-131</td><td>8 days</td><td>beta, gamma</td><td>thyroid cancer (therapy)</td></tr><tr><td>Ra-226</td><td>1620 years</td><td>book: beta, gamma</td><td>implanted in tumours (therapy)</td></tr></table><p class="cap">Table 13.4 (a) and (b) merged. Diagnostic isotopes are short-lived to limit exposure.</p>
+
+<p class="l">Short-lived isotopes for diagnosis (less exposure time). Therapeutic isotopes destroy abnormal (cancer) cells.</p>
+<p class="l">Food preservation by γ rays from Co-60 or Cs-137. BARC plants at Vashi (Navi Mumbai) and Lasalgaon (Nashik) treat mangoes, onions, potatoes.</p>
+<p class="l">Radio-tracer: replace some atoms in a compound with a radionuclide, follow the path by measuring radioactivity.</p></div>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Table 13.4(b) (checked on the page image) shows <sup>35</sup><sub>15</sub>P for phosphorus-32. It should be <sup>32</sup><sub>15</sub>P. The figure label "Fig 13.4" is also used twice. One use is the activity graph. The other is the reactor drawings (a) and (b). One more point, from the book's own page 197: Ra-226 is shown there as an α emitter, but Table 13.4(b) lists it as "beta, gamma".</p></div>
+<h2 class="ch">Exercises with solutions</h2>
+<p>The book prints answers for Q4 only. Every answer here was worked from the chapter, and Q4 was recomputed.</p>
+<h3>Q1. Choose the correct option</h3>
+<p><b>A.</b> <b>b. H-2 + H-1 → He-3.</b> Option a (H-1 + H-1 → H-2 + e<sup>+</sup>) is also a balanced fusion reaction, the first step in the Sun (see the Slip). Option c is not fusion.</p>
+<p><b>B.</b> <b>a. <sup>30</sup><sub>15</sub>P.</b> A: 27 + 4 = 31 = ? + 1 → 30. Z: 13 + 2 = 15 → phosphorus.</p>
+<p><b>C.</b> <b>a. 0.132 y<sup>-1</sup>.</b> λ = 0.693/5.27 = 0.1315 y<sup>-1</sup>. The other options have wrong units or none.</p>
+<p><b>D.</b> <b>c. P-32</b> (leukemia, Table 13.4).</p>
+<p><b>E.</b> <b>c. nuclear fusion.</b></p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Q1A (checked on the page image): options a and b are both balanced fusion reactions, so a single answer is not forced. In Q1D option d prints "<sup>226</sup>I", which looks like a typo for I-131 (Table 13.4 lists I-131 for the thyroid). The answer, P-32, is not affected.</p></div>
+<h3>Q2. Explain</h3>
+<p><b>A.</b> Even Z and even N nuclides are the most stable. Protons pair with protons and neutrons with neutrons. They are 165 of the natural nuclides and 85% of the crust.</p>
+<p><b>B. Fission.</b> A heavy nucleus (U-235) captures a neutron and splits into two lighter nuclei, 2 to 3 neutrons and about 200 MeV. Ex. U-235 + n → Ba-142 + Kr-91 + 3n. The neutrons cause more fission → chain reaction.</p>
+<p><b>C.</b> Odd Z and odd N: two unpaired nucleons, one proton and one neutron. Pairing happens only between like nucleons. Only 4 such stable nuclides exist (2% of the crust).</p>
+<p><b>D.</b> Above the stability belt (too many neutrons, N/Z too high) → β<sup>-</sup> emitters, since a neutron turns into a proton. Below the belt (too few neutrons) → β<sup>+</sup> emitters.</p>
+<p><b>E.</b> Transmutation: one nucleus turns into another. Ex. N-14 + He-4 → O-17 + H-1 (my addition, balanced: 14+4 = 17+1, 7+2 = 8+1). Artificial radioactivity: a transmutation whose product is radioactive. Ex. B-10 + He-4 → N-13 + n, then N-13 → C-13 + e<sup>+</sup>. Difference: every artificial radioactivity is a transmutation, not the reverse.</p>
+<p><b>F.</b> B.E. per nucleon = total B.E./A. Higher means more stable. The curve (Fig 13.2 above) peaks at Fe-56 (8.79 MeV). Light nuclei climb by fusion, heavy nuclei by fission.</p>
+<p><b>G. α decay.</b> The nucleus emits He-4. A - 4, Z - 2. Ex. U-238 → Th-234 + He-4.</p>
+<p><b>H.</b> Fusion gives more energy per gram than fission. It is hard to use because it needs about 10<sup>8</sup> K to push the nuclei together.</p>
+<p><b>I. N/Z.</b> See the sketch in 13.3.2. Light nuclides are stable near N/Z = 1. Heavier ones need N/Z &gt; 1 to offset proton repulsion. Outside the belt → radioactive.</p>
+<p><b>J. Age of old wood.</b> Measure the C-14 activity of the sample (N) and of live wood (N<sub>0</sub>). t = (2.303/λ) log(N<sub>0</sub>/N), with λ = 1.21 × 10<sup>-4</sup> y<sup>-1</sup>.</p>
+<h3>Q3. Answer the following</h3>
+<p><b>A.</b> H-3 and He-3. Also C-13 and N-13.</p>
+<p><b>B.</b> <sup>118</sup><sub>54</sub>Xe → <sup>0</sup><sub>+1</sub>e + <sup>118</sup><sub>53</sub>I. A: 118 = 0 + 118. Z: 54 = 1 + 53. The missing particle is a positron.</p>
+<p><b>C.</b> Fe-56. Factors: the highest B.E. per nucleon (8.79 MeV), and even Z and even N with N/Z in the stable belt (Z = 26, N = 30).</p>
+<p><b>D.</b> λ = 0.693/t<sub>1/2</sub>.</p>
+<p><b>E.</b> An α particle is a helium nucleus, He<sup>2+</sup>: 2 p + 2 n, no electrons. A helium atom has the same nucleus plus 2 electrons, so it is neutral.</p>
+<p><b>F.</b> Any one row of Table 13.3, e.g. the energy change is much larger in nuclear reactions (1 g U-235 gives 8.2 × 10<sup>7</sup> kJ against 56 kJ for 1 g methane).</p>
+<p><b>G.</b> List: B-10 (Z 5, N 5), C-12 (6, 6), Al-27 (13, 14), C-11 (6, 5), Si-28 (14, 14). Isotones (same N): B-10 and C-11 (N = 5). Al-27 and Si-28 (N = 14). Mirror pair: none in the list (see the Slip).</p>
+<p><b>H. Derivation.</b> N = N<sub>0</sub>e<sup>-λt</sup>. At t = t<sub>1/2</sub>, N = N<sub>0</sub>/2 → 1/2 = e<sup>-λt<sub>1/2</sub></sup> → ln 2 = λt<sub>1/2</sub> → t<sub>1/2</sub> = 0.693/λ.</p>
+<p><b>I.</b> Plot log<sub>10</sub>(activity/dps) on y against t/s on x. Straight line sloping down. Slope = -λ/2.303.</p>
+<p><b>J.</b> Curie (Ci) and becquerel (Bq). 1 Ci = 3.7 × 10<sup>10</sup> Bq. 1 Bq = 1 dps.</p>
+<p><b>K.</b> λ = 0.693/900 = 7.7 × 10<sup>-4</sup> min<sup>-1</sup>.</p>
+<p><b>L.</b> t<sub>1/2</sub> = 0.693/0.017 = 40.8 h.</p>
+<p><b>M.</b> 508/58 = 8.76 MeV per nucleon.</p>
+<p><b>N.</b> S-32: Z = 16, N = 16. Δm = 16 × 1.0078 + 16 × 1.0087 - 31.97 = 16.1248 + 16.1392 - 31.97 = 0.294 u.</p>
+<p><b>O.</b> The four fusion reactions in 13.7 (H-1 + H-1 → H-2 + e<sup>+</sup>; H-1 + H-2 → He-3; He-3 + He-3 → He-4 + 2 H-1; He-3 + H-1 → He-4 + e<sup>+</sup>).</p>
+<p><b>P.</b> Th-232 → Pb-208. ΔA = 24 → 6 α. 6 α lower Z by 12. Actual drop = 90 - 82 = 8 → β = 4. So 6 α, 4 β.</p>
+<p><b>Q.</b> A → B + α. B is in group 16. A has Z two higher → two groups to the right → group 18.</p>
+<p><b>R.</b> Rn-222 → Po-214. ΔA = 8 → 2 α. Z: 86 → 84 is a drop of 2. 2 α lower Z by 4 → β = 2. So 2 α, 2 β.</p>
+<div class="slip"><span class="tag">Slip (textbook)</span>
+<p>Q3G (checked on the page image): the list shows "<sup>28</sup><sub>14</sub>S" but Z = 14 is silicon (Si). None of the five listed nuclides is a mirror pair of another (mirror pairs need the same A with Z and N swapped, and the list has A = 10, 12, 27, 11, 28).</p></div>
+<h3>Q4. Solve the problems</h3>
+<p><b>A.</b> F-18, t<sub>1/2</sub> = 110 min, 20 min. N/N<sub>0</sub> = 2<sup>-20/110</sup> = 0.8816. Decayed = 0.118. ✓ (book 0.118)</p>
+<p><b>B.</b> S-35, 87.8 d, 180 d. N/N<sub>0</sub> = 2<sup>-180/87.8</sup> = 2<sup>-2.050</sup> = 0.2415 → 24.2%. ✓</p>
+<p><b>C.</b> Ga-67, 78 h, 12% decays → N/N<sub>0</sub> = 0.88. t = 78 × log<sub>2</sub>(1/0.88) = 78 × 0.1844 = 14.4 h. ✓ (book prints 14.44 with no unit)</p>
+<p><b>D.</b> Tl-201, 0.5 g → 0.0788 g in 8 d. 0.5/0.0788 = 6.345 → log<sub>2</sub> = 2.665 half-lives → t<sub>1/2</sub> = 8/2.665 = 3.0 d. ✓</p>
+<p><b>E.</b> In-111, 65% in 4.2 d → N/N<sub>0</sub> = 0.35 → 1/0.35 = 2.857 → log<sub>2</sub> = 1.515 → t<sub>1/2</sub> = 4.2/1.515 = 2.77 d. ✓</p>
+<p><b>F.</b> Kr-84: Z = 36, N = 48. Δm = 36 × 1.0078 + 48 × 1.0087 - 83.913 = 36.2808 + 48.4176 - 83.913 = 0.7854 u. B.E. = 0.7854 × 931.4 = 731.5 MeV. Per nucleon = 731.5/84 = 8.71 MeV. ✓ (book 8.7)</p>
+<p><b>G.</b> Δm = 173.97 - (169.96 + 4.0026) = 0.0074 u. E = 0.0074 × 931.4 = 6.89 MeV. ✓</p>
+<p><b>H.</b> 3/4 decayed → 1/4 left = (1/2)² → 2 half-lives in 60 min → t<sub>1/2</sub> = 30 min. ✓</p>
+<p><b>I.</b> Ra-226, 0.1 g, 1 year, t<sub>1/2</sub> = 1620 y (Table 13.4). N = (0.1/226) × 6.022 × 10<sup>23</sup> = 2.665 × 10<sup>20</sup>. λ = 0.693/1620 = 4.28 × 10<sup>-4</sup> y<sup>-1</sup>. Decayed ≈ λN × 1 y = 1.14 × 10<sup>17</sup>. The book's 1.154 × 10<sup>17</sup> matches t<sub>1/2</sub> = 1600 y. With the 1620 y the book itself lists, the answer is 1.14 × 10<sup>17</sup>.</p>
+<p><b>J.</b> P-32, 1 Ci = 3.7 × 10<sup>10</sup> dps → 1.5 × 10<sup>4</sup> dps in 303 d. Ratio = 2.467 × 10<sup>6</sup> → log<sub>2</sub> = 21.24 half-lives → t<sub>1/2</sub> = 303/21.24 = 14.27 d. ✓</p>
+<p><b>K.</b> Rn, 3.82 d, 99.9% decayed → N<sub>0</sub>/N = 1000 → 9.966 half-lives → t = 38.07 d. ✓ (book 38.05, a rounding difference)</p>
+<p><b>L.</b> Δm = 4.34 × 10<sup>9</sup> kg/s. E = mc² = 4.34 × 10<sup>9</sup> × (3 × 10<sup>8</sup>)² = 3.906 × 10<sup>26</sup> J/s = 3.9 × 10<sup>23</sup> kJ/s. ✓</p>
+<p><b>M.</b> Old wood 7.0 dps/g, fresh 16.0. t = (2.303/1.21 × 10<sup>-4</sup>) log(16/7) = 19,033 × 0.3590 = 6833 y. ✓ (the book prints the unit as "g", which should be y)</p>
+<p>Activity: discussing five uses of radioactivity and organising a BARC trip are hands-on. Nothing to answer here.</p>
+<h2 class="ch">Final check</h2>
+<ol>
+<li><span class="q">An isotope has t<sub>1/2</sub> = 10 days. What fraction is left after 30 days?</span><br>Answer: 3 half-lives → 1/8.</li>
+<li><span class="q">What happens to A and Z in α decay?</span><br>Answer: A falls by 4, Z falls by 2.</li>
+<li><span class="q">What happens to Z in β<sup>-</sup> decay?</span><br>Answer: it rises by 1 (A is the same).</li>
+<li><span class="q">Which nuclide has the highest binding energy per nucleon?</span><br>Answer: Fe-56 (8.79 MeV).</li>
+<li><span class="q">What does the moderator do in a reactor?</span><br>Answer: it slows the neutrons so they are captured and cause new fission.</li>
+</ol>
+<h2>Spaced review plan</h2>
+<ol>
+<li><b>Tomorrow (10 min):</b> redo the Final check. Balance five α and β equations.</li>
+<li><b>After 3 days (10 min):</b> redo Problems 13.3 and 13.5 and Q4F without looking.</li>
+<li><b>After a week (10 min):</b> say the four nuclide types and the three stability rules (even-odd, N/Z, magic numbers).</li>
+</ol>
+<h3>Rate your skill map again</h3>
+<div class="skillmap"><div class="sm-title">13 Nuclear chemistry</div><ul class="sm-list"><li><span class="sm-key">A</span> nuclides and stability <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">B</span> binding energy <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">C</span> decay law <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">D</span> α, β, γ <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">E</span> fission, fusion <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li><li><span class="sm-key">F</span> applications <span class="sm-dots">[..........]</span> <span class="sm-score">?/5</span></li></ul></div>
+<div class="win"><span class="tag">Done</span><p>You finished Chapter 13, every exercise answered. Q4 was recomputed, and the rest was worked from the chapter.</p></div>
+
+
+</main>
+<script>/*
+ * anime.js v3.2.2
+ * (c) 2023 Julian Garnier
+ * Released under the MIT license
+ * animejs.com
+ */
+
+!function(n,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):n.anime=e()}(this,function(){"use strict";var i={update:null,begin:null,loopBegin:null,changeBegin:null,change:null,changeComplete:null,loopComplete:null,complete:null,loop:1,direction:"normal",autoplay:!0,timelineOffset:0},M={duration:1e3,delay:0,endDelay:0,easing:"easeOutElastic(1, .5)",round:0},j=["translateX","translateY","translateZ","rotate","rotateX","rotateY","rotateZ","scale","scaleX","scaleY","scaleZ","skew","skewX","skewY","perspective","matrix","matrix3d"],l={CSS:{},springs:{}};function C(n,e,t){return Math.min(Math.max(n,e),t)}function u(n,e){return-1<n.indexOf(e)}function o(n,e){return n.apply(null,e)}var w={arr:function(n){return Array.isArray(n)},obj:function(n){return u(Object.prototype.toString.call(n),"Object")},pth:function(n){return w.obj(n)&&n.hasOwnProperty("totalLength")},svg:function(n){return n instanceof SVGElement},inp:function(n){return n instanceof HTMLInputElement},dom:function(n){return n.nodeType||w.svg(n)},str:function(n){return"string"==typeof n},fnc:function(n){return"function"==typeof n},und:function(n){return void 0===n},nil:function(n){return w.und(n)||null===n},hex:function(n){return/(^#[0-9A-F]{6}$)|(^#[0-9A-F]{3}$)/i.test(n)},rgb:function(n){return/^rgb/.test(n)},hsl:function(n){return/^hsl/.test(n)},col:function(n){return w.hex(n)||w.rgb(n)||w.hsl(n)},key:function(n){return!i.hasOwnProperty(n)&&!M.hasOwnProperty(n)&&"targets"!==n&&"keyframes"!==n}};function d(n){n=/\(([^)]+)\)/.exec(n);return n?n[1].split(",").map(function(n){return parseFloat(n)}):[]}function c(r,t){var n=d(r),e=C(w.und(n[0])?1:n[0],.1,100),a=C(w.und(n[1])?100:n[1],.1,100),o=C(w.und(n[2])?10:n[2],.1,100),n=C(w.und(n[3])?0:n[3],.1,100),u=Math.sqrt(a/e),i=o/(2*Math.sqrt(a*e)),c=i<1?u*Math.sqrt(1-i*i):0,s=i<1?(i*u-n)/c:-n+u;function f(n){var e=t?t*n/1e3:n,e=i<1?Math.exp(-e*i*u)*(+Math.cos(c*e)+s*Math.sin(c*e)):(1+s*e)*Math.exp(-e*u);return 0===n||1===n?n:1-e}return t?f:function(){var n=l.springs[r];if(n)return n;for(var e=0,t=0;;)if(1===f(e+=1/6)){if(16<=++t)break}else t=0;return n=e*(1/6)*1e3,l.springs[r]=n}}function q(e){return void 0===e&&(e=10),function(n){return Math.ceil(C(n,1e-6,1)*e)*(1/e)}}var H=function(b,e,M,t){if(0<=b&&b<=1&&0<=M&&M<=1){var x=new Float32Array(11);if(b!==e||M!==t)for(var n=0;n<11;++n)x[n]=k(.1*n,b,M);return function(n){return b===e&&M===t||0===n||1===n?n:k(r(n),e,t)}}function r(n){for(var e=0,t=1;10!==t&&x[t]<=n;++t)e+=.1;var r=e+.1*((n-x[--t])/(x[t+1]-x[t])),a=O(r,b,M);if(.001<=a){for(var o=n,u=r,i=b,c=M,s=0;s<4;++s){var f=O(u,i,c);if(0===f)return u;u-=(k(u,i,c)-o)/f}return u}if(0===a)return r;for(var l,d,p=n,h=e,g=e+.1,m=b,v=M,y=0;0<(l=k(d=h+(g-h)/2,m,v)-p)?g=d:h=d,1e-7<Math.abs(l)&&++y<10;);return d}};function r(n,e){return 1-3*e+3*n}function k(n,e,t){return((r(e,t)*n+(3*t-6*e))*n+3*e)*n}function O(n,e,t){return 3*r(e,t)*n*n+2*(3*t-6*e)*n+3*e}e={linear:function(){return function(n){return n}}},t={Sine:function(){return function(n){return 1-Math.cos(n*Math.PI/2)}},Expo:function(){return function(n){return n?Math.pow(2,10*n-10):0}},Circ:function(){return function(n){return 1-Math.sqrt(1-n*n)}},Back:function(){return function(n){return n*n*(3*n-2)}},Bounce:function(){return function(n){for(var e,t=4;n<((e=Math.pow(2,--t))-1)/11;);return 1/Math.pow(4,3-t)-7.5625*Math.pow((3*e-2)/22-n,2)}},Elastic:function(n,e){void 0===e&&(e=.5);var t=C(n=void 0===n?1:n,1,10),r=C(e,.1,2);return function(n){return 0===n||1===n?n:-t*Math.pow(2,10*(n-1))*Math.sin((n-1-r/(2*Math.PI)*Math.asin(1/t))*(2*Math.PI)/r)}}},["Quad","Cubic","Quart","Quint"].forEach(function(n,e){t[n]=function(){return function(n){return Math.pow(n,e+2)}}}),Object.keys(t).forEach(function(n){var r=t[n];e["easeIn"+n]=r,e["easeOut"+n]=function(e,t){return function(n){return 1-r(e,t)(1-n)}},e["easeInOut"+n]=function(e,t){return function(n){return n<.5?r(e,t)(2*n)/2:1-r(e,t)(-2*n+2)/2}},e["easeOutIn"+n]=function(e,t){return function(n){return n<.5?(1-r(e,t)(1-2*n))/2:(r(e,t)(2*n-1)+1)/2}}});var e,t,s=e;function P(n,e){if(w.fnc(n))return n;var t=n.split("(")[0],r=s[t],a=d(n);switch(t){case"spring":return c(n,e);case"cubicBezier":return o(H,a);case"steps":return o(q,a);default:return o(r,a)}}function a(n){try{return document.querySelectorAll(n)}catch(n){}}function I(n,e){for(var t,r=n.length,a=2<=arguments.length?e:void 0,o=[],u=0;u<r;u++)u in n&&(t=n[u],e.call(a,t,u,n))&&o.push(t);return o}function f(n){return n.reduce(function(n,e){return n.concat(w.arr(e)?f(e):e)},[])}function p(n){return w.arr(n)?n:(n=w.str(n)?a(n)||n:n)instanceof NodeList||n instanceof HTMLCollection?[].slice.call(n):[n]}function h(n,e){return n.some(function(n){return n===e})}function g(n){var e,t={};for(e in n)t[e]=n[e];return t}function x(n,e){var t,r=g(n);for(t in n)r[t]=(e.hasOwnProperty(t)?e:n)[t];return r}function D(n,e){var t,r=g(n);for(t in e)r[t]=(w.und(n[t])?e:n)[t];return r}function V(n){var e,t,r,a,o,u,i;return w.rgb(n)?(e=/rgb\((\d+,\s*[\d]+,\s*[\d]+)\)/g.exec(t=n))?"rgba("+e[1]+",1)":t:w.hex(n)?(e=(e=n).replace(/^#?([a-f\d])([a-f\d])([a-f\d])$/i,function(n,e,t,r){return e+e+t+t+r+r}),e=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(e),"rgba("+parseInt(e[1],16)+","+parseInt(e[2],16)+","+parseInt(e[3],16)+",1)"):w.hsl(n)?(t=/hsl\((\d+),\s*([\d.]+)%,\s*([\d.]+)%\)/g.exec(t=n)||/hsla\((\d+),\s*([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)\)/g.exec(t),n=parseInt(t[1],10)/360,u=parseInt(t[2],10)/100,i=parseInt(t[3],10)/100,t=t[4]||1,0==u?r=a=o=i:(r=c(u=2*i-(i=i<.5?i*(1+u):i+u-i*u),i,n+1/3),a=c(u,i,n),o=c(u,i,n-1/3)),"rgba("+255*r+","+255*a+","+255*o+","+t+")"):void 0;function c(n,e,t){return t<0&&(t+=1),1<t&&--t,t<1/6?n+6*(e-n)*t:t<.5?e:t<2/3?n+(e-n)*(2/3-t)*6:n}}function B(n){n=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(%|px|pt|em|rem|in|cm|mm|ex|ch|pc|vw|vh|vmin|vmax|deg|rad|turn)?$/.exec(n);if(n)return n[1]}function m(n,e){return w.fnc(n)?n(e.target,e.id,e.total):n}function v(n,e){return n.getAttribute(e)}function y(n,e,t){var r,a,o;return h([t,"deg","rad","turn"],B(e))?e:(r=l.CSS[e+t],w.und(r)?(a=document.createElement(n.tagName),(n=n.parentNode&&n.parentNode!==document?n.parentNode:document.body).appendChild(a),a.style.position="absolute",a.style.width=100+t,o=100/a.offsetWidth,n.removeChild(a),n=o*parseFloat(e),l.CSS[e+t]=n):r)}function $(n,e,t){var r;if(e in n.style)return r=e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),e=n.style[e]||getComputedStyle(n).getPropertyValue(r)||"0",t?y(n,e,t):e}function b(n,e){return w.dom(n)&&!w.inp(n)&&(!w.nil(v(n,e))||w.svg(n)&&n[e])?"attribute":w.dom(n)&&h(j,e)?"transform":w.dom(n)&&"transform"!==e&&$(n,e)?"css":null!=n[e]?"object":void 0}function W(n){if(w.dom(n)){for(var e,t=n.style.transform||"",r=/(\w+)\(([^)]*)\)/g,a=new Map;e=r.exec(t);)a.set(e[1],e[2]);return a}}function X(n,e,t,r){var a=u(e,"scale")?1:0+(u(a=e,"translate")||"perspective"===a?"px":u(a,"rotate")||u(a,"skew")?"deg":void 0),o=W(n).get(e)||a;return t&&(t.transforms.list.set(e,o),t.transforms.last=e),r?y(n,o,r):o}function T(n,e,t,r){switch(b(n,e)){case"transform":return X(n,e,r,t);case"css":return $(n,e,t);case"attribute":return v(n,e);default:return n[e]||0}}function E(n,e){var t=/^(\*=|\+=|-=)/.exec(n);if(!t)return n;var r=B(n)||0,a=parseFloat(e),o=parseFloat(n.replace(t[0],""));switch(t[0][0]){case"+":return a+o+r;case"-":return a-o+r;case"*":return a*o+r}}function Y(n,e){var t;return w.col(n)?V(n):/\s/g.test(n)?n:(t=(t=B(n))?n.substr(0,n.length-t.length):n,e?t+e:t)}function F(n,e){return Math.sqrt(Math.pow(e.x-n.x,2)+Math.pow(e.y-n.y,2))}function Z(n){for(var e,t=n.points,r=0,a=0;a<t.numberOfItems;a++){var o=t.getItem(a);0<a&&(r+=F(e,o)),e=o}return r}function G(n){if(n.getTotalLength)return n.getTotalLength();switch(n.tagName.toLowerCase()){case"circle":return 2*Math.PI*v(n,"r");case"rect":return 2*v(t=n,"width")+2*v(t,"height");case"line":return F({x:v(t=n,"x1"),y:v(t,"y1")},{x:v(t,"x2"),y:v(t,"y2")});case"polyline":return Z(n);case"polygon":return e=n.points,Z(n)+F(e.getItem(e.numberOfItems-1),e.getItem(0))}var e,t}function Q(n,e){var e=e||{},n=e.el||function(n){for(var e=n.parentNode;w.svg(e)&&w.svg(e.parentNode);)e=e.parentNode;return e}(n),t=n.getBoundingClientRect(),r=v(n,"viewBox"),a=t.width,t=t.height,e=e.viewBox||(r?r.split(" "):[0,0,a,t]);return{el:n,viewBox:e,x:+e[0],y:+e[1],w:a,h:t,vW:e[2],vH:e[3]}}function z(n,e){var t=/[+-]?\d*\.?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,r=Y(w.pth(n)?n.totalLength:n,e)+"";return{original:r,numbers:r.match(t)?r.match(t).map(Number):[0],strings:w.str(n)||e?r.split(t):[]}}function A(n){return I(n?f(w.arr(n)?n.map(p):p(n)):[],function(n,e,t){return t.indexOf(n)===e})}function _(n){var t=A(n);return t.map(function(n,e){return{target:n,id:e,total:t.length,transforms:{list:W(n)}}})}function R(e){for(var t=I(f(e.map(function(n){return Object.keys(n)})),function(n){return w.key(n)}).reduce(function(n,e){return n.indexOf(e)<0&&n.push(e),n},[]),a={},n=0;n<t.length;n++)!function(n){var r=t[n];a[r]=e.map(function(n){var e,t={};for(e in n)w.key(e)?e==r&&(t.value=n[e]):t[e]=n[e];return t})}(n);return a}function J(n,e){var t,r=[],a=e.keyframes;for(t in e=a?D(R(a),e):e)w.key(t)&&r.push({name:t,tweens:function(n,t){var e,r=g(t),a=(/^spring/.test(r.easing)&&(r.duration=c(r.easing)),w.arr(n)&&(2===(e=n.length)&&!w.obj(n[0])?n={value:n}:w.fnc(t.duration)||(r.duration=t.duration/e)),w.arr(n)?n:[n]);return a.map(function(n,e){n=w.obj(n)&&!w.pth(n)?n:{value:n};return w.und(n.delay)&&(n.delay=e?0:t.delay),w.und(n.endDelay)&&(n.endDelay=e===a.length-1?t.endDelay:0),n}).map(function(n){return D(n,r)})}(e[t],n)});return r}function K(i,c){var s;return i.tweens.map(function(n){var n=function(n,e){var t,r={};for(t in n){var a=m(n[t],e);w.arr(a)&&1===(a=a.map(function(n){return m(n,e)})).length&&(a=a[0]),r[t]=a}return r.duration=parseFloat(r.duration),r.delay=parseFloat(r.delay),r}(n,c),e=n.value,t=w.arr(e)?e[1]:e,r=B(t),a=T(c.target,i.name,r,c),o=s?s.to.original:a,u=w.arr(e)?e[0]:o,a=B(u)||B(a),r=r||a;return w.und(t)&&(t=o),n.from=z(u,r),n.to=z(E(t,u),r),n.start=s?s.end:0,n.end=n.start+n.delay+n.duration+n.endDelay,n.easing=P(n.easing,n.duration),n.isPath=w.pth(e),n.isPathTargetInsideSVG=n.isPath&&w.svg(c.target),n.isColor=w.col(n.from.original),n.isColor&&(n.round=1),s=n})}var U={css:function(n,e,t){return n.style[e]=t},attribute:function(n,e,t){return n.setAttribute(e,t)},object:function(n,e,t){return n[e]=t},transform:function(n,e,t,r,a){var o;r.list.set(e,t),e!==r.last&&!a||(o="",r.list.forEach(function(n,e){o+=e+"("+n+") "}),n.style.transform=o)}};function nn(n,u){_(n).forEach(function(n){for(var e in u){var t=m(u[e],n),r=n.target,a=B(t),o=T(r,e,a,n),t=E(Y(t,a||B(o)),o),a=b(r,e);U[a](r,e,t,n.transforms,!0)}})}function en(n,e){return I(f(n.map(function(o){return e.map(function(n){var e,t,r=o,a=b(r.target,n.name);if(a)return t=(e=K(n,r))[e.length-1],{type:a,property:n.name,animatable:r,tweens:e,duration:t.end,delay:e[0].delay,endDelay:t.endDelay}})})),function(n){return!w.und(n)})}function tn(n,e){function t(n){return n.timelineOffset||0}var r=n.length,a={};return a.duration=r?Math.max.apply(Math,n.map(function(n){return t(n)+n.duration})):e.duration,a.delay=r?Math.min.apply(Math,n.map(function(n){return t(n)+n.delay})):e.delay,a.endDelay=r?a.duration-Math.max.apply(Math,n.map(function(n){return t(n)+n.duration-n.endDelay})):e.endDelay,a}var rn=0;var N,S=[],an=("undefined"!=typeof document&&document.addEventListener("visibilitychange",function(){L.suspendWhenDocumentHidden&&(n()?N=cancelAnimationFrame(N):(S.forEach(function(n){return n._onDocumentVisibility()}),an()))}),function(){!(N||n()&&L.suspendWhenDocumentHidden)&&0<S.length&&(N=requestAnimationFrame(on))});function on(n){for(var e=S.length,t=0;t<e;){var r=S[t];r.paused?(S.splice(t,1),e--):(r.tick(n),t++)}N=0<t?requestAnimationFrame(on):void 0}function n(){return document&&document.hidden}function L(n){var c,s=0,f=0,l=0,d=0,p=null;function h(n){var e=window.Promise&&new Promise(function(n){return p=n});return n.finished=e}e=x(i,n=n=void 0===n?{}:n),t=J(r=x(M,n),n),n=_(n.targets),r=tn(t=en(n,t),r),a=rn,rn++;var e,t,r,a,k=D(e,{id:a,children:[],animatables:n,animations:t,duration:r.duration,delay:r.delay,endDelay:r.endDelay});h(k);function g(){var n=k.direction;"alternate"!==n&&(k.direction="normal"!==n?"normal":"reverse"),k.reversed=!k.reversed,c.forEach(function(n){return n.reversed=k.reversed})}function m(n){return k.reversed?k.duration-n:n}function o(){s=0,f=m(k.currentTime)*(1/L.speed)}function v(n,e){e&&e.seek(n-e.timelineOffset)}function y(e){for(var n=0,t=k.animations,r=t.length;n<r;){for(var a=t[n],o=a.animatable,u=a.tweens,i=u.length-1,c=u[i],i=(i&&(c=I(u,function(n){return e<n.end})[0]||c),C(e-c.start-c.delay,0,c.duration)/c.duration),s=isNaN(i)?1:c.easing(i),f=c.to.strings,l=c.round,d=[],p=c.to.numbers.length,h=void 0,g=0;g<p;g++){var m=void 0,v=c.to.numbers[g],y=c.from.numbers[g]||0,m=c.isPath?function(e,t,n){function r(n){return e.el.getPointAtLength(1<=t+(n=void 0===n?0:n)?t+n:0)}var a=Q(e.el,e.svg),o=r(),u=r(-1),i=r(1),c=n?1:a.w/a.vW,s=n?1:a.h/a.vH;switch(e.property){case"x":return(o.x-a.x)*c;case"y":return(o.y-a.y)*s;case"angle":return 180*Math.atan2(i.y-u.y,i.x-u.x)/Math.PI}}(c.value,s*v,c.isPathTargetInsideSVG):y+s*(v-y);!l||c.isColor&&2<g||(m=Math.round(m*l)/l),d.push(m)}var b=f.length;if(b)for(var h=f[0],M=0;M<b;M++){f[M];var x=f[M+1],w=d[M];isNaN(w)||(h+=x?w+x:w+" ")}else h=d[0];U[a.type](o.target,a.property,h,o.transforms),a.currentValue=h,n++}}function b(n){k[n]&&!k.passThrough&&k[n](k)}function u(n){var e=k.duration,t=k.delay,r=e-k.endDelay,a=m(n);if(k.progress=C(a/e*100,0,100),k.reversePlayback=a<k.currentTime,c){var o=a;if(k.reversePlayback)for(var u=d;u--;)v(o,c[u]);else for(var i=0;i<d;i++)v(o,c[i])}!k.began&&0<k.currentTime&&(k.began=!0,b("begin")),!k.loopBegan&&0<k.currentTime&&(k.loopBegan=!0,b("loopBegin")),a<=t&&0!==k.currentTime&&y(0),(r<=a&&k.currentTime!==e||!e)&&y(e),t<a&&a<r?(k.changeBegan||(k.changeBegan=!0,k.changeCompleted=!1,b("changeBegin")),b("change"),y(a)):k.changeBegan&&(k.changeCompleted=!0,k.changeBegan=!1,b("changeComplete")),k.currentTime=C(a,0,e),k.began&&b("update"),e<=n&&(f=0,k.remaining&&!0!==k.remaining&&k.remaining--,k.remaining?(s=l,b("loopComplete"),k.loopBegan=!1,"alternate"===k.direction&&g()):(k.paused=!0,k.completed||(k.completed=!0,b("loopComplete"),b("complete"),!k.passThrough&&"Promise"in window&&(p(),h(k)))))}return k.reset=function(){var n=k.direction;k.passThrough=!1,k.currentTime=0,k.progress=0,k.paused=!0,k.began=!1,k.loopBegan=!1,k.changeBegan=!1,k.completed=!1,k.changeCompleted=!1,k.reversePlayback=!1,k.reversed="reverse"===n,k.remaining=k.loop,c=k.children;for(var e=d=c.length;e--;)k.children[e].reset();(k.reversed&&!0!==k.loop||"alternate"===n&&1===k.loop)&&k.remaining++,y(k.reversed?k.duration:0)},k._onDocumentVisibility=o,k.set=function(n,e){return nn(n,e),k},k.tick=function(n){u(((l=n)+(f-(s=s||l)))*L.speed)},k.seek=function(n){u(m(n))},k.pause=function(){k.paused=!0,o()},k.play=function(){k.paused&&(k.completed&&k.reset(),k.paused=!1,S.push(k),o(),an())},k.reverse=function(){g(),k.completed=!k.reversed,o()},k.restart=function(){k.reset(),k.play()},k.remove=function(n){cn(A(n),k)},k.reset(),k.autoplay&&k.play(),k}function un(n,e){for(var t=e.length;t--;)h(n,e[t].animatable.target)&&e.splice(t,1)}function cn(n,e){var t=e.animations,r=e.children;un(n,t);for(var a=r.length;a--;){var o=r[a],u=o.animations;un(n,u),u.length||o.children.length||r.splice(a,1)}t.length||r.length||e.pause()}return L.version="3.2.1",L.speed=1,L.suspendWhenDocumentHidden=!0,L.running=S,L.remove=function(n){for(var e=A(n),t=S.length;t--;)cn(e,S[t])},L.get=T,L.set=nn,L.convertPx=y,L.path=function(n,e){var t=w.str(n)?a(n)[0]:n,r=e||100;return function(n){return{property:n,el:t,svg:Q(t),totalLength:G(t)*(r/100)}}},L.setDashoffset=function(n){var e=G(n);return n.setAttribute("stroke-dasharray",e),e},L.stagger=function(n,e){var i=(e=void 0===e?{}:e).direction||"normal",c=e.easing?P(e.easing):null,s=e.grid,f=e.axis,l=e.from||0,d="first"===l,p="center"===l,h="last"===l,g=w.arr(n),m=g?parseFloat(n[0]):parseFloat(n),v=g?parseFloat(n[1]):0,y=B(g?n[1]:n)||0,b=e.start||0+(g?m:0),M=[],x=0;return function(n,e,t){if(d&&(l=0),p&&(l=(t-1)/2),h&&(l=t-1),!M.length){for(var r,a,o,u=0;u<t;u++)s?(r=p?(s[0]-1)/2:l%s[0],a=p?(s[1]-1)/2:Math.floor(l/s[0]),r=r-u%s[0],a=a-Math.floor(u/s[0]),o=Math.sqrt(r*r+a*a),"x"===f&&(o=-r),M.push(o="y"===f?-a:o)):M.push(Math.abs(l-u)),x=Math.max.apply(Math,M);c&&(M=M.map(function(n){return c(n/x)*x})),"reverse"===i&&(M=M.map(function(n){return f?n<0?-1*n:-n:Math.abs(x-n)}))}return b+(g?(v-m)/x:m)*(Math.round(100*M[e])/100)+y}},L.timeline=function(u){var i=L(u=void 0===u?{}:u);return i.duration=0,i.add=function(n,e){var t=S.indexOf(i),r=i.children;function a(n){n.passThrough=!0}-1<t&&S.splice(t,1);for(var o=0;o<r.length;o++)a(r[o]);t=D(n,x(M,u)),t.targets=t.targets||u.targets,n=i.duration,t.autoplay=!1,t.direction=i.direction,t.timelineOffset=w.und(e)?n:E(e,n),a(i),i.seek(t.timelineOffset),e=L(t),a(e),r.push(e),n=tn(r,u);return i.delay=n.delay,i.endDelay=n.endDelay,i.duration=n.duration,i.seek(0),i.reset(),i.autoplay&&i.play(),i},i},L.easing=P,L.penner=s,L.random=function(n,e){return Math.floor(Math.random()*(e-n+1))+n},L});</script>
+<script>
+(function(){
+  // tap-to-reveal for hidden answers and solutions
+  const targets = document.querySelectorAll('.think .ans, .flaw .ans, .check .ans, .soln, .answer');
+  targets.forEach(function(el, i){
+    el.classList.add('rv-hidden');
+    const chip = document.createElement('button');
+    chip.className = 'rv-chip';
+    chip.type = 'button';
+    chip.textContent = 'TAP FOR ANSWER';
+    chip.addEventListener('click', function(){
+      el.classList.remove('rv-hidden');
+      chip.remove();
+      if (window.anime) anime({ targets: el, opacity: [0, 1], translateY: [-8, 0], duration: 450, easing: 'easeOutQuad' });
+      if (window.MathJax && MathJax.typeset) MathJax.typeset([el]);
+    });
+    el.parentNode.insertBefore(chip, el);
+  });
+  // gentle section entrances
+  if (window.anime && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !en.target.dataset.seen) {
+          en.target.dataset.seen = '1';
+          anime({ targets: en.target, opacity: [0, 1], translateY: [14, 0], duration: 600, easing: 'easeOutQuad' });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('h2, .iso-figure, .figure').forEach(function(el){ io.observe(el); });
+  }
+  // print reveals everything
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('.rv-hidden').forEach(function(el){ el.classList.remove('rv-hidden'); });
+    document.querySelectorAll('.rv-chip').forEach(function(el){ el.remove(); });
+  });
+})();
+</script>
+<script type="module"></script>
+<script>
+(function(){
+  var root = document.getElementById('kg-ch3');
+  if (!root) return;
+  var KEY = 'kg-chem-ch3';
+  var NODES = {'A': 'stability', 'B': 'binding E', 'C': 'decay law', 'D': 'a, b, g', 'E': 'fission', 'F': 'uses'};
+  var EDGES = [['A', 'B'], ['A', 'C'], ['C', 'D'], ['B', 'E'], ['D', 'E'], ['E', 'F']];
+  var PREREQ = {};
+  EDGES.forEach(function(e){ (PREREQ[e[1]] = PREREQ[e[1]] || []).push(e[0]); });
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { state = {}; }
+  var nodes = root.querySelectorAll('.kg-node');
+  function mastered(s){ return !!state[s]; }
+  function nextSkill(){
+    var order = ['A','B','C','D','E','F','G'];
+    for (var i=0;i<order.length;i++){
+      var s = order[i];
+      if (mastered(s)) continue;
+      var pre = PREREQ[s] || [];
+      var ok = pre.every(mastered);
+      if (ok) return s;
+    }
+    return null;
+  }
+  function render(){
+    nodes.forEach(function(n){
+      var s = n.getAttribute('data-skill');
+      if (mastered(s)) n.setAttribute('data-mastered','1'); else n.removeAttribute('data-mastered');
+      n.removeAttribute('data-next');
+    });
+    var nxt = nextSkill();
+    if (nxt) {
+      var el = root.querySelector('.kg-node[data-skill="'+nxt+'"]');
+      if (el) el.setAttribute('data-next','1');
+      root.querySelector('#kg-ch3-status').textContent = 'Next: ' + nxt + ' - ' + NODES[nxt];
+    } else {
+      root.querySelector('#kg-ch3-status').textContent = 'Chapter mastered. Take the final check again in 3 days.';
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){
+      var s = n.getAttribute('data-skill');
+      state[s] = !state[s];
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
